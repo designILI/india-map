@@ -142,8 +142,8 @@ details.dd{position:relative;display:inline-block}
 #schkey .lv .n{margin-left:auto;font-weight:600}
 #schkey small{display:block;color:#5B6170;font-size:12px;line-height:1.35}
 .sw-sch{display:inline-block;width:10px;height:10px;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
-.schtab{width:100%;border-collapse:collapse;font-size:13.5px;margin:6px 0}.schtab th,.schtab td{padding:3px 4px;text-align:right;border-bottom:1px solid var(--line)}.schtab th:first-child,.schtab td:first-child{text-align:left}.schtab th{font-weight:600;color:var(--muted);font-size:12.5px}.schtab tfoot td{font-weight:700;border-bottom:0}
-.schtab button.lnk{border:0;background:none;padding:0;min-height:0;color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;font-size:13.5px}.schtab button.lnk:hover{text-decoration-color:var(--accent)}
+.schtab{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.schtab th,.schtab td{padding:3px 2px;text-align:right;border-bottom:1px solid var(--line)}.schtab th:first-child,.schtab td:first-child{text-align:left}.schtab th{font-weight:600;color:var(--muted);font-size:12px;line-height:1.2;vertical-align:bottom}.schtab tfoot td{font-weight:700;border-bottom:0}
+.schtab button.lnk{border:0;background:none;padding:0;min-height:0;color:inherit;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px;font-size:13.5px}.schtab button.lnk:hover{text-decoration-color:var(--accent)}
 .schtab button.tg{min-height:24px;padding:0 7px;font-size:12.5px;border-radius:999px}
 .schtab button.tg[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
 .schtab button.tg[aria-pressed="false"]{opacity:.6;border-style:dashed;background:transparent}
@@ -307,7 +307,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <button class="chip" data-lay="big" aria-pressed="true" title="Cities of 1 lakh people or more, and the three largest towns of every state"><i class="g g-big"></i>Major cities</button>
    <button class="chip" data-lay="hq" aria-pressed="false" title="The headquarters town of every district"><i class="g g-hq"></i>District HQs</button>
    <button class="chip" data-lay="town" aria-pressed="false" title="Other towns of 10,000 people or more; more appear as you zoom in"><i class="g g-town"></i>Other towns</button>
-   <button class="chip" data-lay="sch" aria-pressed="false" title="Government schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Sikkim only so far"><i class="g g-sch"></i>Schools</button>
+   <button class="chip" data-lay="sch" aria-pressed="false" title="Government schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Northeast states so far"><i class="g g-sch"></i>Schools</button>
    <button class="chip" id="fbMap" aria-pressed="false" title="Colour districts by football talent, from the two football reports. Click again to go back to group colours"><i class="g g-fb"></i>Football talent</button>
    <button class="chip" data-lay="names" aria-pressed="true" title="Names of states and districts"><i class="g">Aa</i>Names</button>
    <button class="chip" data-lay="dist" aria-pressed="false" title="Lines between all districts, not only in the open state"><i class="g g-dl"></i>District lines</button>
@@ -536,10 +536,12 @@ const anyPlaces = () => S.lay.cap || S.lay.big || S.lay.hq || S.lay.town;
 if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1];
 const SCHD = JSON.parse($('#sch').textContent), SCH_ST = new Set(SCHD.states);
 const SCH_LV = [{n: 'Primary', d: 'classes I–V', c: '#D7A8CF'}, {n: 'Upper primary', d: 'up to class VIII', c: '#A9549E'}, {n: 'Secondary', d: 'up to class X', c: '#6E1F66'}, {n: 'Higher secondary', d: 'up to class XII', c: '#3A0A36'}];
-const SCHP = SCHD.p.map(([lon, lat, lv, name, code, d, ok]) => { const [x, y] = proj([lon, lat]); return {x, y, lv, name, code, d, ok}; }).sort((a, b) => a.lv - b.lv);
+const SCHP = (() => { const P = SCHD.p, o = []; let lx = 0, ly = 0;
+  for (let i = 0; i < P.x.length; i++) { lx += P.x[i]; ly += P.y[i]; const [x, y] = proj([lx / 1e4, ly / 1e4]); o.push({x, y, lv: P.s[i] >> 1, ok: P.s[i] & 1, name: P.n[i], code: P.c[i], d: P.d[i]}); }
+  return o.sort((a, b) => a.lv - b.lv); })();
+const SCH_ND = d3.rollup(SCHP.filter(p => !p.ok), v => v.length, p => p.d);
 const schOn = d => !S.schOff.includes(d);
 const schShown = p => p.ok && S.schL[p.lv] && schOn(p.d);
-const SCH_NOTDRAWN = SCHP.filter(p => !p.ok).length;
 const HQ = new Map(Object.entries(PLACES.hq).map(([d, i]) => [+d, PL[i]]));
 const CAP = new Map(Object.entries(PLACES.cap).map(([s, v]) => [+s, v.map(i => PL[i])]));
 /*EXPLORE*/
@@ -704,12 +706,14 @@ function schMark(x, y, lv, r) { ctx.beginPath(); if (lv === 3) { const q = r * 1
 const schGlyph = (i, c) => `<svg width="12" height="12" aria-hidden="true">${i === 3 ? `<path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="${c}" stroke="#fff"/>` : i === 2 ? `<rect x="1.5" y="1.5" width="9" height="9" fill="${c}" stroke="#fff"/>` : `<circle cx="6" cy="6" r="${i ? 5 : 4.2}" fill="${c}" stroke="#fff"/>`}</svg>`;
 function drawSchools() {
   if (!S.lay.sch) return;
-  const k = T.k, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, r = k < 2.5 ? 2 : k < 6 ? 2.8 : 3.6;
-  ctx.lineWidth = 1; ctx.strokeStyle = '#FFFFFF';
+  const k = T.k, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, r = k < 14 ? 2.8 : 3.6, fast = k < 7, dot = k < 3 ? 2 : k < 5 ? 2.6 : 3.2, fs = S.focus;
+  ctx.lineWidth = 1; ctx.strokeStyle = '#FFFFFF'; let lv = -1;
   for (const p of SCHP) {
     if (!schShown(p)) continue;
     const [x, y] = toScr(p.x, p.y); if (x < -6 || y < -6 || x > vw + 6 || y > vh + 6) continue;
-    ctx.globalAlpha = sel != null && p.d !== sel ? 0.28 : 1; ctx.fillStyle = SCH_LV[p.lv].c; schMark(x, y, p.lv, r);
+    if (p.lv !== lv) { lv = p.lv; ctx.fillStyle = SCH_LV[lv].c; }
+    const a = (sel != null && p.d !== sel) || (fs != null && sel == null && D.get(p.d).st !== fs) ? 0.22 : 1; if (ctx.globalAlpha !== a) ctx.globalAlpha = a;
+    if (fast) ctx.fillRect(x - dot / 2, y - dot / 2, dot, dot); else schMark(x, y, lv, r);
   }
   ctx.globalAlpha = 1;
 }
@@ -724,28 +728,31 @@ function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
   const cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl'); el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px'; el.style.top = cl.hidden ? '10px' : (ct.offsetTop + ct.offsetHeight + 8) + 'px';
   const sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, inSch = sel != null && SCHD.d[sel];
-  const ds = inSch ? [sel] : Object.keys(SCHD.d).map(Number).filter(schOn), c = schCount(ds);
-  const where = inSch ? D.get(sel).name : SCHD.states.map(s => ST.get(s).name).join(', ') + (ds.length < Object.keys(SCHD.d).length ? `, ${ds.length} of ${Object.keys(SCHD.d).length} districts` : '');
+  const fst = S.focus != null && SCH_ST.has(S.focus) ? S.focus : null, all = Object.keys(SCHD.d).map(Number).filter(d => fst == null || D.get(d).st === fst);
+  const ds = inSch ? [sel] : all.filter(schOn), c = schCount(ds), nd = d3.sum(ds, d => SCH_ND.get(d) || 0);
+  const where = inSch ? D.get(sel).name : (fst != null ? ST.get(fst).name : `Northeast, ${SCHD.states.length} states`) + (ds.length < all.length ? `, ${ds.length} of ${all.length} districts` : '');
   el.innerHTML = `<div class="sh"><b>Government schools</b><button class="sm" id="schX" style="min-height:24px">Hide</button></div><small>${esc(where)}. Click a level to show or hide it.</small>
     <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
-    <small>UDISE+, located by NCOG (BISAG-N). Sikkim only so far.${SCH_NOTDRAWN ? ` ${SCH_NOTDRAWN} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
+    <small>UDISE+, located by NCOG (BISAG-N). Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
 }
 function schoolsHTML(id) {
   const v = SCHD.d[id]; if (!v) return '';
   const o = SCHD.other[id], on = S.lay.sch && schOn(id);
   return `<div class="schrow"><p class="lbl" style="margin-top:10px">Government schools <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p>
     <dl class="kv">${SCH_LV.map((l, i) => `<dt>${schGlyph(i, l.c)} ${l.n} <small>(${l.d})</small></dt><dd>${fmtN(v[i])}</dd>`).join('')}<dt><b>All government schools</b></dt><dd><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></dd></dl>
-    <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes run inside primary schools.${o ? ` Not counted here: ${o[0] ? `${o[0]} government-aided and ` : ''}${o[1]} private schools.` : ''}</p>
+    <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes run inside primary schools.${o ? ` Not counted here: ${andList([o[0] && `${fmtN(o[0])} government-aided`, o[1] && `${fmtN(o[1])} private`, o[2] && `${fmtN(o[2])} unrecognised`].filter(Boolean))} schools.` : ''}${SCH_ND.get(id) ? ` ${fmtN(SCH_ND.get(id))} have a mapped location outside the district, so they are not drawn.` : ''}</p>
     <div class="row" style="margin-top:6px"><button class="sm tg" data-act="schd" data-d="${id}" aria-pressed="${on}">${on ? 'Showing on the map: click to hide' : 'Show on the map'}</button></div></div>`;
 }
 function schoolsStateHTML(st) {
+  if (SCHD.missing.includes(st)) return `<div class="schrow"><p class="lbl" style="margin-top:12px">Government schools <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p><p class="note" style="margin:0">No school data for ${esc(ST.get(st).name)}: the UDISE+ school map this app uses has no schools here.</p></div>`;
   if (!SCH_ST.has(st)) return '';
+  const nw = (SCHD.newer[st] || []).filter(id => D.has(id)).map(id => D.get(id).name);
   const ds = (distsOf.get(st) || []).filter(id => SCHD.d[id]).sort((a, b) => D.get(a).name.localeCompare(D.get(b).name)), t = schCount(ds);
   return `<div class="schrow"><p class="lbl" style="margin-top:12px">Government schools by district <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p>
-    <table class="schtab"><thead><tr><th>District</th><th>Primary<br><small>I–V</small></th><th>Upper pri&shy;mary<br><small>to VIII</small></th><th>Secon&shy;dary<br><small>to X</small></th><th>Higher sec.<br><small>to XII</small></th><th>All</th><th><span class="vh">On the map</span></th></tr></thead>
-    <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td><b>${v[0] + v[1] + v[2] + v[3]}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'Shown' : 'Show'}</button></td></tr>`; }).join('')}</tbody>
-    <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[0] + t[1] + t[2] + t[3]}</td><td></td></tr></tfoot></table>
-    <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes (nursery, LKG, UKG) run inside primary schools, so they have no separate count.</p></div>`;
+    <table class="schtab"><thead><tr><th>District</th><th title="Primary, classes I–V">Prim.<br><small>I–V</small></th><th title="Upper primary, up to class VIII">Upper<br><small>to VIII</small></th><th title="Secondary, up to class X">Sec.<br><small>to X</small></th><th title="Higher secondary, up to class XII">Higher<br><small>to XII</small></th><th>All</th><th><span class="vh">On the map</span></th></tr></thead>
+    <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${fmtN(v[0])}</td><td>${fmtN(v[1])}</td><td>${fmtN(v[2])}</td><td>${fmtN(v[3])}</td><td><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'On' : 'Off'}</button></td></tr>`; }).join('')}</tbody>
+    <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${fmtN(t[0])}</td><td>${fmtN(t[1])}</td><td>${fmtN(t[2])}</td><td>${fmtN(t[3])}</td><td>${fmtN(t[0] + t[1] + t[2] + t[3])}</td><td></td></tr></tfoot></table>
+    <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes (nursery, LKG, UKG) run inside primary schools, so they have no separate count.${nw.length ? ` UDISE+ does not use the newer district${nw.length > 1 ? 's' : ''} ${andList(nw.map(esc))} yet: ${nw.length > 1 ? 'their' : 'its'} schools are counted in the district${nw.length > 1 ? 's' : ''} they came from.` : ''}</p></div>`;
 }
 function drawLabels() {
   if (!S.names && !anyPlaces()) return;

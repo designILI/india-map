@@ -56,14 +56,27 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **Craft fixes (Impeccable's guidance):** headings in sentence case, no small label above a heading, and no coloured bar down one side of a box: notes and highlighted rows use a full thin border or a soft fill instead.
 - The PDF plan is set in Source Sans 3 too. `prep/build_pdf_fonts.py` cuts the Regular and Bold fonts down to the Windows-1252 characters the PDF uses (about 28 KB each) and, because the SIL Open Font License reserves the name "Source" for unmodified copies, renames the cut-down copy "Pitchmap Sans". It is stored in `vendor/pdf-fonts.js`; the licence is `vendor/source-sans.LICENSE`.
 
-## Government schools (Sikkim so far)
+## Government schools (north-eastern states)
 
-- **Source:** UDISE+ (Ministry of Education), with each school's location as mapped by NCOG (BISAG-N). Compiled by DataMeet ([ramSeraph/indian_facilities](https://github.com/ramSeraph/indian_facilities), CC0 1.0) and served by bharatlas as `education/udise-schools/NCOG_UDISE_Schools.parquet`. `prep/build_schools.py` checks the file's sha256 and writes `data/schools.json`. The register does not say which school year it reflects; the compiled file is from March 2026.
-- **Government** means run by a government body: the state education department, tribal or social welfare departments, other government, Kendriya Vidyalayas, Navodaya Vidyalayas, Central Tibetan Schools and other central government or PSU schools. Government-aided schools (run privately) and private schools are not counted; the district panel gives their numbers.
+- **Source:** UDISE+ (Ministry of Education), with each school's location as mapped by NCOG (BISAG-N). Compiled by DataMeet ([ramSeraph/indian_facilities](https://github.com/ramSeraph/indian_facilities), CC0 1.0) and served by bharatlas as `education/udise-schools/NCOG_UDISE_Schools.parquet`. `prep/build_schools.py` checks the file's sha256 and writes `data/schools.json` (columnar, coordinates delta-coded, about 3.2 MB; 0.8 MB gzipped). The register does not say which school year it reflects; the compiled file is from March 2026.
+- **States:** Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Meghalaya and Assam. **Tripura is not in the source file**, so it shows "no school data" rather than figures from another source.
+- **Government** means run by a government body: the state education department, tribal or social welfare departments, local bodies, other government, Kendriya Vidyalayas, Navodaya Vidyalayas, Sainik and railway schools, Central Tibetan Schools and other central government or PSU schools. Government-aided schools (run privately), private schools (including recognised madrasas) and unrecognised schools are not counted; the district panel gives their numbers.
 - **Stage** is the highest class taught (UDISE school category), following India's school stages: **primary**, classes I–V; **upper primary** (middle), up to class VIII; **secondary** (high school), up to class X; **higher secondary** (senior secondary), up to class XII. Each school is counted once. Pre-primary (nursery, LKG, UKG) is not a UDISE school category; those classes run inside primary schools.
-- **Sikkim:** 864 government schools: 474 primary, 171 upper primary, 122 secondary and 97 higher secondary. There are also 19 government-aided and 376 private schools.
-- **District counts** use the district UDISE+ records for each school. **On the map**, 150 schools are not drawn, because their mapped location lies more than 0.5 km outside that district (some by 60 km or more). They are still counted.
-- **Using it:** turn on **Schools** under Show. The key on the map shows or hides each stage. The state panel has a table by district, with a button on each row to show or hide that district's schools. The district panel has the same button. Hover a school for its name, level and UDISE code.
+
+| State | Primary | Upper primary | Secondary | Higher secondary | All |
+|---|---:|---:|---:|---:|---:|
+| Arunachal Pradesh | 1,630 | 958 | 199 | 121 | 2,908 |
+| Assam | 34,231 | 5,730 | 3,311 | 1,341 | 44,613 |
+| Manipur | 1,918 | 509 | 370 | 96 | 2,893 |
+| Meghalaya | 5,366 | 2,189 | 90 | 42 | 7,687 |
+| Mizoram | 1,271 | 934 | 301 | 44 | 2,550 |
+| Nagaland | 982 | 576 | 250 | 53 | 1,861 |
+| Sikkim | 474 | 171 | 122 | 97 | 864 |
+| **Total** | **45,872** | **11,067** | **4,643** | **1,794** | **63,376** |
+
+- **District counts** use the district UDISE+ records for each school. UDISE+ has not moved schools into the newest districts yet (Noklak, Shamator, Tseminyu, Chumoukedima, Niuland and Meluri in Nagaland; Bichom and Keyi Panyor in Arunachal Pradesh): their schools are counted in the district they came from, and the state panel says so.
+- **On the map**, 4,821 schools are not drawn, because their mapped location lies more than 0.5 km outside their district (some by tens of kilometres). They are still counted. A school located inside a newer district carved from its own is drawn.
+- **Using it:** turn on **Schools** under Show. The key on the map shows or hides each stage and gives the counts for the open state or district. The state panel has a table by district, with an On/Off button on each row to show or hide that district's schools; the district panel has the same button. Hover a school for its name, stage and UDISE code. Outside the open state, schools are drawn faintly.
 
 ## Projects
 
