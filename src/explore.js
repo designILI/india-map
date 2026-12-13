@@ -197,6 +197,7 @@ function tipFor(u, sc) {
 function setSel(k) { X.sel = X.sel === k ? null : k; renderExplore(); persist(); }
 
 function renderExplore() {
+  if (typeof renderRep === 'function') setTimeout(renderRep);
   if (S.view !== 'explore') return;
   exploreHTML();
   const sc = scope(), m = MM.get(X.m), c = MM.get(X.c);
@@ -504,7 +505,7 @@ function findingsHTML(sc) {
   return `<div class="cols"><div><h4>What the numbers show</h4><ul>${li(F.slice(0, NF))}</ul></div>
     <div class="ideas"><h4>Ideas for developing football</h4><ul>${li(IDEAS.slice(0, NI))}</ul></div></div>
     ${more ? `<details class="fmore"${X.fmore ? ' open' : ''}><summary>${X.fmore ? 'Show fewer' : `Show ${F.length - Math.min(NF, F.length) + IDEAS.length - Math.min(NI, IDEAS.length)} more findings and ideas`}</summary><div class="cols"><div><ul>${li(F.slice(NF))}</ul></div><div class="ideas"><ul>${li(IDEAS.slice(NI))}</ul></div></div></details>` : ''}
-    <p class="cav">The ideas are suggestions read from population figures only: this map has no football data (players, clubs, grounds or coaches), so check them against what you know on the ground.${foot ? ' ' + esc(foot) : ''}${tip}</p>`;
+    <p class="cav">The ideas are suggestions read from the Census figures and the two football reports (where players grew up). Neither has data on grounds, coaches or local clubs, so check them against what you know on the ground.${foot ? ' ' + esc(foot) : ''}${tip}</p>`;
 }
 $('#xFind').addEventListener('toggle', e => { if (e.target.matches('.fmore')) { X.fmore = e.target.open; e.target.querySelector('summary').textContent = X.fmore ? 'Show fewer' : 'Show more findings and ideas'; persist(); } }, true);
 
@@ -582,7 +583,8 @@ const MI_BAND = ['Children in this age band.', 'The bands follow age-group footb
 const INFO = {
   yr: ['Census 2011 or Projected 2026', '<p><b>Census 2011</b> is the last count of every person in India.</p><p><b>Projected 2026</b> is the government\'s official estimate for 1 March 2026, for India and each state. There is no official figure for districts or for children by age, so for those the map works out an estimate from the state\'s projected change. These are marked <span class="est">estimate</span>.</p>'],
   mode: ['Clicking the map', '<p><b>Opens the place</b>: click a state to zoom into it and see its districts; click a district to see its figures.</p><p><b>Adds it to a group</b>: click states or districts to add them to the group you have chosen in the Groups box. Click again to take them out. Holding Shift does the same at any time.</p>'],
-  layers: ['Show on map', '<p>Turn names, towns and capitals, and district lines on or off, and choose how big numbers are written: lakh and crore, or million.</p><p>Stars are state capitals, ringed dots district headquarters, small dots towns of 10,000 or more.</p>'],
+  reports: ['Football reports', '<p>Opens a panel of charts from the two football reports for whatever you are looking at: all of India, a state, a district, a group or the area chosen in Explore. It follows you as you move around.</p><p>It shows which districts produce professional players and the next generation, each state\'s rank in every category, the talent clusters (where their players come from, national-team minutes, season trends, the clubs that signed them, ages), and where the Northeast clubs\' players grew up.</p><p class="fb">Figures are copied from the reports as printed; both say they are not formal documents.</p>'],
+  layers: ['What the map shows', '<p>Click a button to show it, click again to hide it. Turn them all off for a plain map of the states.</p><p><b>★ State capitals</b>: the capital of every state and union territory.</p><p><b>● Major cities</b>: every city of 1 lakh people or more in Census 2011 (the Census calls these Class I cities), plus the three largest towns of every state, so that smaller states show their main towns too (in Sikkim: Gangtok, Namchi and Rangpo).</p><p><b>◉ District HQs</b>: the headquarters town of each district.</p><p><b>• Other towns</b>: the remaining towns of 10,000 people or more; more appear as you zoom in.</p><p><b>More</b> holds the football colouring and the number format (lakh and crore, or million).</p>'],
   groups: ['Groups', '<p>A group is a set of states or districts you choose, for example the districts where you plan to work. Each group gets its own colour on the map and its own totals.</p><p>A place can be in only one group, so groups never overlap and always add up.</p>'],
   combine: ['Combining groups', '<p>Tick two or more groups to add them together. The totals, charts and key findings then cover all the places in the ticked groups as one area.</p><p>Where a whole state is in, its official state figures are used. Where only some districts are in, their figures are added up.</p><p class="fb">Use it to compare plans: for example “Phase 1 + Phase 2” against India or the Northeast.</p>'],
   area: ['Area', '<p>Which part of India the page looks at: all of India, the Northeast region (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura), one of your groups, several groups combined, or one state district by district.</p>'],

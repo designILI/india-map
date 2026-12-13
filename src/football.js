@@ -57,30 +57,27 @@ function fbFindings(sc, F, IDEAS) {
 /* the development plan card */
 function planHTML(sc) {
   const f = fbScope(sc.dIds), B = FB.bench, A = sc.all, av = ageV(A), out = [];
-  // 1. talent picture
+  // 1. talent picture: headline numbers, then charts; the detail sits in the reports panel
   const t = [];
-  if (f.pro.length) {
-    const pro = f.pro.reduce((a, e) => a + e.pro, 0);
-    t.push(`<b>Talent districts:</b> ${f.pro.map(e => `${eName(e)} ${pc2(e.pro)} (${ordn(FB_ORD.get(e))})${f.part(e) ? '*' : ''}`).join(', ')}. Together <b>${pc2(pro)}</b> of ISL and I-League minutes by Indian players, 2014-15 to 2024-25.`);
-  }
-  if (f.rf.length) {
-    const rf = f.rf.reduce((a, e) => a + e.rfdl, 0);
-    t.push(`<b>Next generation</b> (RF Development League, 2022-23 to 2024-25): ${f.rf.length} district${f.rf.length > 1 ? 's' : ''} here in the top 35, together ${pc2(rf)} of minutes${f.rf.length <= 4 ? ` (${f.rf.map(e => `${eName(e)} ${pc2(e.rfdl)}`).join(', ')})` : `, led by ${andList([...f.rf].sort((a, b) => b.rfdl - a.rfdl).slice(0, 3).map(e => `${eName(e)} ${pc2(e.rfdl)}`))}`}.`);
+  const pro = f.pro.reduce((a, e) => a + e.pro, 0), rf = f.rf.reduce((a, e) => a + e.rfdl, 0);
+  if (f.pro.length || f.rf.length) {
+    t.push(tiles([[pc2(pro), 'of ISL and I-League minutes by Indian players', `${f.pro.length} talent district${f.pro.length === 1 ? '' : 's'} here, 2014-15 to 2024-25`],
+      [pc2(rf), 'of development-league minutes', `${f.rf.length} district${f.rf.length === 1 ? '' : 's'} in the next generation's top 35`],
+      [String(f.roles.core.length + f.roles.rising.length), 'talent and rising districts', `${f.roles.next.length} more next to them`]]));
+    const es = [...f.es].filter(e => e.pro != null || e.rfdl != null).sort((a, b) => (b.pro ?? -1) - (a.pro ?? -1) || (b.rfdl || 0) - (a.rfdl || 0)).slice(0, 16);
+    t.push(viz('Professionals now and the next generation, by district', hbars(es.map(e => ({label: e.n + (f.part(e) ? '*' : ''), a: e.pro, b: e.rfdl, vl: e.pro != null ? pc2(e.pro) : pc2(e.rfdl) + '†',
+      tip: `${e.n}: ${e.pro != null ? `${pc2(e.pro)} of pro minutes (${ordn(FB_ORD.get(e))})` : 'not in the pro top 35'}; ${e.rfdl != null ? `${pc2(e.rfdl)} of development-league minutes (${ordn(FB_ORD_R.get(e))})` : 'not in the development-league top 35'}`})),
+      {dots: true, lw: 150, legend: [[VC.a, 'Professionals'], [VC.b, 'Next generation (RFDL)', 'd']], label: 'Districts: professionals and next generation'}),
+      `Diamond right of the dot: more young players coming through. † development league only.${f.es.some(f.part) ? ' * only part of this place is in the area.' : ''}${f.es.length > 16 ? ` Showing 16 of ${f.es.length}.` : ''}`));
     const up = f.es.filter(e => e.rfdl != null && (e.pro == null || e.rfdl > 1.3 * e.pro)), down = f.es.filter(e => e.pro != null && (e.rfdl == null || e.rfdl < 0.6 * e.pro));
-    if (up.length) t.push(`<b>Rising:</b> ${andList(up.map(e => `${eName(e)} (${e.pro == null ? 'new in the top 35' : `${pc2(e.rfdl)} of young players' minutes against ${pc2(e.pro)} of professionals'`})`))}.`);
-    if (down.length) t.push(`<b>Fewer young players coming through:</b> ${andList(down.map(e => `${eName(e)} (${e.rfdl == null ? 'not in the development league top 35' : `${pc2(e.rfdl)} against ${pc2(e.pro)}`})`))}.`);
+    if (up.length || down.length) t.push(`<div class="sig">${up.length ? `<p><span class="tag up">▲ Rising</span> ${up.map(e => esc(e.n)).join(', ')}</p>` : ''}${down.length ? `<p><span class="tag dn">▼ Fewer coming through</span> ${down.map(e => esc(e.n)).join(', ')}</p>` : ''}</div>`);
   }
-  for (const st of f.sts) {
-    const r = FB.st[st]; if (!r) continue;
-    const best = Object.entries(r).filter(([k]) => k !== 'all').sort((a, b) => a[1][2] - b[1][2] || b[1][0] - a[1][0]).slice(0, 3);
-    t.push(`<b>${esc(ST.get(st).name)}</b>${r.all ? `: ${ordn(r.all[2])} in India for minutes played (${pc2(r.all[0])})` : ''}${best.length ? `${r.all ? ';' : ':'} ${best.map(([k, v]) => `${ordn(v[2])} for ${FB_CAT[k]} (${pc2(v[0])}${v[1] ? `, ${v[1]} players` : ''})`).join(', ')}` : ''}.`);
-  }
-  for (const c of f.clusters) {
-    const k = FB.clusters[c];
-    t.push(`<b>${esc(c)} cluster:</b> ${k.local}% of the young players fielded by ${esc(k.local_of)} in the development league are local; ${ordn(k.nt.u17[2])} for under-17 and ${ordn(k.nt.sr[2])} for senior national team minutes.`);
-  }
-  if (!t.length) t.push('None of the districts here is in either report\'s top 35, and no state here is in the reports\' top 10. Talent clusters form where football culture, local role models and early, regular play come together; the reports find that this cannot be replaced by investment alone.');
-  out.push(`<div><h4>Talent picture <button class="ib" data-i="fbdata" aria-label="About the football data">i</button></h4><ul>${t.map(x => `<li>${x}</li>`).join('')}</ul>${f.es.some(f.part) ? '<p class="cav">* The report counts this place as one; only part of it is in this area.</p>' : ''}</div>`);
+  const rsts = f.sts.filter(st => FB.st[st]).sort((a, b) => ((FB.st[a].all || [0, 0, 99])[2]) - ((FB.st[b].all || [0, 0, 99])[2]));
+  if (rsts.length) t.push(viz('States: rank in India in each category', rankGrid(rsts)) + rankKey());
+  // tiles across the top; the district chart on the left, ranks and signals on the right
+  if (t.length > 1 && t[0].startsWith('<div class="tiles"')) { const [tl, ...rest] = t; const left = rest.filter(x => x.includes('Professionals now')), right = rest.filter(x => !x.includes('Professionals now')); t.length = 0; t.push(tl, `<div class="tg2"><div>${left.join('')}</div><div>${right.join('')}</div></div>`); }
+  if (!t.length) t.push('<p class="note">None of the districts here is in either report\'s top 35, and no state here is in the reports\' top 10. Talent clusters form where football culture, local role models and early, regular play come together; the reports find that this cannot be replaced by investment alone.</p>');
+  out.push(`<div class="wide"><h4>Talent picture <button class="ib" data-i="fbdata" aria-label="About the football data">i</button></h4>${t.join('')}<p><button class="sm repb" data-act="rep">Clusters, clubs and trends in depth</button></p></div>`);
 
   // 2. district roles
   const act = {
@@ -89,12 +86,14 @@ function planHTML(sc) {
     next: 'Extend the neighbouring cluster: open its leagues, coaches and referees to these districts first.',
     open: 'Start with access: football from age 4 to 6 in schools, community spaces and free play, before formal academies.',
   };
-  const rows = Object.entries(f.roles).filter(([, ids]) => ids.length).map(([r, ids]) => {
+  const RC = {core: ['#0e3d7e', 0], rising: ['#f2a600', 1], next: ['#cce3fd', 1], open: ['#E2DCCF', 1]};
+  const live = Object.entries(f.roles).filter(([, ids]) => ids.length), kidsAll = live.reduce((a, [, ids]) => a + kidsOf(ids), 0) || 1;
+  const rows = live.map(([r, ids]) => {
     const top = [...ids].filter(id => D.get(id).p11 != null).sort((a, b) => kidsOf([b]) - kidsOf([a])).slice(0, 4).map(id => esc(D.get(id).name));
     return `<tr><td><span class="role r-${r}">${ROLE[r][0]}</span></td><td class="n">${ids.length}</td><td class="n">${fmtN(kidsOf(ids))}</td><td>${top.join(', ')}${ids.length > 4 ? '…' : ''}</td><td>${act[r]}</td></tr>`;
   });
-  const talentDiv = out.pop();
-  out.push(`<div class="wide"><h4>Where to work <button class="ib" data-i="roles" aria-label="About district roles">i</button></h4><div class="tscroll" style="max-height:none"><table class="xt"><thead><tr><th>Role</th><th class="n">Districts</th><th class="n">Children under 18${Y26() ? ' (est.)' : ''}</th><th>Largest by children</th><th>What to do (from the reports)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
+  const roleBar = viz('Children under 18 by district role', stack100([{label: '', segs: live.map(([r, ids]) => { const k = kidsOf(ids), pc = 100 * k / kidsAll; return {v: pc, c: RC[r][0], dark: !!RC[r][1], t: `${ROLE[r][0]} ${Math.round(pc)}%`, tip: `${ROLE[r][0]}: ${ids.length} districts, ${fmtN(k)} children (${pc.toFixed(1)}%)`}; })}], {lw: 0, rh: 40, W: 900, label: 'Children by role'}));
+  out.push(`<div class="wide"><h4>Where to work <button class="ib" data-i="roles" aria-label="About district roles">i</button></h4>${roleBar}<div class="tscroll" style="max-height:none"><table class="xt"><thead><tr><th>Role</th><th class="n">Districts</th><th class="n">Children under 18${Y26() ? ' (est.)' : ''}</th><th>Largest by children</th><th>What to do (from the reports)</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>
     <p><button class="sm" data-act="fbmap">Show talent districts on the map</button></p></div>`);
 
   // 3. targets from global benchmarks x this area's children
@@ -102,25 +101,27 @@ function planHTML(sc) {
     const b = i => av[i] + av[NB + i];
     const ph = [['5 to 9', b(1) + b(2), '30 games, small-sided'], ['10 to 13', b(3) + b(4), '30 games, small-sided'], ['14 to 17', b(5) + b(6), '35 to 40 games, 11-a-side']];
     const kids = ph.reduce((a, p) => a + p[1], 0), lo = kids * B.engaged_pct[0] / 100, hi = kids * B.engaged_pct[1] / 100, mr = B.porto.matches / B.porto.players;
-    out.push(`<div class="wide"><h4>Targets for this area <button class="ib" data-i="targets" aria-label="About the targets">i</button></h4>
-      <table class="xt"><thead><tr><th>Ages</th><th class="n">Children${Y26() ? ' (est.)' : ''}</th><th class="n">Playing regularly, 8% to 20%</th><th>Games a season (benchmark)</th></tr></thead><tbody>
-      ${ph.map(([a, n, g]) => `<tr><td>${a}</td><td class="n">${fmtN(n)}</td><td class="n">${short(Math.round(n * 0.08))} to ${short(Math.round(n * 0.2))}</td><td>${g}</td></tr>`).join('')}
-      <tr style="font-weight:700"><td>5 to 17</td><td class="n">${fmtN(kids)}</td><td class="n">${short(Math.round(lo))} to ${short(Math.round(hi))}</td><td>40+ weeks a year</td></tr></tbody></table>
-      <ul><li>At Porto's rate (${fmtN(B.porto.matches)} matches for ${fmtN(B.porto.players)} players a season), that is about <b>${short(Math.round(lo * mr))} to ${short(Math.round(hi * mr))} organised matches a season</b>.</li>
-      <li>The aim is <b>540+ competitive games before age 21</b>; Indian players today reach fewer than 200 by 20.</li>
-      ${f.pro.length ? `<li>Possible sites for decentralised training centres, one per cluster: ${andList(centreSites(f).slice(0, 6).map(esc))}. Japan runs ${B.centres.Japan}, France ${B.centres.France}.</li>` : ''}</ul></div>`);
+    const tg = tiles([[short(kids), `children aged 5 to 17${Y26() ? ' (est.)' : ''}`, ''], [`${short(Math.round(lo))}–${short(Math.round(hi))}`, 'to reach: 8% to 20% playing regularly', 'the benchmark in top football regions'],
+      [`${short(Math.round(lo * mr))}–${short(Math.round(hi * mr))}`, 'organised matches a season', 'at Porto\'s rate of matches per player'], ['540+', 'competitive games before age 21', 'Indian players today: fewer than 200 by 20']]);
+    const games = viz('Competitive games by about age 20', hbars([{label: 'India today', a: B.india_games_by_20, vl: 'under 200', c: VC.b, tip: 'Indian players reach fewer than 200 games by 20 (report A)'},
+      {label: 'Catalunya', a: B.catalunya.games_5_20, vl: String(B.catalunya.games_5_20), tip: `Catalunya: about ${B.catalunya.games_5_20} games from 5 to 20`}, {label: 'Porto', a: B.porto.games_5_20, vl: String(B.porto.games_5_20), tip: `Porto: about ${B.porto.games_5_20} games from 5 to 20`},
+      {label: 'Target', a: 540, vl: '540+', hi: true, c: '#0e3d7e', tip: 'Report A: 540+ competitive games before age 21'}], {lw: 110, max: 620, label: 'Games by age 20'}), 'Report A.');
+    out.push(`<div class="wide"><h4>Targets for this area <button class="ib" data-i="targets" aria-label="About the targets">i</button></h4>${tg}
+      <div class="tg2">${viz('Children to reach, by age', hbars(ph.map(([a, n, g]) => ({label: a, a: n, vl: `${short(Math.round(n * 0.08))}–${short(Math.round(n * 0.2))}`, tip: `${a}: ${fmtN(n)} children; 8% to 20% is ${short(Math.round(n * 0.08))} to ${short(Math.round(n * 0.2))}; ${g}`})), {lw: 80, vw: 120, label: 'Children by age band'}), 'Bar: all children in the band. Label: 8% to 20% of them.')}${games}</div>
+      <p class="note">Games a season in the reports' benchmark: 30 small-sided games from 5 to 13, then 35 to 40 eleven-a-side games, over 40+ weeks a year.</p>
+      ${f.pro.length ? `<p class="note">Possible sites for decentralised training centres, one per cluster: <b>${andList(centreSites(f).slice(0, 6).map(esc))}</b>. Japan runs ${B.centres.Japan}, France ${B.centres.France}.</p>` : ''}</div>`);
   }
 
-  // 4. steps
+  // 4. steps, as cards
   const manipur = f.sts.includes(14), mizo = f.sts.includes(15);
   const steps = [
-    ['Solve for access', `Make football easy and abundant on every platform (schools, clubs, community) and introduce it at age 4 to 6. Aim to engage a critical mass: 8 to 20% of each age group.${f.roles.open.length ? ` In open-ground districts, start with play, not academies.` : ''}`],
-    ['Optimise pathways', `Keep players in their home districts until they are proven talents.${manipur ? ' Manipur in particular loses peak players early to weaker talent pools.' : ''}${manipur || mizo ? ` Local clubs here already field mostly local players (${manipur ? 'Manipuri' : 'Mizo'} clubs 95%): back them.` : ''}`],
-    ['Progression platform', 'Run decentralised training centres for the best players of each cluster; players return to their clubs after each cycle, and selection stays open.'],
-    ['Everyone grows', 'A year-round calendar also trains coaches, referees and volunteers, match by match. Check ages: age fraud distorts youth results and scouting.'],
+    ['Solve for access', `Football easy and abundant in schools, clubs and communities from age 4 to 6. Aim for 8 to 20% of each age group.${f.roles.open.length ? ' In open-ground districts, start with play, not academies.' : ''}`],
+    ['Optimise pathways', `Keep players at home clubs until they are proven.${manipur ? ' Manipur loses peak players early to weaker talent pools.' : ''}${manipur || mizo ? ` Local clubs already field mostly local players (${manipur ? 'Manipuri' : 'Mizo'} clubs 95%): back them.` : ''}`],
+    ['Progression platform', 'Decentralised training centres for the best players of each cluster; players go back to their clubs after each cycle, and selection stays open.'],
+    ['Everyone grows', 'A year-round calendar also trains coaches, referees and volunteers. Check ages: age fraud distorts youth results and scouting.'],
   ];
-  const stepsDiv = `<div><h4>Step by step</h4><ol class="steps">${steps.map(([h, x]) => `<li><b>${h}.</b> ${x}</li>`).join('')}</ol></div>`;
-  return `<div class="plan">${talentDiv}${stepsDiv}${out.join('')}</div><p class="cav">Football figures: two independent reports, “${esc(FB.sources.A.title)}” and “${esc(FB.sources.B.title)}”, which say they are not formal documents. Children: Census 2011${Y26() ? ', scaled to 2026 (estimate)' : ''}. The plan applies the reports' benchmarks to this area; it is a starting point, not a costed programme.</p>`;
+  out.push(`<div class="wide"><h4>Step by step</h4><ol class="steps">${steps.map(([h, x], i) => `<li><span class="sn">${i + 1}</span><b>${h}</b><p>${x}</p></li>`).join('')}</ol></div>`);
+  return `<div class="plan">${out.join('')}</div><p class="cav">Football figures: two independent reports, “${esc(FB.sources.A.title)}” and “${esc(FB.sources.B.title)}”, which say they are not formal documents. Children: Census 2011${Y26() ? ', scaled to 2026 (estimate)' : ''}. The plan applies the reports' benchmarks to this area; it is a starting point, not a costed programme.</p>`;
 }
 
 // one site per cluster (or per district outside the clusters): the largest town of its talent districts in the area
@@ -137,14 +138,14 @@ function fbDistHTML(id) {
     h += ` ${e.pro != null ? `${pc2(e.pro)} of ISL and I-League minutes by Indians, 2014-15 to 2024-25 (${ordn(FB_ORD.get(e))} of India's districts)` : ''}${e.pro != null && e.rfdl != null ? '; ' : ''}${e.rfdl != null ? `${pc2(e.rfdl)} of development-league minutes (${ordn(FB_ORD_R.get(e))})` : ''}${e.pl ? `; ${e.pl} professional players counted` : ''}${e.ds.length > 1 ? `. The report counts ${esc(e.n)} as one place.` : '.'}`;
   } else if (e && e.pl) h += ` ${e.pl} professional players counted (outside the top 35).`;
   else if (r === 'next') h += ` Next to ${andList([...new Set((DNEIGH.get(id) || []).map(n => FB_BY_D.get(n)).filter(x => x && (x.pro != null || x.rfdl != null)).map(x => esc(x.n)))])}.`;
-  return `<div class="fbrow"><p class="lbl">Football <button class="ib" data-i="fbdata" aria-label="About the football data">i</button></p><p class="note" style="margin:0">${h}</p></div>`;
+  return `<div class="fbrow"><p class="lbl">Football <button class="ib" data-i="fbdata" aria-label="About the football data">i</button></p><p class="note" style="margin:0">${h}</p><p style="margin:6px 0 0"><button class="sm repb" data-act="rep">In depth from the reports</button></p></div>`;
 }
 function fbStateHTML(st) {
   const r = FB.st[st], ds = (distsOf.get(st) || []).filter(id => fbRole(id) === 'core');
   const es = [...new Set(ds.map(id => FB_BY_D.get(id)))];
   if (!r && !es.length && !FB.stnote[st]) return '';
   const best = r ? Object.entries(r).filter(([k]) => k !== 'all').sort((a, b) => a[1][2] - b[1][2] || b[1][0] - a[1][0]).slice(0, 3) : [];
-  return `<div class="fbrow"><p class="lbl">Football <button class="ib" data-i="fbdata" aria-label="About the football data">i</button></p><p class="note" style="margin:0">${r && r.all ? `${ordn(r.all[2])} in India for ISL and I-League minutes (${pc2(r.all[0])}, 2014-15 to 2022-23). ` : ''}${best.length ? `Best: ${best.map(([k, v]) => `${ordn(v[2])} for ${FB_CAT[k]}`).join(', ')}. ` : ''}${es.length ? `Talent districts: ${es.map(e => `${esc(e.n)} (${pc2(e.pro)})`).join(', ')}.` : ''}${FB.stnote[st] ? ' ' + esc(FB.stnote[st]) : ''}</p></div>`;
+  return `<div class="fbrow"><p class="lbl">Football <button class="ib" data-i="fbdata" aria-label="About the football data">i</button></p><p class="note" style="margin:0">${r && r.all ? `${ordn(r.all[2])} in India for ISL and I-League minutes (${pc2(r.all[0])}, 2014-15 to 2022-23). ` : ''}${best.length ? `Best: ${best.map(([k, v]) => `${ordn(v[2])} for ${FB_CAT[k]}`).join(', ')}. ` : ''}${es.length ? `Talent districts: ${es.map(e => `${esc(e.n)} (${pc2(e.pro)})`).join(', ')}.` : ''}${FB.stnote[st] ? ' ' + esc(FB.stnote[st]) : ''}</p><p style="margin:6px 0 0"><button class="sm repb" data-act="rep">In depth from the reports</button></p></div>`;
 }
 
 /* colour the map by football talent */
@@ -213,10 +214,20 @@ function planMapCanvas(dIds, wpx, maxH, labels) {
   return cvs;
 }
 
-function planPDF() {
+async function planPDF() {
   const J = window.jspdf && window.jspdf.jsPDF;
   if (!J || !window.autoTable) { alert('The PDF maker did not load in this browser.'); return; }
   const sc = scope(), host = document.createElement('div'); host.innerHTML = planHTML(sc);
+  // charts: draw each SVG to a PNG first
+  const pics = new Map();
+  await Promise.all([...host.querySelectorAll('svg.vz')].map(svg => new Promise(res => {
+    const [, , w, h] = svg.getAttribute('viewBox').split(' ').map(Number), k = 3;
+    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    const img = new Image();
+    img.onload = () => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); pics.set(svg, [c.toDataURL('image/png'), w, h]); res(); };
+    img.onerror = () => res();
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+  })));
   const doc = new J({unit: 'mm', format: 'a4'}), PW = 210, PH = 297, M = 14, CW = PW - 2 * M, BOT = PH - 16, NAVY = [22, 35, 59], MUTED = [91, 97, 112];
   let y = 0;
   const font = (b, size, col) => { doc.setFont('helvetica', b ? 'bold' : 'normal'); if (size) doc.setFontSize(size); doc.setTextColor(...(col || NAVY)); };
@@ -242,6 +253,7 @@ function planPDF() {
   };
   const heading = t => { ensure(32); y += 3; font(true, 12.5); doc.text(pdfClean(t).toUpperCase(), M, y + 4.5); doc.setDrawColor(14, 61, 126); doc.setLineWidth(0.6); doc.line(M, y + 6.5, M + 18, y + 6.5); y += 10; };
   const table = tb => {
+    ensure(40);
     const ths = [...tb.querySelectorAll('thead th')], num = ths.map(th => th.classList.contains('n'));
     const roleCol = ths[0] && /role/i.test(ths[0].textContent), ROLEFILL = {[ROLE.core[0]]: [[14, 61, 126], [255, 255, 255]], [ROLE.rising[0]]: [[242, 166, 0], NAVY], [ROLE.next[0]]: [[204, 227, 253], NAVY], [ROLE.open[0]]: [[236, 233, 226], NAVY]};
     const body = [...tb.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => ({content: pdfClean(td.textContent.trim()), bold: tr.style.fontWeight === '700'})));
@@ -258,9 +270,32 @@ function planPDF() {
     });
     y = doc.lastAutoTable.finalY + 4;
   };
+  const figure = fg => {
+    const svg = fg.querySelector('svg.vz'), pic = svg && pics.get(svg); if (!pic) return;
+    const [url, w, h] = pic, iw = Math.min(CW, w * 0.3), ih = iw * h / w, cap = fg.querySelector('figcaption'), nt = fg.querySelector('.vnote');
+    ensure(ih + 10); if (cap) { font(true, 9.8); doc.text(pdfClean(cap.textContent), M, y + 3.5); y += 6; }
+    doc.addImage(url, 'PNG', M, y, iw, ih); y += ih + 1.5;
+    if (nt) { para(runsOf(nt), M, CW, 7.8, MUTED); } y += 2.5;
+  };
+  const tilesPdf = el => {
+    const ts = [...el.querySelectorAll('.tile')], n = ts.length, gap = 3, w = (CW - gap * (n - 1)) / n, h = 21; ensure(h + 3);
+    ts.forEach((t, i) => {
+      const x = M + i * (w + gap); doc.setFillColor(251, 250, 247); doc.setDrawColor(221, 213, 197); doc.setLineWidth(0.2); doc.roundedRect(x, y, w, h, 1.5, 1.5, 'FD');
+      const bt = pdfClean(t.querySelector('b').textContent); let fs = 13; font(true, fs, [14, 61, 126]); while (fs > 7 && doc.getTextWidth(bt) > w - 5) font(true, --fs, [14, 61, 126]); doc.text(bt, x + 2.5, y + 6.5);
+      font(false, 7.6, NAVY); doc.text(doc.splitTextToSize(pdfClean(t.querySelector('span').textContent), w - 5).slice(0, 2), x + 2.5, y + 11);
+      const sm = t.querySelector('small'); if (sm && sm.textContent) { font(false, 6.8, MUTED); doc.text(doc.splitTextToSize(pdfClean(sm.textContent), w - 5).slice(0, 1), x + 2.5, y + 18.3); }
+    });
+    y += h + 4;
+  };
   const block = el => {
     for (const n of el.children) {
       if (n.tagName === 'H4') heading(runsOf(n).map(r => r.t).join('').trim());
+      else if (n.classList.contains('tiles')) tilesPdf(n);
+      else if (n.tagName === 'FIGURE') figure(n);
+      else if (n.classList.contains('tg2') || (n.tagName === 'DIV' && !n.classList.contains('tscroll') && !n.classList.contains('sig') && !n.classList.contains('rkey'))) block(n);
+      else if (n.classList.contains('sig')) { for (const p of n.children) { para(runsOf(p), M, CW, 9.4, NAVY); y += 1; } y += 1.5; }
+      else if (n.classList.contains('rkey')) { font(false, 7.6, MUTED); let lx = M; doc.text('Rank in India:', lx, y + 2.6); lx += 20; for (const sp of n.children) { const c = sp.querySelector('i').style.background; if (c.startsWith('rgb')) doc.setFillColor(...c.match(/\d+/g).slice(0, 3).map(Number)); else doc.setFillColor(c); doc.rect(lx, y, 3, 3, 'F'); doc.text(pdfClean(sp.textContent), lx + 4, y + 2.6); lx += 7 + doc.getTextWidth(pdfClean(sp.textContent)); } y += 7; }
+      else if (n.tagName === 'OL' && n.classList.contains('steps')) { [...n.children].forEach((li, i) => { para([{t: li.querySelector('b').textContent + '. ', b: true}, ...runsOf(li.querySelector('p'))], M + 5, CW - 5, 9.6, NAVY, `${i + 1}.`); y += 1.4; }); y += 1; }
       else if (n.tagName === 'UL' || n.tagName === 'OL') { [...n.children].forEach((li, i) => { para(runsOf(li), M + 5, CW - 5, 9.6, NAVY, n.tagName === 'OL' ? `${i + 1}.` : '•'); y += 1.4; }); y += 1; }
       else if (n.tagName === 'TABLE') table(n);
       else if (n.querySelector && n.querySelector('table')) table(n.querySelector('table'));
@@ -310,4 +345,4 @@ function planPDF() {
   $('#mbody').innerHTML = `<h2>PDF saved</h2><p class="note">It should be in your downloads as <b>${esc(name)}</b> (${n} page${n > 1 ? 's' : ''}). If not, <a href="${url}" target="_blank" rel="noopener">open the PDF</a> and save it from there.</p>`;
   $('#modal').hidden = false;
 }
-$('#xPdf').onclick = () => { try { planPDF(); } catch (e) { console.error(e); alert('Could not make the PDF: ' + e.message); } };
+$('#xPdf').onclick = () => planPDF().catch(e => { console.error(e); alert('Could not make the PDF: ' + e.message); });
