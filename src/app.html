@@ -59,6 +59,9 @@ section.box h2{font-size:18px;margin-bottom:8px}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:8px 0}
 .kv dt{color:var(--muted);font-size:14px}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
+.est{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;background:light-dark(#FFF1D6,#3D2E12);color:light-dark(#7A4B00,#F3C979);border:1px solid light-dark(#E8C98A,#6B5222);border-radius:10px;padding:0 7px;vertical-align:middle;white-space:nowrap}
+#yrseg button{font-weight:600}
+th.cur{color:var(--ink,inherit);text-decoration:underline;text-underline-offset:3px}
 .title{font:600 26px/1.1 Oswald,'Arial Narrow',sans-serif;margin:0 0 2px}
 .sub{color:var(--muted);font-size:14px;margin:0}
 .lbl{font-size:13px;color:var(--muted);margin:10px 0 4px}
@@ -149,6 +152,8 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <main>
 <section id="stage">
  <div id="mapbar">
+  <span>Figures</span>
+  <span class="seg" id="yrseg" role="group" aria-label="Population figures"><button id="y11" class="on" title="Census of India 2011 counts">Census 2011</button><button id="y26" title="Official 2026 projection for states; districts and age groups are estimates">Projected 2026</button></span>
   <span>Click on the map to</span>
   <span class="seg" role="group" aria-label="Click mode"><button id="mOpen" class="on">Open</button><button id="mAdd">Add to group</button></span>
   <label class="ck"><input type="checkbox" id="showNames" checked> Names</label>
@@ -222,11 +227,11 @@ const NEIGH = new Map();
 { const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {focus: null, sel: null, spot: null, mode: 'open', names: true, distLines: false, numfmt: 'in', listTab: null,
+const S = {focus: null, sel: null, spot: null, data: '2011', mode: 'open', names: true, distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, sortI: ['p11', -1], sortS: ['p11', -1]};
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
-  for (const k of ['mode', 'names', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
+  for (const k of ['data', 'mode', 'names', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
   S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem)}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
@@ -248,6 +253,17 @@ function short(n) {
   return n >= 1e9 ? `${(n / 1e9).toFixed(2)} billion` : n >= 1e6 ? `${(n / 1e6).toFixed(2)} million` : fmtN(n);
 }
 
+/* ---------- which figures: Census 2011 or projected 2026 ---------- */
+const Y26 = () => S.data === '2026';
+const EST = '<span class="est">estimate, not official</span>';
+const GROW = new Map(POP.states.map(s => [s.id, s.p11 ? s.p26 / s.p11 : null]));
+// a district's 2026 estimate: its 2011 count x its state's official change 2011->2026, to the nearest hundred
+function dEst(d) { const r = GROW.get(d.st); return d.p11 == null || r == null ? null : Math.round(d.p11 * r / 100) * 100; }
+const dPop = d => Y26() ? dEst(d) : d.p11;
+const sPop = s => Y26() ? s.p26 : s.p11;
+const YLBL = () => Y26() ? 'Projected 2026' : 'Census 2011';
+const pct = r => (r >= 1 ? '+' : '−') + Math.abs((r - 1) * 100).toFixed(1) + '%';
+
 /* ---------- groups ---------- */
 const groupOf = k => S.groups.find(g => g.items.includes(k)) || null;
 const activeGroup = () => S.groups.find(g => g.id === S.active) || null;
@@ -268,14 +284,22 @@ function toggleItem(k) {
   g.items.push(k);
   return true;
 }
+// totals for the figures chosen; est = how many district figures in it are estimates
 function groupTotals(g) {
-  let p11 = 0, p26 = 0, all26 = g.items.length > 0, no11 = 0;
+  let n = 0, est = 0, no11 = 0;
   for (const k of g.items) {
     const [t, v] = k.split(':');
-    if (t === 's') { const s = ST.get(+v); p11 += s.p11 || 0; p26 += s.p26 || 0; }
-    else { const d = D.get(+v); all26 = false; if (d.p11 == null) no11++; else p11 += d.p11; }
+    if (t === 's') n += sPop(ST.get(+v)) || 0;
+    else { const d = D.get(+v); if (d.p11 == null) no11++; else { n += dPop(d); if (Y26()) est++; } }
   }
-  return {p11, p26: all26 ? p26 : null, no11};
+  return {n, est, no11};
+}
+function groupLine(g, html) {
+  const t = groupTotals(g), u = groupUnder18(g), b = x => html ? `<b>${x}</b>` : x, sm = x => html ? ` <small>${x}</small>` : ` ${x}`;
+  const out = [`${YLBL()}: ${t.n || !t.no11 ? b(fmtN(t.n)) : 'no figure'}${t.est ? sm(`(includes ${t.est} district estimate${t.est > 1 ? 's' : ''}, not official)`) : ''}${t.no11 ? sm(`(${t.n ? '+' : ''}${t.no11} district${t.no11 > 1 ? 's' : ''} created since 2011, no separate figure)`) : ''}`];
+  if (u.v) { const tb = u.v.slice(0, NB).reduce((a, c) => a + c, 0), tg = u.v.slice(NB).reduce((a, c) => a + c, 0);
+    out.push(`Under 18 in ${Y26() ? '2026' : '2011'}: ${b(fmtN(tb + tg))}${sm(`(${fmtN(tb)} boys, ${fmtN(tg)} girls${Y26() ? '; estimate, not official' : ''})`)}`); }
+  return out;
 }
 function stateFill(st) { const g = groupOf('s:' + st); return g ? g.color : null; }
 function distColor(id) { const g = groupOf('d:' + id) || groupOf('s:' + D.get(id).st); return g ? g.color : null; }
@@ -510,13 +534,13 @@ function snapshot() {
   const gs = S.groups.filter(g => g.items.length && (!sg || sg.has(g.id)));
   const title = sg ? (S.spot === 'all' ? 'India: my groups' : 'India: ' + S.groups.find(g => g.id === S.spot).name)
     : S.focus != null ? ST.get(S.focus).name + (S.sel && S.sel.startsWith('d:') ? ' › ' + D.get(+S.sel.slice(2)).name : '') : 'India';
-  const lineH = 44, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = 54;
+  const lineH = 64, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = 54;
   const out = document.createElement('canvas'); out.width = vw * k; out.height = (headH + vh + legH + footH) * k;
   const o = out.getContext('2d'); o.scale(k, k);
   o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, vw, headH + vh + legH + footH);
   o.fillStyle = C.navy; o.fillRect(0, 0, vw, headH);
   o.fillStyle = C.paper; o.textBaseline = 'middle'; o.font = `600 24px Oswald, 'Arial Narrow', sans-serif`; o.fillText(title, pad, 26);
-  o.font = `400 13px ${FONT}`; o.globalAlpha = 0.8; o.fillText(`Population: Census of India 2011${gs.length ? '; 2026: official projection' : ''}`, pad, 48); o.globalAlpha = 1;
+  o.font = `400 13px ${FONT}`; o.globalAlpha = 0.8; o.fillText(Y26() ? 'Projected population, 1 March 2026. State totals: official projection. District and age figures: estimates, not official.' : 'Population: Census of India 2011', pad, 48); o.globalAlpha = 1;
   // the map itself, redrawn at twice the screen resolution
   const off = document.createElement('canvas'); off.width = vw * k; off.height = vh * k;
   const keep = [ctx, dpr, hovKey]; ctx = off.getContext('2d'); dpr = k; hovKey = null;
@@ -524,24 +548,22 @@ function snapshot() {
   o.drawImage(off, 0, headH, vw, vh);
   let y = headH + vh + 14;
   for (const g of gs) {
-    const t = groupTotals(g), u = groupUnder18(g);
     o.fillStyle = g.color; o.fillRect(pad, y + 3, 14, 14);
     o.fillStyle = C.navy; o.font = `700 14px ${FONT}`; o.fillText(g.name, pad + 22, y + 10);
     const nx = pad + 30 + o.measureText(g.name).width;
-    const parts = [`Census 2011: ${t.p11 || !t.no11 ? fmtN(t.p11) : 'no count'}${t.no11 ? ` (+${t.no11} new district${t.no11 > 1 ? 's' : ''}, no separate count)` : ''}`];
-    if (t.p26 != null) parts.push(`projected 2026: ${fmtN(t.p26)}`);
-    if (u.v) parts.push(`under 18 in 2011: ${fmtN(u.v.reduce((a, b) => a + b, 0))}`);
-    o.font = `400 13px ${FONT}`; o.fillStyle = '#4A4F5C'; o.fillText(parts.join(' · '), nx, y + 10);
+    const parts = groupLine(g, false), fitW = (t, w) => { if (o.measureText(t).width <= w) return t; while (t.length > 3 && o.measureText(t + '…').width > w) t = t.slice(0, -1); return t + '…'; };
+    o.font = `400 13px ${FONT}`; o.fillStyle = '#4A4F5C'; o.fillText(fitW(parts[0], vw - pad - nx), nx, y + 10);
+    if (parts[1]) o.fillText(fitW(parts[1], vw - pad * 2 - 22), pad + 22, y + 30);
     let mem = g.items.map(itemName).join(', '); const maxW = vw - pad * 2 - 22;
     if (o.measureText(mem).width > maxW) { while (mem.length > 3 && o.measureText(mem + ` … (${g.items.length} in all)`).width > maxW) mem = mem.slice(0, -1); mem = mem.replace(/,?\s*$/, '') + ` … (${g.items.length} in all)`; }
-    o.fillStyle = '#5B6170'; o.fillText(mem, pad + 22, y + 30);
+    o.fillStyle = '#5B6170'; o.fillText(mem, pad + 22, y + (parts[1] ? 50 : 30));
     y += lineH;
   }
   y = headH + vh + legH;
   o.strokeStyle = '#DDD5C5'; o.beginPath(); o.moveTo(pad, y + 8); o.lineTo(vw - pad, y + 8); o.stroke();
   o.fillStyle = C.navy; o.font = `600 12.5px ${FONT}`; o.fillText(META.credit, pad, y + 24);
   o.fillStyle = '#5B6170'; o.font = `400 11.5px ${FONT}`;
-  o.fillText(`Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020). ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 200), pad, y + 42);
+  o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
   const name = 'india-map-' + slug(title) + '.png';
   out.toBlob(b => {
     if (!b) { note('Could not make the picture.'); return; }
@@ -570,7 +592,16 @@ function hitId(e) {
 
 /* ---------- children by age and sex (Census 2011, C-13) ---------- */
 const NB = AGES.bands.length;
-const ageVec = c => AGES.d[String(c)] || null;
+const ageVec = c => (Y26() ? AGES.p26.d : AGES.d)[String(c)] || null;
+const ageSt = st => (Y26() ? AGES.p26.s : AGES.s)[String(st)] || null;
+const ageIndia = () => Y26() ? AGES.p26.india : AGES.india;
+const NE7 = new Set([11, 12, 13, 14, 15, 16, 17]);
+function ageMethod(st) {
+  if (!Y26() || st == null) return '';
+  const m = AGES.p26.method[String(st)], n = esc(ST.get(st).name);
+  return m === 'india' ? ` The official projections by age (Table 18) do not cover ${n} separately, so India's change by age and sex is used.`
+    : NE7.has(st) ? ` For ${n} the report's combined table for the north-eastern states (excluding Assam) is used.` : '';
+}
 const addV = (a, b) => a.map((x, i) => x + b[i]);
 function compactN(n) {
   if (S.numfmt === 'in') return n >= 1e7 ? (n / 1e7).toFixed(2) + ' cr' : n >= 1e5 ? (n / 1e5).toFixed(1) + ' L' : fmtN(n);
@@ -582,22 +613,22 @@ function ageHTML(v, cap) {
   const w = x => (mx ? Math.max(1.5, 100 * x / mx) : 0).toFixed(1);
   const rows = AGES.bands.map((l, i) => { const b = v[i], g = v[NB + i];
     return `<tr title="${esc(l)} years: ${fmtN(b)} boys, ${fmtN(g)} girls, ${fmtN(b + g)} in all"><td class="b"><span class="bar">${compactN(b)}<i style="width:${w(b)}%"></i></span></td><td class="l">${esc(l)}</td><td class="g"><span class="bar"><i style="width:${w(g)}%"></i>${compactN(g)}</span></td></tr>`; }).join('');
-  return `<div class="ages"><h3 style="font-size:16px;margin:0 0 2px">Children by age, 2011</h3><p class="cap">${cap} Ages in completed years. Census 2011, table C-13.</p>
+  return `<div class="ages"><h3 style="font-size:16px;margin:0 0 2px">Children by age, ${Y26() ? '2026 ' + EST : '2011'}</h3><p class="cap">${cap} Ages in completed years. ${Y26() ? "Census 2011 (table C-13) counts for each year of age, scaled by the official projected change to 2026 for that sex and 5-year age group (Table 18)." : 'Census 2011, table C-13.'}</p>
     <table><thead><tr><th class="b">Boys<span class="k" style="background:var(--boy)"></span></th><th class="l"></th><th class="g"><span class="k" style="background:var(--girl)"></span>Girls</th></tr></thead>
     <tbody>${rows}<tr class="tot"><td class="b">${compactN(tb)}</td><td class="l">Under 18</td><td class="g">${compactN(tg)}</td></tr></tbody></table>
-    <p class="note">Under 18 in all: <b>${fmtN(tb + tg)}</b> (${fmtN(tb)} boys, ${fmtN(tg)} girls).</p></div>`;
+    <p class="note">Under 18 in all: <b>${fmtN(tb + tg)}</b> (${fmtN(tb)} boys, ${fmtN(tg)} girls)${Y26() ? ', an estimate' : ''}.</p></div>`;
 }
 function districtAges(d) {
-  if (d.c11) return ageHTML(ageVec(d.c11), d.moved ? `For ${esc(d.n11 || d.name)} as it was in 2011, including the area that is now ${d.moved.map(esc).join(', ')}.` : '');
+  if (d.c11) return ageHTML(ageVec(d.c11), (d.moved ? `For ${esc(d.n11 || d.name)} as it was in 2011, including the area that is now ${d.moved.map(esc).join(', ')}.` : '') + ageMethod(d.st));
   const ps = (d.from || []).filter(f => ageVec(f.c11));
   if (!ps.length) return '';
   const v = ps.map(f => ageVec(f.c11)).reduce(addV);
-  return ageHTML(v, `No separate 2011 figures for ${esc(d.name)}. These are for ${ps.map(f => esc(f.n11)).join(' and ')} in 2011, which ${ps.length > 1 ? 'together included' : 'included'} its area.`);
+  return ageHTML(v, `No separate 2011 figures for ${esc(d.name)}. These are for ${ps.map(f => esc(f.n11)).join(' and ')} as ${ps.length > 1 ? 'they were' : 'it was'} in 2011, which ${ps.length > 1 ? 'together included' : 'included'} its area.` + ageMethod(d.st));
 }
 const STATE_AGE_NOTE = {28: 'Summed from whole 2011 districts; the seven Khammam mandals that moved to Andhra Pradesh in 2014 are counted in Telangana.', 36: 'Summed from whole 2011 districts; it includes the seven Khammam mandals that moved to Andhra Pradesh in 2014.'};
 function groupUnder18(g) {
   let v = null, skipped = 0;
-  for (const k of g.items) { const [t, x] = k.split(':'); const a = t === 's' ? AGES.s[x] : D.get(+x).c11 ? ageVec(D.get(+x).c11) : null; if (!a) { skipped++; continue; } v = v ? addV(v, a) : a; }
+  for (const k of g.items) { const [t, x] = k.split(':'); const a = t === 's' ? ageSt(x) : D.get(+x).c11 ? ageVec(D.get(+x).c11) : null; if (!a) { skipped++; continue; } v = v ? addV(v, a) : a; }
   return {v, skipped};
 }
 
@@ -611,14 +642,20 @@ function renderInfo() {
   if (sel && sel.startsWith('d:')) {
     const d = D.get(+sel.slice(2)), g = groupOf(sel) || groupOf('s:' + d.st);
     let body;
-    if (d.p11 != null) {
+    if (d.p11 != null && Y26()) {
+      const e = dEst(d), s = ST.get(d.st);
+      body = `<p class="sub">Estimated population, 2026 ${EST}</p><p class="big">${fmtN(e)}</p><p class="sub">${short(e)} people</p>
+        ${popRows([['Census 2011 count', fmtN(d.p11)]])}
+        <p class="note">Not an official figure. There is no official 2026 projection for districts. This is the district's 2011 count times ${esc(s.name)}'s official projected change from 2011 to 2026 (${pct(GROW.get(d.st))}), rounded to the nearest hundred. It assumes the district grew at its state's rate.</p>
+        ${d.moved ? `<p class="note">Since 2011, part of this district has become ${d.moved.map(esc).join(', ')}. The figure covers the district as it was in 2011, including that area.</p>` : ''}`;
+    } else if (d.p11 != null) {
       body = `<p class="sub">Census 2011 population</p><p class="big">${fmtN(d.p11)}</p><p class="sub">${short(d.p11)} people</p>
         ${d.n11 && norm(d.n11) !== norm(d.name) ? `<p class="note">Counted in 2011 as ${esc(d.n11)} district.</p>` : ''}
         ${d.moved ? `<p class="note">Since 2011, part of this district has become ${d.moved.map(esc).join(', ')}. The 2011 count covers the district as it was then, including that area.</p>` : ''}`;
     } else if (d.noncensus) {
       body = `<p class="big" style="font-size:22px">No Census 2011 count</p><p class="note">Census 2011 did not enumerate this area.</p>`;
     } else {
-      body = `<p class="big" style="font-size:22px">No separate 2011 count</p><p class="note">This district was created after the 2011 census.${d.from && d.from.length ? ` In 2011 its area was part of ${d.from.map(x => `${esc(x.n11)} (${fmtN(x.p11)} people)`).join(' and ')}.` : ''}</p>`;
+      body = `<p class="big" style="font-size:22px">No separate 2011 count</p><p class="note">This district was created after the 2011 census.${d.from && d.from.length ? ` In 2011 its area was part of ${d.from.map(x => `${esc(x.n11)} (${fmtN(x.p11)} people)`).join(' and ')}.` : ''}${Y26() ? ' So there is no 2026 estimate for it either.' : ''}</p>`;
     }
     h = `<p class="sub">District of <button class="sm" data-act="state" style="min-height:26px">${esc(d.state)}</button></p><h2 class="title">${esc(d.name)}</h2>${body}
       ${popRows([['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]])}
@@ -628,19 +665,21 @@ function renderInfo() {
     const open = S.focus != null, st = open ? S.focus : +sel.slice(2), s = ST.get(st), g = groupOf('s:' + st);
     const ds = (distsOf.get(st) || []).map(id => D.get(id)), nNew = ds.filter(d => d.p11 == null).length;
     h = `<p class="sub">${UT.has(st) ? 'Union territory' : 'State'}</p><h2 class="title">${esc(s.name)}</h2>
-      <p class="sub">Census 2011 population</p><p class="big">${fmtN(s.p11)}</p><p class="sub">${short(s.p11)} people</p>
-      ${popRows([['Projected, 1 March 2026', fmtN(s.p26)], ['Districts drawn today', ds.length], ['Created since 2011', nNew], ['Group', gTag(g)]])}
+      ${Y26() ? `<p class="sub">Projected population, 1 March 2026</p><p class="big">${fmtN(s.p26)}</p><p class="sub">${short(s.p26)} people</p>`
+        : `<p class="sub">Census 2011 population</p><p class="big">${fmtN(s.p11)}</p><p class="sub">${short(s.p11)} people</p>`}
+      ${popRows([Y26() ? ['Census 2011', fmtN(s.p11)] : ['Projected, 1 March 2026', fmtN(s.p26)], ['Change 2011 to 2026', pct(GROW.get(st))], ['Districts drawn today', ds.length], ['Created since 2011', nNew], ['Group', gTag(g)]])}
       ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
-      <p class="note">The 2026 figure is an official projection, not a count.${open ? ' Click a district for its population.' : ''}</p>
+      <p class="note">The 2026 figure is an official projection, not a count.${open ? (Y26() ? ' Click a district for its estimated 2026 population.' : ' Click a district for its population.') : ''}</p>
       <div class="row" style="margin-top:8px">${open ? '<button class="sm" data-act="india">Back to India</button>' : `<button class="primary sm" data-act="open" data-st="${st}">Open ${esc(s.name)}</button>`}
       <button class="sm" data-act="grp" data-k="s:${st}">${g && g === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
       ${nbHTML(st)}
-      ${ageHTML(AGES.s[String(st)], STATE_AGE_NOTE[st] || '')}`;
+      ${ageHTML(ageSt(st), (STATE_AGE_NOTE[st] || '') + ageMethod(st))}`;
   } else {
-    h = `<h2 class="title">India</h2><p class="sub">Census 2011 population</p><p class="big">${fmtN(META.india_2011)}</p><p class="sub">${short(META.india_2011)} people</p>
-      ${popRows([['Projected, 1 March 2026', fmtN(META.india_2026)], ['States and UTs', POP.states.length], ['Districts drawn', POP.districts.length]])}
+    const iy = Y26() ? META.india_2026 : META.india_2011;
+    h = `<h2 class="title">India</h2><p class="sub">${Y26() ? 'Projected population, 1 March 2026' : 'Census 2011 population'}</p><p class="big">${fmtN(iy)}</p><p class="sub">${short(iy)} people</p>
+      ${popRows([Y26() ? ['Census 2011', fmtN(META.india_2011)] : ['Projected, 1 March 2026', fmtN(META.india_2026)], ['States and UTs', POP.states.length], ['Districts drawn', POP.districts.length]])}
       <p class="note">Click a state to fly into it, or zoom in with the mouse wheel or a pinch. Use the state picker at the top, or the <kbd>←</kbd> <kbd>→</kbd> keys, to move from state to state. The 2026 figure is an official projection, not a count.</p>
-      ${ageHTML(AGES.india, '')}`;
+      ${ageHTML(ageIndia(), Y26() ? 'Summed from the state estimates.' : '')}`;
   }
   const key = (S.sel || '') + '|' + S.focus;
   if (key !== lastInfo) { box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; if (lastInfo) box.closest('aside').scrollTop = 0; lastInfo = key; }
@@ -652,16 +691,16 @@ function renderList() {
   $('#tabS').setAttribute('aria-selected', tab === 's'); $('#tabD').setAttribute('aria-selected', tab === 'd');
   $('#tabD').disabled = S.focus == null;
   $('#tabD').textContent = S.focus != null ? `Districts of ${ST.get(S.focus).name}` : 'Districts (open a state)';
-  const head = (cols, sort) => `<thead><tr>${cols.map(([k, l, n]) => `<th class="${n ? 'n' : ''}" data-sort="${k}" aria-sort="${sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${l}${sort[0] === k ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>`;
+  const head = (cols, sort) => `<thead><tr>${cols.map(([k, l, n, cur]) => `<th class="${n ? 'n' : ''}${cur ? ' cur' : ''}" data-sort="${k}" aria-sort="${sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${l}${sort[0] === k ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>`;
   const cmp = sort => (a, b) => { const x = a[sort[0]], y = b[sort[0]]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort[1]; };
   if (tab === 's' || S.focus == null) {
     const rows = [...POP.states].sort(cmp(S.sortI));
-    t.innerHTML = head([['name', 'State / UT'], ['p11', '2011', 1], ['p26', '2026 proj.', 1]], S.sortI) + `<tbody>${rows.map(s => { const g = groupOf('s:' + s.id);
+    t.innerHTML = head([['name', 'State / UT'], ['p11', '2011', 1, !Y26()], ['p26', '2026 proj.', 1, Y26()]], S.sortI) + `<tbody>${rows.map(s => { const g = groupOf('s:' + s.id);
       return `<tr tabindex="0" data-k="s:${s.id}" class="${S.sel === 's:' + s.id || S.focus === s.id ? 'sel' : ''}"><td>${g ? `<span class="sw" style="background:${esc(g.color)}"></span>` : ''}${esc(s.name)}</td><td class="n">${fmtN(s.p11)}</td><td class="n">${fmtN(s.p26)}</td></tr>`; }).join('')}</tbody>`;
   } else {
     const rows = (distsOf.get(S.focus) || []).map(id => D.get(id)).sort(cmp(S.sortS));
-    t.innerHTML = head([['name', 'District'], ['p11', 'Census 2011', 1]], S.sortS) + `<tbody>${rows.map(d => { const c = distColor(d.id);
-      return `<tr tabindex="0" data-k="d:${d.id}" class="${S.sel === 'd:' + d.id ? 'sel' : ''}"><td>${c ? `<span class="sw" style="background:${esc(c)}"></span>` : ''}${esc(d.name)}</td><td class="n">${d.p11 != null ? fmtN(d.p11) : `<small style="color:var(--muted)">${d.noncensus ? 'not counted' : 'new since 2011'}</small>`}</td></tr>`; }).join('')}</tbody>`;
+    t.innerHTML = head([['name', 'District'], ['p11', Y26() ? '2026 estimate' : 'Census 2011', 1]], S.sortS) + `<tbody>${rows.map(d => { const c = distColor(d.id);
+      return `<tr tabindex="0" data-k="d:${d.id}" class="${S.sel === 'd:' + d.id ? 'sel' : ''}"><td>${c ? `<span class="sw" style="background:${esc(c)}"></span>` : ''}${esc(d.name)}</td><td class="n">${d.p11 != null ? fmtN(dPop(d)) : `<small style="color:var(--muted)">${d.noncensus ? 'not counted' : 'new since 2011'}</small>`}</td></tr>`; }).join('')}</tbody>`;
   }
   const row = t.querySelector('tr.sel'), box = t.closest('.scroll');
   if (row) { const top = row.offsetTop - 34; if (top < box.scrollTop || row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top); }
@@ -669,11 +708,10 @@ function renderList() {
 function renderGroups() {
   const box = $('#groups'); box.textContent = '';
   S.groups.forEach((g, i) => {
-    const t = groupTotals(g);
     const el = document.createElement('div'); el.className = 'grp' + (g.id === S.active ? ' on' : ''); el.dataset.gid = g.id;
     el.innerHTML = `<div class="top"><input type="color" value="${esc(g.color)}" aria-label="Colour of ${esc(g.name)}"><input type="text" class="name" value="${esc(g.name)}" aria-label="Group name">
       <button class="sm spot${S.spot === g.id ? ' on' : ''}" title="Show only this group" aria-pressed="${S.spot === g.id}">Show only</button><button class="sm up" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="sm del" aria-label="Delete group">×</button></div>
-      <div class="tot">${g.items.length ? `Census 2011: ${t.p11 || !t.no11 ? `<b>${fmtN(t.p11)}</b>` : 'no count'}${t.no11 ? ` <small>(${t.p11 ? '+' : ''}${t.no11} district${t.no11 > 1 ? 's' : ''} created since 2011, no separate count)</small>` : ''}${t.p26 != null ? `<br>Projected 2026: <b>${fmtN(t.p26)}</b>` : ''}${(u => u.v ? `<br>Under 18 in 2011: <b>${fmtN(u.v.reduce((a, b) => a + b, 0))}</b> <small>(${fmtN(u.v.slice(0, NB).reduce((a, b) => a + b, 0))} boys, ${fmtN(u.v.slice(NB).reduce((a, b) => a + b, 0))} girls)</small>` : '')(groupUnder18(g))}` : '<span class="note">Empty</span>'}</div>
+      <div class="tot">${g.items.length ? groupLine(g, true).join('<br>') : '<span class="note">Empty</span>'}</div>
       <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>`;
     box.append(el);
   });
@@ -749,8 +787,8 @@ cv.addEventListener('pointermove', e => {
   if (key !== hovKey || lastHit !== S.mode) {
     hovKey = key; lastHit = S.mode; scheduleFrame();
     let h;
-    if (!inF) { const s = ST.get(d.st), g = groupOf('s:' + d.st); h = `<b>${esc(s.name)}</b><br>Census 2011: ${fmtN(s.p11)}<br>Projected 2026: ${fmtN(s.p26)}${g ? `<br>${esc(g.name)}` : ''}<br><i>${S.mode === 'add' ? 'Click to add to or remove from the group' : 'Click to open'}</i>`; }
-    else { const g = groupOf('d:' + id) || groupOf('s:' + d.st); h = `<b>${esc(d.name)}</b><br>${d.p11 != null ? `Census 2011: ${fmtN(d.p11)}` : d.noncensus ? 'Not counted in Census 2011' : 'Created after 2011: no separate count'}${g ? `<br>${esc(g.name)}` : ''}`; }
+    if (!inF) { const s = ST.get(d.st), g = groupOf('s:' + d.st); h = `<b>${esc(s.name)}</b><br>${Y26() ? `Projected 2026: ${fmtN(s.p26)}<br>Census 2011: ${fmtN(s.p11)}` : `Census 2011: ${fmtN(s.p11)}<br>Projected 2026: ${fmtN(s.p26)}`}${g ? `<br>${esc(g.name)}` : ''}<br><i>${S.mode === 'add' ? 'Click to add to or remove from the group' : 'Click to open'}</i>`; }
+    else { const g = groupOf('d:' + id) || groupOf('s:' + d.st); h = `<b>${esc(d.name)}</b><br>${d.p11 != null ? (Y26() ? `2026: ${fmtN(dEst(d))} <i>(estimate, not official)</i><br>Census 2011: ${fmtN(d.p11)}` : `Census 2011: ${fmtN(d.p11)}`) : d.noncensus ? 'Not counted in Census 2011' : 'Created after 2011: no separate count'}${g ? `<br>${esc(g.name)}` : ''}`; }
     tip.innerHTML = h;
   }
   tip.style.display = 'block';
@@ -786,12 +824,15 @@ $('#list').addEventListener('click', e => {
   if (k.startsWith('s:')) openState(+k.slice(2)); else selectDistrict(+k.slice(2), true);
 });
 $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-k]')) e.target.click(); });
+function setData(v) { if (S.data === v) return; S.data = v; if (S.sortI[0] === 'p11' || S.sortI[0] === 'p26') S.sortI[0] = v === '2026' ? 'p26' : 'p11'; syncBar(); update(); }
+$('#y11').onclick = () => setData('2011');
+$('#y26').onclick = () => setData('2026');
 $('#mOpen').onclick = () => { S.mode = 'open'; syncBar(); persist(); };
 $('#mAdd').onclick = () => { S.mode = 'add'; syncBar(); persist(); };
 $('#showNames').onchange = e => { S.names = e.target.checked; update(); };
 $('#showDist').onchange = e => { S.distLines = e.target.checked; update(); };
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
-function syncBar() { $('#mOpen').classList.toggle('on', S.mode === 'open'); $('#mAdd').classList.toggle('on', S.mode === 'add'); $('#mOpen').setAttribute('aria-pressed', S.mode === 'open'); $('#mAdd').setAttribute('aria-pressed', S.mode === 'add'); $('#showNames').checked = S.names; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
+function syncBar() { for (const [id, v] of [['#y11', '2011'], ['#y26', '2026']]) { $(id).classList.toggle('on', S.data === v); $(id).setAttribute('aria-pressed', S.data === v); } $('#mOpen').classList.toggle('on', S.mode === 'open'); $('#mAdd').classList.toggle('on', S.mode === 'add'); $('#mOpen').setAttribute('aria-pressed', S.mode === 'open'); $('#mAdd').setAttribute('aria-pressed', S.mode === 'add'); $('#showNames').checked = S.names; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
@@ -887,7 +928,7 @@ new ResizeObserver(() => {
 }).observe($('#mapwrap'));
 
 $('#credit').textContent = `${META.credit}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).`;
-$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent.`;
+$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official.`;
 syncBar(); layout();
 svg.call(zoom.transform, d3.zoomIdentity);
 fromHash(true);
