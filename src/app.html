@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>India: states and districts</title>
+<title>Zila · Every district, at a glance</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='9' fill='%231b64be'/%3E%3Ccircle cx='25.5' cy='14.5' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:search" content="An interactive map of India by state and union territory. Zoom and drag the map, fly between states, and see districts. Census 2011 population for every state and district and the official projected 2026 population for each state. Group states or districts, colour-code the groups and see each group's total population. Also called an India population map, district map or state grouping tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#F8F6F1,#0E1626);--panel:light-dark(#FFFFFF,#16233B);--ink:light-dark(#16233B,#F1ECE2);
@@ -15,10 +16,10 @@
  --navy:#16233B;--accent:#E8792B;--boy:light-dark(#257de0,#338ced);--girl:light-dark(#f47230,#e76624);--soft:light-dark(#FBEADB,#3A2A20)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Public Sans','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
-h1,h2,h3{font-family:Oswald,'Arial Narrow',Arial,sans-serif;font-weight:600;margin:0;line-height:1.1}
+body{margin:0;font-variant-numeric:lining-nums tabular-nums;background:var(--bg);color:var(--ink);font:15px/1.45 'Source Sans 3','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2,h3{font-family:'Source Sans 3',Arial,sans-serif;font-weight:600;margin:0;line-height:1.1}
 header{background:var(--navy);color:#F8F6F1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;flex:none}
-header h1{font-size:24px}
+header h1{font-size:24px}.brand{display:flex;align-items:center;gap:8px;letter-spacing:-.01em}.brand svg{flex:none}.brand small{font-size:13px;font-weight:400;opacity:.8;letter-spacing:0;margin-left:4px}@media(max-width:760px){.brand small{display:none}}
 #crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;flex:1 1 340px}
 #crumbs .sep{opacity:.55}
 #crumbs .lnk{background:none;border:0;color:#F8F6F1;text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:34px;cursor:pointer;font:inherit}
@@ -67,7 +68,7 @@ body.xview #explore{display:block}
 .seg button.on{background:var(--navy);color:#F8F6F1}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 4px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.kpi p{margin:0}.kl{font-size:13px;color:var(--muted)}.kv1{font:600 24px/1.2 Oswald,'Arial Narrow',sans-serif;margin:2px 0!important;overflow-wrap:anywhere}.kn{font-size:13px;color:var(--muted)}
+.kpi p{margin:0}.kl{font-size:13px;color:var(--muted)}.kv1{font:600 24px/1.2 'Source Sans 3',Arial,sans-serif;margin:2px 0!important;overflow-wrap:anywhere}.kn{font-size:13px;color:var(--muted)}
 .xsel{font-size:14px;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
@@ -75,16 +76,16 @@ body.xview #explore{display:block}
 .card .ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.card .ch h3{font-size:16px}.card .sp{flex:1}
 .card select{width:auto;padding:4px 6px;font-size:13.5px}
 .cv{margin-top:6px;overflow:hidden}
-.cv svg{display:block;font:12px 'Public Sans',Arial,sans-serif}
+.cv svg{display:block;font:12px 'Source Sans 3',Arial,sans-serif}
 .cv .lbl{fill:var(--ink)}.cv .lbl.b,.cv .row.on .lbl{font-weight:700}
 .cv .val,.cv .lgd,.cv .ft,.cv .reft,.cv .axt{fill:var(--muted)}.cv .hd{fill:var(--ink);font-weight:700}
 .cv .ax text{fill:var(--muted)}.cv .ax path,.cv .ax line{stroke:var(--line)}
 .cv .grid line{stroke:var(--line);stroke-opacity:.6}
 .cv .ref{stroke:var(--ink);stroke-dasharray:4 3;stroke-opacity:.55}
 .cv .row:hover rect:first-child{fill:var(--soft)}
-.cv .dl{fill:var(--ink);font-size:11.5px;paint-order:stroke;stroke:var(--panel);stroke-width:3px}.cv .dl.on{font-weight:700}
+.cv .dl{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:var(--panel);stroke-width:3px}.cv .dl.on{font-weight:700}
 .cv .cmp{stroke:var(--ink);stroke-width:2.5}
-.cv .seg{fill:#fff;font-size:11px;font-weight:600}.cv .seg.inv{fill:#fff}
+.cv .seg{fill:#fff;font-size:12px;font-weight:600}.cv .seg.inv{fill:#fff}
 .tscroll{max-height:420px;overflow:auto;margin-top:6px}
 table.xt{width:100%;border-collapse:collapse;font-size:13.5px}
 table.xt th{position:sticky;top:0;background:var(--panel);text-align:left;border-bottom:2px solid var(--line);padding:6px;cursor:pointer;white-space:nowrap}
@@ -97,17 +98,17 @@ table.xt tr[data-xk]{cursor:pointer}table.xt tr[data-xk]:hover{background:var(--
 aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;min-height:0}
 section.box{padding:14px 16px;border-bottom:1px solid var(--line)}
 section.box h2{font-size:18px;margin-bottom:8px}
-.big{font:600 30px/1.1 Oswald,'Arial Narrow',sans-serif;color:var(--ink);margin:0}
+.big{font:600 30px/1.1 'Source Sans 3',Arial,sans-serif;color:var(--ink);margin:0}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:8px 0}
 .kv dt{color:var(--muted);font-size:14px}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
-.est{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;background:light-dark(#FFF1D6,#3D2E12);color:light-dark(#7A4B00,#F3C979);border:1px solid light-dark(#E8C98A,#6B5222);border-radius:10px;padding:0 7px;vertical-align:middle;white-space:nowrap}
+.est{display:inline-block;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;background:light-dark(#FFF1D6,#3D2E12);color:light-dark(#7A4B00,#F3C979);border:1px solid light-dark(#E8C98A,#6B5222);border-radius:10px;padding:0 7px;vertical-align:middle;white-space:nowrap}
 .fld{display:inline-flex;align-items:center;gap:6px}
 .ib{min-height:22px;height:22px;width:22px;padding:0;border-radius:50%;font:italic 700 13px/1 Georgia,'Times New Roman',serif;color:var(--muted);border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle;margin-left:2px}
 .ib:hover,.ib.on{color:#16233B;background:var(--accent);border-color:var(--accent)}
 #ipop{position:fixed;z-index:20;max-width:340px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:12px 14px 10px;font-size:14px;line-height:1.45}
 #ipop[hidden]{display:none}
-#ipop h4{font:600 16px/1.2 Oswald,'Arial Narrow',sans-serif;margin:0 0 6px}
+#ipop h4{font:600 16px/1.2 'Source Sans 3',Arial,sans-serif;margin:0 0 6px}
 #ipop p{margin:0 0 7px}
 #ipop .fb{border-left:3px solid var(--accent);padding:4px 8px;background:var(--soft);border-radius:0 6px 6px 0}
 #ipopX{float:right;margin-top:2px}
@@ -115,7 +116,7 @@ details.dd{position:relative;display:inline-block}
 .chips{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.chl{font-size:13px;color:var(--muted);margin-right:2px}
 .chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--muted);padding:4px 11px 4px 8px;font-size:13px;min-height:30px;cursor:pointer}
 .chip[aria-pressed="true"]{background:#16233B;border-color:#16233B;color:#F8F6F1}
-.chip .g{font-style:normal;display:inline-grid;place-items:center;width:14px;height:14px;font-size:11px;font-weight:700;line-height:1}
+.chip .g{font-style:normal;display:inline-grid;place-items:center;width:14px;height:14px;font-size:12px;font-weight:700;line-height:1}
 .chip .g-cap{font-size:13px}.chip .g-big::before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor}
 .chip .g-hq::before{content:'';width:6px;height:6px;border-radius:50%;border:2.5px solid currentColor}
 .chip .g-town::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
@@ -130,7 +131,7 @@ details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
 .xf{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
 .find{margin-top:12px;border-left:4px solid var(--accent)}
 .find .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 22px;margin-top:6px}
-.find h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:4px 0;font-family:'Public Sans',Arial,sans-serif;font-weight:700}
+.find h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:4px 0;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
 .find ul{margin:0;padding-left:18px}.find li{margin:0 0 7px;font-size:14.5px}
 .find .ideas li::marker{content:'→  ';color:var(--accent)}
 .find .bm{color:var(--muted);font-size:13px}
@@ -149,7 +150,7 @@ ol.steps,.plan ol.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gr
 ol.steps li,.plan ol.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FBFAF7;margin:0}ol.steps b{display:block;font-size:15px;margin:4px 0 2px}ol.steps p{margin:0;font-size:13.5px;line-height:1.45}
 .sn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0e3d7e;color:#fff;font-weight:700;font-size:14px}
 .xf[hidden]{display:none}
-.plan h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 4px;font-family:'Public Sans',Arial,sans-serif;font-weight:700}
+.plan h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 4px;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
 .plan ul,.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin:0 0 6px;font-size:14px}
 .plan table.xt{font-size:13px}.plan table.xt td{vertical-align:top}
 #xPlanC .cav{font-size:12.5px;color:var(--muted);margin:6px 0 0}
@@ -162,7 +163,7 @@ ol.steps li,.plan ol.steps li{border:1px solid var(--line);border-radius:10px;pa
 #combo .gl{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 6px}
 #combo ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}#combo li{margin-bottom:4px}
 th.cur{color:var(--ink,inherit);text-decoration:underline;text-underline-offset:3px}
-.title{font:600 26px/1.1 Oswald,'Arial Narrow',sans-serif;margin:0 0 2px}
+.title{font:600 26px/1.1 'Source Sans 3',Arial,sans-serif;margin:0 0 2px}
 .sub{color:var(--muted);font-size:14px;margin:0}
 .lbl{font-size:13px;color:var(--muted);margin:10px 0 4px}
 #info{animation:fade .25s ease}
@@ -210,12 +211,12 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .repb{background:#0e3d7e;color:#fff;border-color:#0e3d7e}.repb:hover{background:#1b64be}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
 .tile{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#FBFAF7;display:flex;flex-direction:column;gap:2px}
-.tile b{font-family:Oswald,'Arial Narrow',sans-serif;font-size:26px;font-weight:600;line-height:1.1;color:#0e3d7e}.tile span{font-size:13px;line-height:1.3}.tile small{font-size:12px;color:var(--muted);line-height:1.3}
+.tile b{font-family:'Source Sans 3',Arial,sans-serif;font-size:26px;font-weight:600;line-height:1.1;color:#0e3d7e}.tile span{font-size:13px;line-height:1.3}.tile small{font-size:12px;color:var(--muted);line-height:1.3}
 figure.viz{margin:14px 0 6px}figure.viz figcaption{font-weight:700;font-size:14px;margin-bottom:6px}.vnote{font-size:12px;color:var(--muted);margin:4px 0 0}
 .ccard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0;background:#fff}.ccard h4{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ccard h4 small{font-weight:400;color:var(--muted);font-size:12px}
 #rep .cav{font-size:12px;color:var(--muted);line-height:1.45;margin-top:18px}
 .rkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin:2px 0 8px}.rkey i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-svg.vz [data-tip]{cursor:default}
+svg.vz{font-family:'Source Sans 3',Arial,sans-serif}svg.vz [data-tip]{cursor:default}
 #tip{position:fixed;pointer-events:none;background:var(--navy);color:#F8F6F1;font-size:13px;padding:7px 10px;border-radius:5px;display:none;z-index:40;max-width:280px;line-height:1.4}
 #tip b{font-size:14px}#tip i{opacity:.75}
 #modal{position:fixed;inset:0;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
@@ -232,7 +233,7 @@ svg.vz [data-tip]{cursor:default}
 .ages th{font-weight:600;color:var(--ink);font-size:12.5px;padding-bottom:4px}
 .ages td.b,.ages th.b{text-align:right;padding-right:2px}.ages td.g,.ages th.g{text-align:left;padding-left:2px}
 .ages td.l{color:var(--muted);text-align:center;white-space:nowrap;width:64px;padding:2px 4px}
-.ages .bar{display:flex;align-items:center;gap:5px}.ages td.b .bar{justify-content:flex-end}
+.ages .bar{display:flex;align-items:center;gap:5px;white-space:nowrap}.ages td.b .bar{justify-content:flex-end}
 .ages .bar i{display:block;height:12px;min-width:2px}
 .ages td.b i{background:var(--boy);border-radius:4px 0 0 4px}.ages td.g i{background:var(--girl);border-radius:0 4px 4px 0}
 .ages tr.tot td{border-top:1px solid var(--line);padding-top:5px;font-weight:700;color:var(--ink)}
@@ -252,7 +253,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 </head>
 <body>
 <header>
- <h1>India</h1>
+ <h1 class="brand"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#1b64be"/><circle cx="25.5" cy="14.5" r="4.5" fill="#fff"/></svg><span>Zila</span><small>Every district, at a glance</small></h1>
  <nav id="crumbs" aria-label="Where you are">
   <button class="lnk" id="cIndia" data-act="india">All India</button>
   <span class="sep">›</span>
@@ -543,7 +544,7 @@ const idle = window.requestIdleCallback || (f => setTimeout(() => f({timeRemaini
   const jobs = [...ORDER.map(st => () => warm(st, [1, 0, 2])), ...ORDER.map(st => () => anchorState(st))];
   const step = dl => { while (jobs.length && dl.timeRemaining() > 4) jobs.shift()(); if (jobs.length) idle(step); else scheduleFrame(); }; idle(step);
 }
-const FONT = "'Public Sans', Arial, sans-serif";
+const FONT = "'Source Sans 3', Arial, sans-serif";
 const mctx = document.createElement('canvas').getContext('2d');
 const twCache = new Map();
 const fontOf = (size, weight, italic) => `${italic ? 'italic ' : ''}${weight} ${size}px ${FONT}`;
@@ -675,7 +676,7 @@ function drawLabels() {
       const r = a.d * s; if (r < (inF ? 5 : 9)) continue;
       const name = D.get(id).name; if (!inF && !(spotGroups() && inSpot(id, spotGroups())) && tw(name, 11.5, 400, true) > r * 3.2) continue;
       const sgd = spotGroups(), on = sgd && inSpot(id, sgd), mut = sgd && !on;
-      c.push({x, y, text: name, size: inF || on ? 12.5 : 11.5, weight: inF || on ? 600 : 400, ghost: (!inF && !on) || mut, fill: (inF || on) && !mut ? distColor(id) : null, pri: (inF || on ? 3e9 : 1e9) + a.A * s * s});
+      c.push({x, y, text: name, size: inF || on ? 12.5 : 12, weight: inF || on ? 600 : 400, ghost: (!inF && !on) || mut, fill: (inF || on) && !mut ? distColor(id) : null, pri: (inF || on ? 3e9 : 1e9) + a.A * s * s});
     }
   }
   const marks = [];
@@ -693,7 +694,7 @@ function drawLabels() {
       const [x, y] = toScr(t.x, t.y); if (!inView(x, y)) continue;
       const m = {x, y, kind: as};
       if (as === 1 || as === 2) marks.push(m);
-      c.push({x, y, text: t.name, size: as === 2 ? 12.5 : as ? 11.5 : 11, weight: as === 2 ? 700 : as ? 600 : 400, town: m,
+      c.push({x, y, text: t.name, size: as === 2 ? 12.5 : 12, weight: as === 2 ? 700 : as ? 600 : 400, town: m,
         pri: (as === 2 ? 5e9 : as === 3 ? 3.6e9 : as ? (S.focus != null ? 3.5e9 : 2.9e9) : 0.9e9) + (t.pop || 0)});
     }
   }
@@ -742,7 +743,7 @@ function snapshot() {
   const o = out.getContext('2d'); o.scale(k, k);
   o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, vw, headH + vh + legH + footH);
   o.fillStyle = C.navy; o.fillRect(0, 0, vw, headH);
-  o.fillStyle = C.paper; o.textBaseline = 'middle'; o.font = `600 24px Oswald, 'Arial Narrow', sans-serif`; o.fillText(title, pad, 26);
+  o.fillStyle = C.paper; o.textBaseline = 'middle'; o.font = `600 24px 'Source Sans 3',Arial,sans-serif`; o.fillText(title, pad, 26); o.textAlign = 'right'; o.font = `700 16px ${FONT}`; o.fillText('Zila', vw - pad, 26); o.textAlign = 'left';
   o.font = `400 13px ${FONT}`; o.globalAlpha = 0.8; o.fillText(Y26() ? 'Projected population, 1 March 2026. State totals: official projection. District and age figures: estimates, not official.' : 'Population: Census of India 2011', pad, 48); o.globalAlpha = 1;
   // the map itself, redrawn at twice the screen resolution
   const off = document.createElement('canvas'); off.width = vw * k; off.height = vh * k;
@@ -765,10 +766,10 @@ function snapshot() {
   y = headH + vh + legH;
   o.strokeStyle = '#DDD5C5'; o.beginPath(); o.moveTo(pad, y + 8); o.lineTo(vw - pad, y + 8); o.stroke();
   o.fillStyle = C.navy; o.font = `600 12.5px ${FONT}`; o.fillText(META.credit, pad, y + 24);
-  o.fillStyle = '#5B6170'; o.font = `400 11.5px ${FONT}`;
+  o.fillStyle = '#5B6170'; o.font = `400 12px ${FONT}`;
   if (anyPlaces()) { o.fillText('Towns: Census 2011, placed by SBM urban local body boundaries (bharatlas) and GeoNames (CC BY 4.0). Headquarters and capitals: Wikipedia.', pad, y + 58); }
   o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
-  const name = 'india-map-' + slug(title) + '.png';
+  const name = 'zila-' + slug(title) + '.png';
   out.toBlob(b => {
     if (!b) { note('Could not make the picture.'); return; }
     const url = URL.createObjectURL(b);

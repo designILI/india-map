@@ -1,6 +1,9 @@
-# India: states and districts
+# Zila
 
-A single-file map of India. Open `index.html` in any browser; it needs no internet.
+*Every district, at a glance.* A map of India's states and districts for planning, with census figures and a football development plan.
+
+
+Zila is a single-file map of India. Open `index.html` in any browser; it needs no internet.
 
 - **One continuous map.** Scroll or pinch to zoom, drag to move. The +, −, **India** and **Fit state** buttons do the same. A small overview of India appears in the corner when you zoom in; click or drag on it to jump.
 - **Open a state** by clicking it. The map flies into the state, dims the rest of India, and the panel shows the state's population. Click a district for its population.
@@ -43,6 +46,13 @@ A single-file map of India. Open `index.html` in any browser; it needs no intern
 - **Numbers** can be shown in Indian (lakh, crore) or international format (in "Show on map").
 
 Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"**.
+
+## Look and type
+
+- **Name and mark:** Zila ("zila" means district). The mark is a blue rounded square with a white dot.
+- **Type:** Source Sans 3 throughout (Google Fonts), following Datawrapper's guide to fonts for charts and tables: a sans-serif of normal width, regular weight for text, bold only for titles and emphasis. Numbers use lining, tabular figures so they line up. No text is smaller than 12px.
+- **Charts** follow Tufte's principles: bars start at zero, one axis per chart, the same colours for the same thing everywhere (ISL blue, I-League orange), and ordered colours for ordered groups (age bands run light to dark, youngest to oldest).
+- The PDF plan is set in Helvetica, which jsPDF has built in.
 
 ## Population figures
 

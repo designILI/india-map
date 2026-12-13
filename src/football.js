@@ -338,7 +338,7 @@ async function planPDF() {
   for (let i = 1; i <= n; i++) {
     doc.setPage(i); doc.setDrawColor(221, 213, 197); doc.setLineWidth(0.2); doc.line(M, PH - 11, PW - M, PH - 11);
     font(true, 7.6, NAVY); doc.text(pdfClean(META.credit), M, PH - 7);
-    font(false, 7.6, MUTED); doc.text(pdfClean(`Football development plan: ${sc.name}`).slice(0, 70) + `   ·   page ${i} of ${n}`, PW - M, PH - 7, {align: 'right'});
+    font(false, 7.6, MUTED); doc.text(pdfClean(`Zila · Football development plan: ${sc.name}`).slice(0, 77) + `   ·   page ${i} of ${n}`, PW - M, PH - 7, {align: 'right'});
   }
   const name = 'football-plan-' + slug(sc.name) + '.pdf', blob = doc.output('blob'), url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
