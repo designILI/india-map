@@ -37,7 +37,10 @@ Output (columnar, to keep the page small)
   d      district -> [primary, upper primary, secondary, higher secondary]
   other  district -> [aided, private, unrecognised]
   p      {x, y: longitude and latitude in 1e-4 degrees, delta-coded; s: stage*2 + drawn flag;
-          n: name; c: UDISE code; d: district}
+          n: name; c: UDISE code; d: district; b, g: boys and girls enrolled; t: teachers}
+  Enrolment: the source's tot_enr_cp is boys and tot_enr__1 girls (checked: girls' schools
+  have girls in tot_enr__1, monastic schools boys in tot_enr_cp); tot_enr__2 is their sum,
+  asserted for every school. The source does not say which school year the figures are for.
 """
 import hashlib
 import json
@@ -59,7 +62,7 @@ LEVEL = {1: 0, 2: 1, 4: 1, 6: 2, 7: 2, 8: 2, 3: 3, 5: 3, 10: 3, 11: 3}
 h = hashlib.sha256(SRC.read_bytes()).hexdigest()
 assert h == SHA, f"unexpected source file {h}"
 
-cols = ["udise_sch_", "school_nam", "latitude", "longitude", "lgd_state_", "lgd_distri", "sch_mgmt_c", "sch_catego"]
+cols = ["udise_sch_", "school_nam", "latitude", "longitude", "lgd_state_", "lgd_distri", "sch_mgmt_c", "sch_catego", "tot_enr_cp", "tot_enr__1", "tot_enr__2", "total_teac"]
 t = pq.read_table(SRC, columns=cols)
 t = t.filter(pc.is_in(t["lgd_state_"], value_set=pa.array(STATES, "int32")))
 seen, uniq = set(), []
@@ -100,7 +103,9 @@ for r in uniq:
     P = shapely.Point(lon, lat)
     ok = d in geo and (geo[d].distance(P) * 111 <= 0.5 or any(geo[u].contains(P) for u in unused.get(st, [])))
     notdrawn += not ok
-    pts.append((round(lon * 1e4), round(lat * 1e4), lv * 2 + int(ok), " ".join(r["school_nam"].split()), r["udise_sch_"], d))
+    b, g, tot = (r["tot_enr_cp"] or 0), (r["tot_enr__1"] or 0), (r["tot_enr__2"] or 0)
+    assert b + g == tot, r["udise_sch_"]
+    pts.append((round(lon * 1e4), round(lat * 1e4), lv * 2 + int(ok), " ".join(r["school_nam"].split()), r["udise_sch_"], d, b, g, r["total_teac"] or 0))
 
 pts.sort(key=lambda p: (p[5], p[1], p[0]))
 xs, ys, px, py = [], [], 0, 0
@@ -114,7 +119,8 @@ out = {
     "newer": {str(s): v for s, v in sorted(unused.items()) if s in present},
     "d": {str(k): v for k, v in sorted(dist.items())},
     "other": {str(k): v for k, v in sorted(other.items())},
-    "p": {"x": xs, "y": ys, "s": [p[2] for p in pts], "n": [p[3] for p in pts], "c": [p[4] for p in pts], "d": [p[5] for p in pts]},
+    "p": {"x": xs, "y": ys, "s": [p[2] for p in pts], "n": [p[3] for p in pts], "c": [p[4] for p in pts], "d": [p[5] for p in pts],
+          "b": [p[6] for p in pts], "g": [p[7] for p in pts], "t": [p[8] for p in pts]},
 }
 assert not missing_d, f"districts not on the map: {missing_d}"
 assert not unk, f"unknown codes: {set(unk)}"

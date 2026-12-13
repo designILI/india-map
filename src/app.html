@@ -223,6 +223,14 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
 .grp{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}
 .grp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}
+.net{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}.net.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.net.off{border-style:dashed;opacity:.6}.net.off:hover{opacity:.9}
+.net .top{display:flex;gap:6px;align-items:center}.net .vis{border-radius:999px;min-width:44px}.net .vis[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#16233B;font-weight:600}.net .vis[aria-pressed="false"]{border-style:dashed;opacity:.7}.net input[type=color]{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}.net input.name{flex:1;font-weight:700;padding:5px 8px;min-width:0}
+.net table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.net th,.net td{padding:2px 3px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.net th:first-child,.net td:first-child{text-align:left}.net th{color:var(--muted);font-weight:600;font-size:12px}.net tfoot td{font-weight:700;border-bottom:0}
+.net h4{font-size:13.5px;margin:8px 0 2px}.net ol,.net ul{margin:4px 0;padding-left:18px;font-size:13px}.net li{margin:1px 0}.net .sl{display:flex;flex-direction:column;gap:2px;margin:4px 0;font-size:13px}.net .sl div{display:flex;gap:6px;align-items:center}.net .sl span.nm{flex:1;min-width:0}.net .sl button{min-height:22px;padding:0 6px;border:0;background:none;font-size:14px}
+.net .mx{overflow:auto}.net .mx td,.net .mx th{white-space:nowrap}
+#netHits{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}#netHits button{min-height:30px;text-align:left;font-size:13px;justify-content:flex-start;display:flex;gap:6px;align-items:center}#netHits small{color:var(--muted)}
+#uKm[aria-pressed="true"],#uMi[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+.grp.off{border-style:dashed;opacity:.6;background:transparent}.grp.off:hover{opacity:.9}.grp.off input[type=color]{filter:grayscale(1);opacity:.5}
 .grp .top{display:flex;gap:6px;align-items:center}
 .grp input[type=color]{width:36px;height:36px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}
 .grp input.name{flex:1;font-weight:700;padding:6px 8px}
@@ -310,7 +318,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <button class="chip" data-lay="sch" aria-pressed="false" title="Government schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Northeast states so far"><i class="g g-sch"></i>Schools</button>
    <button class="chip" id="fbMap" aria-pressed="false" title="Colour districts by football talent, from the two football reports. Click again to go back to group colours"><i class="g g-fb"></i>Football talent</button>
    <button class="chip" data-lay="names" aria-pressed="true" title="Names of states and districts"><i class="g">Aa</i>Names</button>
-   <button class="chip" data-lay="dist" aria-pressed="false" title="Lines between all districts, not only in the open state"><i class="g g-dl"></i>District lines</button>
+   <button class="chip" data-lay="dist" aria-pressed="false" title="Draw the borders between districts everywhere in India. When off, district borders show only in the state you open, or when you zoom in close"><i class="g g-dl"></i>District borders</button>
    <button class="ib" data-i="layers" aria-label="About what the map shows">i</button></span>
 
  </div>
@@ -338,13 +346,21 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </section>
  <section class="box">
   <h2>Groups <button class="ib" data-i="groups" aria-label="About groups">i</button></h2>
-  <p class="note" style="margin:0 0 8px">Click a group to choose it. Set “Clicking the map” to “adds it to a group” (or hold Shift), then click states, or districts inside an open state. Click again to remove.</p>
+  <p class="note" style="margin:0 0 8px">Click a group to show it on the map and choose it; click again to hide it. Set “Clicking the map” to “adds it to a group” (or hold Shift), then click states, or districts inside an open state. Click again to remove.</p>
   <div id="groups"></div>
   <div class="row"><button id="addGroup" class="sm">Add group</button><button id="spotAll" class="sm" title="Mute everything that is not in a group">Show only groups</button>
    <details class="dd up"><summary class="sm">More</summary><div class="ddp">
     <button id="addNE" class="sm">Add the Northeast as a group</button><button id="copyGroups" class="sm">Copy groups</button><button id="loadGroups" class="sm">Load groups…</button></div></details></div>
   <div id="note" role="status"></div>
   <div id="combo"></div>
+ </section>
+ <section class="box" id="netbox">
+  <h2>School networks <button class="ib" data-i="nets" aria-label="About school networks">i</button></h2>
+  <p class="note" style="margin:0 0 8px">Turn on <b>Schools</b> under Show, then click schools on the map to add them to the chosen network (click again to remove), or find one by name below. Click a network to choose it; its On/Off button shows or hides it.</p>
+  <div class="row" style="align-items:center;margin-bottom:6px"><label for="netFind" class="vh">Find a school</label><input id="netFind" type="search" placeholder="Find a school by name or UDISE code" autocomplete="off" style="flex:1;min-width:0"><span class="seg" role="group" aria-label="Distance unit"><button id="uKm" class="sm">km</button><button id="uMi" class="sm">miles</button></span></div>
+  <div id="netHits"></div>
+  <div id="nets"></div>
+  <div class="row"><button id="addNet" class="sm">Add network</button></div>
  </section>
  <section class="box" id="listbox">
   <div class="tabs" role="tablist"><button id="tabS" role="tab">States and UTs</button><button id="tabD" role="tab">Districts</button></div>
@@ -419,21 +435,21 @@ const NEIGH = new Map();
 
 /* ---------- state ---------- */
 const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, numfmt: 'in', listTab: null,
-  groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, sortI: ['p11', -1], sortS: ['p11', -1]};
+  groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, nets: [], activeNet: null, unit: 'km', sortI: ['p11', -1], sortS: ['p11', -1]};
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
   if (o.towns === false && !o.lay) o.lay = {cap: 0, big: 0, hq: 0, town: 0};
-  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
-  S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem)}));
+  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit']) if (k in o) S[k] = o[k];
+  S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
 function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? ST.has(+v) : t === 'd' ? D.has(+v) : false; }
 let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, spot, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
-const snap = () => JSON.stringify({groups: S.groups, active: S.active});
+const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet});
 function checkpoint(t) { undoS.push(t || snap()); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
-function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; }
+function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } }
 function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.pop()); update(); }
 function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
 
@@ -493,8 +509,9 @@ function groupLine(g, html) {
     out.push(`Under 18 in ${Y26() ? '2026' : '2011'}: ${b(fmtN(tb + tg))}${sm(`(${fmtN(tb)} boys, ${fmtN(tg)} girls${Y26() ? '; estimate, not official' : ''})`)}`); }
   return out;
 }
-function stateFill(st) { if (CM) return CM.lvl === 's' ? CM.s.get(st) || C.mute : C.mute; const g = groupOf('s:' + st); return g ? g.color : null; }
-function distColor(id) { const g = groupOf('d:' + id) || groupOf('s:' + D.get(id).st); return g ? g.color : null; }
+const shownOf = k => S.groups.find(g => !g.off && g.items.includes(k)) || null;
+function stateFill(st) { if (CM) return CM.lvl === 's' ? CM.s.get(st) || C.mute : C.mute; const g = shownOf('s:' + st); return g ? g.color : null; }
+function distColor(id) { const g = shownOf('d:' + id) || shownOf('s:' + D.get(id).st); return g ? g.color : null; }
 // spotlight: show only the chosen group(s); everything else is muted
 const spotGroups = () => S.spot == null ? null : new Set(S.spot === 'all' ? S.groups.map(g => g.id) : [S.spot]);
 function inSpot(id, sg) { const g = groupOf('d:' + id) || groupOf('s:' + D.get(id).st); return !!g && sg.has(g.id); }
@@ -537,8 +554,9 @@ if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1];
 const SCHD = JSON.parse($('#sch').textContent), SCH_ST = new Set(SCHD.states);
 const SCH_LV = [{n: 'Primary', d: 'classes I–V', c: '#D7A8CF'}, {n: 'Upper primary', d: 'up to class VIII', c: '#A9549E'}, {n: 'Secondary', d: 'up to class X', c: '#6E1F66'}, {n: 'Higher secondary', d: 'up to class XII', c: '#3A0A36'}];
 const SCHP = (() => { const P = SCHD.p, o = []; let lx = 0, ly = 0;
-  for (let i = 0; i < P.x.length; i++) { lx += P.x[i]; ly += P.y[i]; const [x, y] = proj([lx / 1e4, ly / 1e4]); o.push({x, y, lv: P.s[i] >> 1, ok: P.s[i] & 1, name: P.n[i], code: P.c[i], d: P.d[i]}); }
+  for (let i = 0; i < P.x.length; i++) { lx += P.x[i]; ly += P.y[i]; const [x, y] = proj([lx / 1e4, ly / 1e4]); o.push({x, y, lon: lx / 1e4, lat: ly / 1e4, lv: P.s[i] >> 1, ok: P.s[i] & 1, name: P.n[i], code: P.c[i], d: P.d[i], b: P.b[i], g: P.g[i], t: P.t[i]}); }
   return o.sort((a, b) => a.lv - b.lv); })();
+const SCH_BY = new Map(SCHP.map(p => [p.code, p]));
 const SCH_ND = d3.rollup(SCHP.filter(p => !p.ok), v => v.length, p => p.d);
 const schOn = d => !S.schOff.includes(d);
 const schShown = p => p.ok && S.schL[p.lv] && schOn(p.d);
@@ -694,10 +712,11 @@ function draw(now) {
   for (const st of visS) ctx.stroke(sPath(L, st));
   if (S.focus != null) { ctx.strokeStyle = C.navy; ctx.lineWidth = 1.8 * px; ctx.stroke(sPath(L, S.focus)); }
   const selK = S.sel && (S.sel.startsWith('d:') || S.focus == null) ? S.sel : null;
-  if (hovKey && hovKey !== selK) { ctx.setLineDash([4 * px, 3 * px]); ctx.strokeStyle = C.navy; ctx.lineWidth = 1.5 * px; ctx.stroke(keyPath(L, hovKey)); ctx.setLineDash([]); }
+  if (hovKey && hovKey !== selK) { ctx.fillStyle = 'rgba(255,255,255,0.32)'; ctx.fill(keyPath(L, hovKey)); }
   if (selK) { const p = keyPath(L, selK); ctx.strokeStyle = C.paper; ctx.lineWidth = 5.5 * px; ctx.stroke(p); ctx.strokeStyle = C.navy; ctx.lineWidth = 2.6 * px; ctx.stroke(p); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawSchools();
+  drawNets();
   drawLabels();
   drawOverview();
   if (again) scheduleFrame();
@@ -718,9 +737,9 @@ function drawSchools() {
   ctx.globalAlpha = 1;
 }
 function schAt(e) {
-  if (!S.lay.sch) return null;
+  const inNet = new Set(S.nets.filter(n => !n.off).flatMap(n => n.codes)); if (!S.lay.sch && !inNet.size) return null;
   const rc = cv.getBoundingClientRect(), mx = e.clientX - rc.left, my = e.clientY - rc.top; let best = null, bd = 49;
-  for (const p of SCHP) { if (!schShown(p)) continue; const [x, y] = toScr(p.x, p.y), dd = (x - mx) ** 2 + (y - my) ** 2; if (dd < bd) { bd = dd; best = p; } }
+  for (const p of SCHP) { if (!(S.lay.sch ? schShown(p) : inNet.has(p.code))) continue; const [x, y] = toScr(p.x, p.y), dd = (x - mx) ** 2 + (y - my) ** 2; if (dd < bd) { bd = dd; best = p; } }
   return best;
 }
 const schCount = ds => { const c = [0, 0, 0, 0]; for (const d of ds) { const v = SCHD.d[d]; if (v) v.forEach((n, i) => c[i] += n); } return c; };
@@ -753,6 +772,68 @@ function schoolsStateHTML(st) {
     <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${fmtN(v[0])}</td><td>${fmtN(v[1])}</td><td>${fmtN(v[2])}</td><td>${fmtN(v[3])}</td><td><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'On' : 'Off'}</button></td></tr>`; }).join('')}</tbody>
     <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${fmtN(t[0])}</td><td>${fmtN(t[1])}</td><td>${fmtN(t[2])}</td><td>${fmtN(t[3])}</td><td>${fmtN(t[0] + t[1] + t[2] + t[3])}</td><td></td></tr></tfoot></table>
     <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes (nursery, LKG, UKG) run inside primary schools, so they have no separate count.${nw.length ? ` UDISE+ does not use the newer district${nw.length > 1 ? 's' : ''} ${andList(nw.map(esc))} yet: ${nw.length > 1 ? 'their' : 'its'} schools are counted in the district${nw.length > 1 ? 's' : ''} they came from.` : ''}</p></div>`;
+}
+/* ---------- school networks: pick schools, see their children and the distances between them ---------- */
+const NET_PAL = ['#0B7A75', '#C2410C', '#1D4ED8', '#7C3AED', '#B91C1C', '#4D7C0F'];
+const hav = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = (b.lon - a.lon) * r, h = Math.sin(dl / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dn / 2) ** 2; return 2 * 6371.0088 * Math.asin(Math.sqrt(h)); };
+const fmtDist = km => { const v = S.unit === 'mi' ? km / 1.609344 : km; return (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-IN')) + (S.unit === 'mi' ? ' mi' : ' km'); };
+const netSchools = n => n.codes.map(c => SCH_BY.get(c)).filter(Boolean);
+const activeNet = () => S.nets.find(n => n.id === S.activeNet && !n.off) || null;
+function mst(ps) { // shortest set of straight lines joining every school (Prim)
+  const n = ps.length, inT = new Array(n).fill(false), best = new Array(n).fill(Infinity), par = new Array(n).fill(-1), out = []; if (n < 2) return out; best[0] = 0;
+  for (let it = 0; it < n; it++) { let u = -1; for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || best[i] < best[u])) u = i; inT[u] = true; if (par[u] >= 0) out.push([par[u], u, best[u]]);
+    for (let v = 0; v < n; v++) if (!inT[v]) { const d = hav(ps[u], ps[v]); if (d < best[v]) { best[v] = d; par[v] = u; } } }
+  return out;
+}
+function newNet() { const n = {id: uid(), name: 'Network ' + (S.nets.length + 1), color: NET_PAL[S.nets.length % NET_PAL.length], codes: []}; S.nets.push(n); S.activeNet = n.id; return n; }
+function toggleSchool(p) {
+  checkpoint(); let n = activeNet(); if (!n) n = S.nets.find(x => !x.off) || newNet(); if (n.off) n.off = false; S.activeNet = n.id;
+  const i = n.codes.indexOf(p.code); if (i >= 0) n.codes.splice(i, 1); else n.codes.push(p.code);
+  note(`${i >= 0 ? 'Removed' : 'Added'} ${p.name} ${i >= 0 ? 'from' : 'to'} ${n.name} (${n.codes.length} school${n.codes.length === 1 ? '' : 's'}).`); update();
+}
+function drawNets() {
+  const k = T.k;
+  for (const n of S.nets) {
+    if (n.off) continue; const ps = netSchools(n); if (!ps.length) continue;
+    const sc = ps.map(p => toScr(p.x, p.y)), links = mst(ps);
+    ctx.globalAlpha = 1; ctx.lineCap = 'round';
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.beginPath(); for (const [a, b] of links) { ctx.moveTo(...sc[a]); ctx.lineTo(...sc[b]); } ctx.stroke();
+    ctx.strokeStyle = n.color; ctx.lineWidth = 2.2; ctx.beginPath(); for (const [a, b] of links) { ctx.moveTo(...sc[a]); ctx.lineTo(...sc[b]); } ctx.stroke();
+    for (const [x, y] of sc) { ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = n.color; ctx.stroke(); }
+    ps.forEach((p, i) => { ctx.fillStyle = SCH_LV[p.lv].c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; schMark(sc[i][0], sc[i][1], p.lv, 2.6); });
+    ctx.font = fontOf(12, 600, false); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    for (const [a, b, d] of links) { const [x1, y1] = sc[a], [x2, y2] = sc[b]; if (Math.hypot(x2 - x1, y2 - y1) < 70) continue; const t = fmtDist(d), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, mx, my - 8); ctx.fillStyle = n.color; ctx.fillText(t, mx, my - 8); }
+  }
+  ctx.globalAlpha = 1; ctx.textAlign = 'center';
+}
+function netCard(n) {
+  const ps = netSchools(n), on = !n.off, act = on && n.id === S.activeNet;
+  const head = `<div class="top"><input type="color" value="${esc(n.color)}" aria-label="Colour of ${esc(n.name)}"><input type="text" class="name" value="${esc(n.name)}" aria-label="Network name"><button class="sm vis" aria-pressed="${!n.off}" title="${n.off ? 'Show this network on the map' : 'Hide this network from the map'}">${n.off ? 'Off' : 'On'}</button><button class="sm del" aria-label="Delete ${esc(n.name)}">×</button></div>`;
+  if (!on) return `<div class="net off" data-nid="${n.id}" title="Hidden. Click to show this network">${head}<div class="note" style="margin-top:4px">Hidden from the map · ${ps.length} school${ps.length === 1 ? '' : 's'}. Click to show.</div></div>`;
+  if (!ps.length) return `<div class="net${act ? ' on' : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${head}<p class="note" style="margin:6px 0 0">No schools yet. Click schools on the map${act ? '' : ' after choosing this network'}, or find one by name above.</p></div>`;
+  const by = SCH_LV.map((l, i) => { const xs = ps.filter(p => p.lv === i); return [l, xs.length, d3.sum(xs, p => p.b), d3.sum(xs, p => p.g), d3.sum(xs, p => p.t)]; });
+  const B = d3.sum(ps, p => p.b), G = d3.sum(ps, p => p.g), Tt = d3.sum(ps, p => p.t), links = mst(ps), tot = d3.sum(links, l => l[2]);
+  let far = null; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const d = hav(ps[i], ps[j]); if (!far || d > far[2]) far = [i, j, d]; }
+  const nn = ps.map((p, i) => { let m = null; ps.forEach((q, j) => { if (j !== i) { const d = hav(p, q); if (!m || d < m[1]) m = [j, d]; } }); return m; });
+  const short = t => t.length > 26 ? t.slice(0, 25) + '…' : t;
+  return `<div class="net${act ? ' on' : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${head}
+    <p style="margin:6px 0 2px;font-size:14px"><b>${ps.length}</b> school${ps.length === 1 ? '' : 's'} · <b>${fmtN(B + G)}</b> children (${fmtN(B)} boys, ${fmtN(G)} girls) · ${fmtN(Tt)} teachers</p>
+    <h4>Children by stage of school and gender</h4>
+    <table><thead><tr><th>Stage of school</th><th>Schools</th><th>Boys</th><th>Girls</th><th>Children</th><th>Girls per 100 boys</th></tr></thead>
+    <tbody>${by.filter(r => r[1]).map(([l, c, b, g]) => `<tr><td>${schGlyph(SCH_LV.indexOf(l), l.c)} ${l.n}</td><td>${c}</td><td>${fmtN(b)}</td><td>${fmtN(g)}</td><td>${fmtN(b + g)}</td><td>${b ? Math.round(g / b * 100) : '–'}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>All</td><td>${ps.length}</td><td>${fmtN(B)}</td><td>${fmtN(G)}</td><td>${fmtN(B + G)}</td><td>${B ? Math.round(G / B * 100) : '–'}</td></tr></tfoot></table>
+    ${ps.length > 1 ? `<h4>Distances (straight line)</h4>
+    <p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long; it is drawn on the map.</p>
+    ${ps.length <= 8 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(hav(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}.</p>` : ''}` : ''}
+    <h4>Schools</h4>
+    <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${fmtN(p.b + p.g)} children${ps.length > 1 ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span><button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
+    <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button><button class="sm fit">Show on the map</button></div></div>`;
+}
+function renderNets() {
+  const box = $('#nets'); if (!box) return;
+  box.innerHTML = S.nets.map(netCard).join('') || '<p class="note" style="margin:0 0 6px">No networks yet. Click a school on the map to start one.</p>';
+  $('#uKm').setAttribute('aria-pressed', S.unit !== 'mi'); $('#uMi').setAttribute('aria-pressed', S.unit === 'mi');
 }
 function drawLabels() {
   if (!S.names && !anyPlaces()) return;
@@ -836,7 +917,7 @@ function drawOverview() {
 /* ---------- save a picture of the current map ---------- */
 function snapshot() {
   const k = 2, pad = 24, sg = spotGroups();
-  const gs = S.groups.filter(g => g.items.length && (!sg || sg.has(g.id)));
+  const gs = S.groups.filter(g => !g.off && g.items.length && (!sg || sg.has(g.id)));
   const title = sg ? (S.spot === 'all' ? 'India: my groups' : 'India: ' + S.groups.find(g => g.id === S.spot).name)
     : S.focus != null ? ST.get(S.focus).name + (S.sel && S.sel.startsWith('d:') ? ' › ' + D.get(+S.sel.slice(2)).name : '') : 'India';
   const lineH = 64, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = 54 + (anyPlaces() ? 16 : 0) + (S.lay.sch ? 16 : 0);
@@ -1027,11 +1108,11 @@ function renderList() {
 function renderGroups() {
   const box = $('#groups'); box.textContent = '';
   S.groups.forEach((g, i) => {
-    const el = document.createElement('div'); el.className = 'grp' + (g.id === S.active ? ' on' : ''); el.dataset.gid = g.id;
+    const el = document.createElement('div'); el.className = 'grp' + (g.id === S.active && !g.off ? ' on' : '') + (g.off ? ' off' : ''); el.dataset.gid = g.id; el.title = g.off ? 'Hidden. Click to show this group on the map' : 'Click to hide this group from the map';
     el.innerHTML = `<div class="top"><input type="color" value="${esc(g.color)}" aria-label="Colour of ${esc(g.name)}"><input type="text" class="name" value="${esc(g.name)}" aria-label="Group name">
       <button class="sm spot${S.spot === g.id ? ' on' : ''}" title="Show only this group" aria-pressed="${S.spot === g.id}">Show only</button><button class="sm up" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="sm del" aria-label="Delete group">×</button></div>
-      <div class="tot">${g.items.length ? groupLine(g, true).join('<br>') : '<span class="note">Empty</span>'}</div>
-      <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>`;
+      ${g.off ? `<div class="tot note">Hidden from the map · ${g.items.length} place${g.items.length === 1 ? '' : 's'}. Click to show.</div>` : `<div class="tot">${g.items.length ? groupLine(g, true).join('<br>') : '<span class="note">Empty</span>'}</div>
+      <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>`}`;
     box.append(el);
   });
   $('#undo').disabled = !undoS.length; $('#redo').disabled = !redoS.length;
@@ -1049,7 +1130,7 @@ function renderCrumbs() {
 }
 function note(m) { const n = $('#note'); n.textContent = m; n.style.display = m ? 'block' : 'none'; }
 let raf = 0;
-function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); syncBar(); renderProjB(); }); persist(); }
+function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); renderNets(); syncBar(); renderProjB(); }); persist(); }
 
 /* ---------- navigation, with browser back/forward ---------- */
 function hashFor() {
@@ -1095,14 +1176,14 @@ function clickKey(id, shift) {
 
 /* ---------- events ---------- */
 const tip = $('#tip');
-cv.addEventListener('click', e => { const id = hitId(e); if (id != null) clickKey(id, e.shiftKey); });
+cv.addEventListener('click', e => { const sp = schAt(e); if (sp) { toggleSchool(sp); return; } const id = hitId(e); if (id != null) clickKey(id, e.shiftKey); });
 let lastHit = null;
 cv.addEventListener('pointermove', e => {
   if (e.buttons || e.pointerType === 'touch') { tip.style.display = 'none'; return; }
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
-    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district<br><i>UDISE code ${esc(sp.code)}</i>`;
+    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)<br><i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return;
   }
   const id = hitId(e);
@@ -1196,7 +1277,11 @@ $('#groups').addEventListener('click', e => {
   if (e.target.closest('.spot')) { setSpot(S.spot === g.id ? null : g.id); return; }
   if (e.target.closest('.up') && i > 0) { checkpoint(); [S.groups[i - 1], S.groups[i]] = [S.groups[i], S.groups[i - 1]]; update(); return; }
   if (e.target.closest('.del')) { checkpoint(); if (S.spot === g.id) S.spot = null; S.groups.splice(i, 1); if (S.active === g.id) S.active = S.groups[0]?.id || null; update(); note(`Deleted ${g.name}. Undo brings it back.`); return; }
-  if (S.active !== g.id && !e.target.matches('input')) { S.active = g.id; update(); }
+  if (e.target.matches('input')) return;
+  // click a group to show it (and choose it for adding); click again to hide it from the map
+  checkpoint(); g.off = !g.off;
+  if (g.off) { if (S.active === g.id) S.active = null; if (S.spot === g.id) S.spot = null; } else S.active = g.id;
+  update();
 });
 $('#groups').addEventListener('focusin', e => { if (e.target.matches('input')) { pend = snap(); const el = e.target.closest('.grp'); if (S.active !== el.dataset.gid) { S.active = el.dataset.gid; persist(); } } });
 $('#groups').addEventListener('input', e => {
@@ -1268,7 +1353,7 @@ $('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
-const PJ_FIELDS = ['groups', 'active', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
+const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
 let PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
 try { const c = JSON.parse(localStorage.getItem(PJ_CUR) || 'null'); if (c) PJ = {...PJ, ...c}; } catch (e) {}
 const pjList = () => { try { const l = JSON.parse(localStorage.getItem(PJ_LIST) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
@@ -1279,10 +1364,10 @@ const pjSig = () => JSON.stringify({...pjState(), place: null}) + '|' + PJ.notes
 const pjDirty = () => PJ.snap !== pjSig() && !(PJ.id == null && !S.groups.some(g => g.items.length) && !PJ.notes);
 function pjApply(st) {
   for (const k of PJ_FIELDS) if (k in st && k !== 'groups') S[k] = st[k];
-  S.groups = (Array.isArray(st.groups) ? st.groups : []).filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem)}));
+  S.groups = (Array.isArray(st.groups) ? st.groups : []).filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
   if (!S.groups.length) S.groups = [{id: uid(), name: 'Group 1', color: PAL[0], items: []}];
   if (!S.groups.some(g => g.id === S.active)) S.active = null;
-  S.lay = {cap: 1, big: 1, hq: 0, town: 0, sch: 0, ...(S.lay || {})}; if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1]; if (!Array.isArray(S.schOff)) S.schOff = [];
+  S.lay = {cap: 1, big: 1, hq: 0, town: 0, sch: 0, ...(S.lay || {})}; if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1]; if (!Array.isArray(S.schOff)) S.schOff = []; if (!Array.isArray(S.nets)) S.nets = []; if (!['km', 'mi'].includes(S.unit)) S.unit = 'km';
   for (const k of Object.keys(X)) delete X[k]; Object.assign(X, JSON.parse(JSON.stringify(X_DEF)), st.x || {}); S.x = X;
   undoS.length = 0; redoS.length = 0; S.spot = null; $('#cmleg').hidden = !S.cmap;
   const pl = st.place || {};
@@ -1305,7 +1390,7 @@ function pjOpen(e) {
 }
 function pjNew() {
   PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
-  pjApply({groups: [], view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
+  pjApply({groups: [], nets: [], activeNet: null, view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
   PJ.snap = pjSig(); pjKeep(); renderProjB();
 }
 const pjOk = what => !pjDirty() || confirm(`“${PJ.name}” has changes that are not saved. ${what} anyway? Choose Cancel, then Save, to keep them.`);
@@ -1352,6 +1437,34 @@ function openProjects() {
   });
 }
 $('#projB').onclick = openProjects;
+$('#addNet').onclick = () => { checkpoint(); newNet(); update(); };
+$('#uKm').onclick = () => { S.unit = 'km'; update(); }; $('#uMi').onclick = () => { S.unit = 'mi'; update(); };
+$('#nets').addEventListener('click', e => {
+  const el = e.target.closest('.net'); if (!el) return; const n = S.nets.find(x => x.id === el.dataset.nid); if (!n) return;
+  if (e.target.matches('input')) return;
+  const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
+  if (e.target.closest('.del')) { checkpoint(); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }
+  if (e.target.closest('.csv')) { const ps = netSchools(n), rows = [['UDISE code', 'School', 'Stage', 'District', 'State', 'Boys', 'Girls', 'Children', 'Teachers', 'Latitude', 'Longitude', 'Nearest in network (' + S.unit + ')']];
+    ps.forEach(p => { let m = Infinity; for (const q of ps) if (q !== p) m = Math.min(m, hav(p, q)); const d = D.get(p.d); rows.push([p.code, p.name, SCH_LV[p.lv].n, d.name, d.state, p.b, p.g, p.b + p.g, p.t, p.lat, p.lon, isFinite(m) ? (S.unit === 'mi' ? m / 1.609344 : m).toFixed(2) : '']); });
+    const csv = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'pitchmap-' + slug(n.name) + '.csv'; document.body.append(a); a.click(); a.remove(); return; }
+  if (e.target.closest('.fit')) { const ps = netSchools(n); if (!ps.length) return; const st = D.get(ps[0].d).st; if (S.focus !== st) openState(st); setTimeout(() => { const xs = ps.map(p => p.x), ys = ps.map(p => p.y), [[a0, b0], [a1, b1]] = DB.get(ps[0].d), m = Math.max(a1 - a0, b1 - b0) * 0.15; fly(camFor([[d3.min(xs) - m, d3.min(ys) - m], [d3.max(xs) + m, d3.max(ys) + m]], 0.1)); }, S.focus !== st ? 700 : 0); return; }
+  if (!e.target.closest('.vis') && !n.off) { if (n.id !== S.activeNet) { S.activeNet = n.id; update(); } return; }
+  checkpoint(); n.off = !n.off; if (n.off) { if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; } else S.activeNet = n.id; update();
+});
+let netPend = null;
+$('#nets').addEventListener('focusin', e => { if (e.target.matches('input')) { netPend = snap(); const el = e.target.closest('.net'); if (el && S.activeNet !== el.dataset.nid) { S.activeNet = el.dataset.nid; persist(); } } });
+$('#nets').addEventListener('input', e => { const el = e.target.closest('.net'); const n = el && S.nets.find(x => x.id === el.dataset.nid); if (!n) return; if (e.target.matches('.name')) n.name = e.target.value; if (e.target.matches('[type=color]')) { n.color = e.target.value; scheduleFrame(); } persist(); });
+$('#nets').addEventListener('change', () => { if (netPend && netPend !== snap()) checkpoint(netPend); netPend = null; update(); });
+$('#netFind').addEventListener('input', e => {
+  const q = norm(e.target.value), box = $('#netHits'); if (q.length < 3) { box.innerHTML = ''; return; }
+  const fs = S.focus, hits = [];
+  for (const p of SCHP) { if (!p.ok) continue; if (p.code.startsWith(e.target.value.trim()) || norm(p.name).includes(q)) { hits.push(p); if (hits.length > 400) break; } }
+  hits.sort((a, b) => (D.get(b.d).st === fs) - (D.get(a.d).st === fs));
+  const n = activeNet() || S.nets.find(x => !x.off);
+  box.innerHTML = hits.slice(0, 8).map(p => `<button class="sm" data-add="${esc(p.code)}">${schGlyph(p.lv, SCH_LV[p.lv].c)}<span>${esc(p.name)} <small>${esc(D.get(p.d).name)}, ${esc(D.get(p.d).state)} · ${SCH_LV[p.lv].n.toLowerCase()}${n && n.codes.includes(p.code) ? ' · in ' + esc(n.name) : ''}</small></span></button>`).join('') || '<p class="note" style="margin:0">No school found. Only schools in the north-eastern states that are drawn on the map can be added.</p>';
+});
+$('#netHits').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const p = SCH_BY.get(b.dataset.add); if (p) toggleSchool(p); $('#netFind').dispatchEvent(new Event('input')); });
 if (PJ.snap == null && PJ.id == null) PJ.snap = pjSig();
 syncBar(); layout(); renderProjB();
 svg.call(zoom.transform, d3.zoomIdentity);

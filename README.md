@@ -78,6 +78,17 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **On the map**, 4,821 schools are not drawn, because their mapped location lies more than 0.5 km outside their district (some by tens of kilometres). They are still counted. A school located inside a newer district carved from its own is drawn.
 - **Using it:** turn on **Schools** under Show. The key on the map shows or hides each stage and gives the counts for the open state or district. The state panel has a table by district, with an On/Off button on each row to show or hide that district's schools; the district panel has the same button. Hover a school for its name, stage and UDISE code. Outside the open state, schools are drawn faintly.
 
+## School networks
+
+- **Build one:** turn on **Schools**, then click schools on the map to add them to the chosen network (click again to take one out), or find a school by name or UDISE code. Several networks can be kept; each has a colour, a name and an On/Off button that shows or hides it on the map. Networks are saved with the project and covered by Undo.
+- **Children:** each school's boys and girls enrolled, from UDISE+ (the source's `tot_enr_cp` is boys and `tot_enr__1` girls: girls' schools have their children in the second, monastic schools in the first; `tot_enr__2` is their sum for every school). The network shows them by stage of school and gender, with girls per 100 boys and the number of teachers. UDISE+ gives enrolment for the whole school, not by class, so a higher secondary school counts all its children. The source does not say which school year.
+- **Distances** are straight lines on the ground (great-circle), in km or miles: a table between every pair (up to 8 schools), each school's nearest school in the network, the two farthest apart, and the shortest set of lines that joins them all (a minimum spanning tree), which is drawn on the map with its lengths. Road distances in the hills can be several times longer.
+- **Download as CSV** gives each school with its code, stage, district, children, teachers, location and nearest distance.
+
+## Groups on and off
+
+Click a group to show it on the map (and choose it for adding places); click it again to hide its colour from the map and fold its figures away. Hidden groups stay in the project.
+
 ## Projects
 
 **Projects** (top right) saves your work under a name: the groups, what the map shows and how it is coloured, the Explore view, where you are on the map, and your own notes and insights. Open a saved project to carry on, or start a new one with a clean map. Projects are kept in the browser (localStorage key `pitchmap.projects.v1`); **Download as a file** saves one as `pitchmap-<name>.json` (`format: pitchmap/project@1`) to keep it safe or pass it on, and **Open a file** brings it back. A dot after the project name means there are changes that are not saved.
