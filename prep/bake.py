@@ -1,0 +1,22 @@
+#!/usr/bin/env python3
+"""Assemble the self-contained index.html from src/app.html, vendor/*.js and data/. Stdlib only."""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VENDOR = ["d3-array.min.js", "d3-geo.min.js", "topojson-client.min.js"]
+
+
+def js(obj, sid):
+    t = json.dumps(obj, separators=(",", ":"), ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script id="{sid}" type="application/json">{t}</script>'
+
+
+html = (ROOT / "src" / "app.html").read_text(encoding="utf-8")
+libs = "\n".join(f"<script>/* {n} (ISC licence, see vendor/) */\n{(ROOT / 'vendor' / n).read_text(encoding='utf-8')}\n</script>" for n in VENDOR)
+data = js(json.loads((ROOT / "data" / "india.topo.json").read_text(encoding="utf-8")), "topo") + "\n" + \
+       js(json.loads((ROOT / "data" / "population.json").read_text(encoding="utf-8")), "pop")
+assert "<!--VENDOR-->" in html and "<!--DATA-->" in html
+out = html.replace("<!--VENDOR-->", libs).replace("<!--DATA-->", data)
+(ROOT / "index.html").write_text(out, encoding="utf-8")
+print(f"wrote index.html ({len(out.encode()) / 1024:.0f} KB)")

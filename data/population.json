@@ -1,0 +1,9091 @@
+{
+"meta": {
+"credit": "Boundaries: LGD / NIC Bharatmaps via bharatlas",
+"pop_credit": "Population: Census of India 2011 (ORGI); 2026 projection: Technical Group on Population Projections, National Commission on Population, MoHFW (2020), Table 8, as on 1 March",
+"release": "bharatlas-lgd_districts-2026.12",
+"india_2011": 1210854977,
+"india_2026": 1423435000,
+"sources": {
+"districts": {
+"url": "https://data.bharatlas.com/admin/districts/LGD_Districts.cca2669d.parquet",
+"note": "bharatlas-lgd_districts-2026.12 (sha256 from the release manifest)",
+"sha256": "836b059b0505c33c839ccf302459f0651fc5d1b49993660858b49864c84371c0"
+},
+"subdistricts": {
+"url": "https://data.bharatlas.com/admin/subdistricts/LGD_Subdistricts.1beccd3c.parquet",
+"note": "bharatlas LGD sub-districts (NIC Bharatmaps, Dec 2023)",
+"sha256": "90f3cd6fdf95e3df9a07755677fcc7a507a77d4d1b2985d2c715ad71bf64fdd6"
+},
+"census": {
+"url": "https://censusindia.gov.in/nada/index.php/catalog/42559/download/46185",
+"note": "Census of India 2011, Basic Population Figures (catalog 42559)",
+"sha256": "da487f7a1181fd9f43ccf354a8b5864ffca5920fc82b5183d644d483445cb380"
+},
+"projection": {
+"url": "https://nhm.gov.in/New_Updates_2018/Report_Population_Projection_2019.pdf",
+"note": "Technical Group on Population Projections, 2011-2036 (NCP, MoHFW)",
+"sha256": "9a9031c9c75d609e03ab94ce0ac6115cb9d8a9ab82d1b18a47b78e90ae01331b"
+}
+},
+"simplify_m": 250
+},
+"states": [
+{
+"id": 35,
+"name": "Andaman & Nicobar",
+"p11": 380581,
+"p26": 406000,
+"districts": 3
+},
+{
+"id": 28,
+"name": "Andhra Pradesh",
+"p11": 49530640,
+"p26": 53709000,
+"districts": 28,
+"note11": "Census 2011 counted Andhra Pradesh as 84,580,777 within its 2011 boundaries. This figure is the 2011 count for today's area."
+},
+{
+"id": 12,
+"name": "Arunachal Pradesh",
+"p11": 1383727,
+"p26": 1604000,
+"districts": 27
+},
+{
+"id": 18,
+"name": "Assam",
+"p11": 31205576,
+"p26": 36717000,
+"districts": 35
+},
+{
+"id": 10,
+"name": "Bihar",
+"p11": 104099452,
+"p26": 132265000,
+"districts": 38
+},
+{
+"id": 4,
+"name": "Chandigarh",
+"p11": 1055450,
+"p26": 1267000,
+"districts": 1
+},
+{
+"id": 22,
+"name": "Chhattisgarh",
+"p11": 25545198,
+"p26": 31211000,
+"districts": 33
+},
+{
+"id": 38,
+"name": "Dadra,Nagar Haveli,Daman & Diu",
+"p11": 586956,
+"p26": 1541000,
+"districts": 3,
+"note11": "Not a separate state or UT in 2011. This figure is the 2011 count for its area."
+},
+{
+"id": 7,
+"name": "Delhi",
+"p11": 16787941,
+"p26": 22540000,
+"districts": 13
+},
+{
+"id": 30,
+"name": "Goa",
+"p11": 1458545,
+"p26": 1599000,
+"districts": 3
+},
+{
+"id": 24,
+"name": "Gujarat",
+"p11": 60439692,
+"p26": 74086000,
+"districts": 34
+},
+{
+"id": 6,
+"name": "Haryana",
+"p11": 25351462,
+"p26": 31299000,
+"districts": 23
+},
+{
+"id": 2,
+"name": "Himachal Pradesh",
+"p11": 6864602,
+"p26": 7579000,
+"districts": 12
+},
+{
+"id": 1,
+"name": "Jammu & Kashmir",
+"p11": 12267013,
+"p26": 13896000,
+"districts": 22,
+"note11": "Census 2011 counted Jammu & Kashmir as 12,541,302 within its 2011 boundaries. This figure is the 2011 count for today's area."
+},
+{
+"id": 20,
+"name": "Jharkhand",
+"p11": 32988134,
+"p26": 40958000,
+"districts": 24
+},
+{
+"id": 29,
+"name": "Karnataka",
+"p11": 61095297,
+"p26": 68962000,
+"districts": 31
+},
+{
+"id": 32,
+"name": "Kerala",
+"p11": 33406061,
+"p26": 36207000,
+"districts": 14
+},
+{
+"id": 37,
+"name": "Ladakh",
+"p11": 274289,
+"p26": 305000,
+"districts": 2,
+"note11": "Not a separate state or UT in 2011. This figure is the 2011 count for its area."
+},
+{
+"id": 31,
+"name": "Lakshadweep",
+"p11": 64473,
+"p26": 70000,
+"districts": 1
+},
+{
+"id": 23,
+"name": "Madhya Pradesh",
+"p11": 72626809,
+"p26": 89673000,
+"districts": 55
+},
+{
+"id": 27,
+"name": "Maharashtra",
+"p11": 112374333,
+"p26": 129308000,
+"districts": 36
+},
+{
+"id": 14,
+"name": "Manipur",
+"p11": 2855794,
+"p26": 3311000,
+"districts": 16
+},
+{
+"id": 17,
+"name": "Meghalaya",
+"p11": 2966889,
+"p26": 3440000,
+"districts": 12
+},
+{
+"id": 15,
+"name": "Mizoram",
+"p11": 1097206,
+"p26": 1272000,
+"districts": 11
+},
+{
+"id": 13,
+"name": "Nagaland",
+"p11": 1978502,
+"p26": 2294000,
+"districts": 17
+},
+{
+"id": 21,
+"name": "Odisha",
+"p11": 41974218,
+"p26": 44677000,
+"districts": 30
+},
+{
+"id": 34,
+"name": "Puducherry",
+"p11": 1247953,
+"p26": 1757000,
+"districts": 2,
+"note11": "Census 2011 districts Yanam and Mahe are not drawn on the LGD map; their people are in this total."
+},
+{
+"id": 3,
+"name": "Punjab",
+"p11": 27743338,
+"p26": 31318000,
+"districts": 23
+},
+{
+"id": 8,
+"name": "Rajasthan",
+"p11": 68548437,
+"p26": 83642000,
+"districts": 41
+},
+{
+"id": 11,
+"name": "Sikkim",
+"p11": 610577,
+"p26": 708000,
+"districts": 6
+},
+{
+"id": 33,
+"name": "Tamil Nadu",
+"p11": 72147030,
+"p26": 77546000,
+"districts": 38
+},
+{
+"id": 36,
+"name": "Telangana",
+"p11": 35050137,
+"p26": 38636000,
+"districts": 33,
+"note11": "Not a separate state or UT in 2011. This figure is the 2011 count for its area."
+},
+{
+"id": 16,
+"name": "Tripura",
+"p11": 3673917,
+"p26": 4260000,
+"districts": 8
+},
+{
+"id": 9,
+"name": "Uttar Pradesh",
+"p11": 199812341,
+"p26": 242859000,
+"districts": 75
+},
+{
+"id": 5,
+"name": "Uttarakhand",
+"p11": 10086292,
+"p26": 11993000,
+"districts": 13
+},
+{
+"id": 19,
+"name": "West Bengal",
+"p11": 91276115,
+"p26": 100522000,
+"districts": 23
+}
+],
+"districts": [
+{
+"id": 549,
+"lgd": 549,
+"name": "Udupi",
+"state": "Karnataka",
+"st": 29,
+"p11": 1177361,
+"c11": 569,
+"n11": "Udupi"
+},
+{
+"id": 534,
+"lgd": 534,
+"name": "Dakshina Kannada",
+"state": "Karnataka",
+"st": 29,
+"p11": 2089649,
+"c11": 575,
+"n11": "Dakshina Kannada"
+},
+{
+"id": 558,
+"lgd": 558,
+"name": "Kasaragod",
+"state": "Kerala",
+"st": 32,
+"p11": 1307375,
+"c11": 588,
+"n11": "Kasaragod"
+},
+{
+"id": 553,
+"lgd": 553,
+"name": "Lakshadweep District",
+"state": "Lakshadweep",
+"st": 31,
+"p11": 64473,
+"c11": 587,
+"n11": "Lakshadweep"
+},
+{
+"id": 564,
+"lgd": 564,
+"name": "Pathanamthitta",
+"state": "Kerala",
+"st": 32,
+"p11": 1197412,
+"c11": 599,
+"n11": "Pathanamthitta"
+},
+{
+"id": 554,
+"lgd": 554,
+"name": "Alappuzha",
+"state": "Kerala",
+"st": 32,
+"p11": 2127789,
+"c11": 598,
+"n11": "Alappuzha"
+},
+{
+"id": 560,
+"lgd": 560,
+"name": "Kottayam",
+"state": "Kerala",
+"st": 32,
+"p11": 1974551,
+"c11": 597,
+"n11": "Kottayam"
+},
+{
+"id": 556,
+"lgd": 556,
+"name": "Idukki",
+"state": "Kerala",
+"st": 32,
+"p11": 1108974,
+"c11": 596,
+"n11": "Idukki"
+},
+{
+"id": 565,
+"lgd": 565,
+"name": "Thiruvananthapuram",
+"state": "Kerala",
+"st": 32,
+"p11": 3301427,
+"c11": 601,
+"n11": "Thiruvananthapuram"
+},
+{
+"id": 559,
+"lgd": 559,
+"name": "Kollam",
+"state": "Kerala",
+"st": 32,
+"p11": 2635375,
+"c11": 600,
+"n11": "Kollam"
+},
+{
+"id": 575,
+"lgd": 575,
+"name": "Kanniyakumari",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1870374,
+"c11": 629,
+"n11": "Kanniyakumari"
+},
+{
+"id": 594,
+"lgd": 594,
+"name": "Thoothukkudi",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1750176,
+"c11": 627,
+"n11": "Thoothukkudi"
+},
+{
+"id": 592,
+"lgd": 592,
+"name": "Tirunelveli",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3077233,
+"c11": 628,
+"n11": "Tirunelveli",
+"moved": [
+"Tenkasi"
+]
+},
+{
+"id": 733,
+"lgd": 733,
+"name": "Tenkasi",
+"state": "Tamil Nadu",
+"st": 33,
+"from": [
+{
+"n11": "Tirunelveli",
+"p11": 3077233
+}
+]
+},
+{
+"id": 588,
+"lgd": 588,
+"name": "Theni",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1245899,
+"c11": 624,
+"n11": "Theni"
+},
+{
+"id": 578,
+"lgd": 578,
+"name": "Madurai",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3038252,
+"c11": 623,
+"n11": "Madurai"
+},
+{
+"id": 597,
+"lgd": 597,
+"name": "Virudhunagar",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1942288,
+"c11": 625,
+"n11": "Virudhunagar"
+},
+{
+"id": 585,
+"lgd": 585,
+"name": "Sivaganga",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1339101,
+"c11": 622,
+"n11": "Sivaganga"
+},
+{
+"id": 583,
+"lgd": 583,
+"name": "Ramanathapuram",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1353445,
+"c11": 626,
+"n11": "Ramanathapuram"
+},
+{
+"id": 579,
+"lgd": 579,
+"name": "Nagapattinam",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1616450,
+"c11": 618,
+"n11": "Nagapattinam",
+"moved": [
+"Mayiladuthurai"
+]
+},
+{
+"id": 598,
+"lgd": 598,
+"name": "Karaikal",
+"state": "Puducherry",
+"st": 34,
+"p11": 200222,
+"c11": 637,
+"n11": "Karaikal"
+},
+{
+"id": 590,
+"lgd": 590,
+"name": "Thiruvarur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1264277,
+"c11": 619,
+"n11": "Thiruvarur"
+},
+{
+"id": 735,
+"lgd": 735,
+"name": "Mayiladuthurai",
+"state": "Tamil Nadu",
+"st": 33,
+"from": [
+{
+"n11": "Nagapattinam",
+"p11": 1616450
+}
+]
+},
+{
+"id": 570,
+"lgd": 570,
+"name": "Cuddalore",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2605914,
+"c11": 617,
+"n11": "Cuddalore"
+},
+{
+"id": 568,
+"lgd": 568,
+"name": "Chennai",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 4646732,
+"c11": 603,
+"n11": "Chennai"
+},
+{
+"id": 574,
+"lgd": 574,
+"name": "Kancheepuram",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3998252,
+"c11": 604,
+"n11": "Kancheepuram",
+"moved": [
+"Chengalpattu"
+]
+},
+{
+"id": 730,
+"lgd": 730,
+"name": "Chengalpattu",
+"state": "Tamil Nadu",
+"st": 33,
+"from": [
+{
+"n11": "Kancheepuram",
+"p11": 3998252
+}
+]
+},
+{
+"id": 596,
+"lgd": 596,
+"name": "Viluppuram",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3458873,
+"c11": 607,
+"n11": "Viluppuram",
+"moved": [
+"Kallakurichi"
+]
+},
+{
+"id": 731,
+"lgd": 731,
+"name": "Ranipet",
+"state": "Tamil Nadu",
+"st": 33,
+"from": [
+{
+"n11": "Vellore",
+"p11": 3936331
+}
+]
+},
+{
+"id": 589,
+"lgd": 589,
+"name": "Thiruvallur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3728104,
+"c11": 602,
+"n11": "Thiruvallur"
+},
+{
+"id": 752,
+"lgd": 752,
+"name": "Tirupati",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Chittoor",
+"p11": 4174064
+},
+{
+"n11": "Sri Potti Sriramulu Nellore",
+"p11": 2963557
+},
+{
+"n11": "Y.S.R.",
+"p11": 2882469
+}
+]
+},
+{
+"id": 503,
+"lgd": 503,
+"name": "Chittoor",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 4174064,
+"c11": 554,
+"n11": "Chittoor",
+"moved": [
+"Annamayya",
+"Tirupati"
+]
+},
+{
+"id": 753,
+"lgd": 753,
+"name": "Annamayya",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Chittoor",
+"p11": 4174064
+},
+{
+"n11": "Y.S.R.",
+"p11": 2882469
+}
+]
+},
+{
+"id": 630,
+"lgd": 630,
+"name": "Chikkaballapura",
+"state": "Karnataka",
+"st": 29,
+"p11": 1255104,
+"c11": 582,
+"n11": "Chikkaballapura"
+},
+{
+"id": 526,
+"lgd": 526,
+"name": "Bengaluru Rural",
+"state": "Karnataka",
+"st": 29,
+"p11": 990923,
+"c11": 583,
+"n11": "Bangalore Rural"
+},
+{
+"id": 542,
+"lgd": 542,
+"name": "Kolar",
+"state": "Karnataka",
+"st": 29,
+"p11": 1536401,
+"c11": 581,
+"n11": "Kolar"
+},
+{
+"id": 577,
+"lgd": 577,
+"name": "Krishnagiri",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1879809,
+"c11": 631,
+"n11": "Krishnagiri"
+},
+{
+"id": 525,
+"lgd": 525,
+"name": "Bengaluru Urban",
+"state": "Karnataka",
+"st": 29,
+"p11": 9621551,
+"c11": 572,
+"n11": "Bangalore"
+},
+{
+"id": 571,
+"lgd": 571,
+"name": "Dharmapuri",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1506843,
+"c11": 630,
+"n11": "Dharmapuri"
+},
+{
+"id": 732,
+"lgd": 732,
+"name": "Tirupathur",
+"state": "Tamil Nadu",
+"st": 33,
+"from": [
+{
+"n11": "Vellore",
+"p11": 3936331
+}
+]
+},
+{
+"id": 595,
+"lgd": 595,
+"name": "Vellore",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3936331,
+"c11": 605,
+"n11": "Vellore",
+"moved": [
+"Ranipet",
+"Tirupathur"
+]
+},
+{
+"id": 593,
+"lgd": 593,
+"name": "Tiruvannamalai",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2464875,
+"c11": 606,
+"n11": "Tiruvannamalai"
+},
+{
+"id": 729,
+"lgd": 729,
+"name": "Kallakurichi",
+"state": "Tamil Nadu",
+"st": 33,
+"from": [
+{
+"n11": "Viluppuram",
+"p11": 3458873
+}
+]
+},
+{
+"id": 581,
+"lgd": 581,
+"name": "Perambalur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 565223,
+"c11": 615,
+"n11": "Perambalur"
+},
+{
+"id": 610,
+"lgd": 610,
+"name": "Ariyalur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 754894,
+"c11": 616,
+"n11": "Ariyalur"
+},
+{
+"id": 586,
+"lgd": 586,
+"name": "Thanjavur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2405890,
+"c11": 620,
+"n11": "Thanjavur"
+},
+{
+"id": 582,
+"lgd": 582,
+"name": "Pudukkottai",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1618345,
+"c11": 621,
+"n11": "Pudukkottai"
+},
+{
+"id": 591,
+"lgd": 591,
+"name": "Tiruchirappalli",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2722290,
+"c11": 614,
+"n11": "Tiruchirappalli"
+},
+{
+"id": 576,
+"lgd": 576,
+"name": "Karur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1064493,
+"c11": 613,
+"n11": "Karur"
+},
+{
+"id": 572,
+"lgd": 572,
+"name": "Dindigul",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2159775,
+"c11": 612,
+"n11": "Dindigul"
+},
+{
+"id": 634,
+"lgd": 634,
+"name": "Tiruppur",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2479052,
+"c11": 633,
+"n11": "Tiruppur"
+},
+{
+"id": 573,
+"lgd": 573,
+"name": "Erode",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 2251744,
+"c11": 610,
+"n11": "Erode"
+},
+{
+"id": 580,
+"lgd": 580,
+"name": "Namakkal",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 1726601,
+"c11": 609,
+"n11": "Namakkal"
+},
+{
+"id": 584,
+"lgd": 584,
+"name": "Salem",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3482056,
+"c11": 608,
+"n11": "Salem"
+},
+{
+"id": 531,
+"lgd": 531,
+"name": "Chamarajanagar",
+"state": "Karnataka",
+"st": 29,
+"p11": 1020791,
+"c11": 578,
+"n11": "Chamarajanagar"
+},
+{
+"id": 587,
+"lgd": 587,
+"name": "The Nilgiris",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 735394,
+"c11": 611,
+"n11": "The Nilgiris"
+},
+{
+"id": 569,
+"lgd": 569,
+"name": "Coimbatore",
+"state": "Tamil Nadu",
+"st": 33,
+"p11": 3458045,
+"c11": 632,
+"n11": "Coimbatore"
+},
+{
+"id": 555,
+"lgd": 555,
+"name": "Ernakulam",
+"state": "Kerala",
+"st": 32,
+"p11": 3282388,
+"c11": 595,
+"n11": "Ernakulam"
+},
+{
+"id": 563,
+"lgd": 563,
+"name": "Palakkad",
+"state": "Kerala",
+"st": 32,
+"p11": 2809934,
+"c11": 593,
+"n11": "Palakkad"
+},
+{
+"id": 566,
+"lgd": 566,
+"name": "Thrissur",
+"state": "Kerala",
+"st": 32,
+"p11": 3121200,
+"c11": 594,
+"n11": "Thrissur"
+},
+{
+"id": 561,
+"lgd": 561,
+"name": "Kozhikode",
+"state": "Kerala",
+"st": 32,
+"p11": 3086293,
+"c11": 591,
+"n11": "Kozhikode"
+},
+{
+"id": 562,
+"lgd": 562,
+"name": "Malappuram",
+"state": "Kerala",
+"st": 32,
+"p11": 4112920,
+"c11": 592,
+"n11": "Malappuram"
+},
+{
+"id": 567,
+"lgd": 567,
+"name": "Wayanad",
+"state": "Kerala",
+"st": 32,
+"p11": 817420,
+"c11": 590,
+"n11": "Wayanad"
+},
+{
+"id": 557,
+"lgd": 557,
+"name": "Kannur",
+"state": "Kerala",
+"st": 32,
+"p11": 2523003,
+"c11": 589,
+"n11": "Kannur"
+},
+{
+"id": 541,
+"lgd": 541,
+"name": "Kodagu",
+"state": "Karnataka",
+"st": 29,
+"p11": 554519,
+"c11": 576,
+"n11": "Kodagu"
+},
+{
+"id": 545,
+"lgd": 545,
+"name": "Mysuru",
+"state": "Karnataka",
+"st": 29,
+"p11": 3001127,
+"c11": 577,
+"n11": "Mysore"
+},
+{
+"id": 631,
+"lgd": 631,
+"name": "Bengaluru South",
+"state": "Karnataka",
+"st": 29,
+"p11": 1082636,
+"c11": 584,
+"n11": "Ramanagara"
+},
+{
+"id": 544,
+"lgd": 544,
+"name": "Mandya",
+"state": "Karnataka",
+"st": 29,
+"p11": 1805769,
+"c11": 573,
+"n11": "Mandya"
+},
+{
+"id": 548,
+"lgd": 548,
+"name": "Tumakuru",
+"state": "Karnataka",
+"st": 29,
+"p11": 2678980,
+"c11": 571,
+"n11": "Tumkur"
+},
+{
+"id": 539,
+"lgd": 539,
+"name": "Hassan",
+"state": "Karnataka",
+"st": 29,
+"p11": 1776421,
+"c11": 574,
+"n11": "Hassan"
+},
+{
+"id": 532,
+"lgd": 532,
+"name": "Chikkamagaluru",
+"state": "Karnataka",
+"st": 29,
+"p11": 1137961,
+"c11": 570,
+"n11": "Chikmagalur"
+},
+{
+"id": 535,
+"lgd": 535,
+"name": "Davanagere",
+"state": "Karnataka",
+"st": 29,
+"p11": 1945497,
+"c11": 567,
+"n11": "Davanagere",
+"moved": [
+"Vijayanagara"
+]
+},
+{
+"id": 738,
+"lgd": 738,
+"name": "Vijayanagara",
+"state": "Karnataka",
+"st": 29,
+"from": [
+{
+"n11": "Bellary",
+"p11": 2452595
+},
+{
+"n11": "Davanagere",
+"p11": 1945497
+}
+]
+},
+{
+"id": 533,
+"lgd": 533,
+"name": "Chitradurga",
+"state": "Karnataka",
+"st": 29,
+"p11": 1659456,
+"c11": 566,
+"n11": "Chitradurga"
+},
+{
+"id": 528,
+"lgd": 528,
+"name": "Ballari",
+"state": "Karnataka",
+"st": 29,
+"p11": 2452595,
+"c11": 565,
+"n11": "Bellary",
+"moved": [
+"Vijayanagara"
+]
+},
+{
+"id": 543,
+"lgd": 543,
+"name": "Koppal",
+"state": "Karnataka",
+"st": 29,
+"p11": 1389920,
+"c11": 560,
+"n11": "Koppal"
+},
+{
+"id": 537,
+"lgd": 537,
+"name": "Gadag",
+"state": "Karnataka",
+"st": 29,
+"p11": 1064570,
+"c11": 561,
+"n11": "Gadag"
+},
+{
+"id": 524,
+"lgd": 524,
+"name": "Bagalkote",
+"state": "Karnataka",
+"st": 29,
+"p11": 1889752,
+"c11": 556,
+"n11": "Bagalkot"
+},
+{
+"id": 530,
+"lgd": 530,
+"name": "Vijayapura",
+"state": "Karnataka",
+"st": 29,
+"p11": 2177331,
+"c11": 557,
+"n11": "Bijapur"
+},
+{
+"id": 496,
+"lgd": 496,
+"name": "Solapur",
+"state": "Maharashtra",
+"st": 27,
+"p11": 4317756,
+"c11": 526,
+"n11": "Solapur"
+},
+{
+"id": 538,
+"lgd": 538,
+"name": "Kalaburagi",
+"state": "Karnataka",
+"st": 29,
+"p11": 2566326,
+"c11": 579,
+"n11": "Gulbarga"
+},
+{
+"id": 635,
+"lgd": 635,
+"name": "Yadgir",
+"state": "Karnataka",
+"st": 29,
+"p11": 1174271,
+"c11": 580,
+"n11": "Yadgir"
+},
+{
+"id": 546,
+"lgd": 546,
+"name": "Raichur",
+"state": "Karnataka",
+"st": 29,
+"p11": 1928812,
+"c11": 559,
+"n11": "Raichur"
+},
+{
+"id": 695,
+"lgd": 695,
+"name": "Jogulamba Gadwal",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Mahbubnagar",
+"p11": 4053028
+}
+]
+},
+{
+"id": 693,
+"lgd": 693,
+"name": "Wanaparthy",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Mahbubnagar",
+"p11": 4053028
+}
+]
+},
+{
+"id": 512,
+"lgd": 512,
+"name": "Mahabubnagar",
+"state": "Telangana",
+"st": 36,
+"p11": 4053028,
+"c11": 538,
+"n11": "Mahbubnagar",
+"moved": [
+"Jogulamba Gadwal",
+"Nagarkurnool",
+"Narayanpet",
+"Vikarabad",
+"Wanaparthy"
+]
+},
+{
+"id": 721,
+"lgd": 721,
+"name": "Narayanpet",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Mahbubnagar",
+"p11": 4053028
+}
+]
+},
+{
+"id": 698,
+"lgd": 698,
+"name": "Vikarabad",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Rangareddy",
+"p11": 5296741
+},
+{
+"n11": "Mahbubnagar",
+"p11": 4053028
+}
+]
+},
+{
+"id": 691,
+"lgd": 691,
+"name": "Sangareddy",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Medak",
+"p11": 3033288
+}
+]
+},
+{
+"id": 513,
+"lgd": 513,
+"name": "Medak",
+"state": "Telangana",
+"st": 36,
+"p11": 3033288,
+"c11": 535,
+"n11": "Medak",
+"moved": [
+"Sangareddy",
+"Siddipet"
+]
+},
+{
+"id": 518,
+"lgd": 518,
+"name": "Ranga Reddy",
+"state": "Telangana",
+"st": 36,
+"p11": 5296741,
+"c11": 537,
+"n11": "Rangareddy",
+"moved": [
+"Medchal Malkajgiri",
+"Vikarabad"
+]
+},
+{
+"id": 507,
+"lgd": 507,
+"name": "Hyderabad",
+"state": "Telangana",
+"st": 36,
+"p11": 3943323,
+"c11": 536,
+"n11": "Hyderabad"
+},
+{
+"id": 700,
+"lgd": 700,
+"name": "Medchal Malkajgiri",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Rangareddy",
+"p11": 5296741
+}
+]
+},
+{
+"id": 689,
+"lgd": 689,
+"name": "Jangoan",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Warangal",
+"p11": 3512576
+}
+]
+},
+{
+"id": 697,
+"lgd": 697,
+"name": "Yadadri Bhuvanagiri",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Nalgonda",
+"p11": 3488809
+}
+]
+},
+{
+"id": 514,
+"lgd": 514,
+"name": "Nalgonda",
+"state": "Telangana",
+"st": 36,
+"p11": 3488809,
+"c11": 539,
+"n11": "Nalgonda",
+"moved": [
+"Suryapet",
+"Yadadri Bhuvanagiri"
+]
+},
+{
+"id": 694,
+"lgd": 694,
+"name": "Nagarkurnool",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Mahbubnagar",
+"p11": 4053028
+}
+]
+},
+{
+"id": 755,
+"lgd": 755,
+"name": "Nandyal",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Kurnool",
+"p11": 4053463
+}
+]
+},
+{
+"id": 511,
+"lgd": 511,
+"name": "Kurnool",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 4053463,
+"c11": 552,
+"n11": "Kurnool",
+"moved": [
+"Nandyal"
+]
+},
+{
+"id": 502,
+"lgd": 502,
+"name": "Ananthapuramu",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 4081148,
+"c11": 553,
+"n11": "Anantapur",
+"moved": [
+"Sri Sathya Sai"
+]
+},
+{
+"id": 754,
+"lgd": 754,
+"name": "Sri Sathya Sai",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Anantapur",
+"p11": 4081148
+}
+]
+},
+{
+"id": 504,
+"lgd": 504,
+"name": "Y.S.R. Kadapa",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 2882469,
+"c11": 551,
+"n11": "Y.S.R.",
+"moved": [
+"Annamayya",
+"Tirupati"
+]
+},
+{
+"id": 600,
+"lgd": 600,
+"name": "Puducherry",
+"state": "Puducherry",
+"st": 34,
+"p11": 950289,
+"c11": 635,
+"n11": "Puducherry"
+},
+{
+"id": 515,
+"lgd": 515,
+"name": "Sri Potti Sriramulu Nellore",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 2963557,
+"c11": 550,
+"n11": "Sri Potti Sriramulu Nellore",
+"moved": [
+"Tirupati"
+]
+},
+{
+"id": 790,
+"lgd": 790,
+"name": "Markapuram",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Prakasam",
+"p11": 3397448
+}
+]
+},
+{
+"id": 517,
+"lgd": 517,
+"name": "Prakasam",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 3397448,
+"c11": 549,
+"n11": "Prakasam",
+"moved": [
+"Bapatla",
+"Markapuram"
+]
+},
+{
+"id": 750,
+"lgd": 750,
+"name": "Bapatla",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Guntur",
+"p11": 4887813
+},
+{
+"n11": "Prakasam",
+"p11": 3397448
+}
+]
+},
+{
+"id": 523,
+"lgd": 523,
+"name": "West Godavari",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 3936966,
+"c11": 546,
+"n11": "West Godavari",
+"moved": [
+"Eluru"
+]
+},
+{
+"id": 505,
+"lgd": 505,
+"name": "East Godavari",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 5154296,
+"c11": 545,
+"n11": "East Godavari",
+"moved": [
+"Dr. B.R. Ambedkar Konaseema",
+"Kakinada",
+"Polavaram"
+]
+},
+{
+"id": 747,
+"lgd": 747,
+"name": "Dr. B.R. Ambedkar Konaseema",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "East Godavari",
+"p11": 5154296
+}
+]
+},
+{
+"id": 746,
+"lgd": 746,
+"name": "Kakinada",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "East Godavari",
+"p11": 5154296
+}
+]
+},
+{
+"id": 744,
+"lgd": 744,
+"name": "Anakapalli",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Visakhapatnam",
+"p11": 4290589
+}
+]
+},
+{
+"id": 791,
+"lgd": 791,
+"name": "Polavaram",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "East Godavari",
+"p11": 5154296
+},
+{
+"n11": "Khammam",
+"p11": 2797370
+}
+]
+},
+{
+"id": 748,
+"lgd": 748,
+"name": "Eluru",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "West Godavari",
+"p11": 3936966
+},
+{
+"n11": "Krishna",
+"p11": 4517398
+},
+{
+"n11": "Khammam",
+"p11": 2797370
+}
+]
+},
+{
+"id": 690,
+"lgd": 690,
+"name": "Bhadradri Kothagudem",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Khammam",
+"p11": 2797370
+}
+]
+},
+{
+"id": 509,
+"lgd": 509,
+"name": "Khammam",
+"state": "Telangana",
+"st": 36,
+"p11": 2797370,
+"c11": 541,
+"n11": "Khammam",
+"moved": [
+"Bhadradri Kothagudem",
+"Eluru",
+"Mahabubabad",
+"Mulugu",
+"Polavaram"
+]
+},
+{
+"id": 510,
+"lgd": 510,
+"name": "Krishna",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 4517398,
+"c11": 547,
+"n11": "Krishna",
+"moved": [
+"Eluru",
+"Ntr"
+]
+},
+{
+"id": 506,
+"lgd": 506,
+"name": "Guntur",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 4887813,
+"c11": 548,
+"n11": "Guntur",
+"moved": [
+"Bapatla",
+"Palnadu"
+]
+},
+{
+"id": 749,
+"lgd": 749,
+"name": "Ntr",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Krishna",
+"p11": 4517398
+}
+]
+},
+{
+"id": 751,
+"lgd": 751,
+"name": "Palnadu",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Guntur",
+"p11": 4887813
+}
+]
+},
+{
+"id": 696,
+"lgd": 696,
+"name": "Suryapet",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Nalgonda",
+"p11": 3488809
+}
+]
+},
+{
+"id": 688,
+"lgd": 688,
+"name": "Mahabubabad",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Warangal",
+"p11": 3512576
+},
+{
+"n11": "Khammam",
+"p11": 2797370
+}
+]
+},
+{
+"id": 522,
+"lgd": 522,
+"name": "Warangal",
+"state": "Telangana",
+"st": 36,
+"p11": 3512576,
+"c11": 540,
+"n11": "Warangal",
+"moved": [
+"Hanumakonda",
+"Jangoan",
+"Jayashankar Bhupalapally",
+"Mahabubabad",
+"Mulugu",
+"Siddipet"
+]
+},
+{
+"id": 508,
+"lgd": 508,
+"name": "Karimnagar",
+"state": "Telangana",
+"st": 36,
+"p11": 3776269,
+"c11": 534,
+"n11": "Karimnagar",
+"moved": [
+"Hanumakonda",
+"Jagitial",
+"Jayashankar Bhupalapally",
+"Peddapalli",
+"Rajanna Sircilla",
+"Siddipet"
+]
+},
+{
+"id": 686,
+"lgd": 686,
+"name": "Hanumakonda",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Warangal",
+"p11": 3512576
+},
+{
+"n11": "Karimnagar",
+"p11": 3776269
+}
+]
+},
+{
+"id": 687,
+"lgd": 687,
+"name": "Jayashankar Bhupalapally",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Warangal",
+"p11": 3512576
+},
+{
+"n11": "Karimnagar",
+"p11": 3776269
+}
+]
+},
+{
+"id": 682,
+"lgd": 682,
+"name": "Peddapalli",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Karimnagar",
+"p11": 3776269
+}
+]
+},
+{
+"id": 684,
+"lgd": 684,
+"name": "Mancherial",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Adilabad",
+"p11": 2741239
+}
+]
+},
+{
+"id": 699,
+"lgd": 699,
+"name": "Kumuram Bheem Asifabad",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Adilabad",
+"p11": 2741239
+}
+]
+},
+{
+"id": 475,
+"lgd": 475,
+"name": "Gadchiroli",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1072942,
+"c11": 508,
+"n11": "Gadchiroli"
+},
+{
+"id": 637,
+"lgd": 637,
+"name": "Narayanpur",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 139820,
+"c11": 415,
+"n11": "Narayanpur"
+},
+{
+"id": 636,
+"lgd": 636,
+"name": "Bijapur",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 255230,
+"c11": 417,
+"n11": "Bijapur"
+},
+{
+"id": 720,
+"lgd": 720,
+"name": "Mulugu",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Warangal",
+"p11": 3512576
+},
+{
+"n11": "Khammam",
+"p11": 2797370
+}
+]
+},
+{
+"id": 642,
+"lgd": 642,
+"name": "Sukma",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Dakshin Bastar Dantewada",
+"p11": 533638
+}
+]
+},
+{
+"id": 376,
+"lgd": 376,
+"name": "Dakshin Bastar Dantewada",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 533638,
+"c11": 416,
+"n11": "Dakshin Bastar Dantewada",
+"moved": [
+"Sukma"
+]
+},
+{
+"id": 364,
+"lgd": 364,
+"name": "Malkangiri",
+"state": "Odisha",
+"st": 21,
+"p11": 613192,
+"c11": 399,
+"n11": "Malkangiri"
+},
+{
+"id": 745,
+"lgd": 745,
+"name": "Alluri Sitharama Raju",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Visakhapatnam",
+"p11": 4290589
+}
+]
+},
+{
+"id": 363,
+"lgd": 363,
+"name": "Koraput",
+"state": "Odisha",
+"st": 21,
+"p11": 1379647,
+"c11": 398,
+"n11": "Koraput"
+},
+{
+"id": 366,
+"lgd": 366,
+"name": "Nabarangpur",
+"state": "Odisha",
+"st": 21,
+"p11": 1220946,
+"c11": 397,
+"n11": "Nabarangapur"
+},
+{
+"id": 643,
+"lgd": 643,
+"name": "Kondagaon",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Bastar",
+"p11": 1413199
+}
+]
+},
+{
+"id": 374,
+"lgd": 374,
+"name": "Bastar",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 1413199,
+"c11": 414,
+"n11": "Bastar",
+"moved": [
+"Kondagaon"
+]
+},
+{
+"id": 646,
+"lgd": 646,
+"name": "Balod",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Durg",
+"p11": 3343872
+}
+]
+},
+{
+"id": 377,
+"lgd": 377,
+"name": "Dhamtari",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 799781,
+"c11": 412,
+"n11": "Dhamtari"
+},
+{
+"id": 645,
+"lgd": 645,
+"name": "Gariyaband",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Raipur",
+"p11": 4063872
+}
+]
+},
+{
+"id": 368,
+"lgd": 368,
+"name": "Nuapada",
+"state": "Odisha",
+"st": 21,
+"p11": 610382,
+"c11": 394,
+"n11": "Nuapada"
+},
+{
+"id": 385,
+"lgd": 385,
+"name": "Mahasamund",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 1032754,
+"c11": 411,
+"n11": "Mahasamund"
+},
+{
+"id": 379,
+"lgd": 379,
+"name": "Janjgir-Champa",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 1619707,
+"c11": 405,
+"n11": "Janjgir - Champa",
+"moved": [
+"Sakti"
+]
+},
+{
+"id": 644,
+"lgd": 644,
+"name": "Balodabazar-Bhatapara",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Raipur",
+"p11": 4063872
+}
+]
+},
+{
+"id": 387,
+"lgd": 387,
+"name": "Raipur",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 4063872,
+"c11": 410,
+"n11": "Raipur",
+"moved": [
+"Balodabazar-Bhatapara",
+"Gariyaband",
+"Sarangarh-Bilaigarh"
+]
+},
+{
+"id": 378,
+"lgd": 378,
+"name": "Durg",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 3343872,
+"c11": 409,
+"n11": "Durg",
+"moved": [
+"Balod",
+"Bemetara"
+]
+},
+{
+"id": 650,
+"lgd": 650,
+"name": "Bemetara",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Durg",
+"p11": 3343872
+}
+]
+},
+{
+"id": 759,
+"lgd": 759,
+"name": "Khairagarh-Chhuikhadan-Gandai",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Rajnandgaon",
+"p11": 1537133
+}
+]
+},
+{
+"id": 392,
+"lgd": 392,
+"name": "Balaghat",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1701698,
+"c11": 457,
+"n11": "Balaghat"
+},
+{
+"id": 476,
+"lgd": 476,
+"name": "Gondia",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1322507,
+"c11": 507,
+"n11": "Gondiya"
+},
+{
+"id": 388,
+"lgd": 388,
+"name": "Rajnandgaon",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 1537133,
+"c11": 408,
+"n11": "Rajnandgaon",
+"moved": [
+"Khairagarh-Chhuikhadan-Gandai",
+"Mohla-Manpur-Ambagarh Chouki"
+]
+},
+{
+"id": 381,
+"lgd": 381,
+"name": "Uttar Bastar Kanker",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 748941,
+"c11": 413,
+"n11": "Uttar Bastar Kanker"
+},
+{
+"id": 761,
+"lgd": 761,
+"name": "Mohla-Manpur-Ambagarh Chouki",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Rajnandgaon",
+"p11": 1537133
+}
+]
+},
+{
+"id": 473,
+"lgd": 473,
+"name": "Chandrapur",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2204307,
+"c11": 509,
+"n11": "Chandrapur"
+},
+{
+"id": 471,
+"lgd": 471,
+"name": "Bhandara",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1200334,
+"c11": 506,
+"n11": "Bhandara"
+},
+{
+"id": 484,
+"lgd": 484,
+"name": "Nagpur",
+"state": "Maharashtra",
+"st": 27,
+"p11": 4653570,
+"c11": 505,
+"n11": "Nagpur"
+},
+{
+"id": 785,
+"lgd": 785,
+"name": "Pandhurna",
+"state": "Madhya Pradesh",
+"st": 23,
+"from": [
+{
+"n11": "Chhindwara",
+"p11": 2090922
+}
+]
+},
+{
+"id": 394,
+"lgd": 394,
+"name": "Betul",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1575362,
+"c11": 447,
+"n11": "Betul"
+},
+{
+"id": 468,
+"lgd": 468,
+"name": "Amravati",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2888445,
+"c11": 503,
+"n11": "Amravati"
+},
+{
+"id": 500,
+"lgd": 500,
+"name": "Yavatmal",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2772348,
+"c11": 510,
+"n11": "Yavatmal"
+},
+{
+"id": 498,
+"lgd": 498,
+"name": "Wardha",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1300774,
+"c11": 504,
+"n11": "Wardha"
+},
+{
+"id": 501,
+"lgd": 501,
+"name": "Adilabad",
+"state": "Telangana",
+"st": 36,
+"p11": 2741239,
+"c11": 532,
+"n11": "Adilabad",
+"moved": [
+"Kumuram Bheem Asifabad",
+"Mancherial",
+"Nirmal"
+]
+},
+{
+"id": 680,
+"lgd": 680,
+"name": "Nirmal",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Adilabad",
+"p11": 2741239
+}
+]
+},
+{
+"id": 681,
+"lgd": 681,
+"name": "Jagitial",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Karimnagar",
+"p11": 3776269
+}
+]
+},
+{
+"id": 692,
+"lgd": 692,
+"name": "Siddipet",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Medak",
+"p11": 3033288
+},
+{
+"n11": "Karimnagar",
+"p11": 3776269
+},
+{
+"n11": "Warangal",
+"p11": 3512576
+}
+]
+},
+{
+"id": 683,
+"lgd": 683,
+"name": "Rajanna Sircilla",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Karimnagar",
+"p11": 3776269
+}
+]
+},
+{
+"id": 516,
+"lgd": 516,
+"name": "Nizamabad",
+"state": "Telangana",
+"st": 36,
+"p11": 2551335,
+"c11": 533,
+"n11": "Nizamabad",
+"moved": [
+"Kamareddy"
+]
+},
+{
+"id": 685,
+"lgd": 685,
+"name": "Kamareddy",
+"state": "Telangana",
+"st": 36,
+"from": [
+{
+"n11": "Nizamabad",
+"p11": 2551335
+}
+]
+},
+{
+"id": 485,
+"lgd": 485,
+"name": "Nanded",
+"state": "Maharashtra",
+"st": 27,
+"p11": 3361292,
+"c11": 511,
+"n11": "Nanded"
+},
+{
+"id": 477,
+"lgd": 477,
+"name": "Hingoli",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1177345,
+"c11": 512,
+"n11": "Hingoli"
+},
+{
+"id": 489,
+"lgd": 489,
+"name": "Parbhani",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1836086,
+"c11": 513,
+"n11": "Parbhani"
+},
+{
+"id": 529,
+"lgd": 529,
+"name": "Bidar",
+"state": "Karnataka",
+"st": 29,
+"p11": 1703300,
+"c11": 558,
+"n11": "Bidar"
+},
+{
+"id": 481,
+"lgd": 481,
+"name": "Latur",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2454196,
+"c11": 524,
+"n11": "Latur"
+},
+{
+"id": 488,
+"lgd": 488,
+"name": "Dharashiv",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1657576,
+"c11": 525,
+"n11": "Osmanabad"
+},
+{
+"id": 470,
+"lgd": 470,
+"name": "Beed",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2585049,
+"c11": 523,
+"n11": "Bid"
+},
+{
+"id": 479,
+"lgd": 479,
+"name": "Jalna",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1959046,
+"c11": 514,
+"n11": "Jalna"
+},
+{
+"id": 478,
+"lgd": 478,
+"name": "Jalgaon",
+"state": "Maharashtra",
+"st": 27,
+"p11": 4229917,
+"c11": 499,
+"n11": "Jalgaon"
+},
+{
+"id": 472,
+"lgd": 472,
+"name": "Buldhana",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2586258,
+"c11": 500,
+"n11": "Buldana"
+},
+{
+"id": 499,
+"lgd": 499,
+"name": "Washim",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1197160,
+"c11": 502,
+"n11": "Washim"
+},
+{
+"id": 467,
+"lgd": 467,
+"name": "Akola",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1813906,
+"c11": 501,
+"n11": "Akola"
+},
+{
+"id": 405,
+"lgd": 405,
+"name": "Khandwa (East Nimar)",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1310061,
+"c11": 466,
+"n11": "Khandwa (East Nimar)"
+},
+{
+"id": 397,
+"lgd": 397,
+"name": "Burhanpur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 757847,
+"c11": 467,
+"n11": "Burhanpur"
+},
+{
+"id": 414,
+"lgd": 414,
+"name": "Khargone (West Nimar)",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1873046,
+"c11": 440,
+"n11": "Khargone (West Nimar)"
+},
+{
+"id": 393,
+"lgd": 393,
+"name": "Barwani",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1385881,
+"c11": 441,
+"n11": "Barwani"
+},
+{
+"id": 469,
+"lgd": 469,
+"name": "Chhatrapati Sambhajinagar",
+"state": "Maharashtra",
+"st": 27,
+"p11": 3701282,
+"c11": 515,
+"n11": "Aurangabad"
+},
+{
+"id": 487,
+"lgd": 487,
+"name": "Nashik",
+"state": "Maharashtra",
+"st": 27,
+"p11": 6107187,
+"c11": 516,
+"n11": "Nashik"
+},
+{
+"id": 444,
+"lgd": 444,
+"name": "Dangs",
+"state": "Gujarat",
+"st": 24,
+"p11": 228291,
+"c11": 489,
+"n11": "The Dangs"
+},
+{
+"id": 641,
+"lgd": 641,
+"name": "Tapi",
+"state": "Gujarat",
+"st": 24,
+"p11": 807022,
+"c11": 493,
+"n11": "Tapi"
+},
+{
+"id": 474,
+"lgd": 474,
+"name": "Dhule",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2050862,
+"c11": 498,
+"n11": "Dhule"
+},
+{
+"id": 486,
+"lgd": 486,
+"name": "Nandurbar",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1648295,
+"c11": 497,
+"n11": "Nandurbar"
+},
+{
+"id": 452,
+"lgd": 452,
+"name": "Narmada",
+"state": "Gujarat",
+"st": 24,
+"p11": 590297,
+"c11": 487,
+"n11": "Narmada"
+},
+{
+"id": 459,
+"lgd": 459,
+"name": "Surat",
+"state": "Gujarat",
+"st": 24,
+"p11": 6081322,
+"c11": 492,
+"n11": "Surat"
+},
+{
+"id": 442,
+"lgd": 442,
+"name": "Bharuch",
+"state": "Gujarat",
+"st": 24,
+"p11": 1551019,
+"c11": 488,
+"n11": "Bharuch"
+},
+{
+"id": 443,
+"lgd": 443,
+"name": "Bhavnagar",
+"state": "Gujarat",
+"st": 24,
+"p11": 2880365,
+"c11": 481,
+"n11": "Bhavnagar",
+"moved": [
+"Botad"
+]
+},
+{
+"id": 465,
+"lgd": 465,
+"name": "Dadra And Nagar Haveli",
+"state": "Dadra,Nagar Haveli,Daman & Diu",
+"st": 38,
+"p11": 343709,
+"c11": 496,
+"n11": "Dadra & Nagar Haveli"
+},
+{
+"id": 462,
+"lgd": 462,
+"name": "Valsad",
+"state": "Gujarat",
+"st": 24,
+"p11": 1705678,
+"c11": 491,
+"n11": "Valsad"
+},
+{
+"id": 463,
+"lgd": 463,
+"name": "Daman",
+"state": "Dadra,Nagar Haveli,Daman & Diu",
+"st": 38,
+"p11": 191173,
+"c11": 495,
+"n11": "Daman"
+},
+{
+"id": 453,
+"lgd": 453,
+"name": "Navsari",
+"state": "Gujarat",
+"st": 24,
+"p11": 1329672,
+"c11": 490,
+"n11": "Navsari"
+},
+{
+"id": 497,
+"lgd": 497,
+"name": "Thane",
+"state": "Maharashtra",
+"st": 27,
+"p11": 11060148,
+"c11": 517,
+"n11": "Thane",
+"moved": [
+"Palghar"
+]
+},
+{
+"id": 483,
+"lgd": 483,
+"name": "Mumbai Suburban",
+"state": "Maharashtra",
+"st": 27,
+"p11": 9356962,
+"c11": 518,
+"n11": "Mumbai Suburban"
+},
+{
+"id": 665,
+"lgd": 665,
+"name": "Palghar",
+"state": "Maharashtra",
+"st": 27,
+"from": [
+{
+"n11": "Thane",
+"p11": 11060148
+}
+]
+},
+{
+"id": 482,
+"lgd": 482,
+"name": "Mumbai",
+"state": "Maharashtra",
+"st": 27,
+"p11": 3085411,
+"c11": 519,
+"n11": "Mumbai"
+},
+{
+"id": 491,
+"lgd": 491,
+"name": "Raigad",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2634200,
+"c11": 520,
+"n11": "Raigarh"
+},
+{
+"id": 490,
+"lgd": 490,
+"name": "Pune",
+"state": "Maharashtra",
+"st": 27,
+"p11": 9429408,
+"c11": 521,
+"n11": "Pune"
+},
+{
+"id": 466,
+"lgd": 466,
+"name": "Ahilyanagar",
+"state": "Maharashtra",
+"st": 27,
+"p11": 4543159,
+"c11": 522,
+"n11": "Ahmadnagar"
+},
+{
+"id": 493,
+"lgd": 493,
+"name": "Sangli",
+"state": "Maharashtra",
+"st": 27,
+"p11": 2822143,
+"c11": 531,
+"n11": "Sangli"
+},
+{
+"id": 494,
+"lgd": 494,
+"name": "Satara",
+"state": "Maharashtra",
+"st": 27,
+"p11": 3003741,
+"c11": 527,
+"n11": "Satara"
+},
+{
+"id": 495,
+"lgd": 495,
+"name": "Sindhudurg",
+"state": "Maharashtra",
+"st": 27,
+"p11": 849651,
+"c11": 529,
+"n11": "Sindhudurg"
+},
+{
+"id": 480,
+"lgd": 480,
+"name": "Kolhapur",
+"state": "Maharashtra",
+"st": 27,
+"p11": 3876001,
+"c11": 530,
+"n11": "Kolhapur"
+},
+{
+"id": 527,
+"lgd": 527,
+"name": "Belagavi",
+"state": "Karnataka",
+"st": 29,
+"p11": 4779661,
+"c11": 555,
+"n11": "Belgaum"
+},
+{
+"id": 536,
+"lgd": 536,
+"name": "Dharwad",
+"state": "Karnataka",
+"st": 29,
+"p11": 1847023,
+"c11": 562,
+"n11": "Dharwad"
+},
+{
+"id": 540,
+"lgd": 540,
+"name": "Haveri",
+"state": "Karnataka",
+"st": 29,
+"p11": 1597668,
+"c11": 564,
+"n11": "Haveri"
+},
+{
+"id": 547,
+"lgd": 547,
+"name": "Shivamogga",
+"state": "Karnataka",
+"st": 29,
+"p11": 1752753,
+"c11": 568,
+"n11": "Shimoga"
+},
+{
+"id": 550,
+"lgd": 550,
+"name": "Uttara Kannada",
+"state": "Karnataka",
+"st": 29,
+"p11": 1437169,
+"c11": 563,
+"n11": "Uttara Kannada"
+},
+{
+"id": 552,
+"lgd": 552,
+"name": "South Goa",
+"state": "Goa",
+"st": 30,
+"p11": 640537,
+"c11": 586,
+"n11": "South Goa",
+"moved": [
+"Kushavati"
+]
+},
+{
+"id": 793,
+"lgd": 793,
+"name": "Kushavati",
+"state": "Goa",
+"st": 30,
+"from": [
+{
+"n11": "South Goa",
+"p11": 640537
+}
+]
+},
+{
+"id": 551,
+"lgd": 551,
+"name": "North Goa",
+"state": "Goa",
+"st": 30,
+"p11": 818008,
+"c11": 585,
+"n11": "North Goa"
+},
+{
+"id": 492,
+"lgd": 492,
+"name": "Ratnagiri",
+"state": "Maharashtra",
+"st": 27,
+"p11": 1615069,
+"c11": 528,
+"n11": "Ratnagiri"
+},
+{
+"id": 675,
+"lgd": 675,
+"name": "Gir Somnath",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Junagadh",
+"p11": 2743082
+}
+]
+},
+{
+"id": 464,
+"lgd": 464,
+"name": "Diu",
+"state": "Dadra,Nagar Haveli,Daman & Diu",
+"st": 38,
+"p11": 52074,
+"c11": 494,
+"n11": "Diu"
+},
+{
+"id": 439,
+"lgd": 439,
+"name": "Amreli",
+"state": "Gujarat",
+"st": 24,
+"p11": 1514190,
+"c11": 480,
+"n11": "Amreli"
+},
+{
+"id": 448,
+"lgd": 448,
+"name": "Junagadh",
+"state": "Gujarat",
+"st": 24,
+"p11": 2743082,
+"c11": 479,
+"n11": "Junagadh",
+"moved": [
+"Gir Somnath"
+]
+},
+{
+"id": 456,
+"lgd": 456,
+"name": "Porbandar",
+"state": "Gujarat",
+"st": 24,
+"p11": 585449,
+"c11": 478,
+"n11": "Porbandar"
+},
+{
+"id": 674,
+"lgd": 674,
+"name": "Devbhumi Dwarka",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Jamnagar",
+"p11": 2160119
+}
+]
+},
+{
+"id": 90,
+"lgd": 90,
+"name": "Barmer",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2603751,
+"c11": 115,
+"n11": "Barmer",
+"moved": [
+"Balotra"
+]
+},
+{
+"id": 789,
+"lgd": 789,
+"name": "Vav-Tharad",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Banas Kantha",
+"p11": 3120506
+}
+]
+},
+{
+"id": 449,
+"lgd": 449,
+"name": "Kachchh",
+"state": "Gujarat",
+"st": 24,
+"p11": 2092371,
+"c11": 468,
+"n11": "Kachchh"
+},
+{
+"id": 447,
+"lgd": 447,
+"name": "Jamnagar",
+"state": "Gujarat",
+"st": 24,
+"p11": 2160119,
+"c11": 477,
+"n11": "Jamnagar",
+"moved": [
+"Devbhumi Dwarka"
+]
+},
+{
+"id": 457,
+"lgd": 457,
+"name": "Rajkot",
+"state": "Gujarat",
+"st": 24,
+"p11": 3804558,
+"c11": 476,
+"n11": "Rajkot",
+"moved": [
+"Morbi"
+]
+},
+{
+"id": 673,
+"lgd": 673,
+"name": "Morbi",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Rajkot",
+"p11": 3804558
+},
+{
+"n11": "Surendranagar",
+"p11": 1756268
+}
+]
+},
+{
+"id": 460,
+"lgd": 460,
+"name": "Surendranagar",
+"state": "Gujarat",
+"st": 24,
+"p11": 1756268,
+"c11": 475,
+"n11": "Surendranagar",
+"moved": [
+"Morbi"
+]
+},
+{
+"id": 676,
+"lgd": 676,
+"name": "Botad",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Bhavnagar",
+"p11": 2880365
+},
+{
+"n11": "Ahmadabad",
+"p11": 7214225
+}
+]
+},
+{
+"id": 438,
+"lgd": 438,
+"name": "Ahmedabad",
+"state": "Gujarat",
+"st": 24,
+"p11": 7214225,
+"c11": 474,
+"n11": "Ahmadabad",
+"moved": [
+"Botad"
+]
+},
+{
+"id": 455,
+"lgd": 455,
+"name": "Patan",
+"state": "Gujarat",
+"st": 24,
+"p11": 1343734,
+"c11": 470,
+"n11": "Patan"
+},
+{
+"id": 451,
+"lgd": 451,
+"name": "Mahesana",
+"state": "Gujarat",
+"st": 24,
+"p11": 2035064,
+"c11": 471,
+"n11": "Mahesana"
+},
+{
+"id": 446,
+"lgd": 446,
+"name": "Gandhinagar",
+"state": "Gujarat",
+"st": 24,
+"p11": 1391753,
+"c11": 473,
+"n11": "Gandhinagar"
+},
+{
+"id": 458,
+"lgd": 458,
+"name": "Sabar Kantha",
+"state": "Gujarat",
+"st": 24,
+"p11": 2428589,
+"c11": 472,
+"n11": "Sabar Kantha",
+"moved": [
+"Arvalli"
+]
+},
+{
+"id": 672,
+"lgd": 672,
+"name": "Arvalli",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Sabar Kantha",
+"p11": 2428589
+}
+]
+},
+{
+"id": 450,
+"lgd": 450,
+"name": "Kheda",
+"state": "Gujarat",
+"st": 24,
+"p11": 2299885,
+"c11": 483,
+"n11": "Kheda",
+"moved": [
+"Mahisagar"
+]
+},
+{
+"id": 440,
+"lgd": 440,
+"name": "Anand",
+"state": "Gujarat",
+"st": 24,
+"p11": 2092745,
+"c11": 482,
+"n11": "Anand"
+},
+{
+"id": 461,
+"lgd": 461,
+"name": "Vadodara",
+"state": "Gujarat",
+"st": 24,
+"p11": 4165626,
+"c11": 486,
+"n11": "Vadodara",
+"moved": [
+"Chhotaudepur"
+]
+},
+{
+"id": 668,
+"lgd": 668,
+"name": "Chhotaudepur",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Vadodara",
+"p11": 4165626
+}
+]
+},
+{
+"id": 454,
+"lgd": 454,
+"name": "Panch Mahals",
+"state": "Gujarat",
+"st": 24,
+"p11": 2390776,
+"c11": 484,
+"n11": "Panch Mahals",
+"moved": [
+"Mahisagar"
+]
+},
+{
+"id": 445,
+"lgd": 445,
+"name": "Dahod",
+"state": "Gujarat",
+"st": 24,
+"p11": 2127086,
+"c11": 485,
+"n11": "Dohad"
+},
+{
+"id": 639,
+"lgd": 639,
+"name": "Alirajpur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 728999,
+"c11": 465,
+"n11": "Alirajpur"
+},
+{
+"id": 403,
+"lgd": 403,
+"name": "Dhar",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2185793,
+"c11": 438,
+"n11": "Dhar"
+},
+{
+"id": 412,
+"lgd": 412,
+"name": "Jhabua",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1025048,
+"c11": 464,
+"n11": "Jhabua"
+},
+{
+"id": 423,
+"lgd": 423,
+"name": "Ratlam",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1455069,
+"c11": 434,
+"n11": "Ratlam"
+},
+{
+"id": 88,
+"lgd": 88,
+"name": "Banswara",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1797485,
+"c11": 125,
+"n11": "Banswara"
+},
+{
+"id": 669,
+"lgd": 669,
+"name": "Mahisagar",
+"state": "Gujarat",
+"st": 24,
+"from": [
+{
+"n11": "Panch Mahals",
+"p11": 2390776
+},
+{
+"n11": "Kheda",
+"p11": 2299885
+}
+]
+},
+{
+"id": 99,
+"lgd": 99,
+"name": "Dungarpur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1388552,
+"c11": 124,
+"n11": "Dungarpur"
+},
+{
+"id": 777,
+"lgd": 777,
+"name": "Salumbar",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Udaipur",
+"p11": 3068420
+}
+]
+},
+{
+"id": 117,
+"lgd": 117,
+"name": "Udaipur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 3068420,
+"c11": 130,
+"n11": "Udaipur",
+"moved": [
+"Salumbar"
+]
+},
+{
+"id": 629,
+"lgd": 629,
+"name": "Pratapgarh",
+"state": "Rajasthan",
+"st": 8,
+"p11": 867848,
+"c11": 131,
+"n11": "Pratapgarh"
+},
+{
+"id": 416,
+"lgd": 416,
+"name": "Mandsaur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1340411,
+"c11": 433,
+"n11": "Mandsaur"
+},
+{
+"id": 419,
+"lgd": 419,
+"name": "Neemuch",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 826067,
+"c11": 432,
+"n11": "Neemuch"
+},
+{
+"id": 95,
+"lgd": 95,
+"name": "Chittorgarh",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1544338,
+"c11": 126,
+"n11": "Chittaurgarh"
+},
+{
+"id": 92,
+"lgd": 92,
+"name": "Bhilwara",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2408523,
+"c11": 122,
+"n11": "Bhilwara"
+},
+{
+"id": 112,
+"lgd": 112,
+"name": "Rajsamand",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1156597,
+"c11": 123,
+"n11": "Rajsamand"
+},
+{
+"id": 111,
+"lgd": 111,
+"name": "Pali",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2037573,
+"c11": 118,
+"n11": "Pali",
+"moved": [
+"Beawar"
+]
+},
+{
+"id": 115,
+"lgd": 115,
+"name": "Sirohi",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1036346,
+"c11": 117,
+"n11": "Sirohi"
+},
+{
+"id": 441,
+"lgd": 441,
+"name": "Banas Kantha",
+"state": "Gujarat",
+"st": 24,
+"p11": 3120506,
+"c11": 469,
+"n11": "Banas Kantha",
+"moved": [
+"Vav-Tharad"
+]
+},
+{
+"id": 104,
+"lgd": 104,
+"name": "Jalore",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1828730,
+"c11": 116,
+"n11": "Jalor"
+},
+{
+"id": 775,
+"lgd": 775,
+"name": "Balotra",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Barmer",
+"p11": 2603751
+}
+]
+},
+{
+"id": 772,
+"lgd": 772,
+"name": "Phalodi",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Jodhpur",
+"p11": 3687165
+}
+]
+},
+{
+"id": 107,
+"lgd": 107,
+"name": "Jodhpur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 3687165,
+"c11": 113,
+"n11": "Jodhpur",
+"moved": [
+"Phalodi"
+]
+},
+{
+"id": 110,
+"lgd": 110,
+"name": "Nagaur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 3307743,
+"c11": 112,
+"n11": "Nagaur",
+"moved": [
+"Didwana-Kuchaman"
+]
+},
+{
+"id": 774,
+"lgd": 774,
+"name": "Beawar",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Pali",
+"p11": 2037573
+},
+{
+"n11": "Ajmer",
+"p11": 2583052
+}
+]
+},
+{
+"id": 86,
+"lgd": 86,
+"name": "Ajmer",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2583052,
+"c11": 119,
+"n11": "Ajmer",
+"moved": [
+"Beawar"
+]
+},
+{
+"id": 768,
+"lgd": 768,
+"name": "Didwana-Kuchaman",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Nagaur",
+"p11": 3307743
+}
+]
+},
+{
+"id": 114,
+"lgd": 114,
+"name": "Sikar",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2677333,
+"c11": 111,
+"n11": "Sikar"
+},
+{
+"id": 96,
+"lgd": 96,
+"name": "Churu",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2039547,
+"c11": 102,
+"n11": "Churu"
+},
+{
+"id": 101,
+"lgd": 101,
+"name": "Hanumangarh",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1774692,
+"c11": 100,
+"n11": "Hanumangarh"
+},
+{
+"id": 37,
+"lgd": 37,
+"name": "Mansa",
+"state": "Punjab",
+"st": 3,
+"p11": 769751,
+"c11": 47,
+"n11": "Mansa"
+},
+{
+"id": 74,
+"lgd": 74,
+"name": "Sirsa",
+"state": "Haryana",
+"st": 6,
+"p11": 1295189,
+"c11": 79,
+"n11": "Sirsa"
+},
+{
+"id": 100,
+"lgd": 100,
+"name": "Ganganagar",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1969168,
+"c11": 99,
+"n11": "Ganganagar"
+},
+{
+"id": 93,
+"lgd": 93,
+"name": "Bikaner",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2363937,
+"c11": 101,
+"n11": "Bikaner"
+},
+{
+"id": 103,
+"lgd": 103,
+"name": "Jaisalmer",
+"state": "Rajasthan",
+"st": 8,
+"p11": 669919,
+"c11": 114,
+"n11": "Jaisalmer"
+},
+{
+"id": 8,
+"lgd": 8,
+"name": "Kupwara",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 870354,
+"c11": 1,
+"n11": "Kupwara"
+},
+{
+"id": -992,
+"lgd": null,
+"name": "Muzaffarabad",
+"state": "Jammu & Kashmir",
+"st": 1,
+"from": [],
+"noncensus": true
+},
+{
+"id": 3,
+"lgd": 3,
+"name": "Baramulla",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 1008039,
+"c11": 8,
+"n11": "Baramula"
+},
+{
+"id": 13,
+"lgd": 13,
+"name": "Srinagar",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 1236829,
+"c11": 10,
+"n11": "Srinagar"
+},
+{
+"id": 623,
+"lgd": 623,
+"name": "Bandipora",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 392232,
+"c11": 9,
+"n11": "Bandipore"
+},
+{
+"id": 626,
+"lgd": 626,
+"name": "Ganderbal",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 297446,
+"c11": 11,
+"n11": "Ganderbal"
+},
+{
+"id": 1,
+"lgd": 1,
+"name": "Anantnag",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 1078692,
+"c11": 14,
+"n11": "Anantnag"
+},
+{
+"id": 11,
+"lgd": 11,
+"name": "Pulwama",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 560440,
+"c11": 12,
+"n11": "Pulwama"
+},
+{
+"id": 2,
+"lgd": 2,
+"name": "Budgam",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 753745,
+"c11": 2,
+"n11": "Badgam"
+},
+{
+"id": 622,
+"lgd": 622,
+"name": "Kulgam",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 424483,
+"c11": 15,
+"n11": "Kulgam"
+},
+{
+"id": 625,
+"lgd": 625,
+"name": "Shopian",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 266215,
+"c11": 13,
+"n11": "Shupiyan"
+},
+{
+"id": 627,
+"lgd": 627,
+"name": "Reasi",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 314667,
+"c11": 20,
+"n11": "Reasi"
+},
+{
+"id": 621,
+"lgd": 621,
+"name": "Ramban",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 283713,
+"c11": 17,
+"n11": "Ramban"
+},
+{
+"id": 14,
+"lgd": 14,
+"name": "Udhampur",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 554985,
+"c11": 19,
+"n11": "Udhampur"
+},
+{
+"id": 624,
+"lgd": 624,
+"name": "Samba",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 318898,
+"c11": 22,
+"n11": "Samba"
+},
+{
+"id": 5,
+"lgd": 5,
+"name": "Jammu",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 1529958,
+"c11": 21,
+"n11": "Jammu"
+},
+{
+"id": -991,
+"lgd": null,
+"name": "Mirpur",
+"state": "Jammu & Kashmir",
+"st": 1,
+"from": [],
+"noncensus": true
+},
+{
+"id": 12,
+"lgd": 12,
+"name": "Rajouri",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 642415,
+"c11": 6,
+"n11": "Rajouri"
+},
+{
+"id": 10,
+"lgd": 10,
+"name": "Poonch",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 476835,
+"c11": 5,
+"n11": "Punch"
+},
+{
+"id": 39,
+"lgd": 39,
+"name": "Sri Muktsar Sahib",
+"state": "Punjab",
+"st": 3,
+"p11": 901896,
+"c11": 44,
+"n11": "Muktsar"
+},
+{
+"id": 651,
+"lgd": 651,
+"name": "Fazilka",
+"state": "Punjab",
+"st": 3,
+"from": [
+{
+"n11": "Firozpur",
+"p11": 2029074
+}
+]
+},
+{
+"id": 609,
+"lgd": 609,
+"name": "Tarn Taran",
+"state": "Punjab",
+"st": 3,
+"p11": 1119627,
+"c11": 50,
+"n11": "Tarn Taran"
+},
+{
+"id": 27,
+"lgd": 27,
+"name": "Amritsar",
+"state": "Punjab",
+"st": 3,
+"p11": 2490656,
+"c11": 49,
+"n11": "Amritsar"
+},
+{
+"id": 32,
+"lgd": 32,
+"name": "Gurdaspur",
+"state": "Punjab",
+"st": 3,
+"p11": 2298323,
+"c11": 35,
+"n11": "Gurdaspur",
+"moved": [
+"Pathankot"
+]
+},
+{
+"id": 35,
+"lgd": 35,
+"name": "Kapurthala",
+"state": "Punjab",
+"st": 3,
+"p11": 815168,
+"c11": 36,
+"n11": "Kapurthala"
+},
+{
+"id": 38,
+"lgd": 38,
+"name": "Moga",
+"state": "Punjab",
+"st": 3,
+"p11": 995746,
+"c11": 42,
+"n11": "Moga"
+},
+{
+"id": 31,
+"lgd": 31,
+"name": "Ferozepur",
+"state": "Punjab",
+"st": 3,
+"p11": 2029074,
+"c11": 43,
+"n11": "Firozpur",
+"moved": [
+"Fazilka"
+]
+},
+{
+"id": 29,
+"lgd": 29,
+"name": "Faridkot",
+"state": "Punjab",
+"st": 3,
+"p11": 617508,
+"c11": 45,
+"n11": "Faridkot"
+},
+{
+"id": 28,
+"lgd": 28,
+"name": "Bathinda",
+"state": "Punjab",
+"st": 3,
+"p11": 1388525,
+"c11": 46,
+"n11": "Bathinda"
+},
+{
+"id": 605,
+"lgd": 605,
+"name": "Barnala",
+"state": "Punjab",
+"st": 3,
+"p11": 595527,
+"c11": 54,
+"n11": "Barnala"
+},
+{
+"id": 43,
+"lgd": 43,
+"name": "Sangrur",
+"state": "Punjab",
+"st": 3,
+"p11": 1655169,
+"c11": 53,
+"n11": "Sangrur",
+"moved": [
+"Malerkotla"
+]
+},
+{
+"id": 41,
+"lgd": 41,
+"name": "Patiala",
+"state": "Punjab",
+"st": 3,
+"p11": 1895686,
+"c11": 48,
+"n11": "Patiala"
+},
+{
+"id": 30,
+"lgd": 30,
+"name": "Fatehgarh Sahib",
+"state": "Punjab",
+"st": 3,
+"p11": 600163,
+"c11": 40,
+"n11": "Fatehgarh Sahib"
+},
+{
+"id": 36,
+"lgd": 36,
+"name": "Ludhiana",
+"state": "Punjab",
+"st": 3,
+"p11": 3498739,
+"c11": 41,
+"n11": "Ludhiana"
+},
+{
+"id": 737,
+"lgd": 737,
+"name": "Malerkotla",
+"state": "Punjab",
+"st": 3,
+"from": [
+{
+"n11": "Sangrur",
+"p11": 1655169
+}
+]
+},
+{
+"id": 34,
+"lgd": 34,
+"name": "Jalandhar",
+"state": "Punjab",
+"st": 3,
+"p11": 2193590,
+"c11": 37,
+"n11": "Jalandhar"
+},
+{
+"id": 33,
+"lgd": 33,
+"name": "Hoshiarpur",
+"state": "Punjab",
+"st": 3,
+"p11": 1586625,
+"c11": 38,
+"n11": "Hoshiarpur"
+},
+{
+"id": 26,
+"lgd": 26,
+"name": "Una",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 521173,
+"c11": 29,
+"n11": "Una"
+},
+{
+"id": 40,
+"lgd": 40,
+"name": "Shahid Bhagat Singh Nagar",
+"state": "Punjab",
+"st": 3,
+"p11": 612310,
+"c11": 39,
+"n11": "Shahid Bhagat Singh Nagar"
+},
+{
+"id": 42,
+"lgd": 42,
+"name": "Rupnagar",
+"state": "Punjab",
+"st": 3,
+"p11": 684627,
+"c11": 51,
+"n11": "Rupnagar"
+},
+{
+"id": 15,
+"lgd": 15,
+"name": "Bilaspur",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 381956,
+"c11": 30,
+"n11": "Bilaspur"
+},
+{
+"id": 17,
+"lgd": 17,
+"name": "Hamirpur",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 454768,
+"c11": 28,
+"n11": "Hamirpur"
+},
+{
+"id": 22,
+"lgd": 22,
+"name": "Mandi",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 999777,
+"c11": 27,
+"n11": "Mandi"
+},
+{
+"id": 25,
+"lgd": 25,
+"name": "Solan",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 580320,
+"c11": 31,
+"n11": "Solan"
+},
+{
+"id": 70,
+"lgd": 70,
+"name": "Panchkula",
+"state": "Haryana",
+"st": 6,
+"p11": 561293,
+"c11": 69,
+"n11": "Panchkula"
+},
+{
+"id": 44,
+"lgd": 44,
+"name": "Chandigarh",
+"state": "Chandigarh",
+"st": 4,
+"p11": 1055450,
+"c11": 55,
+"n11": "Chandigarh"
+},
+{
+"id": 608,
+"lgd": 608,
+"name": "S.A.S Nagar",
+"state": "Punjab",
+"st": 3,
+"p11": 994628,
+"c11": 52,
+"n11": "Sahibzada Ajit Singh Nagar"
+},
+{
+"id": 58,
+"lgd": 58,
+"name": "Ambala",
+"state": "Haryana",
+"st": 6,
+"p11": 1128350,
+"c11": 70,
+"n11": "Ambala"
+},
+{
+"id": 68,
+"lgd": 68,
+"name": "Kurukshetra",
+"state": "Haryana",
+"st": 6,
+"p11": 964655,
+"c11": 72,
+"n11": "Kurukshetra"
+},
+{
+"id": 76,
+"lgd": 76,
+"name": "Yamunanagar",
+"state": "Haryana",
+"st": 6,
+"p11": 1214205,
+"c11": 71,
+"n11": "Yamunanagar"
+},
+{
+"id": 24,
+"lgd": 24,
+"name": "Sirmaur",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 529855,
+"c11": 32,
+"n11": "Sirmaur"
+},
+{
+"id": 49,
+"lgd": 49,
+"name": "Dehradun",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 1696694,
+"c11": 60,
+"n11": "Dehradun"
+},
+{
+"id": 55,
+"lgd": 55,
+"name": "Tehri Garhwal",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 618931,
+"c11": 59,
+"n11": "Tehri Garhwal"
+},
+{
+"id": 54,
+"lgd": 54,
+"name": "Rudraprayag",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 242285,
+"c11": 58,
+"n11": "Rudraprayag"
+},
+{
+"id": 57,
+"lgd": 57,
+"name": "Uttarkashi",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 330086,
+"c11": 56,
+"n11": "Uttarkashi"
+},
+{
+"id": 19,
+"lgd": 19,
+"name": "Kinnaur",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 84121,
+"c11": 34,
+"n11": "Kinnaur"
+},
+{
+"id": 23,
+"lgd": 23,
+"name": "Shimla",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 814010,
+"c11": 33,
+"n11": "Shimla"
+},
+{
+"id": 20,
+"lgd": 20,
+"name": "Kullu",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 437903,
+"c11": 26,
+"n11": "Kullu"
+},
+{
+"id": 21,
+"lgd": 21,
+"name": "Lahaul And Spiti",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 31564,
+"c11": 25,
+"n11": "Lahul & Spiti"
+},
+{
+"id": 6,
+"lgd": 6,
+"name": "Kargil",
+"state": "Ladakh",
+"st": 37,
+"p11": 140802,
+"c11": 4,
+"n11": "Kargil"
+},
+{
+"id": 16,
+"lgd": 16,
+"name": "Chamba",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 519080,
+"c11": 23,
+"n11": "Chamba"
+},
+{
+"id": 18,
+"lgd": 18,
+"name": "Kangra",
+"state": "Himachal Pradesh",
+"st": 2,
+"p11": 1510075,
+"c11": 24,
+"n11": "Kangra"
+},
+{
+"id": 662,
+"lgd": 662,
+"name": "Pathankot",
+"state": "Punjab",
+"st": 3,
+"from": [
+{
+"n11": "Gurdaspur",
+"p11": 2298323
+}
+]
+},
+{
+"id": 7,
+"lgd": 7,
+"name": "Kathua",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 616435,
+"c11": 7,
+"n11": "Kathua"
+},
+{
+"id": 4,
+"lgd": 4,
+"name": "Doda",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 409936,
+"c11": 16,
+"n11": "Doda"
+},
+{
+"id": 620,
+"lgd": 620,
+"name": "Kishtwar",
+"state": "Jammu & Kashmir",
+"st": 1,
+"p11": 230696,
+"c11": 18,
+"n11": "Kishtwar"
+},
+{
+"id": 9,
+"lgd": 9,
+"name": "Leh Ladakh",
+"state": "Ladakh",
+"st": 37,
+"p11": 133487,
+"c11": 3,
+"n11": "Leh(Ladakh)"
+},
+{
+"id": 47,
+"lgd": 47,
+"name": "Chamoli",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 391605,
+"c11": 57,
+"n11": "Chamoli"
+},
+{
+"id": 46,
+"lgd": 46,
+"name": "Bageshwar",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 259898,
+"c11": 63,
+"n11": "Bageshwar"
+},
+{
+"id": 53,
+"lgd": 53,
+"name": "Pithoragarh",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 483439,
+"c11": 62,
+"n11": "Pithoragarh"
+},
+{
+"id": 127,
+"lgd": 127,
+"name": "Balrampur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2148665,
+"c11": 182,
+"n11": "Balrampur"
+},
+{
+"id": 147,
+"lgd": 147,
+"name": "Gonda",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3433919,
+"c11": 183,
+"n11": "Gonda"
+},
+{
+"id": 182,
+"lgd": 182,
+"name": "Siddharthnagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2559297,
+"c11": 184,
+"n11": "Siddharthnagar"
+},
+{
+"id": 131,
+"lgd": 131,
+"name": "Basti",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2464464,
+"c11": 185,
+"n11": "Basti"
+},
+{
+"id": 121,
+"lgd": 121,
+"name": "Ambedkar Nagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2397888,
+"c11": 178,
+"n11": "Ambedkar Nagar"
+},
+{
+"id": 185,
+"lgd": 185,
+"name": "Sultanpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3797117,
+"c11": 179,
+"n11": "Sultanpur",
+"moved": [
+"Amethi"
+]
+},
+{
+"id": 140,
+"lgd": 140,
+"name": "Ayodhya",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2470996,
+"c11": 177,
+"n11": "Faizabad"
+},
+{
+"id": 640,
+"lgd": 640,
+"name": "Amethi",
+"state": "Uttar Pradesh",
+"st": 9,
+"from": [
+{
+"n11": "Sultanpur",
+"p11": 3797117
+},
+{
+"n11": "Rae Bareli",
+"p11": 3405559
+}
+]
+},
+{
+"id": 175,
+"lgd": 175,
+"name": "Rae Bareli",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3405559,
+"c11": 158,
+"n11": "Rae Bareli",
+"moved": [
+"Amethi"
+]
+},
+{
+"id": 129,
+"lgd": 129,
+"name": "Bara Banki",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3260699,
+"c11": 176,
+"n11": "Bara Banki"
+},
+{
+"id": 181,
+"lgd": 181,
+"name": "Shrawasti",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1117361,
+"c11": 181,
+"n11": "Shrawasti"
+},
+{
+"id": 125,
+"lgd": 125,
+"name": "Bahraich",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3487731,
+"c11": 180,
+"n11": "Bahraich"
+},
+{
+"id": 183,
+"lgd": 183,
+"name": "Sitapur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4483992,
+"c11": 154,
+"n11": "Sitapur"
+},
+{
+"id": 150,
+"lgd": 150,
+"name": "Hardoi",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4092845,
+"c11": 155,
+"n11": "Hardoi"
+},
+{
+"id": 162,
+"lgd": 162,
+"name": "Lucknow",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4589838,
+"c11": 157,
+"n11": "Lucknow"
+},
+{
+"id": 157,
+"lgd": 157,
+"name": "Kanpur Nagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4581268,
+"c11": 164,
+"n11": "Kanpur Nagar"
+},
+{
+"id": 186,
+"lgd": 186,
+"name": "Unnao",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3108367,
+"c11": 156,
+"n11": "Unnao"
+},
+{
+"id": 156,
+"lgd": 156,
+"name": "Kanpur Dehat",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1796184,
+"c11": 163,
+"n11": "Kanpur Dehat"
+},
+{
+"id": 151,
+"lgd": 151,
+"name": "Jalaun",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1689974,
+"c11": 165,
+"n11": "Jalaun"
+},
+{
+"id": 122,
+"lgd": 122,
+"name": "Auraiya",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1379545,
+"c11": 162,
+"n11": "Auraiya"
+},
+{
+"id": 155,
+"lgd": 155,
+"name": "Kannauj",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1656616,
+"c11": 160,
+"n11": "Kannauj"
+},
+{
+"id": 141,
+"lgd": 141,
+"name": "Farrukhabad",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1885204,
+"c11": 159,
+"n11": "Farrukhabad"
+},
+{
+"id": 180,
+"lgd": 180,
+"name": "Shahjahanpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3006538,
+"c11": 152,
+"n11": "Shahjahanpur"
+},
+{
+"id": 130,
+"lgd": 130,
+"name": "Bareilly",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4448359,
+"c11": 150,
+"n11": "Bareilly"
+},
+{
+"id": 173,
+"lgd": 173,
+"name": "Pilibhit",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2031007,
+"c11": 151,
+"n11": "Pilibhit"
+},
+{
+"id": 159,
+"lgd": 159,
+"name": "Kheri",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4021243,
+"c11": 153,
+"n11": "Kheri"
+},
+{
+"id": 48,
+"lgd": 48,
+"name": "Champawat",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 259648,
+"c11": 65,
+"n11": "Champawat"
+},
+{
+"id": 56,
+"lgd": 56,
+"name": "Udham Singh Nagar",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 1648902,
+"c11": 67,
+"n11": "Udham Singh Nagar"
+},
+{
+"id": 51,
+"lgd": 51,
+"name": "Nainital",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 954605,
+"c11": 66,
+"n11": "Nainital"
+},
+{
+"id": 45,
+"lgd": 45,
+"name": "Almora",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 622506,
+"c11": 64,
+"n11": "Almora"
+},
+{
+"id": 52,
+"lgd": 52,
+"name": "Pauri Garhwal",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 687271,
+"c11": 61,
+"n11": "Garhwal"
+},
+{
+"id": 132,
+"lgd": 132,
+"name": "Bijnor",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3682713,
+"c11": 134,
+"n11": "Bijnor"
+},
+{
+"id": 176,
+"lgd": 176,
+"name": "Rampur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2335819,
+"c11": 136,
+"n11": "Rampur"
+},
+{
+"id": 133,
+"lgd": 133,
+"name": "Budaun",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3681896,
+"c11": 149,
+"n11": "Budaun",
+"moved": [
+"Sambhal"
+]
+},
+{
+"id": 659,
+"lgd": 659,
+"name": "Sambhal",
+"state": "Uttar Pradesh",
+"st": 9,
+"from": [
+{
+"n11": "Moradabad",
+"p11": 4772006
+},
+{
+"n11": "Budaun",
+"p11": 3681896
+}
+]
+},
+{
+"id": 171,
+"lgd": 171,
+"name": "Moradabad",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4772006,
+"c11": 135,
+"n11": "Moradabad",
+"moved": [
+"Sambhal"
+]
+},
+{
+"id": 154,
+"lgd": 154,
+"name": "Amroha",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1840221,
+"c11": 137,
+"n11": "Jyotiba Phule Nagar"
+},
+{
+"id": 661,
+"lgd": 661,
+"name": "Hapur",
+"state": "Uttar Pradesh",
+"st": 9,
+"from": [
+{
+"n11": "Ghaziabad",
+"p11": 4681645
+}
+]
+},
+{
+"id": 134,
+"lgd": 134,
+"name": "Bulandshahr",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3499171,
+"c11": 142,
+"n11": "Bulandshahr"
+},
+{
+"id": 144,
+"lgd": 144,
+"name": "Gautam Buddha Nagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1648115,
+"c11": 141,
+"n11": "Gautam Buddha Nagar"
+},
+{
+"id": 145,
+"lgd": 145,
+"name": "Ghaziabad",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4681645,
+"c11": 140,
+"n11": "Ghaziabad",
+"moved": [
+"Hapur"
+]
+},
+{
+"id": 172,
+"lgd": 172,
+"name": "Muzaffarnagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4143512,
+"c11": 133,
+"n11": "Muzaffarnagar",
+"moved": [
+"Shamli"
+]
+},
+{
+"id": 169,
+"lgd": 169,
+"name": "Meerut",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3443689,
+"c11": 138,
+"n11": "Meerut"
+},
+{
+"id": 50,
+"lgd": 50,
+"name": "Haridwar",
+"state": "Uttarakhand",
+"st": 5,
+"p11": 1890422,
+"c11": 68,
+"n11": "Hardwar"
+},
+{
+"id": 177,
+"lgd": 177,
+"name": "Saharanpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3466382,
+"c11": 132,
+"n11": "Saharanpur"
+},
+{
+"id": 660,
+"lgd": 660,
+"name": "Shamli",
+"state": "Uttar Pradesh",
+"st": 9,
+"from": [
+{
+"n11": "Muzaffarnagar",
+"p11": 4143512
+}
+]
+},
+{
+"id": 124,
+"lgd": 124,
+"name": "Baghpat",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1303048,
+"c11": 139,
+"n11": "Baghpat"
+},
+{
+"id": 71,
+"lgd": 71,
+"name": "Panipat",
+"state": "Haryana",
+"st": 6,
+"p11": 1205437,
+"c11": 75,
+"n11": "Panipat"
+},
+{
+"id": 75,
+"lgd": 75,
+"name": "Sonipat",
+"state": "Haryana",
+"st": 6,
+"p11": 1450001,
+"c11": 76,
+"n11": "Sonipat"
+},
+{
+"id": 67,
+"lgd": 67,
+"name": "Karnal",
+"state": "Haryana",
+"st": 6,
+"p11": 1505324,
+"c11": 74,
+"n11": "Karnal"
+},
+{
+"id": 66,
+"lgd": 66,
+"name": "Kaithal",
+"state": "Haryana",
+"st": 6,
+"p11": 1074304,
+"c11": 73,
+"n11": "Kaithal"
+},
+{
+"id": 61,
+"lgd": 61,
+"name": "Fatehabad",
+"state": "Haryana",
+"st": 6,
+"p11": 942011,
+"c11": 78,
+"n11": "Fatehabad"
+},
+{
+"id": 63,
+"lgd": 63,
+"name": "Hisar",
+"state": "Haryana",
+"st": 6,
+"p11": 1743931,
+"c11": 80,
+"n11": "Hisar",
+"moved": [
+"Hansi"
+]
+},
+{
+"id": 792,
+"lgd": 792,
+"name": "Hansi",
+"state": "Haryana",
+"st": 6,
+"from": [
+{
+"n11": "Hisar",
+"p11": 1743931
+}
+]
+},
+{
+"id": 65,
+"lgd": 65,
+"name": "Jind",
+"state": "Haryana",
+"st": 6,
+"p11": 1334152,
+"c11": 77,
+"n11": "Jind"
+},
+{
+"id": 701,
+"lgd": 701,
+"name": "Charkhi Dadri",
+"state": "Haryana",
+"st": 6,
+"from": [
+{
+"n11": "Bhiwani",
+"p11": 1634445
+}
+]
+},
+{
+"id": 59,
+"lgd": 59,
+"name": "Bhiwani",
+"state": "Haryana",
+"st": 6,
+"p11": 1634445,
+"c11": 81,
+"n11": "Bhiwani",
+"moved": [
+"Charkhi Dadri"
+]
+},
+{
+"id": 106,
+"lgd": 106,
+"name": "Jhunjhunu",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2137045,
+"c11": 103,
+"n11": "Jhunjhunun"
+},
+{
+"id": 69,
+"lgd": 69,
+"name": "Mahendragarh",
+"state": "Haryana",
+"st": 6,
+"p11": 922088,
+"c11": 84,
+"n11": "Mahendragarh"
+},
+{
+"id": 72,
+"lgd": 72,
+"name": "Rewari",
+"state": "Haryana",
+"st": 6,
+"p11": 900332,
+"c11": 85,
+"n11": "Rewari"
+},
+{
+"id": 64,
+"lgd": 64,
+"name": "Jhajjar",
+"state": "Haryana",
+"st": 6,
+"p11": 958405,
+"c11": 83,
+"n11": "Jhajjar"
+},
+{
+"id": 73,
+"lgd": 73,
+"name": "Rohtak",
+"state": "Haryana",
+"st": 6,
+"p11": 1061204,
+"c11": 82,
+"n11": "Rohtak"
+},
+{
+"id": 84,
+"lgd": 84,
+"name": "South West",
+"state": "Delhi",
+"st": 7,
+"p11": 2292958,
+"c11": 97,
+"n11": "South West"
+},
+{
+"id": 85,
+"lgd": 85,
+"name": "West",
+"state": "Delhi",
+"st": 7,
+"p11": 2543243,
+"c11": 96,
+"n11": "West"
+},
+{
+"id": 82,
+"lgd": 82,
+"name": "North West",
+"state": "Delhi",
+"st": 7,
+"p11": 3656539,
+"c11": 90,
+"n11": "North West",
+"moved": [
+"Central North",
+"Outer North"
+]
+},
+{
+"id": 794,
+"lgd": 794,
+"name": "Outer North",
+"state": "Delhi",
+"st": 7,
+"from": [
+{
+"n11": "North West",
+"p11": 3656539
+}
+]
+},
+{
+"id": 81,
+"lgd": 81,
+"name": "North East",
+"state": "Delhi",
+"st": 7,
+"p11": 2241624,
+"c11": 92,
+"n11": "North East"
+},
+{
+"id": 80,
+"lgd": 80,
+"name": "North",
+"state": "Delhi",
+"st": 7,
+"p11": 887978,
+"c11": 91,
+"n11": "North"
+},
+{
+"id": 796,
+"lgd": 796,
+"name": "Central North",
+"state": "Delhi",
+"st": 7,
+"from": [
+{
+"n11": "North West",
+"p11": 3656539
+}
+]
+},
+{
+"id": 77,
+"lgd": 77,
+"name": "Central",
+"state": "Delhi",
+"st": 7,
+"p11": 582320,
+"c11": 95,
+"n11": "Central"
+},
+{
+"id": 795,
+"lgd": 795,
+"name": "Old Delhi",
+"state": "Delhi",
+"st": 7,
+"from": []
+},
+{
+"id": 79,
+"lgd": 79,
+"name": "New Delhi",
+"state": "Delhi",
+"st": 7,
+"p11": 142004,
+"c11": 94,
+"n11": "New Delhi"
+},
+{
+"id": 670,
+"lgd": 670,
+"name": "South East",
+"state": "Delhi",
+"st": 7,
+"from": [
+{
+"n11": "South",
+"p11": 2731929
+}
+]
+},
+{
+"id": 78,
+"lgd": 78,
+"name": "East",
+"state": "Delhi",
+"st": 7,
+"p11": 1709346,
+"c11": 93,
+"n11": "East"
+},
+{
+"id": 60,
+"lgd": 60,
+"name": "Faridabad",
+"state": "Haryana",
+"st": 6,
+"p11": 1809733,
+"c11": 88,
+"n11": "Faridabad"
+},
+{
+"id": 83,
+"lgd": 83,
+"name": "South",
+"state": "Delhi",
+"st": 7,
+"p11": 2731929,
+"c11": 98,
+"n11": "South",
+"moved": [
+"South East"
+]
+},
+{
+"id": 62,
+"lgd": 62,
+"name": "Gurugram",
+"state": "Haryana",
+"st": 6,
+"p11": 1514432,
+"c11": 86,
+"n11": "Gurgaon"
+},
+{
+"id": 619,
+"lgd": 619,
+"name": "Palwal",
+"state": "Haryana",
+"st": 6,
+"p11": 1042708,
+"c11": 89,
+"n11": "Palwal"
+},
+{
+"id": 604,
+"lgd": 604,
+"name": "Nuh",
+"state": "Haryana",
+"st": 6,
+"p11": 1089263,
+"c11": 87,
+"n11": "Mewat"
+},
+{
+"id": 767,
+"lgd": 767,
+"name": "Deeg",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Bharatpur",
+"p11": 2548462
+}
+]
+},
+{
+"id": 91,
+"lgd": 91,
+"name": "Bharatpur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 2548462,
+"c11": 105,
+"n11": "Bharatpur",
+"moved": [
+"Deeg"
+]
+},
+{
+"id": 87,
+"lgd": 87,
+"name": "Alwar",
+"state": "Rajasthan",
+"st": 8,
+"p11": 3674179,
+"c11": 104,
+"n11": "Alwar",
+"moved": [
+"Khairthal-Tijara",
+"Kotputli-Behror"
+]
+},
+{
+"id": 770,
+"lgd": 770,
+"name": "Khairthal-Tijara",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Alwar",
+"p11": 3674179
+}
+]
+},
+{
+"id": 782,
+"lgd": 782,
+"name": "Kotputli-Behror",
+"state": "Rajasthan",
+"st": 8,
+"from": [
+{
+"n11": "Alwar",
+"p11": 3674179
+},
+{
+"n11": "Jaipur",
+"p11": 6626178
+}
+]
+},
+{
+"id": 102,
+"lgd": 102,
+"name": "Jaipur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 6626178,
+"c11": 110,
+"n11": "Jaipur",
+"moved": [
+"Kotputli-Behror"
+]
+},
+{
+"id": 116,
+"lgd": 116,
+"name": "Tonk",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1421326,
+"c11": 120,
+"n11": "Tonk"
+},
+{
+"id": 113,
+"lgd": 113,
+"name": "Sawai Madhopur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1335551,
+"c11": 108,
+"n11": "Sawai Madhopur"
+},
+{
+"id": 97,
+"lgd": 97,
+"name": "Dausa",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1634409,
+"c11": 109,
+"n11": "Dausa"
+},
+{
+"id": 108,
+"lgd": 108,
+"name": "Karauli",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1458248,
+"c11": 107,
+"n11": "Karauli"
+},
+{
+"id": 417,
+"lgd": 417,
+"name": "Morena",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1965970,
+"c11": 419,
+"n11": "Morena"
+},
+{
+"id": 407,
+"lgd": 407,
+"name": "Gwalior",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2032036,
+"c11": 421,
+"n11": "Gwalior"
+},
+{
+"id": 98,
+"lgd": 98,
+"name": "Dholpur",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1206516,
+"c11": 106,
+"n11": "Dhaulpur"
+},
+{
+"id": 167,
+"lgd": 167,
+"name": "Mathura",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2547184,
+"c11": 145,
+"n11": "Mathura"
+},
+{
+"id": 119,
+"lgd": 119,
+"name": "Aligarh",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3673889,
+"c11": 143,
+"n11": "Aligarh"
+},
+{
+"id": 163,
+"lgd": 163,
+"name": "Hathras",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1564708,
+"c11": 144,
+"n11": "Mahamaya Nagar"
+},
+{
+"id": 118,
+"lgd": 118,
+"name": "Agra",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4418797,
+"c11": 146,
+"n11": "Agra"
+},
+{
+"id": 143,
+"lgd": 143,
+"name": "Firozabad",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2498156,
+"c11": 147,
+"n11": "Firozabad"
+},
+{
+"id": 138,
+"lgd": 138,
+"name": "Etah",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1774480,
+"c11": 201,
+"n11": "Etah"
+},
+{
+"id": 633,
+"lgd": 633,
+"name": "Kasganj",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1436719,
+"c11": 202,
+"n11": "Kanshiram Nagar"
+},
+{
+"id": 166,
+"lgd": 166,
+"name": "Mainpuri",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1868529,
+"c11": 148,
+"n11": "Mainpuri"
+},
+{
+"id": 139,
+"lgd": 139,
+"name": "Etawah",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1581810,
+"c11": 161,
+"n11": "Etawah"
+},
+{
+"id": 395,
+"lgd": 395,
+"name": "Bhind",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1703005,
+"c11": 420,
+"n11": "Bhind"
+},
+{
+"id": 153,
+"lgd": 153,
+"name": "Jhansi",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1998603,
+"c11": 166,
+"n11": "Jhansi"
+},
+{
+"id": 401,
+"lgd": 401,
+"name": "Datia",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 786754,
+"c11": 422,
+"n11": "Datia"
+},
+{
+"id": 722,
+"lgd": 722,
+"name": "Niwari",
+"state": "Madhya Pradesh",
+"st": 23,
+"from": [
+{
+"n11": "Tikamgarh",
+"p11": 1445166
+}
+]
+},
+{
+"id": 434,
+"lgd": 434,
+"name": "Tikamgarh",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1445166,
+"c11": 424,
+"n11": "Tikamgarh",
+"moved": [
+"Niwari"
+]
+},
+{
+"id": 161,
+"lgd": 161,
+"name": "Lalitpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1221592,
+"c11": 167,
+"n11": "Lalitpur"
+},
+{
+"id": 391,
+"lgd": 391,
+"name": "Ashoknagar",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 845071,
+"c11": 459,
+"n11": "Ashoknagar"
+},
+{
+"id": 432,
+"lgd": 432,
+"name": "Shivpuri",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1726050,
+"c11": 423,
+"n11": "Shivpuri"
+},
+{
+"id": 431,
+"lgd": 431,
+"name": "Sheopur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 687861,
+"c11": 418,
+"n11": "Sheopur"
+},
+{
+"id": 94,
+"lgd": 94,
+"name": "Bundi",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1110906,
+"c11": 121,
+"n11": "Bundi"
+},
+{
+"id": 109,
+"lgd": 109,
+"name": "Kota",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1951014,
+"c11": 127,
+"n11": "Kota"
+},
+{
+"id": 105,
+"lgd": 105,
+"name": "Jhalawar",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1411129,
+"c11": 129,
+"n11": "Jhalawar"
+},
+{
+"id": 89,
+"lgd": 89,
+"name": "Baran",
+"state": "Rajasthan",
+"st": 8,
+"p11": 1222755,
+"c11": 128,
+"n11": "Baran"
+},
+{
+"id": 406,
+"lgd": 406,
+"name": "Guna",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1241519,
+"c11": 458,
+"n11": "Guna"
+},
+{
+"id": 427,
+"lgd": 427,
+"name": "Sehore",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1311332,
+"c11": 445,
+"n11": "Sehore"
+},
+{
+"id": 430,
+"lgd": 430,
+"name": "Shajapur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1512681,
+"c11": 436,
+"n11": "Shajapur",
+"moved": [
+"Agar-Malwa"
+]
+},
+{
+"id": 422,
+"lgd": 422,
+"name": "Rajgarh",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1545814,
+"c11": 442,
+"n11": "Rajgarh"
+},
+{
+"id": 667,
+"lgd": 667,
+"name": "Agar-Malwa",
+"state": "Madhya Pradesh",
+"st": 23,
+"from": [
+{
+"n11": "Shajapur",
+"p11": 1512681
+}
+]
+},
+{
+"id": 435,
+"lgd": 435,
+"name": "Ujjain",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1986864,
+"c11": 435,
+"n11": "Ujjain"
+},
+{
+"id": 410,
+"lgd": 410,
+"name": "Indore",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 3276697,
+"c11": 439,
+"n11": "Indore"
+},
+{
+"id": 402,
+"lgd": 402,
+"name": "Dewas",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1563715,
+"c11": 437,
+"n11": "Dewas"
+},
+{
+"id": 408,
+"lgd": 408,
+"name": "Harda",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 570465,
+"c11": 448,
+"n11": "Harda"
+},
+{
+"id": 409,
+"lgd": 409,
+"name": "Narmadapuram",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1241350,
+"c11": 449,
+"n11": "Hoshangabad"
+},
+{
+"id": 396,
+"lgd": 396,
+"name": "Bhopal",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2371061,
+"c11": 444,
+"n11": "Bhopal"
+},
+{
+"id": 437,
+"lgd": 437,
+"name": "Vidisha",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1458875,
+"c11": 443,
+"n11": "Vidisha"
+},
+{
+"id": 421,
+"lgd": 421,
+"name": "Raisen",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1331597,
+"c11": 446,
+"n11": "Raisen"
+},
+{
+"id": 425,
+"lgd": 425,
+"name": "Sagar",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2378458,
+"c11": 427,
+"n11": "Sagar"
+},
+{
+"id": 418,
+"lgd": 418,
+"name": "Narsimhapur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1091854,
+"c11": 452,
+"n11": "Narsimhapur"
+},
+{
+"id": 399,
+"lgd": 399,
+"name": "Chhindwara",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2090922,
+"c11": 455,
+"n11": "Chhindwara",
+"moved": [
+"Pandhurna"
+]
+},
+{
+"id": 428,
+"lgd": 428,
+"name": "Seoni",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1379131,
+"c11": 456,
+"n11": "Seoni"
+},
+{
+"id": 404,
+"lgd": 404,
+"name": "Dindori",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 704524,
+"c11": 453,
+"n11": "Dindori"
+},
+{
+"id": 415,
+"lgd": 415,
+"name": "Mandla",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1054905,
+"c11": 454,
+"n11": "Mandla"
+},
+{
+"id": 436,
+"lgd": 436,
+"name": "Umaria",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 644758,
+"c11": 431,
+"n11": "Umaria"
+},
+{
+"id": 413,
+"lgd": 413,
+"name": "Katni",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1292042,
+"c11": 450,
+"n11": "Katni"
+},
+{
+"id": 411,
+"lgd": 411,
+"name": "Jabalpur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2463289,
+"c11": 451,
+"n11": "Jabalpur"
+},
+{
+"id": 400,
+"lgd": 400,
+"name": "Damoh",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1264219,
+"c11": 428,
+"n11": "Damoh"
+},
+{
+"id": 398,
+"lgd": 398,
+"name": "Chhatarpur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1762375,
+"c11": 425,
+"n11": "Chhatarpur"
+},
+{
+"id": 149,
+"lgd": 149,
+"name": "Hamirpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1104285,
+"c11": 168,
+"n11": "Hamirpur"
+},
+{
+"id": 165,
+"lgd": 165,
+"name": "Mahoba",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 875958,
+"c11": 169,
+"n11": "Mahoba"
+},
+{
+"id": 128,
+"lgd": 128,
+"name": "Banda",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1799410,
+"c11": 170,
+"n11": "Banda"
+},
+{
+"id": 142,
+"lgd": 142,
+"name": "Fatehpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2632733,
+"c11": 172,
+"n11": "Fatehpur"
+},
+{
+"id": 136,
+"lgd": 136,
+"name": "Chitrakoot",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 991730,
+"c11": 171,
+"n11": "Chitrakoot"
+},
+{
+"id": 426,
+"lgd": 426,
+"name": "Satna",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2228935,
+"c11": 429,
+"n11": "Satna",
+"moved": [
+"Maihar"
+]
+},
+{
+"id": 420,
+"lgd": 420,
+"name": "Panna",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1016520,
+"c11": 426,
+"n11": "Panna"
+},
+{
+"id": 784,
+"lgd": 784,
+"name": "Maihar",
+"state": "Madhya Pradesh",
+"st": 23,
+"from": [
+{
+"n11": "Satna",
+"p11": 2228935
+}
+]
+},
+{
+"id": 433,
+"lgd": 433,
+"name": "Sidhi",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1127033,
+"c11": 462,
+"n11": "Sidhi"
+},
+{
+"id": 766,
+"lgd": 766,
+"name": "MAUGANJ",
+"state": "Madhya Pradesh",
+"st": 23,
+"from": [
+{
+"n11": "Rewa",
+"p11": 2365106
+}
+]
+},
+{
+"id": 424,
+"lgd": 424,
+"name": "Rewa",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 2365106,
+"c11": 430,
+"n11": "Rewa",
+"moved": [
+"MAUGANJ"
+]
+},
+{
+"id": 158,
+"lgd": 158,
+"name": "Kaushambi",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1599596,
+"c11": 174,
+"n11": "Kaushambi"
+},
+{
+"id": 174,
+"lgd": 174,
+"name": "Pratapgarh",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3209141,
+"c11": 173,
+"n11": "Pratapgarh"
+},
+{
+"id": 120,
+"lgd": 120,
+"name": "Prayagraj",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 5954391,
+"c11": 175,
+"n11": "Allahabad"
+},
+{
+"id": 179,
+"lgd": 179,
+"name": "Bhadohi",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1578213,
+"c11": 198,
+"n11": "Sant Ravidas Nagar (Bhadohi)"
+},
+{
+"id": 152,
+"lgd": 152,
+"name": "Jaunpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4494204,
+"c11": 194,
+"n11": "Jaunpur"
+},
+{
+"id": 187,
+"lgd": 187,
+"name": "Varanasi",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3676841,
+"c11": 197,
+"n11": "Varanasi"
+},
+{
+"id": 170,
+"lgd": 170,
+"name": "Mirzapur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2496970,
+"c11": 199,
+"n11": "Mirzapur"
+},
+{
+"id": 638,
+"lgd": 638,
+"name": "Singrauli",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1178273,
+"c11": 463,
+"n11": "Singrauli"
+},
+{
+"id": 648,
+"lgd": 648,
+"name": "Surajpur",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Surguja",
+"p11": 2359886
+}
+]
+},
+{
+"id": 384,
+"lgd": 384,
+"name": "Korea",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 658917,
+"c11": 400,
+"n11": "Koriya",
+"moved": [
+"Manendragarh-Chirmiri-Bharatpur MCB"
+]
+},
+{
+"id": 760,
+"lgd": 760,
+"name": "Manendragarh-Chirmiri-Bharatpur MCB",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Koriya",
+"p11": 658917
+}
+]
+},
+{
+"id": 429,
+"lgd": 429,
+"name": "Shahdol",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 1066063,
+"c11": 460,
+"n11": "Shahdol"
+},
+{
+"id": 390,
+"lgd": 390,
+"name": "Anuppur",
+"state": "Madhya Pradesh",
+"st": 23,
+"p11": 749237,
+"c11": 461,
+"n11": "Anuppur"
+},
+{
+"id": 734,
+"lgd": 734,
+"name": "Gaurela-Pendra-Marwahi",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Bilaspur",
+"p11": 2663629
+}
+]
+},
+{
+"id": 382,
+"lgd": 382,
+"name": "Kabeerdham",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 822526,
+"c11": 407,
+"n11": "Kabeerdham"
+},
+{
+"id": 647,
+"lgd": 647,
+"name": "Mungeli",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Bilaspur",
+"p11": 2663629
+}
+]
+},
+{
+"id": 375,
+"lgd": 375,
+"name": "Bilaspur",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 2663629,
+"c11": 406,
+"n11": "Bilaspur",
+"moved": [
+"Gaurela-Pendra-Marwahi",
+"Mungeli"
+]
+},
+{
+"id": 383,
+"lgd": 383,
+"name": "Korba",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 1206640,
+"c11": 404,
+"n11": "Korba"
+},
+{
+"id": 386,
+"lgd": 386,
+"name": "Raigarh",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 1493984,
+"c11": 403,
+"n11": "Raigarh",
+"moved": [
+"Sarangarh-Bilaigarh"
+]
+},
+{
+"id": 389,
+"lgd": 389,
+"name": "Surguja",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 2359886,
+"c11": 401,
+"n11": "Surguja",
+"moved": [
+"Balrampur-Ramanujganj",
+"Surajpur"
+]
+},
+{
+"id": 380,
+"lgd": 380,
+"name": "Jashpur",
+"state": "Chhattisgarh",
+"st": 22,
+"p11": 851669,
+"c11": 402,
+"n11": "Jashpur"
+},
+{
+"id": 373,
+"lgd": 373,
+"name": "Sundargarh",
+"state": "Odisha",
+"st": 21,
+"p11": 2093437,
+"c11": 374,
+"n11": "Sundargarh"
+},
+{
+"id": 342,
+"lgd": 342,
+"name": "Simdega",
+"state": "Jharkhand",
+"st": 20,
+"p11": 599578,
+"c11": 367,
+"n11": "Simdega"
+},
+{
+"id": 331,
+"lgd": 331,
+"name": "Gumla",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1025213,
+"c11": 366,
+"n11": "Gumla"
+},
+{
+"id": 336,
+"lgd": 336,
+"name": "Lohardaga",
+"state": "Jharkhand",
+"st": 20,
+"p11": 461790,
+"c11": 356,
+"n11": "Lohardaga"
+},
+{
+"id": 335,
+"lgd": 335,
+"name": "Latehar",
+"state": "Jharkhand",
+"st": 20,
+"p11": 726978,
+"c11": 359,
+"n11": "Latehar"
+},
+{
+"id": 649,
+"lgd": 649,
+"name": "Balrampur-Ramanujganj",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Surguja",
+"p11": 2359886
+}
+]
+},
+{
+"id": 184,
+"lgd": 184,
+"name": "Sonbhadra",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1862559,
+"c11": 200,
+"n11": "Sonbhadra"
+},
+{
+"id": 328,
+"lgd": 328,
+"name": "Garhwa",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1322784,
+"c11": 346,
+"n11": "Garhwa"
+},
+{
+"id": 200,
+"lgd": 200,
+"name": "Kaimur (Bhabua)",
+"state": "Bihar",
+"st": 10,
+"p11": 1626384,
+"c11": 233,
+"n11": "Kaimur (Bhabua)"
+},
+{
+"id": 135,
+"lgd": 135,
+"name": "Chandauli",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1952756,
+"c11": 196,
+"n11": "Chandauli"
+},
+{
+"id": 146,
+"lgd": 146,
+"name": "Ghazipur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3620268,
+"c11": 195,
+"n11": "Ghazipur"
+},
+{
+"id": 194,
+"lgd": 194,
+"name": "Buxar",
+"state": "Bihar",
+"st": 10,
+"p11": 1706352,
+"c11": 232,
+"n11": "Buxar"
+},
+{
+"id": 126,
+"lgd": 126,
+"name": "Ballia",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3239774,
+"c11": 193,
+"n11": "Ballia"
+},
+{
+"id": 218,
+"lgd": 218,
+"name": "Saran",
+"state": "Bihar",
+"st": 10,
+"p11": 3951862,
+"c11": 219,
+"n11": "Saran"
+},
+{
+"id": 193,
+"lgd": 193,
+"name": "Bhojpur",
+"state": "Bihar",
+"st": 10,
+"p11": 2728407,
+"c11": 231,
+"n11": "Bhojpur"
+},
+{
+"id": 611,
+"lgd": 611,
+"name": "Arwal",
+"state": "Bihar",
+"st": 10,
+"p11": 700843,
+"c11": 240,
+"n11": "Arwal"
+},
+{
+"id": 196,
+"lgd": 196,
+"name": "Gaya",
+"state": "Bihar",
+"st": 10,
+"p11": 4391418,
+"c11": 236,
+"n11": "Gaya"
+},
+{
+"id": 189,
+"lgd": 189,
+"name": "Aurangabad",
+"state": "Bihar",
+"st": 10,
+"p11": 2540073,
+"c11": 235,
+"n11": "Aurangabad"
+},
+{
+"id": 215,
+"lgd": 215,
+"name": "Rohtas",
+"state": "Bihar",
+"st": 10,
+"p11": 2959918,
+"c11": 234,
+"n11": "Rohtas"
+},
+{
+"id": 338,
+"lgd": 338,
+"name": "Palamu",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1939869,
+"c11": 358,
+"n11": "Palamu"
+},
+{
+"id": 323,
+"lgd": 323,
+"name": "Chatra",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1042886,
+"c11": 347,
+"n11": "Chatra"
+},
+{
+"id": 332,
+"lgd": 332,
+"name": "Hazaribagh",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1734495,
+"c11": 360,
+"n11": "Hazaribagh"
+},
+{
+"id": 334,
+"lgd": 334,
+"name": "Koderma",
+"state": "Jharkhand",
+"st": 20,
+"p11": 716259,
+"c11": 348,
+"n11": "Kodarma"
+},
+{
+"id": 210,
+"lgd": 210,
+"name": "Nawada",
+"state": "Bihar",
+"st": 10,
+"p11": 2219146,
+"c11": 237,
+"n11": "Nawada"
+},
+{
+"id": 199,
+"lgd": 199,
+"name": "Jehanabad",
+"state": "Bihar",
+"st": 10,
+"p11": 1125313,
+"c11": 239,
+"n11": "Jehanabad"
+},
+{
+"id": 224,
+"lgd": 224,
+"name": "Vaishali",
+"state": "Bihar",
+"st": 10,
+"p11": 3495021,
+"c11": 220,
+"n11": "Vaishali"
+},
+{
+"id": 212,
+"lgd": 212,
+"name": "Patna",
+"state": "Bihar",
+"st": 10,
+"p11": 5838465,
+"c11": 230,
+"n11": "Patna"
+},
+{
+"id": 209,
+"lgd": 209,
+"name": "Nalanda",
+"state": "Bihar",
+"st": 10,
+"p11": 2877653,
+"c11": 229,
+"n11": "Nalanda"
+},
+{
+"id": 219,
+"lgd": 219,
+"name": "Sheikhpura",
+"state": "Bihar",
+"st": 10,
+"p11": 636342,
+"c11": 228,
+"n11": "Sheikhpura"
+},
+{
+"id": 204,
+"lgd": 204,
+"name": "Lakhisarai",
+"state": "Bihar",
+"st": 10,
+"p11": 1000912,
+"c11": 227,
+"n11": "Lakhisarai"
+},
+{
+"id": 217,
+"lgd": 217,
+"name": "Samastipur",
+"state": "Bihar",
+"st": 10,
+"p11": 4261566,
+"c11": 221,
+"n11": "Samastipur"
+},
+{
+"id": 191,
+"lgd": 191,
+"name": "Begusarai",
+"state": "Bihar",
+"st": 10,
+"p11": 2970541,
+"c11": 222,
+"n11": "Begusarai"
+},
+{
+"id": 216,
+"lgd": 216,
+"name": "Saharsa",
+"state": "Bihar",
+"st": 10,
+"p11": 1900661,
+"c11": 214,
+"n11": "Saharsa"
+},
+{
+"id": 202,
+"lgd": 202,
+"name": "Khagaria",
+"state": "Bihar",
+"st": 10,
+"p11": 1666886,
+"c11": 223,
+"n11": "Khagaria"
+},
+{
+"id": 207,
+"lgd": 207,
+"name": "Munger",
+"state": "Bihar",
+"st": 10,
+"p11": 1367765,
+"c11": 226,
+"n11": "Munger"
+},
+{
+"id": 198,
+"lgd": 198,
+"name": "Jamui",
+"state": "Bihar",
+"st": 10,
+"p11": 1760405,
+"c11": 238,
+"n11": "Jamui"
+},
+{
+"id": 329,
+"lgd": 329,
+"name": "Giridih",
+"state": "Jharkhand",
+"st": 20,
+"p11": 2445474,
+"c11": 349,
+"n11": "Giridih"
+},
+{
+"id": 325,
+"lgd": 325,
+"name": "Dhanbad",
+"state": "Jharkhand",
+"st": 20,
+"p11": 2684487,
+"c11": 354,
+"n11": "Dhanbad"
+},
+{
+"id": 321,
+"lgd": 321,
+"name": "Purulia",
+"state": "West Bengal",
+"st": 19,
+"p11": 2930115,
+"c11": 340,
+"n11": "Puruliya"
+},
+{
+"id": 322,
+"lgd": 322,
+"name": "Bokaro",
+"state": "Jharkhand",
+"st": 20,
+"p11": 2062330,
+"c11": 355,
+"n11": "Bokaro"
+},
+{
+"id": 607,
+"lgd": 607,
+"name": "Ramgarh",
+"state": "Jharkhand",
+"st": 20,
+"p11": 949443,
+"c11": 361,
+"n11": "Ramgarh"
+},
+{
+"id": 339,
+"lgd": 339,
+"name": "Ranchi",
+"state": "Jharkhand",
+"st": 20,
+"p11": 2914253,
+"c11": 364,
+"n11": "Ranchi"
+},
+{
+"id": 606,
+"lgd": 606,
+"name": "Khunti",
+"state": "Jharkhand",
+"st": 20,
+"p11": 531885,
+"c11": 365,
+"n11": "Khunti"
+},
+{
+"id": 343,
+"lgd": 343,
+"name": "West Singhbhum",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1502338,
+"c11": 368,
+"n11": "Pashchimi Singhbhum"
+},
+{
+"id": 341,
+"lgd": 341,
+"name": "Saraikela Kharsawan",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1065056,
+"c11": 369,
+"n11": "Saraikela-Kharsawan"
+},
+{
+"id": 327,
+"lgd": 327,
+"name": "East Singhbum",
+"state": "Jharkhand",
+"st": 20,
+"p11": 2293919,
+"c11": 357,
+"n11": "Purbi Singhbhum"
+},
+{
+"id": 703,
+"lgd": 703,
+"name": "Jhargram",
+"state": "West Bengal",
+"st": 19,
+"from": [
+{
+"n11": "Paschim Medinipur",
+"p11": 5913457
+}
+]
+},
+{
+"id": 318,
+"lgd": 318,
+"name": "Paschim Medinipur",
+"state": "West Bengal",
+"st": 19,
+"p11": 5913457,
+"c11": 344,
+"n11": "Paschim Medinipur",
+"moved": [
+"Jhargram"
+]
+},
+{
+"id": 305,
+"lgd": 305,
+"name": "Bankura",
+"state": "West Bengal",
+"st": 19,
+"p11": 3596674,
+"c11": 339,
+"n11": "Bankura"
+},
+{
+"id": 333,
+"lgd": 333,
+"name": "Jamtara",
+"state": "Jharkhand",
+"st": 20,
+"p11": 791042,
+"c11": 363,
+"n11": "Jamtara"
+},
+{
+"id": 704,
+"lgd": 704,
+"name": "Paschim Bardhaman",
+"state": "West Bengal",
+"st": 19,
+"from": [
+{
+"n11": "Barddhaman",
+"p11": 7717563
+}
+]
+},
+{
+"id": 306,
+"lgd": 306,
+"name": "Purba Bardhaman",
+"state": "West Bengal",
+"st": 19,
+"p11": 7717563,
+"c11": 335,
+"n11": "Barddhaman",
+"moved": [
+"Paschim Bardhaman"
+]
+},
+{
+"id": 320,
+"lgd": 320,
+"name": "Nadia",
+"state": "West Bengal",
+"st": 19,
+"p11": 5167600,
+"c11": 336,
+"n11": "Nadia"
+},
+{
+"id": 315,
+"lgd": 315,
+"name": "Kolkata",
+"state": "West Bengal",
+"st": 19,
+"p11": 4496694,
+"c11": 342,
+"n11": "Kolkata"
+},
+{
+"id": 312,
+"lgd": 312,
+"name": "Hooghly",
+"state": "West Bengal",
+"st": 19,
+"p11": 5519145,
+"c11": 338,
+"n11": "Hugli"
+},
+{
+"id": 313,
+"lgd": 313,
+"name": "Howrah",
+"state": "West Bengal",
+"st": 19,
+"p11": 4850029,
+"c11": 341,
+"n11": "Haora"
+},
+{
+"id": 317,
+"lgd": 317,
+"name": "Purba Medinipur",
+"state": "West Bengal",
+"st": 19,
+"p11": 5095875,
+"c11": 345,
+"n11": "Purba Medinipur"
+},
+{
+"id": 304,
+"lgd": 304,
+"name": "South 24 Parganas",
+"state": "West Bengal",
+"st": 19,
+"p11": 8161961,
+"c11": 343,
+"n11": "South Twenty Four Parganas"
+},
+{
+"id": 303,
+"lgd": 303,
+"name": "North 24 Parganas",
+"state": "West Bengal",
+"st": 19,
+"p11": 10009781,
+"c11": 337,
+"n11": "North Twenty Four Parganas"
+},
+{
+"id": 663,
+"lgd": 663,
+"name": "South West Garo Hills",
+"state": "Meghalaya",
+"st": 17,
+"from": [
+{
+"n11": "West Garo Hills",
+"p11": 643291
+}
+]
+},
+{
+"id": 278,
+"lgd": 278,
+"name": "West Garo Hills",
+"state": "Meghalaya",
+"st": 17,
+"p11": 643291,
+"c11": 293,
+"n11": "West Garo Hills",
+"moved": [
+"South West Garo Hills"
+]
+},
+{
+"id": 707,
+"lgd": 707,
+"name": "South Salmara Mancachar",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Dhubri",
+"p11": 1949258
+}
+]
+},
+{
+"id": 311,
+"lgd": 311,
+"name": "Uttar Dinajpur",
+"state": "West Bengal",
+"st": 19,
+"p11": 3007134,
+"c11": 330,
+"n11": "Uttar Dinajpur"
+},
+{
+"id": 340,
+"lgd": 340,
+"name": "Sahebganj",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1150567,
+"c11": 352,
+"n11": "Sahibganj"
+},
+{
+"id": 316,
+"lgd": 316,
+"name": "Malda",
+"state": "West Bengal",
+"st": 19,
+"p11": 3988845,
+"c11": 332,
+"n11": "Maldah"
+},
+{
+"id": 310,
+"lgd": 310,
+"name": "Dakshin Dinajpur",
+"state": "West Bengal",
+"st": 19,
+"p11": 1676276,
+"c11": 331,
+"n11": "Dakshin Dinajpur"
+},
+{
+"id": 319,
+"lgd": 319,
+"name": "Murshidabad",
+"state": "West Bengal",
+"st": 19,
+"p11": 7103807,
+"c11": 333,
+"n11": "Murshidabad"
+},
+{
+"id": 330,
+"lgd": 330,
+"name": "Godda",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1313551,
+"c11": 351,
+"n11": "Godda"
+},
+{
+"id": 337,
+"lgd": 337,
+"name": "Pakur",
+"state": "Jharkhand",
+"st": 20,
+"p11": 900422,
+"c11": 353,
+"n11": "Pakur"
+},
+{
+"id": 307,
+"lgd": 307,
+"name": "Birbhum",
+"state": "West Bengal",
+"st": 19,
+"p11": 3502404,
+"c11": 334,
+"n11": "Birbhum"
+},
+{
+"id": 326,
+"lgd": 326,
+"name": "Dumka",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1321442,
+"c11": 362,
+"n11": "Dumka"
+},
+{
+"id": 324,
+"lgd": 324,
+"name": "Deoghar",
+"state": "Jharkhand",
+"st": 20,
+"p11": 1492073,
+"c11": 350,
+"n11": "Deoghar"
+},
+{
+"id": 190,
+"lgd": 190,
+"name": "Banka",
+"state": "Bihar",
+"st": 10,
+"p11": 2034763,
+"c11": 225,
+"n11": "Banka"
+},
+{
+"id": 192,
+"lgd": 192,
+"name": "Bhagalpur",
+"state": "Bihar",
+"st": 10,
+"p11": 3037766,
+"c11": 224,
+"n11": "Bhagalpur"
+},
+{
+"id": 201,
+"lgd": 201,
+"name": "Katihar",
+"state": "Bihar",
+"st": 10,
+"p11": 3071029,
+"c11": 212,
+"n11": "Katihar"
+},
+{
+"id": 214,
+"lgd": 214,
+"name": "Purnia",
+"state": "Bihar",
+"st": 10,
+"p11": 3264619,
+"c11": 211,
+"n11": "Purnia"
+},
+{
+"id": 205,
+"lgd": 205,
+"name": "Madhepura",
+"state": "Bihar",
+"st": 10,
+"p11": 2001762,
+"c11": 213,
+"n11": "Madhepura"
+},
+{
+"id": 223,
+"lgd": 223,
+"name": "Supaul",
+"state": "Bihar",
+"st": 10,
+"p11": 2229076,
+"c11": 208,
+"n11": "Supaul"
+},
+{
+"id": 188,
+"lgd": 188,
+"name": "Araria",
+"state": "Bihar",
+"st": 10,
+"p11": 2811569,
+"c11": 209,
+"n11": "Araria"
+},
+{
+"id": 226,
+"lgd": 226,
+"name": "Mangan",
+"state": "Sikkim",
+"st": 11,
+"p11": 43709,
+"c11": 241,
+"n11": "North  District"
+},
+{
+"id": 227,
+"lgd": 227,
+"name": "Namchi",
+"state": "Sikkim",
+"st": 11,
+"p11": 146850,
+"c11": 243,
+"n11": "South District"
+},
+{
+"id": 228,
+"lgd": 228,
+"name": "Gyalshing",
+"state": "Sikkim",
+"st": 11,
+"p11": 136435,
+"c11": 242,
+"n11": "West District",
+"moved": [
+"Soreng"
+]
+},
+{
+"id": 742,
+"lgd": 742,
+"name": "Soreng",
+"state": "Sikkim",
+"st": 11,
+"from": [
+{
+"n11": "West District",
+"p11": 136435
+}
+]
+},
+{
+"id": 309,
+"lgd": 309,
+"name": "Darjeeling",
+"state": "West Bengal",
+"st": 19,
+"p11": 1846823,
+"c11": 327,
+"n11": "Darjiling",
+"moved": [
+"Kalimpong"
+]
+},
+{
+"id": 203,
+"lgd": 203,
+"name": "Kishanganj",
+"state": "Bihar",
+"st": 10,
+"p11": 1690400,
+"c11": 210,
+"n11": "Kishanganj"
+},
+{
+"id": 314,
+"lgd": 314,
+"name": "Jalpaiguri",
+"state": "West Bengal",
+"st": 19,
+"p11": 3872846,
+"c11": 328,
+"n11": "Jalpaiguri",
+"moved": [
+"Alipurduar"
+]
+},
+{
+"id": 664,
+"lgd": 664,
+"name": "Alipurduar",
+"state": "West Bengal",
+"st": 19,
+"from": [
+{
+"n11": "Jalpaiguri",
+"p11": 3872846
+}
+]
+},
+{
+"id": 308,
+"lgd": 308,
+"name": "Cooch Behar",
+"state": "West Bengal",
+"st": 19,
+"p11": 2819086,
+"c11": 329,
+"n11": "Koch Bihar"
+},
+{
+"id": 285,
+"lgd": 285,
+"name": "Dhubri",
+"state": "Assam",
+"st": 18,
+"p11": 1949258,
+"c11": 301,
+"n11": "Dhubri",
+"moved": [
+"South Salmara Mancachar"
+]
+},
+{
+"id": 294,
+"lgd": 294,
+"name": "Kokrajhar",
+"state": "Assam",
+"st": 18,
+"p11": 887142,
+"c11": 300,
+"n11": "Kokrajhar"
+},
+{
+"id": 702,
+"lgd": 702,
+"name": "Kalimpong",
+"state": "West Bengal",
+"st": 19,
+"from": [
+{
+"n11": "Darjiling",
+"p11": 1846823
+}
+]
+},
+{
+"id": 741,
+"lgd": 741,
+"name": "Pakyong",
+"state": "Sikkim",
+"st": 11,
+"from": [
+{
+"n11": "East District",
+"p11": 283583
+}
+]
+},
+{
+"id": 225,
+"lgd": 225,
+"name": "Gangtok",
+"state": "Sikkim",
+"st": 11,
+"p11": 283583,
+"c11": 244,
+"n11": "East District",
+"moved": [
+"Pakyong"
+]
+},
+{
+"id": 206,
+"lgd": 206,
+"name": "Madhubani",
+"state": "Bihar",
+"st": 10,
+"p11": 4487379,
+"c11": 207,
+"n11": "Madhubani"
+},
+{
+"id": 195,
+"lgd": 195,
+"name": "Darbhanga",
+"state": "Bihar",
+"st": 10,
+"p11": 3937385,
+"c11": 215,
+"n11": "Darbhanga"
+},
+{
+"id": 221,
+"lgd": 221,
+"name": "Sitamarhi",
+"state": "Bihar",
+"st": 10,
+"p11": 3423574,
+"c11": 206,
+"n11": "Sitamarhi"
+},
+{
+"id": 220,
+"lgd": 220,
+"name": "Sheohar",
+"state": "Bihar",
+"st": 10,
+"p11": 656246,
+"c11": 205,
+"n11": "Sheohar"
+},
+{
+"id": 208,
+"lgd": 208,
+"name": "Muzaffarpur",
+"state": "Bihar",
+"st": 10,
+"p11": 4801062,
+"c11": 216,
+"n11": "Muzaffarpur"
+},
+{
+"id": 213,
+"lgd": 213,
+"name": "Purbi Champaran",
+"state": "Bihar",
+"st": 10,
+"p11": 5099371,
+"c11": 204,
+"n11": "Purba Champaran"
+},
+{
+"id": 211,
+"lgd": 211,
+"name": "Pashchim Champaran",
+"state": "Bihar",
+"st": 10,
+"p11": 3935042,
+"c11": 203,
+"n11": "Pashchim Champaran"
+},
+{
+"id": 197,
+"lgd": 197,
+"name": "Gopalganj",
+"state": "Bihar",
+"st": 10,
+"p11": 2562012,
+"c11": 217,
+"n11": "Gopalganj"
+},
+{
+"id": 222,
+"lgd": 222,
+"name": "Siwan",
+"state": "Bihar",
+"st": 10,
+"p11": 3330464,
+"c11": 218,
+"n11": "Siwan"
+},
+{
+"id": 160,
+"lgd": 160,
+"name": "Kushinagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3564544,
+"c11": 189,
+"n11": "Kushinagar"
+},
+{
+"id": 137,
+"lgd": 137,
+"name": "Deoria",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 3100946,
+"c11": 190,
+"n11": "Deoria"
+},
+{
+"id": 168,
+"lgd": 168,
+"name": "Mau",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2205968,
+"c11": 192,
+"n11": "Mau"
+},
+{
+"id": 123,
+"lgd": 123,
+"name": "Azamgarh",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4613913,
+"c11": 191,
+"n11": "Azamgarh"
+},
+{
+"id": 148,
+"lgd": 148,
+"name": "Gorakhpur",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 4440895,
+"c11": 188,
+"n11": "Gorakhpur"
+},
+{
+"id": 178,
+"lgd": 178,
+"name": "Sant Kabir Nagar",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 1715183,
+"c11": 186,
+"n11": "Sant Kabir Nagar"
+},
+{
+"id": 164,
+"lgd": 164,
+"name": "Mahrajganj",
+"state": "Uttar Pradesh",
+"st": 9,
+"p11": 2684703,
+"c11": 187,
+"n11": "Mahrajganj"
+},
+{
+"id": 628,
+"lgd": 628,
+"name": "Anjaw",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 21167,
+"c11": 260,
+"n11": "Anjaw"
+},
+{
+"id": 229,
+"lgd": 229,
+"name": "Changlang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 148226,
+"c11": 253,
+"n11": "Changlang"
+},
+{
+"id": 234,
+"lgd": 234,
+"name": "Lohit",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 145726,
+"c11": 259,
+"n11": "Lohit",
+"moved": [
+"Namsai"
+]
+},
+{
+"id": 678,
+"lgd": 678,
+"name": "Namsai",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "Lohit",
+"p11": 145726
+}
+]
+},
+{
+"id": 302,
+"lgd": 302,
+"name": "Tinsukia",
+"state": "Assam",
+"st": 18,
+"p11": 1327929,
+"c11": 309,
+"n11": "Tinsukia"
+},
+{
+"id": 239,
+"lgd": 239,
+"name": "Tirap",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 111975,
+"c11": 254,
+"n11": "Tirap",
+"moved": [
+"Longding"
+]
+},
+{
+"id": 666,
+"lgd": 666,
+"name": "Longding",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "Tirap",
+"p11": 111975
+}
+]
+},
+{
+"id": 615,
+"lgd": 615,
+"name": "Longleng",
+"state": "Nagaland",
+"st": 13,
+"p11": 50484,
+"c11": 268,
+"n11": "Longleng"
+},
+{
+"id": 247,
+"lgd": 247,
+"name": "Mon",
+"state": "Nagaland",
+"st": 13,
+"p11": 250260,
+"c11": 261,
+"n11": "Mon"
+},
+{
+"id": 736,
+"lgd": 736,
+"name": "Noklak",
+"state": "Nagaland",
+"st": 13,
+"from": [
+{
+"n11": "Tuensang",
+"p11": 196596
+}
+]
+},
+{
+"id": 765,
+"lgd": 765,
+"name": "Shamator",
+"state": "Nagaland",
+"st": 13,
+"from": [
+{
+"n11": "Tuensang",
+"p11": 196596
+}
+]
+},
+{
+"id": 249,
+"lgd": 249,
+"name": "Tuensang",
+"state": "Nagaland",
+"st": 13,
+"p11": 196596,
+"c11": 267,
+"n11": "Tuensang",
+"moved": [
+"Noklak",
+"Shamator"
+]
+},
+{
+"id": 246,
+"lgd": 246,
+"name": "Mokokchung",
+"state": "Nagaland",
+"st": 13,
+"p11": 194622,
+"c11": 262,
+"n11": "Mokokchung"
+},
+{
+"id": 251,
+"lgd": 251,
+"name": "Zunheboto",
+"state": "Nagaland",
+"st": 13,
+"p11": 140757,
+"c11": 263,
+"n11": "Zunheboto"
+},
+{
+"id": 290,
+"lgd": 290,
+"name": "Jorhat",
+"state": "Assam",
+"st": 18,
+"p11": 1092256,
+"c11": 312,
+"n11": "Jorhat",
+"moved": [
+"Majuli"
+]
+},
+{
+"id": 300,
+"lgd": 300,
+"name": "Sivasagar",
+"state": "Assam",
+"st": 18,
+"p11": 1151050,
+"c11": 311,
+"n11": "Sivasagar",
+"moved": [
+"Charaideo"
+]
+},
+{
+"id": 708,
+"lgd": 708,
+"name": "Charaideo",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Sivasagar",
+"p11": 1151050
+}
+]
+},
+{
+"id": 286,
+"lgd": 286,
+"name": "Dibrugarh",
+"state": "Assam",
+"st": 18,
+"p11": 1326335,
+"c11": 310,
+"n11": "Dibrugarh"
+},
+{
+"id": 284,
+"lgd": 284,
+"name": "Dhemaji",
+"state": "Assam",
+"st": 18,
+"p11": 686133,
+"c11": 308,
+"n11": "Dhemaji"
+},
+{
+"id": 724,
+"lgd": 724,
+"name": "Leparada",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "West Siang",
+"p11": 112274
+}
+]
+},
+{
+"id": 719,
+"lgd": 719,
+"name": "Lower Siang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "West Siang",
+"p11": 112274
+},
+{
+"n11": "East Siang",
+"p11": 99214
+}
+]
+},
+{
+"id": 243,
+"lgd": 243,
+"name": "West Siang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 112274,
+"c11": 250,
+"n11": "West Siang",
+"moved": [
+"Leparada",
+"Lower Siang",
+"Shi Yomi",
+"Siang"
+]
+},
+{
+"id": 725,
+"lgd": 725,
+"name": "Shi Yomi",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "West Siang",
+"p11": 112274
+}
+]
+},
+{
+"id": 240,
+"lgd": 240,
+"name": "Upper Siang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 35320,
+"c11": 252,
+"n11": "Upper Siang"
+},
+{
+"id": 679,
+"lgd": 679,
+"name": "Siang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "East Siang",
+"p11": 99214
+},
+{
+"n11": "West Siang",
+"p11": 112274
+}
+]
+},
+{
+"id": 232,
+"lgd": 232,
+"name": "East Siang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 99214,
+"c11": 251,
+"n11": "East Siang",
+"moved": [
+"Lower Siang",
+"Siang"
+]
+},
+{
+"id": 235,
+"lgd": 235,
+"name": "Lower Dibang Valley",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 54080,
+"c11": 258,
+"n11": "Lower Dibang Valley"
+},
+{
+"id": 230,
+"lgd": 230,
+"name": "Dibang Valley",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 8004,
+"c11": 257,
+"n11": "Dibang Valley"
+},
+{
+"id": 241,
+"lgd": 241,
+"name": "Upper Subansiri",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 83448,
+"c11": 249,
+"n11": "Upper Subansiri",
+"moved": [
+"Kamle"
+]
+},
+{
+"id": 238,
+"lgd": 238,
+"name": "Tawang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 49977,
+"c11": 245,
+"n11": "Tawang"
+},
+{
+"id": 616,
+"lgd": 616,
+"name": "Baksa",
+"state": "Assam",
+"st": 18,
+"p11": 950075,
+"c11": 324,
+"n11": "Baksa",
+"moved": [
+"Bajali",
+"Tamulpur"
+]
+},
+{
+"id": 739,
+"lgd": 739,
+"name": "Bajali",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Baksa",
+"p11": 950075
+}
+]
+},
+{
+"id": 612,
+"lgd": 612,
+"name": "Chirang",
+"state": "Assam",
+"st": 18,
+"p11": 482162,
+"c11": 320,
+"n11": "Chirang"
+},
+{
+"id": 280,
+"lgd": 280,
+"name": "Barpeta",
+"state": "Assam",
+"st": 18,
+"p11": 1693622,
+"c11": 303,
+"n11": "Barpeta"
+},
+{
+"id": 281,
+"lgd": 281,
+"name": "Bongaigaon",
+"state": "Assam",
+"st": 18,
+"p11": 738804,
+"c11": 319,
+"n11": "Bongaigaon"
+},
+{
+"id": 287,
+"lgd": 287,
+"name": "Goalpara",
+"state": "Assam",
+"st": 18,
+"p11": 1008183,
+"c11": 302,
+"n11": "Goalpara"
+},
+{
+"id": 298,
+"lgd": 298,
+"name": "Nalbari",
+"state": "Assam",
+"st": 18,
+"p11": 771639,
+"c11": 323,
+"n11": "Nalbari"
+},
+{
+"id": 291,
+"lgd": 291,
+"name": "Kamrup",
+"state": "Assam",
+"st": 18,
+"p11": 1517542,
+"c11": 321,
+"n11": "Kamrup"
+},
+{
+"id": 618,
+"lgd": 618,
+"name": "Kamrup Metro",
+"state": "Assam",
+"st": 18,
+"p11": 1253938,
+"c11": 322,
+"n11": "Kamrup Metropolitan"
+},
+{
+"id": 756,
+"lgd": 756,
+"name": "Tamulpur",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Baksa",
+"p11": 950075
+}
+]
+},
+{
+"id": 617,
+"lgd": 617,
+"name": "Udalguri",
+"state": "Assam",
+"st": 18,
+"p11": 831668,
+"c11": 326,
+"n11": "Udalguri"
+},
+{
+"id": 296,
+"lgd": 296,
+"name": "Marigaon",
+"state": "Assam",
+"st": 18,
+"p11": 957423,
+"c11": 304,
+"n11": "Morigaon"
+},
+{
+"id": 283,
+"lgd": 283,
+"name": "Darrang",
+"state": "Assam",
+"st": 18,
+"p11": 928500,
+"c11": 325,
+"n11": "Darrang"
+},
+{
+"id": 297,
+"lgd": 297,
+"name": "Nagaon",
+"state": "Assam",
+"st": 18,
+"p11": 2823768,
+"c11": 305,
+"n11": "Nagaon",
+"moved": [
+"Hojai"
+]
+},
+{
+"id": 301,
+"lgd": 301,
+"name": "Sonitpur",
+"state": "Assam",
+"st": 18,
+"p11": 1924110,
+"c11": 306,
+"n11": "Sonitpur",
+"moved": [
+"Biswanath"
+]
+},
+{
+"id": 242,
+"lgd": 242,
+"name": "West Kameng",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 83947,
+"c11": 246,
+"n11": "West Kameng",
+"moved": [
+"Bichom"
+]
+},
+{
+"id": 231,
+"lgd": 231,
+"name": "East Kameng",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 78690,
+"c11": 247,
+"n11": "East Kameng",
+"moved": [
+"Pakke Kessang"
+]
+},
+{
+"id": 233,
+"lgd": 233,
+"name": "Kurung Kumey",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 92076,
+"c11": 256,
+"n11": "Kurung Kumey",
+"moved": [
+"Kra Daadi"
+]
+},
+{
+"id": 787,
+"lgd": 787,
+"name": "Bichom",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "West Kameng",
+"p11": 83947
+}
+]
+},
+{
+"id": 723,
+"lgd": 723,
+"name": "Pakke Kessang",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "East Kameng",
+"p11": 78690
+}
+]
+},
+{
+"id": 237,
+"lgd": 237,
+"name": "Papum Pare",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 176573,
+"c11": 248,
+"n11": "Papum Pare"
+},
+{
+"id": 677,
+"lgd": 677,
+"name": "Kra Daadi",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "Kurung Kumey",
+"p11": 92076
+}
+]
+},
+{
+"id": 786,
+"lgd": 786,
+"name": "Keyi Panyor",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "Lower Subansiri",
+"p11": 83030
+}
+]
+},
+{
+"id": 236,
+"lgd": 236,
+"name": "Lower Subansiri",
+"state": "Arunachal Pradesh",
+"st": 12,
+"p11": 83030,
+"c11": 255,
+"n11": "Lower Subansiri",
+"moved": [
+"Kamle",
+"Keyi Panyor"
+]
+},
+{
+"id": 718,
+"lgd": 718,
+"name": "Kamle",
+"state": "Arunachal Pradesh",
+"st": 12,
+"from": [
+{
+"n11": "Lower Subansiri",
+"p11": 83030
+},
+{
+"n11": "Upper Subansiri",
+"p11": 83448
+}
+]
+},
+{
+"id": 295,
+"lgd": 295,
+"name": "Lakhimpur",
+"state": "Assam",
+"st": 18,
+"p11": 1042137,
+"c11": 307,
+"n11": "Lakhimpur"
+},
+{
+"id": 706,
+"lgd": 706,
+"name": "Majuli",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Jorhat",
+"p11": 1092256
+}
+]
+},
+{
+"id": 705,
+"lgd": 705,
+"name": "Biswanath",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Sonitpur",
+"p11": 1924110
+}
+]
+},
+{
+"id": 288,
+"lgd": 288,
+"name": "Golaghat",
+"state": "Assam",
+"st": 18,
+"p11": 1066888,
+"c11": 313,
+"n11": "Golaghat",
+"moved": [
+"West Karbi Anglong"
+]
+},
+{
+"id": 292,
+"lgd": 292,
+"name": "Karbi Anglong",
+"state": "Assam",
+"st": 18,
+"p11": 956313,
+"c11": 314,
+"n11": "Karbi Anglong",
+"moved": [
+"West Karbi Anglong"
+]
+},
+{
+"id": 250,
+"lgd": 250,
+"name": "Wokha",
+"state": "Nagaland",
+"st": 13,
+"p11": 166343,
+"c11": 264,
+"n11": "Wokha"
+},
+{
+"id": 757,
+"lgd": 757,
+"name": "Tseminyu",
+"state": "Nagaland",
+"st": 13,
+"from": [
+{
+"n11": "Kohima",
+"p11": 267988
+}
+]
+},
+{
+"id": 245,
+"lgd": 245,
+"name": "Kohima",
+"state": "Nagaland",
+"st": 13,
+"p11": 267988,
+"c11": 270,
+"n11": "Kohima",
+"moved": [
+"Tseminyu"
+]
+},
+{
+"id": 758,
+"lgd": 758,
+"name": "Chumoukedima",
+"state": "Nagaland",
+"st": 13,
+"from": [
+{
+"n11": "Dimapur",
+"p11": 378811
+}
+]
+},
+{
+"id": 764,
+"lgd": 764,
+"name": "Niuland",
+"state": "Nagaland",
+"st": 13,
+"from": [
+{
+"n11": "Dimapur",
+"p11": 378811
+}
+]
+},
+{
+"id": 244,
+"lgd": 244,
+"name": "Dimapur",
+"state": "Nagaland",
+"st": 13,
+"p11": 378811,
+"c11": 265,
+"n11": "Dimapur",
+"moved": [
+"Chumoukedima",
+"Niuland"
+]
+},
+{
+"id": 613,
+"lgd": 613,
+"name": "Peren",
+"state": "Nagaland",
+"st": 13,
+"p11": 95219,
+"c11": 271,
+"n11": "Peren"
+},
+{
+"id": 258,
+"lgd": 258,
+"name": "Tamenglong",
+"state": "Manipur",
+"st": 14,
+"p11": 140651,
+"c11": 273,
+"n11": "Tamenglong",
+"moved": [
+"Noney"
+]
+},
+{
+"id": 257,
+"lgd": 257,
+"name": "Senapati",
+"state": "Manipur",
+"st": 14,
+"p11": 479148,
+"c11": 272,
+"n11": "Senapati",
+"moved": [
+"Kangpokpi"
+]
+},
+{
+"id": 255,
+"lgd": 255,
+"name": "Imphal East",
+"state": "Manipur",
+"st": 14,
+"p11": 456113,
+"c11": 278,
+"n11": "Imphal East",
+"moved": [
+"Jiribam"
+]
+},
+{
+"id": 712,
+"lgd": 712,
+"name": "Kangpokpi",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Senapati",
+"p11": 479148
+}
+]
+},
+{
+"id": 256,
+"lgd": 256,
+"name": "Imphal West",
+"state": "Manipur",
+"st": 14,
+"p11": 517992,
+"c11": 277,
+"n11": "Imphal West"
+},
+{
+"id": 252,
+"lgd": 252,
+"name": "Bishnupur",
+"state": "Manipur",
+"st": 14,
+"p11": 237399,
+"c11": 275,
+"n11": "Bishnupur"
+},
+{
+"id": 259,
+"lgd": 259,
+"name": "Thoubal",
+"state": "Manipur",
+"st": 14,
+"p11": 422168,
+"c11": 276,
+"n11": "Thoubal",
+"moved": [
+"Kakching"
+]
+},
+{
+"id": 716,
+"lgd": 716,
+"name": "Tengnoupal",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Chandel",
+"p11": 144182
+}
+]
+},
+{
+"id": 253,
+"lgd": 253,
+"name": "Chandel",
+"state": "Manipur",
+"st": 14,
+"p11": 144182,
+"c11": 280,
+"n11": "Chandel",
+"moved": [
+"Tengnoupal"
+]
+},
+{
+"id": 711,
+"lgd": 711,
+"name": "Kakching",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Thoubal",
+"p11": 422168
+}
+]
+},
+{
+"id": 254,
+"lgd": 254,
+"name": "Churachandpur",
+"state": "Manipur",
+"st": 14,
+"p11": 274143,
+"c11": 274,
+"n11": "Churachandpur",
+"moved": [
+"Pherzawl"
+]
+},
+{
+"id": 714,
+"lgd": 714,
+"name": "Noney",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Tamenglong",
+"p11": 140651
+}
+]
+},
+{
+"id": 713,
+"lgd": 713,
+"name": "Jiribam",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Imphal East",
+"p11": 456113
+}
+]
+},
+{
+"id": 715,
+"lgd": 715,
+"name": "Pherzawl",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Churachandpur",
+"p11": 274143
+}
+]
+},
+{
+"id": 263,
+"lgd": 263,
+"name": "Kolasib",
+"state": "Mizoram",
+"st": 15,
+"p11": 83955,
+"c11": 282,
+"n11": "Kolasib"
+},
+{
+"id": 293,
+"lgd": 293,
+"name": "Sribhumi",
+"state": "Assam",
+"st": 18,
+"p11": 1228686,
+"c11": 317,
+"n11": "Karimganj"
+},
+{
+"id": 289,
+"lgd": 289,
+"name": "Hailakandi",
+"state": "Assam",
+"st": 18,
+"p11": 659296,
+"c11": 318,
+"n11": "Hailakandi"
+},
+{
+"id": 282,
+"lgd": 282,
+"name": "Cachar",
+"state": "Assam",
+"st": 18,
+"p11": 1736617,
+"c11": 316,
+"n11": "Cachar"
+},
+{
+"id": 657,
+"lgd": 657,
+"name": "East Jaintia Hills",
+"state": "Meghalaya",
+"st": 17,
+"from": [
+{
+"n11": "Jaintia Hills",
+"p11": 395124
+}
+]
+},
+{
+"id": 299,
+"lgd": 299,
+"name": "Dima Hasao",
+"state": "Assam",
+"st": 18,
+"p11": 214102,
+"c11": 315,
+"n11": "Dima Hasao"
+},
+{
+"id": 709,
+"lgd": 709,
+"name": "Hojai",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Nagaon",
+"p11": 2823768
+}
+]
+},
+{
+"id": 710,
+"lgd": 710,
+"name": "West Karbi Anglong",
+"state": "Assam",
+"st": 18,
+"from": [
+{
+"n11": "Karbi Anglong",
+"p11": 956313
+},
+{
+"n11": "Golaghat",
+"p11": 1066888
+}
+]
+},
+{
+"id": 275,
+"lgd": 275,
+"name": "West Jaintia Hills",
+"state": "Meghalaya",
+"st": 17,
+"p11": 395124,
+"c11": 299,
+"n11": "Jaintia Hills",
+"moved": [
+"East Jaintia Hills"
+]
+},
+{
+"id": 274,
+"lgd": 274,
+"name": "East Khasi Hills",
+"state": "Meghalaya",
+"st": 17,
+"p11": 825922,
+"c11": 298,
+"n11": "East Khasi Hills"
+},
+{
+"id": 740,
+"lgd": 740,
+"name": "Eastern West Khasi Hills",
+"state": "Meghalaya",
+"st": 17,
+"from": [
+{
+"n11": "West Khasi Hills",
+"p11": 383461
+}
+]
+},
+{
+"id": 276,
+"lgd": 276,
+"name": "Ri Bhoi",
+"state": "Meghalaya",
+"st": 17,
+"p11": 258840,
+"c11": 297,
+"n11": "Ribhoi"
+},
+{
+"id": 279,
+"lgd": 279,
+"name": "West Khasi Hills",
+"state": "Meghalaya",
+"st": 17,
+"p11": 383461,
+"c11": 296,
+"n11": "West Khasi Hills",
+"moved": [
+"Eastern West Khasi Hills",
+"South West Khasi Hills"
+]
+},
+{
+"id": 656,
+"lgd": 656,
+"name": "North Garo Hills",
+"state": "Meghalaya",
+"st": 17,
+"from": [
+{
+"n11": "East Garo Hills",
+"p11": 317917
+}
+]
+},
+{
+"id": 273,
+"lgd": 273,
+"name": "East Garo Hills",
+"state": "Meghalaya",
+"st": 17,
+"p11": 317917,
+"c11": 294,
+"n11": "East Garo Hills",
+"moved": [
+"North Garo Hills"
+]
+},
+{
+"id": 277,
+"lgd": 277,
+"name": "South Garo Hills",
+"state": "Meghalaya",
+"st": 17,
+"p11": 142334,
+"c11": 295,
+"n11": "South Garo Hills"
+},
+{
+"id": 658,
+"lgd": 658,
+"name": "South West Khasi Hills",
+"state": "Meghalaya",
+"st": 17,
+"from": [
+{
+"n11": "West Khasi Hills",
+"p11": 383461
+}
+]
+},
+{
+"id": 655,
+"lgd": 655,
+"name": "Unakoti",
+"state": "Tripura",
+"st": 16,
+"from": []
+},
+{
+"id": 270,
+"lgd": 270,
+"name": "North Tripura",
+"state": "Tripura",
+"st": 16,
+"p11": 693947,
+"c11": 292,
+"n11": "North Tripura"
+},
+{
+"id": 269,
+"lgd": 269,
+"name": "Dhalai",
+"state": "Tripura",
+"st": 16,
+"p11": 378230,
+"c11": 291,
+"n11": "Dhalai"
+},
+{
+"id": 271,
+"lgd": 271,
+"name": "South Tripura",
+"state": "Tripura",
+"st": 16,
+"p11": 876001,
+"c11": 290,
+"n11": "South Tripura"
+},
+{
+"id": 654,
+"lgd": 654,
+"name": "Gomati",
+"state": "Tripura",
+"st": 16,
+"from": []
+},
+{
+"id": 652,
+"lgd": 652,
+"name": "Khowai",
+"state": "Tripura",
+"st": 16,
+"from": []
+},
+{
+"id": 272,
+"lgd": 272,
+"name": "West Tripura",
+"state": "Tripura",
+"st": 16,
+"p11": 1725739,
+"c11": 289,
+"n11": "West Tripura"
+},
+{
+"id": 653,
+"lgd": 653,
+"name": "Sepahijala",
+"state": "Tripura",
+"st": 16,
+"from": []
+},
+{
+"id": 264,
+"lgd": 264,
+"name": "Lawngtlai",
+"state": "Mizoram",
+"st": 15,
+"p11": 117894,
+"c11": 287,
+"n11": "Lawngtlai"
+},
+{
+"id": 267,
+"lgd": 267,
+"name": "Siaha",
+"state": "Mizoram",
+"st": 15,
+"p11": 56574,
+"c11": 288,
+"n11": "Saiha"
+},
+{
+"id": 726,
+"lgd": 726,
+"name": "Hnahthial",
+"state": "Mizoram",
+"st": 15,
+"from": [
+{
+"n11": "Lunglei",
+"p11": 161428
+}
+]
+},
+{
+"id": 265,
+"lgd": 265,
+"name": "Lunglei",
+"state": "Mizoram",
+"st": 15,
+"p11": 161428,
+"c11": 286,
+"n11": "Lunglei",
+"moved": [
+"Hnahthial"
+]
+},
+{
+"id": 266,
+"lgd": 266,
+"name": "Mamit",
+"state": "Mizoram",
+"st": 15,
+"p11": 86364,
+"c11": 281,
+"n11": "Mamit"
+},
+{
+"id": 261,
+"lgd": 261,
+"name": "Aizawl",
+"state": "Mizoram",
+"st": 15,
+"p11": 400309,
+"c11": 283,
+"n11": "Aizawl",
+"moved": [
+"Saitual"
+]
+},
+{
+"id": 727,
+"lgd": 727,
+"name": "Saitual",
+"state": "Mizoram",
+"st": 15,
+"from": [
+{
+"n11": "Aizawl",
+"p11": 400309
+},
+{
+"n11": "Champhai",
+"p11": 125745
+}
+]
+},
+{
+"id": 728,
+"lgd": 728,
+"name": "Khawzawl",
+"state": "Mizoram",
+"st": 15,
+"from": [
+{
+"n11": "Champhai",
+"p11": 125745
+}
+]
+},
+{
+"id": 262,
+"lgd": 262,
+"name": "Champhai",
+"state": "Mizoram",
+"st": 15,
+"p11": 125745,
+"c11": 284,
+"n11": "Champhai",
+"moved": [
+"Khawzawl",
+"Saitual"
+]
+},
+{
+"id": 268,
+"lgd": 268,
+"name": "Serchhip",
+"state": "Mizoram",
+"st": 15,
+"p11": 64937,
+"c11": 285,
+"n11": "Serchhip"
+},
+{
+"id": 717,
+"lgd": 717,
+"name": "Kamjong",
+"state": "Manipur",
+"st": 14,
+"from": [
+{
+"n11": "Ukhrul",
+"p11": 183998
+}
+]
+},
+{
+"id": 260,
+"lgd": 260,
+"name": "Ukhrul",
+"state": "Manipur",
+"st": 14,
+"p11": 183998,
+"c11": 279,
+"n11": "Ukhrul",
+"moved": [
+"Kamjong"
+]
+},
+{
+"id": 248,
+"lgd": 248,
+"name": "Phek",
+"state": "Nagaland",
+"st": 13,
+"p11": 163418,
+"c11": 266,
+"n11": "Phek",
+"moved": [
+"Meluri"
+]
+},
+{
+"id": 788,
+"lgd": 788,
+"name": "Meluri",
+"state": "Nagaland",
+"st": 13,
+"from": [
+{
+"n11": "Phek",
+"p11": 163418
+}
+]
+},
+{
+"id": 614,
+"lgd": 614,
+"name": "Kiphire",
+"state": "Nagaland",
+"st": 13,
+"p11": 74004,
+"c11": 269,
+"n11": "Kiphire"
+},
+{
+"id": 346,
+"lgd": 346,
+"name": "Balasore",
+"state": "Odisha",
+"st": 21,
+"p11": 2320529,
+"c11": 377,
+"n11": "Baleshwar"
+},
+{
+"id": 365,
+"lgd": 365,
+"name": "Mayurbhanj",
+"state": "Odisha",
+"st": 21,
+"p11": 2519738,
+"c11": 376,
+"n11": "Mayurbhanj"
+},
+{
+"id": 348,
+"lgd": 348,
+"name": "Bhadrak",
+"state": "Odisha",
+"st": 21,
+"p11": 1506337,
+"c11": 378,
+"n11": "Bhadrak"
+},
+{
+"id": 360,
+"lgd": 360,
+"name": "Kendrapara",
+"state": "Odisha",
+"st": 21,
+"p11": 1440361,
+"c11": 379,
+"n11": "Kendrapara"
+},
+{
+"id": 355,
+"lgd": 355,
+"name": "Jagatsinghapur",
+"state": "Odisha",
+"st": 21,
+"p11": 1136971,
+"c11": 380,
+"n11": "Jagatsinghapur"
+},
+{
+"id": 356,
+"lgd": 356,
+"name": "Jajpur",
+"state": "Odisha",
+"st": 21,
+"p11": 1827192,
+"c11": 382,
+"n11": "Jajapur"
+},
+{
+"id": 352,
+"lgd": 352,
+"name": "Dhenkanal",
+"state": "Odisha",
+"st": 21,
+"p11": 1192811,
+"c11": 383,
+"n11": "Dhenkanal"
+},
+{
+"id": 362,
+"lgd": 362,
+"name": "Khordha",
+"state": "Odisha",
+"st": 21,
+"p11": 2251673,
+"c11": 386,
+"n11": "Khordha"
+},
+{
+"id": 350,
+"lgd": 350,
+"name": "Cuttack",
+"state": "Odisha",
+"st": 21,
+"p11": 2624470,
+"c11": 381,
+"n11": "Cuttack"
+},
+{
+"id": 367,
+"lgd": 367,
+"name": "Nayagarh",
+"state": "Odisha",
+"st": 21,
+"p11": 962789,
+"c11": 385,
+"n11": "Nayagarh"
+},
+{
+"id": 361,
+"lgd": 361,
+"name": "Keonjhar",
+"state": "Odisha",
+"st": 21,
+"p11": 1801733,
+"c11": 375,
+"n11": "Kendujhar"
+},
+{
+"id": 351,
+"lgd": 351,
+"name": "Deogarh",
+"state": "Odisha",
+"st": 21,
+"p11": 312520,
+"c11": 373,
+"n11": "Debagarh"
+},
+{
+"id": 344,
+"lgd": 344,
+"name": "Angul",
+"state": "Odisha",
+"st": 21,
+"p11": 1273821,
+"c11": 384,
+"n11": "Anugul"
+},
+{
+"id": 371,
+"lgd": 371,
+"name": "Sambalpur",
+"state": "Odisha",
+"st": 21,
+"p11": 1041099,
+"c11": 372,
+"n11": "Sambalpur"
+},
+{
+"id": 357,
+"lgd": 357,
+"name": "Jharsuguda",
+"state": "Odisha",
+"st": 21,
+"p11": 579505,
+"c11": 371,
+"n11": "Jharsuguda"
+},
+{
+"id": 762,
+"lgd": 762,
+"name": "Sakti",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Janjgir - Champa",
+"p11": 1619707
+}
+]
+},
+{
+"id": 763,
+"lgd": 763,
+"name": "Sarangarh-Bilaigarh",
+"state": "Chhattisgarh",
+"st": 22,
+"from": [
+{
+"n11": "Raigarh",
+"p11": 1493984
+},
+{
+"n11": "Raipur",
+"p11": 4063872
+}
+]
+},
+{
+"id": 347,
+"lgd": 347,
+"name": "Bargarh",
+"state": "Odisha",
+"st": 21,
+"p11": 1481255,
+"c11": 370,
+"n11": "Bargarh"
+},
+{
+"id": 372,
+"lgd": 372,
+"name": "Sonepur",
+"state": "Odisha",
+"st": 21,
+"p11": 610183,
+"c11": 392,
+"n11": "Subarnapur"
+},
+{
+"id": 345,
+"lgd": 345,
+"name": "Balangir",
+"state": "Odisha",
+"st": 21,
+"p11": 1648997,
+"c11": 393,
+"n11": "Balangir"
+},
+{
+"id": 359,
+"lgd": 359,
+"name": "Kandhamal",
+"state": "Odisha",
+"st": 21,
+"p11": 733110,
+"c11": 390,
+"n11": "Kandhamal"
+},
+{
+"id": 349,
+"lgd": 349,
+"name": "Boudh",
+"state": "Odisha",
+"st": 21,
+"p11": 441162,
+"c11": 391,
+"n11": "Baudh"
+},
+{
+"id": 354,
+"lgd": 354,
+"name": "Ganjam",
+"state": "Odisha",
+"st": 21,
+"p11": 3529031,
+"c11": 388,
+"n11": "Ganjam"
+},
+{
+"id": 353,
+"lgd": 353,
+"name": "Gajapati",
+"state": "Odisha",
+"st": 21,
+"p11": 577817,
+"c11": 389,
+"n11": "Gajapati"
+},
+{
+"id": 358,
+"lgd": 358,
+"name": "Kalahandi",
+"state": "Odisha",
+"st": 21,
+"p11": 1576869,
+"c11": 395,
+"n11": "Kalahandi"
+},
+{
+"id": 370,
+"lgd": 370,
+"name": "Rayagada",
+"state": "Odisha",
+"st": 21,
+"p11": 967911,
+"c11": 396,
+"n11": "Rayagada"
+},
+{
+"id": 743,
+"lgd": 743,
+"name": "Parvathipuram Manyam",
+"state": "Andhra Pradesh",
+"st": 28,
+"from": [
+{
+"n11": "Vizianagaram",
+"p11": 2344474
+},
+{
+"n11": "Srikakulam",
+"p11": 2703114
+}
+]
+},
+{
+"id": 521,
+"lgd": 521,
+"name": "Vizianagaram",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 2344474,
+"c11": 543,
+"n11": "Vizianagaram",
+"moved": [
+"Parvathipuram Manyam"
+]
+},
+{
+"id": 519,
+"lgd": 519,
+"name": "Srikakulam",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 2703114,
+"c11": 542,
+"n11": "Srikakulam",
+"moved": [
+"Parvathipuram Manyam"
+]
+},
+{
+"id": 369,
+"lgd": 369,
+"name": "Puri",
+"state": "Odisha",
+"st": 21,
+"p11": 1698730,
+"c11": 387,
+"n11": "Puri"
+},
+{
+"id": 520,
+"lgd": 520,
+"name": "Visakhapatnam",
+"state": "Andhra Pradesh",
+"st": 28,
+"p11": 4290589,
+"c11": 544,
+"n11": "Visakhapatnam",
+"moved": [
+"Alluri Sitharama Raju",
+"Anakapalli"
+]
+},
+{
+"id": 603,
+"lgd": 603,
+"name": "Nicobars",
+"state": "Andaman & Nicobar",
+"st": 35,
+"p11": 36842,
+"c11": 638,
+"n11": "Nicobars"
+},
+{
+"id": 632,
+"lgd": 632,
+"name": "North And Middle Andaman",
+"state": "Andaman & Nicobar",
+"st": 35,
+"p11": 105597,
+"c11": 639,
+"n11": "North  & Middle Andaman"
+},
+{
+"id": 602,
+"lgd": 602,
+"name": "South Andamans",
+"state": "Andaman & Nicobar",
+"st": 35,
+"p11": 238142,
+"c11": 640,
+"n11": "South Andaman"
+}
+]
+}
