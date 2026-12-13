@@ -157,6 +157,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <span>Click on the map to</span>
   <span class="seg" role="group" aria-label="Click mode"><button id="mOpen" class="on">Open</button><button id="mAdd">Add to group</button></span>
   <label class="ck"><input type="checkbox" id="showNames" checked> Names</label>
+  <label class="ck" title="State capitals, district headquarters and the larger towns (more appear as you zoom in)"><input type="checkbox" id="showTowns" checked> Towns &amp; capitals</label>
   <label class="ck"><input type="checkbox" id="showDist"> All district lines</label>
   <label class="ck">Numbers <select id="numfmt" style="width:auto;padding:4px 6px;font-size:14px"><option value="in">Indian (lakh, crore)</option><option value="intl">International</option></select></label>
  </div>
@@ -213,6 +214,7 @@ const topo = JSON.parse($('#topo').textContent);
 const POP = JSON.parse($('#pop').textContent);
 const META = POP.meta;
 const AGES = JSON.parse($('#ages').textContent);
+const PLACES = JSON.parse($('#places').textContent);
 const DF = topojson.feature(topo, topo.objects.districts).features;
 const SF = topojson.feature(topo, topo.objects.states).features;
 const D = new Map(POP.districts.map(d => [d.id, d]));
@@ -227,11 +229,11 @@ const NEIGH = new Map();
 { const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {focus: null, sel: null, spot: null, data: '2011', mode: 'open', names: true, distLines: false, numfmt: 'in', listTab: null,
+const S = {focus: null, sel: null, spot: null, data: '2011', mode: 'open', names: true, towns: true, distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, sortI: ['p11', -1], sortS: ['p11', -1]};
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
-  for (const k of ['data', 'mode', 'names', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
+  for (const k of ['data', 'mode', 'names', 'towns', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
   S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem)}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
@@ -330,6 +332,11 @@ const DB = new Map(DF.map(f => [f.properties.id, gp.bounds(f)]));
 const SB = new Map(SF.map(f => [f.properties.st, gp.bounds(f)]));
 // levels of detail: shared borders are thinned once, so neighbours always meet exactly
 const TOLS = [1.2, 0.4, 0.13, 0.04, 0];
+// towns, district headquarters (kind 1) and state capitals (kind 2), in base space
+const PL = PLACES.t.map(([lon, lat, name, pop, d, kind], i) => { const [x, y] = proj([lon, lat]); return {i, x, y, name, pop, d, kind}; });
+const PL_BY_D = d3.group(PL, t => t.d);
+const HQ = new Map(Object.entries(PLACES.hq).map(([d, i]) => [+d, PL[i]]));
+const CAP = new Map(Object.entries(PLACES.cap).map(([s, v]) => [+s, v.map(i => PL[i])]));
 const degPerUnit = (() => { const a = proj([80, 22]), b = proj([81, 22]); return 1 / Math.hypot(b[0] - a[0], b[1] - a[1]); })();
 const absArcs = (() => { const tr = topo.transform; return topo.arcs.map(a => { if (!tr) return a; let x = 0, y = 0; return a.map(p => { x += p[0]; y += p[1]; return [x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]]; }); }); })();
 function thinArc(a, tol) { if (a.length <= 2) return a; const o = [a[0]]; let l = a[0]; for (let i = 1; i < a.length - 1; i++) { const p = a[i]; if (Math.abs(p[0] - l[0]) > tol || Math.abs(p[1] - l[1]) > tol) { o.push(p); l = p; } } o.push(a[a.length - 1]); return o; }
@@ -486,10 +493,10 @@ function draw(now) {
   if (again) scheduleFrame();
 }
 function drawLabels() {
-  if (!S.names) return;
+  if (!S.names && !S.towns) return;
   const k = T.k, s = fit.s * k, c = [];
   const inView = (x, y) => x > -40 && y > -20 && x < vw + 40 && y < vh + 20;
-  for (const st of ORDER) {
+  if (S.names) for (const st of ORDER) {
     if (st === S.focus) continue; const a = SA.get(st); if (!a) continue;
     const [x, y] = toScr(a.x, a.y); if (!inView(x, y) || a.d * s < 4) continue;
     const sgl = spotGroups(), ghost = S.focus != null || (sgl && !(distsOf.get(st) || []).some(id => inSpot(id, sgl)));
@@ -498,7 +505,7 @@ function drawLabels() {
   const sts = S.focus != null ? [S.focus] : [];
   const sgs = spotGroups();
   if (k >= 3 || sgs) for (const st of ORDER) if (st !== S.focus && (k >= 3 || (distsOf.get(st) || []).some(id => inSpot(id, sgs)))) { const [[x0, y0], [x1, y1]] = SB.get(st); const [a, b] = toScr(x0, y0), [cc, d] = toScr(x1, y1); if (cc > 0 && d > 0 && a < vw && b < vh) sts.push(st); }
-  for (const st of sts) {
+  if (S.names) for (const st of sts) {
     const inF = st === S.focus; if (inF) anchorState(st);
     for (const id of distsOf.get(st) || []) {
       const a = DA.get(id); if (!a) continue;
@@ -509,14 +516,43 @@ function drawLabels() {
       c.push({x, y, text: name, size: inF || on ? 12.5 : 11.5, weight: inF || on ? 600 : 400, ghost: (!inF && !on) || mut, fill: (inF || on) && !mut ? distColor(id) : null, pri: (inF || on ? 3e9 : 1e9) + a.A * s * s});
     }
   }
+  const marks = [];
+  if (S.towns) {
+    const sg = spotGroups();
+    for (const t of PL) {
+      const need = t.kind === 2 ? 0 : t.kind === 1 ? (S.focus != null ? 0 : 2.2) : t.pop >= 1e6 ? 1.5 : t.pop >= 1e5 ? 3.2 : t.pop >= 5e4 ? 6 : t.pop >= 2e4 ? 10 : 16;
+      if (k < need) continue;
+      const dd = D.get(t.d);
+      if (S.focus != null && t.kind !== 2 && dd && dd.st !== S.focus) continue;
+      if (sg && !(dd && inSpot(t.d, sg))) continue;
+      const [x, y] = toScr(t.x, t.y); if (!inView(x, y)) continue;
+      const m = {x, y, kind: t.kind};
+      if (t.kind) marks.push(m);
+      c.push({x, y, text: t.name, size: t.kind === 2 ? 12.5 : t.kind ? 11.5 : 11, weight: t.kind === 2 ? 700 : t.kind ? 600 : 400, town: m,
+        pri: (t.kind === 2 ? 5e9 : t.kind ? 2.9e9 : 0.9e9) + (t.pop || 0)});
+    }
+  }
+  const mark = m => {
+    ctx.lineWidth = 1.5; ctx.strokeStyle = C.paper; ctx.fillStyle = m.kind ? C.navy : '#5B6170';
+    if (m.kind === 2) { ctx.beginPath(); for (let j = 0; j < 10; j++) { const r = j % 2 ? 2.6 : 6.2, a = -Math.PI / 2 + j * Math.PI / 5; ctx.lineTo(m.x + r * Math.cos(a), m.y + r * Math.sin(a)); } ctx.closePath(); ctx.stroke(); ctx.fill(); }
+    else { ctx.beginPath(); ctx.arc(m.x, m.y, m.kind ? 3.6 : 2.6, 0, 7); ctx.stroke(); ctx.fill(); if (m.kind) { ctx.fillStyle = C.paper; ctx.beginPath(); ctx.arc(m.x, m.y, 1.3, 0, 7); ctx.fill(); } }
+  };
+  for (const m of marks) mark(m);
   c.sort((a, b) => b.pri - a.pri);
-  const placed = [];
+  const placed = marks.map(m => [m.x - 5, m.y - 5, m.x + 5, m.y + 5]);
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
   for (const l of c) {
-    const w = tw(l.text, l.size, l.weight, l.ghost) + 4, h = l.size + 3, bx = [l.x - w / 2, l.y - h / 2, l.x + w / 2, l.y + h / 2];
+    const w = tw(l.text, l.size, l.weight, l.ghost) + 4, h = l.size + 3, ox = l.town ? (l.town.kind === 2 ? 8 : 5) : 0;
+    const bx = l.town ? [l.x + ox, l.y - h / 2, l.x + ox + w, l.y + h / 2] : [l.x - w / 2, l.y - h / 2, l.x + w / 2, l.y + h / 2];
     if (bx[0] < 2 || bx[2] > vw - 2 || bx[1] < 2 || bx[3] > vh - 2) continue;
     if (placed.some(q => !(bx[2] < q[0] || bx[0] > q[2] || bx[3] < q[1] || bx[1] > q[3]))) continue;
-    placed.push(bx); if (placed.length > 220) break;
+    if (l.town && !l.town.kind && placed.some(q => !(l.x + 3 < q[0] || l.x - 3 > q[2] || l.y + 3 < q[1] || l.y - 3 > q[3]))) continue;
+    placed.push(bx); if (placed.length > 260) break;
+    if (l.town) {
+      if (!l.town.kind) mark(l.town);
+      ctx.textAlign = 'left'; ctx.font = fontOf(l.size, l.weight, false); ctx.lineWidth = 3; ctx.strokeStyle = C.paper; ctx.fillStyle = l.town.kind ? C.navy : '#3E4350';
+      ctx.strokeText(l.text, l.x + ox + 2, l.y + 0.5); ctx.fillText(l.text, l.x + ox + 2, l.y + 0.5); ctx.textAlign = 'center'; continue;
+    }
     const t = l.ghost ? {fill: C.ghost, halo: C.paper} : l.fill ? textOn(l.fill) : {fill: C.lab, halo: C.land};
     ctx.font = fontOf(l.size, l.weight, l.ghost); ctx.strokeStyle = t.halo; ctx.fillStyle = t.fill;
     ctx.strokeText(l.text, l.x, l.y + 0.5); ctx.fillText(l.text, l.x, l.y + 0.5);
@@ -534,7 +570,7 @@ function snapshot() {
   const gs = S.groups.filter(g => g.items.length && (!sg || sg.has(g.id)));
   const title = sg ? (S.spot === 'all' ? 'India: my groups' : 'India: ' + S.groups.find(g => g.id === S.spot).name)
     : S.focus != null ? ST.get(S.focus).name + (S.sel && S.sel.startsWith('d:') ? ' › ' + D.get(+S.sel.slice(2)).name : '') : 'India';
-  const lineH = 64, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = 54;
+  const lineH = 64, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = S.towns ? 70 : 54;
   const out = document.createElement('canvas'); out.width = vw * k; out.height = (headH + vh + legH + footH) * k;
   const o = out.getContext('2d'); o.scale(k, k);
   o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, vw, headH + vh + legH + footH);
@@ -563,6 +599,7 @@ function snapshot() {
   o.strokeStyle = '#DDD5C5'; o.beginPath(); o.moveTo(pad, y + 8); o.lineTo(vw - pad, y + 8); o.stroke();
   o.fillStyle = C.navy; o.font = `600 12.5px ${FONT}`; o.fillText(META.credit, pad, y + 24);
   o.fillStyle = '#5B6170'; o.font = `400 11.5px ${FONT}`;
+  if (S.towns) { o.fillText('Towns: Census 2011, placed by SBM urban local body boundaries (bharatlas) and GeoNames (CC BY 4.0). Headquarters and capitals: Wikipedia.', pad, y + 58); }
   o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
   const name = 'india-map-' + slug(title) + '.png';
   out.toBlob(b => {
@@ -633,6 +670,11 @@ function groupUnder18(g) {
 }
 
 /* ---------- side panel ---------- */
+function townsHTML(id) {
+  const ts = (PL_BY_D.get(id) || []).filter(t => t.pop).sort((a, b) => b.pop - a.pop).slice(0, 6);
+  if (!ts.length) return '';
+  return `<p class="lbl" style="margin-top:10px">Largest towns, Census 2011</p><dl class="kv">${ts.map(t => `<dt>${esc(t.name)}${t.kind === 2 ? ' <small>(capital)</small>' : t.kind ? ' <small>(HQ)</small>' : ''}</dt><dd>${fmtN(t.pop)}</dd>`).join('')}</dl>`;
+}
 const popRows = rows => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
 const gTag = g => g ? `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}` : '–';
 const nbHTML = st => { const n = NEIGH.get(st) || []; return n.length ? `<p class="lbl">Neighbours: click to go there</p><div class="nb">${n.map(x => `<button data-act="open" data-st="${x}">${esc(ST.get(x).name)}</button>`).join('')}</div>` : ''; };
@@ -658,7 +700,8 @@ function renderInfo() {
       body = `<p class="big" style="font-size:22px">No separate 2011 count</p><p class="note">This district was created after the 2011 census.${d.from && d.from.length ? ` In 2011 its area was part of ${d.from.map(x => `${esc(x.n11)} (${fmtN(x.p11)} people)`).join(' and ')}.` : ''}${Y26() ? ' So there is no 2026 estimate for it either.' : ''}</p>`;
     }
     h = `<p class="sub">District of <button class="sm" data-act="state" style="min-height:26px">${esc(d.state)}</button></p><h2 class="title">${esc(d.name)}</h2>${body}
-      ${popRows([['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]])}
+      ${popRows([['Headquarters', HQ.get(d.id) ? esc(HQ.get(d.id).name) : '–'], ['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]])}
+      ${townsHTML(d.id)}
       <div class="row"><button class="sm" data-act="state">Back to ${esc(d.state)}</button><button class="sm" data-act="grp" data-k="${sel}">${groupOf(sel) && groupOf(sel) === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
       ${districtAges(d)}`;
   } else if (S.focus != null || (sel && sel.startsWith('s:'))) {
@@ -667,7 +710,7 @@ function renderInfo() {
     h = `<p class="sub">${UT.has(st) ? 'Union territory' : 'State'}</p><h2 class="title">${esc(s.name)}</h2>
       ${Y26() ? `<p class="sub">Projected population, 1 March 2026</p><p class="big">${fmtN(s.p26)}</p><p class="sub">${short(s.p26)} people</p>`
         : `<p class="sub">Census 2011 population</p><p class="big">${fmtN(s.p11)}</p><p class="sub">${short(s.p11)} people</p>`}
-      ${popRows([Y26() ? ['Census 2011', fmtN(s.p11)] : ['Projected, 1 March 2026', fmtN(s.p26)], ['Change 2011 to 2026', pct(GROW.get(st))], ['Districts drawn today', ds.length], ['Created since 2011', nNew], ['Group', gTag(g)]])}
+      ${popRows([['Capital', CAP.get(st) ? CAP.get(st).map(t => esc(t.name)).join(' and ') : '–'], Y26() ? ['Census 2011', fmtN(s.p11)] : ['Projected, 1 March 2026', fmtN(s.p26)], ['Change 2011 to 2026', pct(GROW.get(st))], ['Districts drawn today', ds.length], ['Created since 2011', nNew], ['Group', gTag(g)]])}
       ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
       <p class="note">The 2026 figure is an official projection, not a count.${open ? (Y26() ? ' Click a district for its estimated 2026 population.' : ' Click a district for its population.') : ''}</p>
       <div class="row" style="margin-top:8px">${open ? '<button class="sm" data-act="india">Back to India</button>' : `<button class="primary sm" data-act="open" data-st="${st}">Open ${esc(s.name)}</button>`}
@@ -830,9 +873,10 @@ $('#y26').onclick = () => setData('2026');
 $('#mOpen').onclick = () => { S.mode = 'open'; syncBar(); persist(); };
 $('#mAdd').onclick = () => { S.mode = 'add'; syncBar(); persist(); };
 $('#showNames').onchange = e => { S.names = e.target.checked; update(); };
+$('#showTowns').onchange = e => { S.towns = e.target.checked; update(); };
 $('#showDist').onchange = e => { S.distLines = e.target.checked; update(); };
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
-function syncBar() { for (const [id, v] of [['#y11', '2011'], ['#y26', '2026']]) { $(id).classList.toggle('on', S.data === v); $(id).setAttribute('aria-pressed', S.data === v); } $('#mOpen').classList.toggle('on', S.mode === 'open'); $('#mAdd').classList.toggle('on', S.mode === 'add'); $('#mOpen').setAttribute('aria-pressed', S.mode === 'open'); $('#mAdd').setAttribute('aria-pressed', S.mode === 'add'); $('#showNames').checked = S.names; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
+function syncBar() { for (const [id, v] of [['#y11', '2011'], ['#y26', '2026']]) { $(id).classList.toggle('on', S.data === v); $(id).setAttribute('aria-pressed', S.data === v); } $('#mOpen').classList.toggle('on', S.mode === 'open'); $('#mAdd').classList.toggle('on', S.mode === 'add'); $('#mOpen').setAttribute('aria-pressed', S.mode === 'open'); $('#mAdd').setAttribute('aria-pressed', S.mode === 'add'); $('#showNames').checked = S.names; $('#showTowns').checked = S.towns; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
@@ -928,7 +972,7 @@ new ResizeObserver(() => {
 }).observe($('#mapwrap'));
 
 $('#credit').textContent = `${META.credit}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).`;
-$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official.`;
+$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 syncBar(); layout();
 svg.call(zoom.transform, d3.zoomIdentity);
 fromHash(true);
