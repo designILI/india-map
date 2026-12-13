@@ -174,6 +174,11 @@ Object.assign(INFO, {
 $('#fbMap').onclick = () => { S.cmap = {fb: 1}; $('#layers').open = false; update(); };
 
 /* ---------- download the plan as a PDF (jsPDF + AutoTable, inlined) ---------- */
+// Source Sans 3 for the PDF (vendor/pdf-fonts.js); Helvetica if it is missing
+const pdfFonts = doc => { if (!window.PDF_FONTS) return 'helvetica'; for (const [n, st, b] of window.PDF_FONTS) { doc.addFileToVFS(n, b); doc.addFont(n, 'PitchmapSans', st); } return 'PitchmapSans'; };
+// the same fonts inside each chart picture, so charts in the PDF are in Source Sans 3 as well
+let svgFonts = null;
+const SVG_FONTS = () => svgFonts ??= !window.PDF_FONTS ? '' : `<style>${window.PDF_FONTS.map(([, st, b]) => `@font-face{font-family:'Source Sans 3';font-weight:${st === 'bold' ? '600 900' : '100 500'};src:url(data:font/ttf;base64,${b})}`).join('')}</style>`;
 const WINANSI = new Set([...'€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ']);
 const pdfClean = s => s.replace(/[   ]/g, ' ').replace(/[−]/g, '-').replace(/≥/g, '>=').replace(/≤/g, '<=').replace(/→/g, '->').replace(/₹/g, 'Rs ')
   .replace(/[^\n\x20-\xff]/g, c => WINANSI.has(c) ? c : '');
@@ -226,11 +231,11 @@ async function planPDF() {
     const img = new Image();
     img.onload = () => { const c = document.createElement('canvas'); c.width = w * k; c.height = h * k; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height); pics.set(svg, [c.toDataURL('image/png'), w, h]); res(); };
     img.onerror = () => res();
-    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(svg).replace(/^<svg[^>]*>/, m => m + SVG_FONTS()));
   })));
-  const doc = new J({unit: 'mm', format: 'a4'}), PW = 210, PH = 297, M = 14, CW = PW - 2 * M, BOT = PH - 16, NAVY = [22, 35, 59], MUTED = [91, 97, 112];
+  const doc = new J({unit: 'mm', format: 'a4'}), FAM = pdfFonts(doc), PW = 210, PH = 297, M = 14, CW = PW - 2 * M, BOT = PH - 16, NAVY = [22, 35, 59], MUTED = [91, 97, 112];
   let y = 0;
-  const font = (b, size, col) => { doc.setFont('helvetica', b ? 'bold' : 'normal'); if (size) doc.setFontSize(size); doc.setTextColor(...(col || NAVY)); };
+  const font = (b, size, col) => { doc.setFont(FAM, b ? 'bold' : 'normal'); if (size) doc.setFontSize(size); doc.setTextColor(...(col || NAVY)); };
   const ensure = h => { if (y + h > BOT) { doc.addPage(); y = 16; } };
   const runsOf = (el, b = false, out = []) => { for (const n of el.childNodes) { if (n.nodeType === 3) out.push({t: pdfClean(n.textContent), b}); else if (n.nodeType === 1 && n.tagName !== 'BUTTON') runsOf(n, b || n.tagName === 'B' || n.tagName === 'STRONG', out); } return out; };
   // rich paragraph with bold runs, wrapped to width w
@@ -238,7 +243,7 @@ async function planPDF() {
     const toks = []; for (const r of runs) for (const m of r.t.split(/(\s+)/)) if (m) toks.push({t: /^\s+$/.test(m) ? ' ' : m, b: r.b});
     const lines = []; let line = [], lw = 0;
     for (const k of toks) {
-      font(k.b, size); const tw = k.t === ' ' ? size * 0.3528 * 0.32 : doc.getTextWidth(k.t);
+      font(k.b, size); const tw = doc.getTextWidth(k.t);
       if (k.t === ' ') { if (line.length) { line.push({...k, w: tw}); lw += tw; } continue; }
       if (lw + tw > w && line.length) { while (line.length && line[line.length - 1].t === ' ') line.pop(); lines.push(line); line = []; lw = 0; }
       line.push({...k, w: tw}); lw += tw;
@@ -259,7 +264,7 @@ async function planPDF() {
     const body = [...tb.querySelectorAll('tbody tr')].map(tr => [...tr.children].map(td => ({content: pdfClean(td.textContent.trim()), bold: tr.style.fontWeight === '700'})));
     window.autoTable(doc, {
       startY: y, margin: {left: M, right: M, bottom: 18}, head: [ths.map(th => pdfClean(th.textContent.trim()))], body: body.map(r => r.map(c => c.content)),
-      theme: 'grid', styles: {font: 'helvetica', fontSize: 8.6, cellPadding: 1.8, textColor: NAVY, lineColor: [221, 213, 197], lineWidth: 0.2, valign: 'top'},
+      theme: 'grid', styles: {font: FAM, fontSize: 8.6, cellPadding: 1.8, textColor: NAVY, lineColor: [221, 213, 197], lineWidth: 0.2, valign: 'top'},
       headStyles: {fillColor: [242, 237, 227], textColor: NAVY, fontStyle: 'bold'},
       columnStyles: Object.fromEntries(num.map((n, i) => [i, n ? {halign: 'right', minCellWidth: 26} : {}]).filter(([, v]) => v.halign)),
       didParseCell: d => {
@@ -338,7 +343,7 @@ async function planPDF() {
   for (let i = 1; i <= n; i++) {
     doc.setPage(i); doc.setDrawColor(221, 213, 197); doc.setLineWidth(0.2); doc.line(M, PH - 11, PW - M, PH - 11);
     font(true, 7.6, NAVY); doc.text(pdfClean(META.credit), M, PH - 7);
-    font(false, 7.6, MUTED); doc.text(pdfClean(`Zila · Football development plan: ${sc.name}`).slice(0, 77) + `   ·   page ${i} of ${n}`, PW - M, PH - 7, {align: 'right'});
+    font(false, 7.6, MUTED); doc.text(pdfClean(`Pitchmap · Football development plan: ${sc.name}`).slice(0, 81) + `   ·   page ${i} of ${n}`, PW - M, PH - 7, {align: 'right'});
   }
   const name = 'football-plan-' + slug(sc.name) + '.pdf', blob = doc.output('blob'), url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();

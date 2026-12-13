@@ -1,9 +1,9 @@
-# Zila
+# Pitchmap
 
-*Every district, at a glance.* A map of India's states and districts for planning, with census figures and a football development plan.
+*Find the next pitch.* A map of India's states and districts for planning, with census figures and a football development plan.
 
 
-Zila is a single-file map of India. Open `index.html` in any browser; it needs no internet.
+Pitchmap is a single-file map of India. Open `index.html` in any browser; it needs no internet.
 
 - **One continuous map.** Scroll or pinch to zoom, drag to move. The +, −, **India** and **Fit state** buttons do the same. A small overview of India appears in the corner when you zoom in; click or drag on it to jump.
 - **Open a state** by clicking it. The map flies into the state, dims the rest of India, and the panel shows the state's population. Click a district for its population.
@@ -49,10 +49,10 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 
 ## Look and type
 
-- **Name and mark:** Zila ("zila" means district). The mark is a blue rounded square with a white dot.
+- **Name and mark:** Pitchmap. The mark is a football pitch drawn in outline: the touchlines, the halfway line and the centre circle.
 - **Type:** Source Sans 3 throughout (Google Fonts), following Datawrapper's guide to fonts for charts and tables: a sans-serif of normal width, regular weight for text, bold only for titles and emphasis. Numbers use lining, tabular figures so they line up. No text is smaller than 12px.
 - **Charts** follow Tufte's principles: bars start at zero, one axis per chart, the map coloured by rates rather than counts, the same colours for the same thing everywhere (ISL blue, I-League orange), and ordered colours for ordered groups (age bands run light to dark, youngest to oldest).
-- The PDF plan is set in Helvetica, which jsPDF has built in.
+- The PDF plan is set in Source Sans 3 too. `prep/build_pdf_fonts.py` cuts the Regular and Bold fonts down to the Windows-1252 characters the PDF uses (about 28 KB each) and, because the SIL Open Font License reserves the name "Source" for unmodified copies, renames the cut-down copy "Pitchmap Sans". It is stored in `vendor/pdf-fonts.js`; the licence is `vendor/source-sans.LICENSE`.
 
 ## Population figures
 
@@ -143,5 +143,5 @@ python3 prep/bake.py
 - `build_indicators.py` writes `data/indicators.json`: Census 2011 counts per 2011 district and per state today, checked to add up to India.
 - `build_places.py` needs `data/raw/SBM_ULBs.parquet` (bharatlas), `data/raw/geonames/IN_cities500.json` (the India rows of `geonamescache`'s `cities500.json`) and the two Wikipedia pages in `data/raw/wiki/`. It writes `data/places.json` and prints what it could not match.
 - `build_football.py` writes `data/football.json` from the figures in the two football reports, mapping each report place to the districts drawn (Mumbai is Mumbai and Mumbai Suburban, Delhi is all of Delhi's districts, Burdwan is Purba and Paschim Bardhaman), and checks there are 35 entries in each top-35 list.
-- `bake.py` inlines the data and the libraries from `vendor/` (d3 v7 and topojson-client, ISC licence; jsPDF 4.2.1 and jsPDF-AutoTable 5.0.9, MIT licence) into `index.html`.
+- `bake.py` inlines the data and the libraries from `vendor/` (d3 v7 and topojson-client, ISC licence; jsPDF 4.2.1 and jsPDF-AutoTable 5.0.9, MIT licence; the cut-down Source Sans 3 for the PDF, SIL Open Font License) into `index.html`.
 - The source for the page is `src/app.html`, with the Explore view in `src/explore.js`, the football plan in `src/football.js` and the report charts and panel in `src/reports.js`. The map is drawn on a canvas, at a level of detail that suits the zoom.

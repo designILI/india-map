@@ -2,7 +2,7 @@
 const VC = {a: '#257de0', b: '#f47230', c: '#00b894', d: '#f2a600', ink: '#16233B', mut: '#5B6170', grid: '#E4DDCF', track: '#F2EDE3'};
 const SEQ = ['#0e3d7e', '#1b64be', '#338ced', '#84b9f3', '#cce3fd'];
 const xe = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
-const svgT = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 12}" font-weight="${o.w || 400}" fill="${o.c || VC.ink}"${o.a ? ` text-anchor="${o.a}"` : ''} font-family="Source Sans 3, Arial, sans-serif">${xe(t)}</text>`;
+const svgT = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 12}" font-weight="${o.w || 400}" fill="${o.c || VC.ink}"${o.a ? ` text-anchor="${o.a}"` : ''} font-family="'Source Sans 3', Arial, sans-serif">${xe(t)}</text>`;
 const svgWrap = (W, H, body, label) => `<svg class="vz" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${xe(label)}" style="max-width:${W}px;display:block">${body}</svg>`;
 const p1 = v => v == null ? '–' : (Math.round(v * 100) / 100) + '%';
 // a rounded bar from the baseline: square at the start, 3px round at the data end

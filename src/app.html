@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Zila · Every district, at a glance</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='9' fill='%231b64be'/%3E%3Ccircle cx='25.5' cy='14.5' r='4.5' fill='%23fff'/%3E%3C/svg%3E">
+<title>Pitchmap · Find the next pitch</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2316233B'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.5'%3E%3Crect x='5' y='10' width='30' height='20' rx='2'/%3E%3Cpath d='M20 10v20'/%3E%3Ccircle cx='20' cy='20' r='4.5'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="claude:search" content="An interactive map of India by state and union territory. Zoom and drag the map, fly between states, and see districts. Census 2011 population for every state and district and the official projected 2026 population for each state. Group states or districts, colour-code the groups and see each group's total population. Also called an India population map, district map or state grouping tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -253,7 +253,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 </head>
 <body>
 <header>
- <h1 class="brand"><svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="34" height="34" rx="9" fill="#1b64be"/><circle cx="25.5" cy="14.5" r="4.5" fill="#fff"/></svg><span>Zila</span><small>Every district, at a glance</small></h1>
+ <h1 class="brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F8F6F1" stroke-width="2.5"><rect x="4" y="9" width="32" height="22" rx="2"/><path d="M20 9v22"/><circle cx="20" cy="20" r="4.5"/></g></svg><span>Pitchmap</span><small>Find the next pitch</small></h1>
  <nav id="crumbs" aria-label="Where you are">
   <button class="lnk" id="cIndia" data-act="india">All India</button>
   <span class="sep">›</span>
@@ -743,7 +743,7 @@ function snapshot() {
   const o = out.getContext('2d'); o.scale(k, k);
   o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, vw, headH + vh + legH + footH);
   o.fillStyle = C.navy; o.fillRect(0, 0, vw, headH);
-  o.fillStyle = C.paper; o.textBaseline = 'middle'; o.font = `600 24px 'Source Sans 3',Arial,sans-serif`; o.fillText(title, pad, 26); o.textAlign = 'right'; o.font = `700 16px ${FONT}`; o.fillText('Zila', vw - pad, 26); o.textAlign = 'left';
+  o.fillStyle = C.paper; o.textBaseline = 'middle'; o.font = `600 24px 'Source Sans 3',Arial,sans-serif`; o.fillText(title, pad, 26); o.textAlign = 'right'; o.font = `700 16px ${FONT}`; o.fillText('Pitchmap', vw - pad, 26); o.textAlign = 'left';
   o.font = `400 13px ${FONT}`; o.globalAlpha = 0.8; o.fillText(Y26() ? 'Projected population, 1 March 2026. State totals: official projection. District and age figures: estimates, not official.' : 'Population: Census of India 2011', pad, 48); o.globalAlpha = 1;
   // the map itself, redrawn at twice the screen resolution
   const off = document.createElement('canvas'); off.width = vw * k; off.height = vh * k;
@@ -769,7 +769,7 @@ function snapshot() {
   o.fillStyle = '#5B6170'; o.font = `400 12px ${FONT}`;
   if (anyPlaces()) { o.fillText('Towns: Census 2011, placed by SBM urban local body boundaries (bharatlas) and GeoNames (CC BY 4.0). Headquarters and capitals: Wikipedia.', pad, y + 58); }
   o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
-  const name = 'zila-' + slug(title) + '.png';
+  const name = 'pitchmap-' + slug(title) + '.png';
   out.toBlob(b => {
     if (!b) { note('Could not make the picture.'); return; }
     const url = URL.createObjectURL(b);

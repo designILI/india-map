@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VENDOR = [("d3.min.js", "ISC"), ("topojson-client.min.js", "ISC"), ("jspdf.umd.min.js", "MIT"), ("jspdf.plugin.autotable.min.js", "MIT")]
+VENDOR = [("d3.min.js", "ISC"), ("topojson-client.min.js", "ISC"), ("jspdf.umd.min.js", "MIT"), ("jspdf.plugin.autotable.min.js", "MIT"), ("pdf-fonts.js", "SIL OFL 1.1")]
 
 
 def js(obj, sid):
