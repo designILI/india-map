@@ -146,7 +146,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <div class="grpb"><button id="zhome" class="txt" title="Whole of India (0)">India</button><button id="zfit" class="txt" title="Fit the open state">Fit state</button></div>
   </div>
   <svg id="ov" class="off" viewBox="0 0 1000 1080" aria-label="Overview: click to move there"></svg>
-  <div id="hint">Scroll or pinch to zoom, drag to move. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
+  <div id="hint">Scroll or pinch to zoom the map, drag to move it. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
  </div>
  <p id="credit"></p>
 </section>
@@ -747,6 +747,20 @@ $('#results').addEventListener('click', e => {
 });
 ovEl.addEventListener('click', e => e.stopPropagation());
 
+// pinch and ctrl+wheel over the map area zoom the map, never the page
+{
+  const wrap = $('#mapwrap'); let g0 = 1, touching = 0;
+  wrap.addEventListener('wheel', e => { if (e.ctrlKey && e.target !== cv) e.preventDefault(); }, {passive: false});
+  wrap.addEventListener('touchstart', e => { touching = e.touches.length; }, {passive: true});
+  wrap.addEventListener('touchend', e => { touching = e.touches.length; }, {passive: true});
+  // Safari on a Mac sends trackpad pinches as gesture events instead of ctrl+wheel
+  wrap.addEventListener('gesturestart', e => { e.preventDefault(); g0 = T.k; svg.interrupt('cam'); });
+  wrap.addEventListener('gesturechange', e => {
+    e.preventDefault(); if (touching) return; // touch screens: d3 already handles the pinch
+    const r = cv.getBoundingClientRect(); svg.call(zoom.scaleTo, g0 * e.scale, [e.clientX - r.left, e.clientY - r.top]); hideHint();
+  });
+  wrap.addEventListener('gestureend', e => { e.preventDefault(); if (!touching) onZoomEnd({sourceEvent: true}); });
+}
 new ResizeObserver(() => {
   const c = fromScr(vw / 2, vh / 2), k = T.k; layout();
   const px = fit.x + fit.s * c[0], py = fit.y + fit.s * c[1];
