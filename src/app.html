@@ -60,7 +60,7 @@ body.xview #stage,body.xview aside{display:none}
 body.xview #explore{display:block}
 .xbar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 10px;position:sticky;top:-12px;z-index:3}
 .xbar label{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
-.xbar select{width:auto;max-width:300px;padding:5px 6px;font-size:14px;color:var(--ink)}
+#mapbar select,.xbar select{width:auto;max-width:300px;padding:5px 6px;font-size:14px;color:var(--ink)}
 .xbar .grow{flex:1}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .seg button{border:0;border-radius:0;min-height:32px}
@@ -102,7 +102,40 @@ section.box h2{font-size:18px;margin-bottom:8px}
 .kv dt{color:var(--muted);font-size:14px}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
 .est{display:inline-block;font-size:11.5px;font-weight:600;line-height:1.5;letter-spacing:0;text-transform:none;background:light-dark(#FFF1D6,#3D2E12);color:light-dark(#7A4B00,#F3C979);border:1px solid light-dark(#E8C98A,#6B5222);border-radius:10px;padding:0 7px;vertical-align:middle;white-space:nowrap}
-#yrseg button{font-weight:600}
+.fld{display:inline-flex;align-items:center;gap:6px}
+.ib{min-height:22px;height:22px;width:22px;padding:0;border-radius:50%;font:italic 700 13px/1 Georgia,'Times New Roman',serif;color:var(--muted);border:1px solid var(--line);background:var(--panel);display:inline-flex;align-items:center;justify-content:center;flex:none;vertical-align:middle;margin-left:2px}
+.ib:hover,.ib.on{color:#16233B;background:var(--accent);border-color:var(--accent)}
+#ipop{position:fixed;z-index:20;max-width:340px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:12px 14px 10px;font-size:14px;line-height:1.45}
+#ipop[hidden]{display:none}
+#ipop h4{font:600 16px/1.2 Oswald,'Arial Narrow',sans-serif;margin:0 0 6px}
+#ipop p{margin:0 0 7px}
+#ipop .fb{border-left:3px solid var(--accent);padding:4px 8px;background:var(--soft);border-radius:0 6px 6px 0}
+#ipopX{float:right;margin-top:2px}
+details.dd{position:relative;display:inline-block}
+details.dd>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:5px 26px 5px 8px;font-size:14px;min-height:32px;display:inline-flex;align-items:center;position:relative;white-space:nowrap;max-width:300px;overflow:hidden;text-overflow:ellipsis}
+details.dd>summary::-webkit-details-marker{display:none}
+details.dd>summary::after{content:'▾';position:absolute;right:8px;color:var(--muted)}
+details.dd>summary.sm{font-size:13px;background:var(--panel)}
+details.dd .ddp{position:absolute;z-index:8;top:calc(100% + 4px);left:0;min-width:230px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:8px 10px;display:grid;gap:4px;color:var(--ink)}
+details.dd.up .ddp{top:auto;bottom:calc(100% + 4px)}
+details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
+.xf{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.find{margin-top:12px;border-left:4px solid var(--accent)}
+.find .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 22px;margin-top:6px}
+.find h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:4px 0;font-family:'Public Sans',Arial,sans-serif;font-weight:700}
+.find ul{margin:0;padding-left:18px}.find li{margin:0 0 7px;font-size:14.5px}
+.find .ideas li::marker{content:'→  ';color:var(--accent)}
+.find .bm{color:var(--muted);font-size:13px}
+.find .fmore>summary{cursor:pointer;color:var(--ink);font-weight:600;font-size:14px;margin:4px 0}
+.find .cav{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+#xGcmpC{margin-top:12px}
+#xMore{margin-top:12px}
+#xMore>summary{cursor:pointer;font-weight:600;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+#combo{margin-top:10px}
+#combo .cbx{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;background:var(--soft)}
+#combo h3{font-size:15px;margin:0 0 4px}
+#combo .gl{display:flex;flex-wrap:wrap;gap:4px 12px;margin:2px 0 6px}
+#combo ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}#combo li{margin-bottom:4px}
 th.cur{color:var(--ink,inherit);text-decoration:underline;text-underline-offset:3px}
 .title{font:600 26px/1.1 Oswald,'Arial Narrow',sans-serif;margin:0 0 2px}
 .sub{color:var(--muted);font-size:14px;margin:0}
@@ -195,14 +228,14 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <main>
 <section id="stage">
  <div id="mapbar">
-  <span>Figures</span>
-  <span class="seg" id="yrseg" role="group" aria-label="Population figures"><button id="y11" class="on" title="Census of India 2011 counts">Census 2011</button><button id="y26" title="Official 2026 projection for states; districts and age groups are estimates">Projected 2026</button></span>
-  <span>Click on the map to</span>
-  <span class="seg" role="group" aria-label="Click mode"><button id="mOpen" class="on">Open</button><button id="mAdd">Add to group</button></span>
-  <label class="ck"><input type="checkbox" id="showNames" checked> Names</label>
-  <label class="ck" title="State capitals, district headquarters and the larger towns (more appear as you zoom in)"><input type="checkbox" id="showTowns" checked> Towns &amp; capitals</label>
-  <label class="ck"><input type="checkbox" id="showDist"> All district lines</label>
-  <label class="ck">Numbers <select id="numfmt" style="width:auto;padding:4px 6px;font-size:14px"><option value="in">Indian (lakh, crore)</option><option value="intl">International</option></select></label>
+  <label class="fld">Figures <select id="yr"><option value="2011">Census 2011</option><option value="2026">Projected 2026</option></select></label><button class="ib" data-i="yr" aria-label="About the figures">i</button>
+  <label class="fld">Clicking the map <select id="mode"><option value="open">opens the place</option><option value="add">adds it to a group</option></select></label><button class="ib" data-i="mode" aria-label="About clicking the map">i</button>
+  <details class="dd" id="layers"><summary>Show on map</summary><div class="ddp">
+   <label class="ck"><input type="checkbox" id="showNames" checked> Names of states and districts</label>
+   <label class="ck"><input type="checkbox" id="showTowns" checked> Towns and capitals</label>
+   <label class="ck"><input type="checkbox" id="showDist"> All district lines</label>
+   <label class="ck">Numbers <select id="numfmt"><option value="in">Indian (lakh, crore)</option><option value="intl">International (million)</option></select></label>
+  </div></details><button class="ib" data-i="layers" aria-label="About what the map shows">i</button>
  </div>
  <div id="mapwrap">
   <canvas id="map" role="img" aria-label="Map of India by state and district. Use the state picker, search or the tables to move around."></canvas>
@@ -226,11 +259,14 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div id="results"></div>
  </section>
  <section class="box">
-  <h2>Groups</h2>
-  <p class="note" style="margin:0 0 8px">Pick a group, switch the map to “Add to group” (or shift-click), then click states, or districts inside the open state. Click again to remove.</p>
+  <h2>Groups <button class="ib" data-i="groups" aria-label="About groups">i</button></h2>
+  <p class="note" style="margin:0 0 8px">Click a group to choose it. Set “Clicking the map” to “adds it to a group” (or hold Shift), then click states, or districts inside an open state. Click again to remove.</p>
   <div id="groups"></div>
-  <div class="row"><button id="spotAll" class="sm" title="Mute everything that is not in a group">Show only groups</button><button id="addGroup" class="sm">Add group</button><button id="copyGroups" class="sm">Copy groups</button><button id="loadGroups" class="sm">Load groups…</button></div>
+  <div class="row"><button id="addGroup" class="sm">Add group</button><button id="spotAll" class="sm" title="Mute everything that is not in a group">Show only groups</button>
+   <details class="dd up"><summary class="sm">More</summary><div class="ddp">
+    <button id="addNE" class="sm">Add the Northeast as a group</button><button id="copyGroups" class="sm">Copy groups</button><button id="loadGroups" class="sm">Load groups…</button></div></details></div>
   <div id="note" role="status"></div>
+  <div id="combo"></div>
  </section>
  <section class="box" id="listbox">
   <div class="tabs" role="tablist"><button id="tabS" role="tab">States and UTs</button><button id="tabD" role="tab">Districts</button></div>
@@ -240,29 +276,35 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 </aside>
 <section id="explore" aria-label="Explore the data">
  <div class="xbar">
-  <label>Show <span class="seg"><button id="xLs" class="on">States</button><button id="xLd">Districts</button></span></label>
-  <label>In <select id="xArea"></select></label>
-  <label>Measure <select id="xM"></select></label>
-  <button class="sm" id="xSwap" title="Swap the measure and the comparison">⇄</button>
-  <label>Compare with <select id="xC"></select></label>
-  <span class="seg" role="group" aria-label="Figures"><button id="xy11">Census 2011</button><button id="xy26">Projected 2026</button></span>
+  <span class="xf"><label for="xArea">Area</label><select id="xArea"></select><button class="ib" data-i="area" aria-label="About the area">i</button></span>
+  <span class="xf" id="xComboF" hidden><label>Groups</label><details class="dd" id="xCombo"><summary id="xComboS"></summary><div class="ddp" id="xComboP"></div></details><button class="ib" data-i="combine" aria-label="About combining groups">i</button></span>
+  <span class="xf"><label for="xLvl">Show</label><select id="xLvl"><option value="s">States</option><option value="d">Districts</option></select><button class="ib" data-i="level" aria-label="About states or districts">i</button></span>
+  <span class="xf"><label for="xT">Topic</label><select id="xT"></select></span>
+  <span class="xf"><label for="xM">Measure</label><select id="xM"></select><button class="ib" data-i="measure" aria-label="About this measure">i</button></span>
+  <span class="xf"><label for="xYr">Figures</label><select id="xYr"><option value="2011">Census 2011</option><option value="2026">Projected 2026</option></select><button class="ib" data-i="yr" aria-label="About the figures">i</button></span>
   <span class="grow"></span>
   <button class="sm" id="xMap" title="Shade the map by this measure">Colour the map by this</button>
   <button class="sm" id="xCsv" title="Download the table, with every measure, as a spreadsheet file">Download CSV</button>
  </div>
+ <div class="card find" id="xFindC"><div class="ch"><h3 id="xFindH">Key findings</h3><button class="ib" data-i="find" aria-label="About key findings">i</button></div><div id="xFind"></div></div>
+ <div class="card" id="xGcmpC" hidden><div class="ch"><h3>Groups side by side</h3><button class="ib" data-i="gcmp" aria-label="About groups side by side">i</button></div><div class="tscroll"><table id="xGcmp" class="xt"></table></div></div>
  <div id="xKpi" class="kpis"></div>
  <p id="xNote" class="note"></p>
  <p id="xSel" class="xsel"></p>
  <div class="xgrid">
-  <div class="card"><div class="ch"><h3 id="xRankH"></h3><span class="sp"></span><select id="xTop" aria-label="How many"><option value="10">Top 10</option><option value="20">Top 20</option><option value="40">Top 40</option><option value="0">All</option></select><button class="sm" id="xAsc">Highest first</button></div><p class="note" id="xRankN"></p><div id="xRank" class="cv"></div></div>
-  <div class="card"><div class="ch"><h3 id="xScatH"></h3></div><p class="note" id="xScatN"></p><div id="xScat" class="cv"></div></div>
-  <div class="card"><div class="ch"><h3 id="xPyrH"></h3></div><div id="xPyr" class="cv"></div></div>
-  <div class="card"><div class="ch"><h3>Make-up</h3><span class="sp"></span><select id="xComp" aria-label="Make-up of"></select></div><div id="xCompC" class="cv"></div></div>
-  <div class="card wide"><div class="ch"><h3>Table</h3><span class="sp"></span><span class="note" id="xTabN"></span></div><div class="tscroll"><table id="xTab" class="xt"></table></div></div>
+  <div class="card"><div class="ch"><h3 id="xRankH"></h3><button class="ib" data-i="rank" aria-label="About the ranking">i</button><span class="sp"></span><select id="xTop" aria-label="How many"><option value="10">Top 10</option><option value="20">Top 20</option><option value="40">Top 40</option><option value="0">All</option></select><button class="sm" id="xAsc">Highest first</button></div><p class="note" id="xRankN"></p><div id="xRank" class="cv"></div></div>
+  <div class="card"><div class="ch"><h3 id="xPyrH"></h3><button class="ib" data-i="pyr" aria-label="About children by age">i</button></div><div id="xPyr" class="cv"></div></div>
  </div>
+ <details id="xMore"><summary>More charts: compare two measures, what places are made of, and the full table</summary>
+ <div class="xgrid">
+  <div class="card"><div class="ch"><h3 id="xScatH"></h3><button class="ib" data-i="scat" aria-label="About this chart">i</button><span class="sp"></span><label class="note">Compared with <select id="xC"></select></label></div><p class="note" id="xScatN"></p><div id="xScat" class="cv"></div></div>
+  <div class="card"><div class="ch"><h3>What it is made of</h3><button class="ib" data-i="comp" aria-label="About this chart">i</button><span class="sp"></span><select id="xComp" aria-label="Make-up of"></select></div><div id="xCompC" class="cv"></div></div>
+  <div class="card wide"><div class="ch"><h3>Table</h3><button class="ib" data-i="tab" aria-label="About the table">i</button><span class="sp"></span><span class="note" id="xTabN"></span></div><div class="tscroll"><table id="xTab" class="xt"></table></div></div>
+ </div></details>
 </section>
 </main>
 <div id="tip"></div>
+<div id="ipop" role="dialog" aria-modal="false" hidden><div id="ipopB"></div><button id="ipopX" class="sm" aria-label="Close">Close</button></div>
 <div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="mbody"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mclose">Close</button></div></div></div>
 <!--VENDOR-->
 <!--DATA-->
@@ -296,11 +338,11 @@ const NEIGH = new Map();
 { const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, data: '2011', mode: 'open', names: true, towns: true, distLines: false, numfmt: 'in', listTab: null,
+const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, towns: true, distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, sortI: ['p11', -1], sortS: ['p11', -1]};
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
-  for (const k of ['view', 'x', 'cmap', 'data', 'mode', 'names', 'towns', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
+  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'towns', 'distLines', 'numfmt', 'sortI', 'sortS', 'active']) if (k in o) S[k] = o[k];
   S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem)}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
@@ -842,7 +884,7 @@ function renderCrumbs() {
 }
 function note(m) { const n = $('#note'); n.textContent = m; n.style.display = m ? 'block' : 'none'; }
 let raf = 0;
-function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCrumbs(); renderExplore(); }); persist(); }
+function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); }); persist(); }
 
 /* ---------- navigation, with browser back/forward ---------- */
 function hashFor() {
@@ -936,18 +978,15 @@ $('#list').addEventListener('click', e => {
   if (k.startsWith('s:')) openState(+k.slice(2)); else selectDistrict(+k.slice(2), true);
 });
 $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-k]')) e.target.click(); });
-$('#xy11').onclick = () => setData('2011');
-$('#xy26').onclick = () => setData('2026');
+$('#xYr').onchange = e => setData(e.target.value);
 function setData(v) { if (S.data === v) return; S.data = v; if (S.sortI[0] === 'p11' || S.sortI[0] === 'p26') S.sortI[0] = v === '2026' ? 'p26' : 'p11'; syncBar(); update(); }
-$('#y11').onclick = () => setData('2011');
-$('#y26').onclick = () => setData('2026');
-$('#mOpen').onclick = () => { S.mode = 'open'; syncBar(); persist(); };
-$('#mAdd').onclick = () => { S.mode = 'add'; syncBar(); persist(); };
+$('#yr').onchange = e => setData(e.target.value);
+$('#mode').onchange = e => { S.mode = e.target.value; syncBar(); persist(); };
 $('#showNames').onchange = e => { S.names = e.target.checked; update(); };
 $('#showTowns').onchange = e => { S.towns = e.target.checked; update(); };
 $('#showDist').onchange = e => { S.distLines = e.target.checked; update(); };
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
-function syncBar() { for (const [id, v] of [['#y11', '2011'], ['#y26', '2026'], ['#xy11', '2011'], ['#xy26', '2026']]) { $(id).classList.toggle('on', S.data === v); $(id).setAttribute('aria-pressed', S.data === v); } $('#mOpen').classList.toggle('on', S.mode === 'open'); $('#mAdd').classList.toggle('on', S.mode === 'add'); $('#mOpen').setAttribute('aria-pressed', S.mode === 'open'); $('#mAdd').setAttribute('aria-pressed', S.mode === 'add'); $('#showNames').checked = S.names; $('#showTowns').checked = S.towns; if ($('#tkey')) $('#tkey').hidden = !S.towns; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
+function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; $('#showNames').checked = S.names; $('#showTowns').checked = S.towns; if ($('#tkey')) $('#tkey').hidden = !S.towns; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }

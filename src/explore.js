@@ -1,7 +1,7 @@
 /* ---------- Explore: charts, slicers and a table over the same data (inlined into app.html by bake.py) ---------- */
 const IND = JSON.parse($('#ind').textContent);
 const IX = Object.fromEntries(IND.keys.map((k, i) => [k, i]));
-const X = Object.assign({level: 's', area: 'india', m: 'pop', c: 'lit', comp: 'work', top: 20, asc: false, sel: null, sort: ['m', -1]}, S.x || {});
+const X = Object.assign({level: 's', area: 'india', m: 'u18', c: 'lit', comp: 'work', top: 20, asc: false, sel: null, sort: ['m', -1]}, S.x || {});
 S.x = X;
 const R2 = 6371.0088 ** 2;
 const areaKm = new Map();
@@ -87,7 +87,7 @@ const MS = [
 ];
 const MM = new Map(MS.flatMap(([, ms]) => ms).map(m => [m.k, m]));
 const lab = m => typeof m.l === 'function' ? m.l() : m.l;
-const isEst = (m, lvl) => (m.est && m.est()) && (lvl === 'd' || m.k !== 'pop' && m.k !== 'p26');
+const isEst = (m, lvl) => (m.est && m.est()) && (lvl === 'd' || lvl === 'sp' || m.k !== 'pop' && m.k !== 'p26');
 function fmtV(v, t) {
   if (v == null || !isFinite(v)) return '–';
   return t === 'p1' ? v.toFixed(1) + '%' : t === 'd2' ? v.toFixed(2) : fmtN(Math.round(v));
@@ -100,57 +100,99 @@ const COMPS = {
   sex: {l: () => `Children under 18 by sex, ${yr()}`, parts: [['Boys', u => u18(u, 'b')], ['Girls', u => u18(u, 'g')]], col: ['var(--boy)', 'var(--girl)']},
 };
 
+/* ---------- areas made of whole states and parts of states: the Northeast, one group, or several groups combined ---------- */
+const NE = [12, 18, 14, 17, 15, 13, 11, 16]; // Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura
+const effGroup = id => groupOf('d:' + id) || groupOf('s:' + D.get(id).st);
+const liveGroups = () => S.groups.filter(g => g.items.length);
+function comboIds() { const live = liveGroups().map(g => g.id); const c = (S.combo || live).filter(id => live.includes(id)); return c.length ? c : live; }
+// which states are wholly covered, and which only in part, by the districts the groups colour on the map
+function cover(gids) {
+  const want = new Set(gids), full = [], part = [];
+  for (const st of ORDER) {
+    const ds = distsOf.get(st) || [], inn = ds.filter(id => { const g = effGroup(id); return g && want.has(g.id); });
+    if (inn.length && inn.length === ds.length) full.push(st); else if (inn.length) part.push([st, inn]);
+  }
+  return {full, part};
+}
+function partUnit(st, ids) {
+  const s = ST.get(st), o = agg(ids.map(id => unitD(D.get(id))), s.name);
+  return Object.assign(o, {key: 'sp:' + st, kind: 'sp', id: st, st, name: `${s.name} (part)`, sub: `${ids.length} of ${(distsOf.get(st) || []).length} districts`});
+}
+// the whole of an area: official state totals where a state is wholly in it, district sums for the rest
+function coverAgg(cv, name) {
+  const us = [...cv.full.map(st => unitS(ST.get(st))), ...cv.part.flatMap(([, ids]) => ids.map(id => unitD(D.get(id))))];
+  const o = agg(us, name); o.est = cv.part.length > 0; o.cv = cv; return o;
+}
+const coverDists = cv => [...cv.full.flatMap(st => distsOf.get(st) || []), ...cv.part.flatMap(([, ids]) => ids)];
+function areaCover(a) {
+  if (a === 'ne') return {full: [...NE], part: []};
+  if (a === 'combo') return cover(comboIds());
+  if (a.startsWith('g:')) return cover([a.slice(2)]);
+  return null;
+}
+function areaName(a) {
+  if (a === 'india') return 'All India';
+  if (a === 'ne') return 'Northeast region';
+  if (a.startsWith('st:')) return ST.get(+a.slice(3)).name;
+  if (a.startsWith('g:')) return (S.groups.find(g => g.id === a.slice(2)) || {}).name || 'Group';
+  const gs = comboIds().map(id => S.groups.find(g => g.id === id).name);
+  return gs.length > 3 ? `${gs.length} groups combined` : gs.join(' + ');
+}
 /* the places in view, from the slicers */
 function scope() {
-  const lvl = X.level, a = X.area;
-  let units, name = 'All India';
+  const lvl = X.level, a = X.area, name = areaName(a);
+  let units, all, dIds;
   if (a.startsWith('st:')) {
-    const st = +a.slice(3); name = ST.get(st).name;
-    units = (distsOf.get(st) || []).map(id => unitD(D.get(id)));
-  } else if (a.startsWith('g:') || a === 'groups') {
-    const gs = a === 'groups' ? S.groups : S.groups.filter(g => g.id === a.slice(2));
-    name = a === 'groups' ? 'My groups' : gs[0] ? gs[0].name : 'Group';
-    const keys = new Set();
-    for (const g of gs) for (const k of g.items) {
-      const [t, v] = k.split(':');
-      if (lvl === 's') keys.add(t === 's' ? k : null);
-      else if (t === 'd') keys.add(k); else for (const id of distsOf.get(+v) || []) keys.add('d:' + id);
-    }
-    keys.delete(null);
-    units = [...keys].map(k => k[0] === 's' ? unitS(ST.get(+k.slice(2))) : unitD(D.get(+k.slice(2))));
-  } else {
-    units = lvl === 's' ? POP.states.map(unitS) : POP.districts.map(d => unitD(d));
+    const st = +a.slice(3); dIds = distsOf.get(st) || [];
+    units = dIds.map(id => unitD(D.get(id))); all = unitS(ST.get(st));
+    return {units, all, name, lvl: 'd', dIds};
   }
-  const all = a.startsWith('st:') ? unitS(ST.get(+a.slice(3))) : a === 'india' ? indiaUnit() : agg(units, name);
-  return {units, all, name, lvl: a.startsWith('st:') ? 'd' : lvl};
+  const cv = areaCover(a);
+  if (cv) {
+    dIds = coverDists(cv);
+    units = lvl === 's' ? [...cv.full.map(st => unitS(ST.get(st))), ...cv.part.map(([st, ids]) => partUnit(st, ids))] : dIds.map(id => unitD(D.get(id)));
+    all = coverAgg(cv, name);
+  } else {
+    dIds = POP.districts.map(d => d.id);
+    units = lvl === 's' ? POP.states.map(unitS) : POP.districts.map(d => unitD(d));
+    all = indiaUnit();
+  }
+  return {units, all, name, lvl, dIds, cv};
 }
 function indiaUnit() {
   return {key: 'agg', kind: 'agg', name: 'All India', p11: META.india_2011, p26: META.india_2026, ind: IND.india, a11: AGES.india, a26: AGES.p26.india,
     area: POP.states.reduce((a, s) => a + areaOf('s:' + s.id), 0), towns: PL.filter(t => t.pop).length, n: 0, miss: 0};
 }
-const colOf = u => { const g = u.kind === 's' ? groupOf('s:' + u.id) : groupOf('d:' + u.id) || groupOf('s:' + u.st); return g ? g.color : null; };
+const colOf = u => { const g = u.kind === 's' ? groupOf('s:' + u.id) : u.kind === 'sp' ? null : groupOf('d:' + u.id) || groupOf('s:' + u.st); return g ? g.color : u.kind === 'sp' ? '#9DB3CF' : null; };
 const anyGroups = () => S.groups.some(g => g.items.length);
 const BAR = '#2370cd';
 
 /* ---------- layout ---------- */
+const topicOf = k => MS.find(([, ms]) => ms.some(m => m.k === k))[0];
 function exploreHTML() {
-  const mOpts = sel => MS.map(([cat, ms]) => `<optgroup label="${esc(cat)}">${ms.map(m => `<option value="${m.k}"${m.k === sel ? ' selected' : ''}>${esc(lab(m))}</option>`).join('')}</optgroup>`).join('');
-  const gs = S.groups.filter(g => g.items.length);
-  $('#xArea').innerHTML = `<option value="india">All India</option>${gs.length ? `<optgroup label="My groups"><option value="groups">All my groups</option>${gs.map(g => `<option value="g:${g.id}">${esc(g.name)}</option>`).join('')}</optgroup>` : ''}<optgroup label="One state (its districts)">${ORDER.map(st => `<option value="st:${st}">${esc(ST.get(st).name)}</option>`).join('')}</optgroup>`;
+  const live = liveGroups();
+  if (X.area === 'groups') X.area = 'combo';
+  $('#xArea').innerHTML = `<option value="india">All India</option><option value="ne">Northeast region (8 states)</option>${live.length ? `<optgroup label="My groups">${live.length > 1 ? '<option value="combo">Groups combined…</option>' : ''}${live.map(g => `<option value="g:${g.id}">${esc(g.name)}</option>`).join('')}</optgroup>` : ''}<optgroup label="One state, by district">${ORDER.map(st => `<option value="st:${st}">${esc(ST.get(st).name)}</option>`).join('')}</optgroup>`;
   if (![...$('#xArea').options].some(o => o.value === X.area)) X.area = 'india';
   $('#xArea').value = X.area;
-  $('#xM').innerHTML = mOpts(X.m); $('#xC').innerHTML = mOpts(X.c);
+  const ids = comboIds();
+  $('#xComboF').hidden = X.area !== 'combo';
+  $('#xComboS').textContent = ids.length === live.length ? `All ${live.length} groups` : ids.map(id => S.groups.find(g => g.id === id).name).join(' + ');
+  $('#xComboP').innerHTML = `<span class="note" style="margin:0">Tick the groups to add together</span>${live.map(g => `<label class="ck"><input type="checkbox" data-cg="${g.id}"${ids.includes(g.id) ? ' checked' : ''}><span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}</label>`).join('')}`;
+  $('#xLvl').value = X.area.startsWith('st:') ? 'd' : X.level; $('#xLvl').disabled = X.area.startsWith('st:');
+  const tp = topicOf(X.m);
+  $('#xT').innerHTML = MS.map(([cat]) => `<option${cat === tp ? ' selected' : ''}>${esc(cat)}</option>`).join('');
+  $('#xM').innerHTML = MS.find(([cat]) => cat === tp)[1].map(m => `<option value="${m.k}"${m.k === X.m ? ' selected' : ''}>${esc(lab(m))}</option>`).join('');
+  $('#xC').innerHTML = MS.map(([cat, ms]) => `<optgroup label="${esc(cat)}">${ms.map(m => `<option value="${m.k}"${m.k === X.c ? ' selected' : ''}>${esc(lab(m))}</option>`).join('')}</optgroup>`).join('');
   $('#xComp').innerHTML = Object.entries(COMPS).map(([k, c]) => `<option value="${k}"${k === X.comp ? ' selected' : ''}>${esc(typeof c.l === 'function' ? c.l() : c.l)}</option>`).join('');
   $('#xTop').value = String(X.top);
-  for (const [id, v] of [['#xLs', 's'], ['#xLd', 'd']]) { $(id).classList.toggle('on', X.level === v || (v === 'd' && X.area.startsWith('st:'))); }
-  $('#xLs').disabled = X.area.startsWith('st:');
 }
 
 let xTipEl = null;
 function xTip(e, html) { const t = $('#tip'); if (!html) { t.style.display = 'none'; return; } t.innerHTML = html; t.style.display = 'block'; t.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; t.style.top = (e.clientY + 14) + 'px'; }
 function tipFor(u, sc) {
   const m = MM.get(X.m), c = MM.get(X.c);
-  return `<b>${esc(u.name)}</b>${u.kind === 'd' ? ` <i>${esc(u.sub)}</i>` : ''}<br>${esc(lab(m))}: ${fmtV(m.f(u), m.t)}${isEst(m, u.kind) ? ' <i>(estimate)</i>' : ''}<br>${esc(lab(c))}: ${fmtV(c.f(u), c.t)}${isEst(c, u.kind) ? ' <i>(estimate)</i>' : ''}${u.ext ? '<br><i>2011 figures for the district as it was then</i>' : ''}<br><i>Click to select</i>`;
+  return `<b>${esc(u.name)}</b>${u.kind === 'd' || u.kind === 'sp' ? ` <i>${esc(u.sub)}</i>` : ''}<br>${esc(lab(m))}: ${fmtV(m.f(u), m.t)}${isEst(m, u.kind) ? ' <i>(estimate)</i>' : ''}<br>${esc(lab(c))}: ${fmtV(c.f(u), c.t)}${isEst(c, u.kind) ? ' <i>(estimate)</i>' : ''}${u.ext ? '<br><i>2011 figures for the district as it was then</i>' : ''}<br><i>Click to select</i>`;
 }
 function setSel(k) { X.sel = X.sel === k ? null : k; renderExplore(); persist(); }
 
@@ -173,7 +215,7 @@ function renderExplore() {
   const unitWord = lvl === 's' ? 'states and UTs' : 'districts';
   const estTag = isEst(m, lvl) ? ' <span class="est">estimate, not official</span>' : '';
   $('#xKpi').innerHTML = [
-    [`${esc(sc.name)}: people`, fmtN(popM(sc.all)), `${short(popM(sc.all))} · ${Y26() ? 'projected 2026' : 'Census 2011'}`],
+    ['pop', 'p11', 'p26'].includes(m.k) ? [`${esc(sc.name)}: children under 18`, fmtN(u18(sc.all)) + (Y26() ? ' <span class="est">estimate</span>' : ''), `${short(u18(sc.all))} · ${Y26() ? '2026' : 'Census 2011'}`] : [`${esc(sc.name)}: people`, fmtN(popM(sc.all)), `${short(popM(sc.all))} · ${Y26() ? 'projected 2026' : 'Census 2011'}`],
     [`${esc(sc.name)}: ${esc(lab(m))}`, fmtV(allV, m.t) + estTag, `${withV.length} ${unitWord}; middle value ${fmtV(med, m.t)}`],
     ['Highest', hi ? esc(hi.name) : '–', hi ? fmtV(val(hi), m.t) + (hi.kind === 'd' ? ' · ' + esc(hi.sub) : '') : ''],
     ['Lowest', lo ? esc(lo.name) : '–', lo ? fmtV(val(lo), m.t) + (lo.kind === 'd' ? ' · ' + esc(lo.sub) : '') : ''],
@@ -185,11 +227,17 @@ function renderExplore() {
   if (lvl === 'd' && units.some(u => u.ext)) notes.push('A district that has lost area since 2011 shows its 2011 figures for its 2011 extent (and no people per km²).');
   $('#xNote').innerHTML += (notes.length ? ' ' : '') + notes.map(esc).join(' ');
   $('#xSel').innerHTML = sel ? `Selected: <b>${esc(sel.name)}</b>${sel.kind === 'd' ? ' (' + esc(sel.sub) + ')' : ''} <button class="sm" id="xOpen">Open on the map</button> <button class="sm" id="xClear">Clear</button>` : '<span class="note">Click a bar, dot or row to select a place; it is highlighted in every chart.</span>';
+  if (sc.all.est && Y26() && sc.all.cv && sc.all.cv.part.length) $('#xNote').innerHTML += ' For states that are only partly in this area, the 2026 figures add up district estimates.';
+  $('#xFindH').textContent = `Key findings: ${sc.name}`;
+  $('#xFind').innerHTML = findingsHTML(sc);
+  groupsSideBySide(m);
   rankChart($('#xRank'), withV, val, m, allV, sc, lvl);
-  scatter($('#xScat'), units, m, c, sc, lvl);
   pyramid($('#xPyr'), sel, sc);
-  compChart($('#xCompC'), sorted, sel, sc);
-  table($('#xTab'), units, m, c, lvl);
+  if ($('#xMore').open) {
+    scatter($('#xScat'), units, m, c, sc, lvl);
+    compChart($('#xCompC'), sorted, sel, sc);
+    table($('#xTab'), units, m, c, lvl);
+  } else tabRows = [...units];
   $('#xRankH').textContent = lab(m); $('#xScatH').textContent = `${lab(m)} against ${lab(c)}`;
   $('#xPyrH').textContent = `Children by age and sex, ${yr()}: ${sel ? sel.name : sc.name}`;
 }
@@ -354,6 +402,222 @@ function buildCM() {
 }
 function cmValue(key) { if (!CM) return ''; const [t, v] = key.split(':'); const k = CM.lvl === 's' ? 's:' + (t === 's' ? v : D.get(+v).st) : key; const x = CM.by.get(k); return `<br>${esc(lab(CM.m))}: ${fmtV(x, CM.m.t)}`; }
 
+/* ---------- key findings: worked out from the figures in view, with ideas for football development ---------- */
+const sumA = v => v ? v.reduce((a, b) => a + b, 0) : null;
+const andList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+let neMemo = null;
+function neAgg() { const k = S.data; if (!neMemo || neMemo.k !== k) neMemo = {k, u: coverAgg({full: [...NE], part: []}, 'Northeast')}; return neMemo.u; }
+function findings(sc, area) {
+  const A = sc.all, F = [], IDEAS = [], IN = indiaUnit(), isIndia = area === 'india';
+  const isNE = area === 'ne' || (sc.cv && !sc.cv.part.length && sc.cv.full.length === NE.length && NE.every(st => sc.cv.full.includes(st)));
+  const touchesNE = !isIndia && !isNE && sc.dIds.some(id => NE.includes(D.get(id).st));
+  const B = [...(isIndia ? [] : [['India', IN]]), ...(touchesNE ? [['Northeast', neAgg()]] : [])];
+  const mv = (k, u) => MM.get(k).f(u), fv = (k, u = A) => fmtV(mv(k, u), MM.get(k).t);
+  const bm = k => { const xs = B.map(([n, u]) => `${n} ${fv(k, u)}`); return xs.length ? ` <span class="bm">(${xs.join('; ')})</span>` : ''; };
+  const E = Y26() ? ' <span class="est">estimate</span>' : '';
+  const dU = sc.dIds.map(id => unitD(D.get(id))).filter(u => u.p11 != null && u.ind);
+  const nm = u => `<b>${esc(u.name)}</b>`;
+  const extreme = (k, low) => { const us = dU.filter(u => mv(k, u) != null && isFinite(mv(k, u))); if (us.length < 3) return null; return us.reduce((a, b) => (low ? mv(k, b) < mv(k, a) : mv(k, b) > mv(k, a)) ? b : a); };
+
+  // 1. how many children, and how young the place is
+  const kids = u18(A), boys = u18(A, 'b'), girls = u18(A, 'g');
+  if (kids) {
+    let t = `<b>${fmtN(kids)}</b> children under 18 (${fmtN(boys)} boys, ${fmtN(girls)} girls)${E}. Children are ${fv('u18p')} of all people${bm('u18p')}.`;
+    if (!isIndia) t += ` That is ${(100 * kids / u18(IN)).toFixed(1)}% of India's children, from ${(100 * popM(A) / popM(IN)).toFixed(1)}% of its people.`;
+    F.push([1, t]);
+  }
+  // 2. the age pipeline
+  const av = ageV(A);
+  if (av) {
+    const b = i => av[i] + av[NB + i], a1013 = b(3) + b(4), a1417 = b(5) + b(6), u5 = b(0);
+    F.push([6, `<b>${fmtN(a1013)}</b> are aged 10 to 13 and <b>${fmtN(a1417)}</b> aged 14 to 17, the ages of under-13 to under-17 football${E}.`]);
+    const r = (u5 / 5) / (a1417 / 4) - 1, k11 = sumA(A.a11), k26 = sumA(A.a26);
+    if (Math.abs(r) >= 0.05) F.push([7, `Each year of age under 5 has ${Math.abs(100 * r).toFixed(0)}% ${r < 0 ? 'fewer' : 'more'} children than each year from 14 to 17${E}: ${r < 0 ? 'fewer children are coming up behind today\'s teenagers' : 'more children are coming up behind today\'s teenagers'}.`]);
+    if (k11 && k26 && A.p11 && A.p26) {
+      const rc = 100 * (k26 / k11 - 1), rp = 100 * (A.p26 / A.p11 - 1);
+      F.push([4, `From 2011 to 2026 the number of children under 18 ${rc < 0 ? 'falls' : 'rises'} by ${Math.abs(rc).toFixed(1)}% (${short(k11)} to ${short(k26)}), while the whole population ${rp < 0 ? 'falls' : 'grows'} by ${Math.abs(rp).toFixed(1)}% <span class="est">estimate</span>.`]);
+      if (rc < -3) IDEAS.push([4, `There will be fewer children each year, not more. Grow football by keeping more children playing (girls, village children, older teenagers) rather than counting on a bigger pool.`]);
+      else if (rc > 3) IDEAS.push([4, `The number of children is still growing: expect more demand for grassroots football (ages 5 to 12) in the coming years and plan grounds and coaches for it.`]);
+    }
+    IDEAS.push([6, `About ${short(a1013 + a1417)} children are aged 10 to 17. Age-group leagues (under-13, under-15, under-17) give them regular matches and a path upwards.`]);
+  }
+  // 3. girls
+  if (girls) {
+    let t = `<b>${fv('g18')}</b> girls for every 1,000 boys under 18${bm('g18')}${E}.`;
+    const lo = extreme('g18', true); if (lo) t += ` Fewest girls per boy: ${nm(lo)} (${fv('g18', lo)}).`;
+    F.push([3, t]);
+    IDEAS.push([3, `Girls are ${(100 * girls / kids).toFixed(0)}% of the children here (${short(girls)}). Girls' teams, women coaches and safe grounds close to home, planned from the start, open football to this half of the pool.`]);
+  }
+  // 4. where the children are
+  const dk = dU.filter(u => u18(u) != null).sort((a, b) => u18(b) - u18(a));
+  if (dk.length >= 4) {
+    const tot = dk.reduce((a, u) => a + u18(u), 0); let c = 0, k = 0; while (c < tot / 2 && k < dk.length) c += u18(dk[k++]);
+    F.push([2, `Half of the children live in <b>${k} of the ${dk.length}</b> districts with figures${k <= 6 ? ': ' + andList(dk.slice(0, k).map(nm)) : `, led by ${andList(dk.slice(0, 4).map(nm))}`}.`]);
+    IDEAS.push([1, `Start where the children are: the first centres in ${andList(dk.slice(0, Math.min(3, k)).map(nm))} sit in the districts with the most children.`]);
+  }
+  // 5. towns and villages
+  const urb = mv('urb', A);
+  if (urb != null) {
+    const set = new Set(sc.dIds), tw = PL.filter(t => t.pop && set.has(t.d)).sort((a, b) => b.pop - a.pop);
+    F.push([5, `${fv('urb')} of people live in towns${bm('urb')}.${tw.length ? ` There are ${fmtN(tw.length)} towns of 10,000 or more; the largest are ${andList(tw.slice(0, 3).map(t => `${esc(t.name)} (${short(t.pop)})`))} in 2011.` : ''}`]);
+    if (urb < 40) IDEAS.push([2, `Most children live in villages. School- and village-based play reaches more of them than town academies alone${tw.length ? `; the bigger towns (such as ${esc(tw[0].name)}) can host training hubs, leagues and coach courses` : ''}.`]);
+    else IDEAS.push([2, `Many people live in towns, where school leagues and shared grounds can reach many children cheaply. Make sure village children are not left out.`]);
+  }
+  // 6. how spread out people are
+  const dn = mv('dens', A);
+  if (dn != null) {
+    const lo = [...dU].filter(u => mv('dens', u) != null).sort((a, b) => mv('dens', a) - mv('dens', b)).slice(0, 2);
+    F.push([8, `<b>${fv('dens')}</b> people per km²${bm('dens')}.${lo.length === 2 && dU.length >= 3 ? ` Most thinly settled: ${lo.map(u => `${nm(u)} (${fv('dens', u)})`).join(' and ')}.` : ''}`]);
+    if (lo.length && mv('dens', lo[0]) < 150) IDEAS.push([5, `Where people are spread thin, as in ${nm(lo[0])}, children travel far to play. Weekend festivals, cluster centres or residential camps may work better than daily sessions.`]);
+  }
+  // 7. literacy
+  if (mv('lit', A) != null) {
+    let t = `Literacy is ${fv('lit')}${bm('lit')}: ${fv('flit')} for women and girls, ${fv('mlit')} for men and boys (2011, age 7 and over).`;
+    const g = extreme('gap'); if (g && mv('gap', g) > 15) t += ` Widest gap: ${nm(g)} (${fv('gap', g).replace('%', '')} points).`;
+    F.push([9, t]);
+    if (mv('gap', A) > 12) IDEAS.push([7, `Far fewer women and girls than men and boys can read. Reach girls through families, schools and women's groups, not only through printed notices and forms.`]);
+  }
+  // 8. Scheduled Tribes
+  if (mv('stp', A) >= 20) {
+    F.push([10, `Scheduled Tribes are ${fv('stp')} of the people${bm('stp')}.`]);
+    IDEAS.push([8, `Plan with community and village institutions and in local languages, so that local people help run the programme.`]);
+  }
+  // 9. official growth, state by state
+  const sts = isIndia ? POP.states.map(s => s.id) : sc.cv ? sc.cv.full : [];
+  if (sts.length >= 2) {
+    const us = sts.map(st => ST.get(st)).filter(s => s.p11 && s.p26).sort((a, b) => b.p26 / b.p11 - a.p26 / a.p11), f = us[0], l = us[us.length - 1];
+    F.push([11, `Official projection, 2011 to 2026: <b>${esc(f.name)}</b> grows fastest (${pct(f.p26 / f.p11)}), <b>${esc(l.name)}</b> slowest (${pct(l.p26 / l.p11)}).`]);
+  }
+  const nNew = sc.dIds.filter(id => D.get(id).p11 == null).length;
+  const foot = nNew ? `${nNew} district${nNew > 1 ? 's' : ''} here ${nNew > 1 ? 'were' : 'was'} created after 2011 and ${nNew > 1 ? 'have' : 'has'} no separate figures; ${nNew > 1 ? 'their' : 'its'} people are counted in the district ${nNew > 1 ? 'they' : 'it'} came from, when that district is in this area too.` : '';
+  const ord = a => a.sort((x, y) => x[0] - y[0]).map(x => x[1]);
+  return {F: ord(F), IDEAS: ord(IDEAS), foot};
+}
+function findingsHTML(sc) {
+  const {F, IDEAS, foot} = findings(sc, X.area), NF = 5, NI = 4, li = xs => xs.map(x => `<li>${x}</li>`).join('');
+  const more = F.length > NF || IDEAS.length > NI;
+  const tip = X.area !== 'ne' && !sc.dIds.some(id => NE.includes(D.get(id).st)) ? ' Choose “Northeast region” under Area to see these for the Northeast.' : '';
+  return `<div class="cols"><div><h4>What the numbers show</h4><ul>${li(F.slice(0, NF))}</ul></div>
+    <div class="ideas"><h4>Ideas for developing football</h4><ul>${li(IDEAS.slice(0, NI))}</ul></div></div>
+    ${more ? `<details class="fmore"${X.fmore ? ' open' : ''}><summary>${X.fmore ? 'Show fewer' : `Show ${F.length - Math.min(NF, F.length) + IDEAS.length - Math.min(NI, IDEAS.length)} more findings and ideas`}</summary><div class="cols"><div><ul>${li(F.slice(NF))}</ul></div><div class="ideas"><ul>${li(IDEAS.slice(NI))}</ul></div></div></details>` : ''}
+    <p class="cav">The ideas are suggestions read from population figures only: this map has no football data (players, clubs, grounds or coaches), so check them against what you know on the ground.${foot ? ' ' + esc(foot) : ''}${tip}</p>`;
+}
+$('#xFind').addEventListener('toggle', e => { if (e.target.matches('.fmore')) { X.fmore = e.target.open; e.target.querySelector('summary').textContent = X.fmore ? 'Show fewer' : 'Show more findings and ideas'; persist(); } }, true);
+
+/* ---------- groups side by side, when groups are combined ---------- */
+function groupsSideBySide(m) {
+  const ids = comboIds(), show = X.area === 'combo' && ids.length >= 2;
+  $('#xGcmpC').hidden = !show; if (!show) return;
+  const sc = scope(), rows = [...ids.map(id => { const g = S.groups.find(x => x.id === id); return [g, coverAgg(cover([id]), g.name)]; }), [null, sc.all], [null, indiaUnit()]];
+  const ks = ['u18', 'u18p', 'g18', 'urb', 'dens', 'lit', 'stp'], mk = ['pop', 'p11', 'p26', ...ks].includes(m.k) ? ks : [m.k, ...ks];
+  const hd = mm => lab(mm).replace(/, (2011|2026)$/, '');
+  const cols = [['People', u => fmtN(popM(u))], ...mk.map(k => { const mm = MM.get(k); return [hd(mm), u => fmtV(mm.f(u), mm.t)]; }), ['Share of the combined children', u => { const a = u18(u), t = u18(sc.all); return a == null || !t ? '–' : (100 * a / t).toFixed(1) + '%'; }]];
+  $('#xGcmp').innerHTML = `<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">${Y26() ? 'People: projected 2026; children: estimates for 2026, not official; other measures: Census 2011.' : 'All figures: Census 2011.'}</caption><thead><tr><th>Group</th>${cols.map(([l]) => `<th class="n" style="white-space:normal;min-width:84px">${esc(l)}</th>`).join('')}</tr></thead><tbody>${rows.map(([g, u], i) => `<tr${g ? '' : ' style="font-weight:700"'}><td style="white-space:nowrap">${g ? `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}` : i === rows.length - 1 ? 'All India' : 'Combined'}</td>${cols.map(([, f], j) => `<td class="n">${i === rows.length - 1 && j === cols.length - 1 ? '' : f(u)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+
+/* ---------- combine groups, in the Groups box of the map view ---------- */
+function setCombo(id, on) {
+  const ids = new Set(comboIds()); if (on) ids.add(id); else ids.delete(id);
+  S.combo = [...ids]; update();
+}
+function renderCombo() {
+  const live = liveGroups(), box = $('#combo');
+  if (!live.length) { box.innerHTML = ''; return; }
+  if (live.length === 1) { box.innerHTML = `<div class="row"><button class="sm primary" data-act="xfind" data-a="g:${live[0].id}">Key findings for ${esc(live[0].name)}</button></div>`; return; }
+  const ids = comboIds(), cv = cover(ids), A = coverAgg(cv, 'Combined'), kids = u18(A);
+  const fd = findings({all: A, dIds: coverDists(cv), cv, name: 'Combined'}, 'combo');
+  box.innerHTML = `<div class="cbx"><h3>Combine groups <button class="ib" data-i="combine" aria-label="About combining groups">i</button></h3>
+    <div class="gl">${live.map(g => `<label class="ck"><input type="checkbox" data-cg="${g.id}"${ids.includes(g.id) ? ' checked' : ''}><span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}</label>`).join('')}</div>
+    <div class="tot">${YLBL()}, together: <b>${fmtN(popM(A))}</b> people${A.miss ? ` <small>(${A.miss} district${A.miss > 1 ? 's' : ''} created since 2011 without a separate figure)</small>` : ''}${kids ? `<br>Under 18: <b>${fmtN(kids)}</b> <small>(${fmtN(u18(A, 'b'))} boys, ${fmtN(u18(A, 'g'))} girls)</small>` : ''}${Y26() ? ' ' + EST : ''}</div>
+    <ul>${fd.F.slice(1, 3).concat(fd.IDEAS.slice(0, 1)).map(x => `<li>${x}</li>`).join('')}</ul>
+    <button class="sm primary" data-act="xfind" data-a="combo">See all key findings and charts</button></div>`;
+}
+$('#combo').addEventListener('change', e => { const cb = e.target.closest('[data-cg]'); if (cb) setCombo(cb.dataset.cg, cb.checked); });
+$('#combo').addEventListener('click', e => { const b = e.target.closest('[data-act="xfind"]'); if (!b) return; X.area = b.dataset.a; X.sel = null; X.touched = true; setView('explore'); });
+$('#addNE').onclick = () => {
+  checkpoint();
+  const ks = new Set(NE.flatMap(st => ['s:' + st, ...(distsOf.get(st) || []).map(id => 'd:' + id)]));
+  for (const g of S.groups) g.items = g.items.filter(k => !ks.has(k));
+  const used = new Set(S.groups.map(g => g.color.toUpperCase()));
+  const g = {id: uid(), name: 'Northeast', color: PAL.find(c => !used.has(c)) || PAL[S.groups.length % PAL.length], items: NE.map(st => 's:' + st)};
+  S.groups.push(g); S.active = g.id; $('#addNE').closest('details').open = false; update();
+  note('Added a Northeast group with its 8 states. Use Undo to take it back.');
+};
+
+/* ---------- the "i" buttons: what a thing is and what it means ---------- */
+const MI = {
+  pop: ['How many people live there.', 'Bigger places need more grounds, coaches and teams. Use it with the share of children to see how many young players there could be.'],
+  p11: ['People counted in the Census of 2011, the last full count of India.', 'The firm base number. Every other measure here is worked out from Census 2011 unless it says 2026.'],
+  p26: ['The government\'s projection of the population on 1 March 2026. Official for India and states; for districts it is this map\'s estimate.', 'Closer to today than 2011. Use it to size programmes, remembering it is a projection, not a count.'],
+  chg: ['How much the population is projected to grow (or shrink) from 2011 to 2026, in per cent. States only.', 'Fast growth means more children to reach in the future; slow growth means planning for a steady or smaller pool.'],
+  dens: ['People per square kilometre: how crowded or spread out a place is.', 'Low numbers mean villages are far apart and children travel further to play. High numbers mean many children within walking distance of one ground.'],
+  hh: ['The number of households (families living together) in 2011.', 'Useful for reaching families directly, for example with door-to-door or school letters.'],
+  hhs: ['The average number of people in a household.', 'Larger households often mean more children per family.'],
+  sexr: ['Women for every 1,000 men, all ages. 1,000 means equal numbers.', 'Below about 940 (India\'s figure) means fewer women than usual.'],
+  urb: ['The share of people living in towns rather than villages.', 'Low numbers mean most children live in villages, so football has to go to the villages and schools, not only to town grounds.'],
+  towns: ['Towns with 10,000 or more people in 2011.', 'Towns are natural hubs for training centres, leagues and coach courses that villages around them can reach.'],
+  u18: ['Children under 18 years old.', 'The main pool of young players for grassroots and youth football.'],
+  u18p: ['Children under 18 as a share of all people.', 'A high share means a young population: more potential players for each adult, and more demand for youth sport.'],
+  g18: ['Girls under 18 for every 1,000 boys under 18. 1,000 means equal numbers.', 'Shows how many girls could play. Where the number is low, girls\' football may need extra care to reach families.'],
+  c06: ['Children aged 0 to 6 as a share of all people, in 2011.', 'These children are now about 15 to 22: today\'s youth players and young adults.'],
+  csr: ['Girls aged 0 to 6 for every 1,000 boys of that age, in 2011.', 'A widely watched sign of whether girls are valued. Low numbers deserve attention in any girls\' programme.'],
+  lit: ['The share of people aged 7 and over who can read and write.', 'Shows how well written material (forms, schedules, coaching notes) will reach families.'],
+  mlit: ['The share of men and boys aged 7 and over who can read and write.', ''],
+  flit: ['The share of women and girls aged 7 and over who can read and write.', 'Where it is low, reach girls and mothers through people and schools rather than paper.'],
+  gap: ['Male literacy minus female literacy, in percentage points.', 'A big gap points to places where girls have had fewer chances. Girls\' football there may need family and community support.'],
+  sc: ['People from Scheduled Castes, as a share of everyone.', 'Helps make sure programmes include all communities.'],
+  stp: ['People from Scheduled Tribes, as a share of everyone. Very high in much of the Northeast.', 'Work with community and village institutions, and in local languages.'],
+  wpr: ['People who did any work in the year, as a share of everyone.', ''],
+  fwpr: ['Women who did any work in the year, as a share of all women.', 'Where many women work, girls may have more chores or less free time; timing of sessions matters.'],
+  cl: ['Workers who farm their own or rented land, as a share of all workers.', 'Farming areas have busy seasons (sowing, harvest) when children help at home; plan leagues around them.'],
+  al: ['Workers who work on other people\'s farms for wages, as a share of all workers.', 'Often poorer families: free kit, transport and food at sessions may decide whether children can come.'],
+  hhi: ['Workers in household industries such as weaving or crafts.', ''],
+  ot: ['All other workers: services, trade, government, factories and so on.', 'Higher in towns.'],
+};
+const MI_BAND = ['Children in this age band.', 'The bands follow age-group football (under-10 up to under-18): use them to size teams for each age group.'];
+const INFO = {
+  yr: ['Census 2011 or Projected 2026', '<p><b>Census 2011</b> is the last count of every person in India.</p><p><b>Projected 2026</b> is the government\'s official estimate for 1 March 2026, for India and each state. There is no official figure for districts or for children by age, so for those the map works out an estimate from the state\'s projected change. These are marked <span class="est">estimate</span>.</p>'],
+  mode: ['Clicking the map', '<p><b>Opens the place</b>: click a state to zoom into it and see its districts; click a district to see its figures.</p><p><b>Adds it to a group</b>: click states or districts to add them to the group you have chosen in the Groups box. Click again to take them out. Holding Shift does the same at any time.</p>'],
+  layers: ['Show on map', '<p>Turn names, towns and capitals, and district lines on or off, and choose how big numbers are written: lakh and crore, or million.</p><p>Stars are state capitals, ringed dots district headquarters, small dots towns of 10,000 or more.</p>'],
+  groups: ['Groups', '<p>A group is a set of states or districts you choose, for example the districts where you plan to work. Each group gets its own colour on the map and its own totals.</p><p>A place can be in only one group, so groups never overlap and always add up.</p>'],
+  combine: ['Combining groups', '<p>Tick two or more groups to add them together. The totals, charts and key findings then cover all the places in the ticked groups as one area.</p><p>Where a whole state is in, its official state figures are used. Where only some districts are in, their figures are added up.</p><p class="fb">Use it to compare plans: for example “Phase 1 + Phase 2” against India or the Northeast.</p>'],
+  area: ['Area', '<p>Which part of India the page looks at: all of India, the Northeast region (Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim and Tripura), one of your groups, several groups combined, or one state district by district.</p>'],
+  level: ['States or districts', '<p>Whether the charts list whole states or single districts inside the area. Districts show much more detail: two districts in one state can be very different.</p>'],
+  find: ['Key findings', '<p>The most useful facts about the area, worked out from the figures, with comparisons to India and the Northeast in brackets.</p><p class="fb">The <b>ideas for developing football</b> are suggestions drawn from those facts: where the children are, how many girls, villages or towns, how spread out people are. The map has no football data, so test them against local knowledge.</p>'],
+  gcmp: ['Groups side by side', '<p>Each ticked group in a row, then the combined total and all of India, so you can see which group has more children, more girls, more villages, and so on.</p><p>The last column shows each group\'s share of all the children in the combined area.</p>'],
+  rank: ['Ranking', '<p>Places in order of the measure you chose, highest first. The dashed line is the figure for the whole area.</p><p>Bars take their group\'s colour when you have groups. Click a bar to select that place in every chart.</p>'],
+  pyr: ['Children by age and sex', '<p>Boys on the left, girls on the right, youngest at the bottom. Each bar is the share of all children under 18 in that age band.</p><p>If the bottom bars are shorter than the top ones, fewer children are being born than before.</p><p class="fb">The bands match age-group football: under-10, under-12, under-14, under-16, under-18.</p>'],
+  scat: ['Comparing two measures', '<p>Each dot is a place. Up the side is the measure you chose; along the bottom is the one you compare it with. Bigger dots have more people. The dashed lines are the whole area.</p><p>Dots top right are high on both; bottom left low on both.</p>'],
+  comp: ['What it is made of', '<p>Each bar splits a place\'s people into parts, such as town and village, or types of work, adding up to 100%.</p>'],
+  tab: ['Table', '<p>Every place with its numbers. Click a column heading to sort. Download CSV saves every measure as a spreadsheet.</p>'],
+};
+function infoHTML(k) {
+  if (k === 'measure') {
+    const m = MM.get(X.m), d = MI[m.k] || (/^b\d$/.test(m.k) ? MI_BAND : ['', '']);
+    return `<h4>${esc(lab(m))}</h4><p>${esc(d[0])}</p>${d[1] ? `<p class="fb">${esc(d[1])}</p>` : ''}<p class="note">${isEst(m, 'd') ? 'In 2026 this is an estimate, not an official figure. ' : ''}Source: Census of India 2011${m.k === 'p26' || m.k === 'chg' ? ' and the official population projections' : ''}.</p>`;
+  }
+  const [t, h] = INFO[k] || ['', '']; return `<h4>${esc(t)}</h4>${h}`;
+}
+let ipBtn = null;
+function closeInfo() { $('#ipop').hidden = true; if (ipBtn) { ipBtn.classList.remove('on'); ipBtn.setAttribute('aria-expanded', 'false'); } ipBtn = null; }
+document.addEventListener('click', e => {
+  const b = e.target.closest('.ib');
+  if (b) {
+    e.preventDefault(); e.stopPropagation();
+    if (ipBtn === b) { closeInfo(); return; }
+    closeInfo(); ipBtn = b; b.classList.add('on'); b.setAttribute('aria-expanded', 'true');
+    const p = $('#ipop'); $('#ipopB').innerHTML = infoHTML(b.dataset.i); p.hidden = false;
+    const r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+    let x = Math.min(innerWidth - w - 8, Math.max(8, r.left - 12)), y = r.bottom + 6; if (y + h > innerHeight - 8) y = Math.max(8, r.top - h - 6);
+    p.style.left = x + 'px'; p.style.top = y + 'px'; $('#ipopX').focus({preventScroll: true});
+    return;
+  }
+  if (!e.target.closest('#ipop')) closeInfo();
+  for (const d of document.querySelectorAll('details.dd[open]')) if (!d.contains(e.target)) d.open = false;
+}, true);
+$('#ipopX').onclick = () => { const b = ipBtn; closeInfo(); b && b.focus(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ipop').hidden) { const b = ipBtn; closeInfo(); b && b.focus(); } });
+
 /* ---------- switching views ---------- */
 function setView(v) {
   S.view = v; document.body.classList.toggle('xview', v === 'explore');
@@ -365,22 +629,23 @@ function setView(v) {
 $('#vMap').onclick = () => setView('map');
 $('#vExp').onclick = () => setView('explore');
 const xset = (k, v) => { X[k] = v; X.touched = true; renderExplore(); persist(); };
-$('#xLs').onclick = () => xset('level', 's');
-$('#xLd').onclick = () => xset('level', 'd');
-$('#xArea').onchange = e => { const v = e.target.value; X.sel = null; if (v.startsWith('st:')) X.level = 'd'; xset('area', v); };
+$('#xLvl').onchange = e => xset('level', e.target.value);
+$('#xArea').onchange = e => { const v = e.target.value; X.sel = null; if (v.startsWith('st:')) X.level = 'd'; xset('area', v); if (v === 'combo') $('#xCombo').open = true; };
+$('#xT').onchange = e => xset('m', MS.find(([cat]) => cat === e.target.value)[1][0].k);
 $('#xM').onchange = e => xset('m', e.target.value);
+$('#xComboP').addEventListener('change', e => { const cb = e.target.closest('[data-cg]'); if (!cb) return; setCombo(cb.dataset.cg, cb.checked); });
+$('#xMore').addEventListener('toggle', () => renderExplore());
 $('#xC').onchange = e => xset('c', e.target.value);
 $('#xComp').onchange = e => xset('comp', e.target.value);
 $('#xTop').onchange = e => xset('top', +e.target.value);
 $('#xAsc').onclick = () => { xset('asc', !X.asc); $('#xAsc').textContent = X.asc ? 'Lowest first' : 'Highest first'; };
-$('#xSwap').onclick = () => { const a = X.m; X.m = X.c; X.c = a; xset('m', X.m); };
 $('#xCsv').onclick = csv;
-$('#xMap').onclick = () => { const sc = scope(); S.cmap = {m: X.m, lvl: sc.lvl}; if (X.area.startsWith('st:')) { setView('map'); openState(+X.area.slice(3)); } else setView('map'); };
+$('#xMap').onclick = () => { const sc = scope(); S.cmap = {m: X.m, lvl: sc.lvl === 's' ? 's' : 'd'}; if (X.area.startsWith('st:')) { setView('map'); openState(+X.area.slice(3)); } else setView('map'); };
 $('#explore').addEventListener('click', e => {
   const th = e.target.closest('th[data-xs]'); if (th) { const k = th.dataset.xs; X.sort = X.sort[0] === k ? [k, -X.sort[1]] : [k, k === 'name' || k === 'sub' ? 1 : -1]; renderExplore(); return; }
   const tr = e.target.closest('tr[data-xk]'); if (tr) { setSel(tr.dataset.xk); return; }
   if (e.target.id === 'xClear') { X.sel = null; renderExplore(); }
-  if (e.target.id === 'xOpen' && X.sel) { const [t, v] = X.sel.split(':'); setView('map'); if (t === 's') openState(+v); else selectDistrict(+v, true); }
+  if (e.target.id === 'xOpen' && X.sel) { const [t, v] = X.sel.split(':'); setView('map'); if (t === 's' || t === 'sp') openState(+v); else selectDistrict(+v, true); }
 });
 $('#mapwrap').addEventListener('click', e => { if (e.target.id === 'cmOff') { S.cmap = null; $('#cmleg').hidden = true; update(); } });
 let xrT = 0;
