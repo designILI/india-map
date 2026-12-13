@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>India: states and districts</title>
-<meta name="claude:search" content="An interactive map of India by state and union territory. Open a state to see its districts, with Census 2011 population for every state and district and the official projected 2026 population for each state. Group states or districts, colour-code the groups and see each group's total population. Also called an India population map, district map or state grouping tool.">
+<meta name="claude:search" content="An interactive map of India by state and union territory. Zoom and drag the map, fly between states, and see districts. Census 2011 population for every state and district and the official projected 2026 population for each state. Group states or districts, colour-code the groups and see each group's total population. Also called an India population map, district map or state grouping tool.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,40 +13,57 @@
  --bg:light-dark(#F8F6F1,#0E1626);--panel:light-dark(#FFFFFF,#16233B);--ink:light-dark(#16233B,#F1ECE2);
  --muted:light-dark(#5B6170,#AEB5C2);--line:light-dark(#DDD5C5,#2C3B58);--stage:light-dark(#ECE6DA,#0A111E);
  --navy:#16233B;--accent:#E8792B;--soft:light-dark(#FBEADB,#3A2A20)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Public Sans','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Public Sans','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:Oswald,'Arial Narrow',Arial,sans-serif;font-weight:600;margin:0;line-height:1.1}
-header{background:var(--navy);color:#F8F6F1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:10px 16px}
+header{background:var(--navy);color:#F8F6F1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;flex:none}
 header h1{font-size:24px}
-#crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:15px;flex:1 1 300px}
-#crumbs button{background:none;border:0;color:#F8F6F1;text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:32px;cursor:pointer;font:inherit}
-#crumbs span{opacity:.6}
-#crumbs b{font-weight:700}
+#crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;flex:1 1 340px}
+#crumbs .sep{opacity:.55}
+#crumbs .lnk{background:none;border:0;color:#F8F6F1;text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:34px;cursor:pointer;font:inherit}
+#crumbs .lnk.here{text-decoration:none;font-weight:700;cursor:default}
+.stpick{display:inline-flex;align-items:stretch;border:1px solid rgba(248,246,241,.4);border-radius:8px;overflow:hidden}
+.stpick button{background:transparent;color:#F8F6F1;border:0;border-radius:0;min-height:36px;min-width:36px;padding:0 8px;font-size:18px;line-height:1}
+.stpick button:hover{background:rgba(248,246,241,.12)}
+.stpick select{background:transparent;color:#F8F6F1;border:0;border-left:1px solid rgba(248,246,241,.25);border-right:1px solid rgba(248,246,241,.25);border-radius:0;font-weight:700;font-size:15px;padding:4px 6px;width:auto;max-width:210px;cursor:pointer}
+.stpick select option{color:#16233B;background:#fff}
+#cDist b{font-weight:700}
 header .bar{display:flex;gap:6px}
-header .bar button{background:transparent;color:#F8F6F1;border:1px solid rgba(248,246,241,.35);border-radius:6px;min-height:36px;padding:0 12px;cursor:pointer;font:inherit}
-header .bar button:disabled{opacity:.4}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);min-height:calc(100vh - 58px)}
-@media(max-width:960px){main{grid-template-columns:minmax(0,1fr)}}
-#stage{background:var(--stage);padding:14px;display:flex;flex-direction:column;gap:8px;position:relative}
-#mapwrap{background:#F8F6F1;box-shadow:0 1px 3px rgba(0,0,0,.18);user-select:none;-webkit-user-select:none;position:relative}
-#mapwrap svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px)}
-#mapwrap [data-k]{cursor:pointer}
-#mapwrap [data-k]:hover{filter:brightness(.93)}
-#mapbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px}
+header .bar button{background:transparent;color:#F8F6F1;border:1px solid rgba(248,246,241,.35);border-radius:6px;min-height:36px;padding:0 12px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px)}
+#stage{background:var(--stage);padding:10px 12px 8px;display:flex;flex-direction:column;gap:8px;min-height:0}
+#mapbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;flex:none}
 #mapbar .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
-#mapbar .seg button{border:0;border-radius:0;min-height:36px}
+#mapbar .seg button{border:0;border-radius:0;min-height:34px}
 #mapbar .seg button.on{background:var(--navy);color:#F8F6F1}
-aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;max-height:calc(100vh - 58px)}
-@media(max-width:960px){aside{max-height:none;border-left:0}}
+#mapwrap{flex:1;min-height:0;position:relative;background:#F8F6F1;box-shadow:0 1px 3px rgba(0,0,0,.18);border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+#map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#map:active{cursor:grabbing}
+#map.hot{cursor:pointer}
+.ctl{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.ctl .grpb{display:flex;flex-direction:column;background:#fff;border:1px solid #CBC2B0;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ctl button{background:#fff;color:#16233B;border:0;border-radius:0;min-height:40px;min-width:40px;padding:0 10px;font-size:20px;line-height:1}
+.ctl .grpb button+button{border-top:1px solid #E3DCCD}
+.ctl .txt{font-size:13px;font-weight:600}
+.ctl button:hover{background:#FBEADB}
+#ov{position:absolute;left:10px;bottom:10px;width:132px;height:143px;background:rgba(248,246,241,.92);border:1px solid #CBC2B0;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer;transition:opacity .3s;z-index:2}
+#ov.off{opacity:0;pointer-events:none}
+#hint{position:absolute;right:10px;bottom:10px;background:rgba(22,35,59,.86);color:#F8F6F1;font-size:12.5px;padding:6px 10px;border-radius:6px;pointer-events:none;transition:opacity .6s;z-index:2;max-width:calc(100% - 170px)}
+#hint.off{opacity:0}
+#credit{font-size:12px;color:var(--muted);margin:0;flex:none}
+aside{border-left:1px solid var(--line);background:var(--panel);overflow:auto;min-height:0}
 section.box{padding:14px 16px;border-bottom:1px solid var(--line)}
 section.box h2{font-size:18px;margin-bottom:8px}
-.big{font:600 30px/1.1 Oswald,'Arial Narrow',sans-serif;color:var(--ink)}
+.big{font:600 30px/1.1 Oswald,'Arial Narrow',sans-serif;color:var(--ink);margin:0}
 .kv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;margin:8px 0}
 .kv dt{color:var(--muted);font-size:14px}.kv dd{margin:0;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
 .note{font-size:13px;color:var(--muted);margin:6px 0 0}
 .title{font:600 26px/1.1 Oswald,'Arial Narrow',sans-serif;margin:0 0 2px}
 .sub{color:var(--muted);font-size:14px;margin:0}
+.lbl{font-size:13px;color:var(--muted);margin:10px 0 4px}
+#info{animation:fade .25s ease}
+@keyframes fade{from{opacity:.35}to{opacity:1}}
 button,select,input,textarea{font:inherit;color:inherit}
 button{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:0 12px;min-height:40px;cursor:pointer}
 button:hover{border-color:var(--accent)}
@@ -60,6 +77,11 @@ label.ck{display:inline-flex;align-items:center;gap:6px;min-height:32px}
 #results{display:grid;gap:4px;margin-top:6px}
 #results button{text-align:left}
 #results small{color:var(--muted)}
+.nb{display:flex;flex-wrap:wrap;gap:4px}
+.nb button{min-height:30px;font-size:13px;padding:0 9px;border-radius:15px}
+.tabs{display:flex;gap:4px;margin-bottom:8px}
+.tabs button{min-height:32px;font-size:13px;border-radius:16px}
+.tabs button.on{background:var(--navy);color:#F8F6F1;border-color:var(--navy)}
 .scroll{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px;cursor:pointer;white-space:nowrap}
@@ -80,17 +102,32 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #note{font-size:13px;border-left:3px solid var(--accent);padding:6px 10px;background:var(--soft);margin-top:8px;display:none;white-space:pre-line}
 #tip{position:fixed;pointer-events:none;background:var(--navy);color:#F8F6F1;font-size:13px;padding:7px 10px;border-radius:5px;display:none;z-index:5;max-width:280px;line-height:1.4}
-#tip b{font-size:14px}
+#tip b{font-size:14px}#tip i{opacity:.75}
 #modal{position:fixed;inset:0;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
 #modal[hidden]{display:none}
 #modal .card{background:var(--panel);border-radius:10px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:18px}
-#credit{font-size:12px;color:var(--muted)}
+kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:3px;padding:0 4px}
+@media(max-width:960px){
+ body{overflow:auto;display:block;height:auto}
+ main{display:block}
+ #stage{padding:8px}
+ #mapwrap{flex:none;height:64vh;min-height:360px}
+ aside{border-left:0}
+ #ov{width:96px;height:104px}
+ #hint{display:none}
+}
+@media(prefers-reduced-motion:reduce){#info{animation:none}}
 </style>
 </head>
 <body>
 <header>
  <h1>India</h1>
- <nav id="crumbs" aria-label="Where you are"></nav>
+ <nav id="crumbs" aria-label="Where you are">
+  <button class="lnk" id="cIndia" data-act="india">All India</button>
+  <span class="sep">›</span>
+  <span class="stpick"><button id="prevSt" aria-label="Previous state" title="Previous state (←)">‹</button><select id="stSel" aria-label="Go to a state"></select><button id="nextSt" aria-label="Next state" title="Next state (→)">›</button></span>
+  <span id="cDist"></span>
+ </nav>
  <div class="bar"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
 </header>
 <main>
@@ -99,10 +136,18 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
   <span>Click on the map to</span>
   <span class="seg" role="group" aria-label="Click mode"><button id="mOpen" class="on">Open</button><button id="mAdd">Add to group</button></span>
   <label class="ck"><input type="checkbox" id="showNames" checked> Names</label>
-  <label class="ck"><input type="checkbox" id="showDist"> District lines on India map</label>
+  <label class="ck"><input type="checkbox" id="showDist"> All district lines</label>
   <label class="ck">Numbers <select id="numfmt" style="width:auto;padding:4px 6px;font-size:14px"><option value="in">Indian (lakh, crore)</option><option value="intl">International</option></select></label>
  </div>
- <div id="mapwrap" aria-label="Map"></div>
+ <div id="mapwrap">
+  <canvas id="map" role="img" aria-label="Map of India by state and district. Use the state picker, search or the tables to move around."></canvas>
+  <div class="ctl">
+   <div class="grpb"><button id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button><button id="zout" aria-label="Zoom out" title="Zoom out (−)">−</button></div>
+   <div class="grpb"><button id="zhome" class="txt" title="Whole of India (0)">India</button><button id="zfit" class="txt" title="Fit the open state">Fit state</button></div>
+  </div>
+  <svg id="ov" class="off" viewBox="0 0 1000 1080" aria-label="Overview: click to move there"></svg>
+  <div id="hint">Scroll or pinch to zoom, drag to move. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
+ </div>
  <p id="credit"></p>
 </section>
 <aside>
@@ -114,13 +159,13 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
  </section>
  <section class="box">
   <h2>Groups</h2>
-  <p class="note" style="margin:0 0 8px">Pick a group, switch the map to “Add to group” (or shift-click), then click states, or districts inside a state. Click again to remove.</p>
+  <p class="note" style="margin:0 0 8px">Pick a group, switch the map to “Add to group” (or shift-click), then click states, or districts inside the open state. Click again to remove.</p>
   <div id="groups"></div>
   <div class="row"><button id="addGroup" class="sm">Add group</button><button id="copyGroups" class="sm">Copy groups</button><button id="loadGroups" class="sm">Load groups…</button></div>
   <div id="note" role="status"></div>
  </section>
  <section class="box" id="listbox">
-  <h2 id="listTitle"></h2>
+  <div class="tabs" role="tablist"><button id="tabS" role="tab">States and UTs</button><button id="tabD" role="tab">Districts</button></div>
   <div class="scroll"><table id="list"></table></div>
  </section>
  <section class="box"><p class="note" id="sources" style="margin:0"></p></section>
@@ -135,25 +180,30 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, ' ').trim();
+const slug = s => norm(s).replace(/ /g, '-');
 const uid = () => Math.random().toString(36).slice(2, 9);
-const C = {navy:'#16233B', paper:'#F8F6F1', accent:'#E8792B', land:'#F2EDE3', other:'#E6DFD2', border:'#CBC2B0', state:'#968A74', lab:'#4A4F5C'};
+const C = {navy:'#16233B', paper:'#F8F6F1', land:'#F2EDE3', border:'#BDB29D', state:'#8F836C', lab:'#4A4F5C', ghost:'#857C6A'};
 const PAL = ['#E8792B', '#2E6F95', '#5B8C3A', '#B5467B', '#C9A227', '#6C5BA8', '#2A9D8F', '#8C5A3C', '#D1495B', '#4D7EA8'];
+const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const topo = JSON.parse($('#topo').textContent);
 const POP = JSON.parse($('#pop').textContent);
 const META = POP.meta;
 const DF = topojson.feature(topo, topo.objects.districts).features;
 const SF = topojson.feature(topo, topo.objects.states).features;
-const DGEOM = new Map(topo.objects.districts.geometries.map(g => [g.properties.id, g]));
 const D = new Map(POP.districts.map(d => [d.id, d]));
 const ST = new Map(POP.states.map(s => [s.id, s]));
 const dFeat = new Map(DF.map(f => [f.properties.id, f]));
 const sFeat = new Map(SF.map(f => [f.properties.st, f]));
 const distsOf = new Map();
 for (const d of POP.districts) { if (!distsOf.has(d.st)) distsOf.set(d.st, []); distsOf.get(d.st).push(d.id); }
+const ORDER = [...POP.states].sort((a, b) => a.name.localeCompare(b.name)).map(s => s.id);
+const UT = new Set([7, 4, 31, 34, 35, 37, 38, 1]);
+const NEIGH = new Map();
+{ const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {view: {level: 'india'}, sel: null, mode: 'open', names: true, distLines: false, numfmt: 'in',
+const S = {focus: null, sel: null, mode: 'open', names: true, distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, sortI: ['p11', -1], sortS: ['p11', -1]};
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
@@ -162,7 +212,7 @@ try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
 function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? ST.has(+v) : t === 'd' ? D.has(+v) : false; }
-let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {view, sel, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
+let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
 const snap = () => JSON.stringify({groups: S.groups, active: S.active});
@@ -172,10 +222,7 @@ function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.p
 function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
 
 /* ---------- numbers ---------- */
-function fmtN(n) {
-  if (n == null) return '–';
-  return S.numfmt === 'in' ? n.toLocaleString('en-IN') : n.toLocaleString('en-GB');
-}
+function fmtN(n) { if (n == null) return '–'; return S.numfmt === 'in' ? n.toLocaleString('en-IN') : n.toLocaleString('en-GB'); }
 function short(n) {
   if (n == null) return '';
   if (S.numfmt === 'in') return n >= 1e7 ? `${(n / 1e7).toFixed(2)} crore` : n >= 1e5 ? `${(n / 1e5).toFixed(2)} lakh` : fmtN(n);
@@ -194,7 +241,7 @@ function toggleItem(k) {
   const cur = groupOf(k);
   if (cur === g) { g.items = g.items.filter(x => x !== k); return true; }
   if (cur) cur.items = cur.items.filter(x => x !== k);
-  if (t === 's') { // a state replaces any of its districts already in this group
+  if (t === 's') {
     const ds = new Set((distsOf.get(+v) || []).map(id => 'd:' + id));
     const n0 = g.items.length; g.items = g.items.filter(x => !ds.has(x));
     if (g.items.length < n0) note(`Removed ${n0 - g.items.length} district(s) of ${ST.get(+v).name} from ${g.name}: the whole state is in it now.`);
@@ -211,128 +258,240 @@ function groupTotals(g) {
   }
   return {p11, p26: all26 ? p26 : null, no11};
 }
-// fill for a state on the India map / a district on a state map
 function stateFill(st) { const g = groupOf('s:' + st); return g ? g.color : null; }
-function distFill(id) {
-  const g = groupOf('d:' + id); if (g) return {c: g.color, own: true};
-  const sg = groupOf('s:' + D.get(id).st); if (sg) return {c: sg.color, own: false};
-  return null;
-}
+function distColor(id) { const g = groupOf('d:' + id) || groupOf('s:' + D.get(id).st); return g ? g.color : null; }
 function hexRGB(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
 const mix = (a, b, t) => '#' + hexRGB(a).map((v, i) => Math.round(v + (hexRGB(b)[i] - v) * t).toString(16).padStart(2, '0')).join('');
 const lum = h => hexRGB(h).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0);
 const textOn = f => (lum(f) > 0.25 ? {fill: C.navy, halo: mix(f, C.paper, 0.6)} : {fill: C.paper, halo: mix(f, C.navy, 0.5)});
 
-/* ---------- geometry ---------- */
-const W = 1000;
-function projection(level, st) {
-  if (level === 'india') {
-    const p = d3.geoConicConformal().parallels([12.47, 35.17]).rotate([-80, 0]);
-    const H = 1080; p.fitExtent([[12, 12], [W - 12, H - 12]], {type: 'FeatureCollection', features: SF});
-    return {p, H};
-  }
-  const f = sFeat.get(st);
-  const [[x0, y0], [x1, y1]] = d3.geoBounds(f);
-  const dy = (y1 - y0) / 6 || 0.1;
-  const p = d3.geoConicConformal().parallels([y0 + dy, y1 - dy]).rotate([-(x0 + x1) / 2, 0]);
-  p.fitWidth(W - 60, f);
-  const b = d3.geoPath(p).bounds(f);
-  const H = Math.max(420, Math.min(1300, Math.round(b[1][1] - b[0][1] + 60)));
-  p.fitExtent([[30, 30], [W - 30, H - 30]], f);
-  return {p, H};
-}
+/* ---------- geometry: one fixed projection, the camera moves over it ---------- */
+const W = 1000, H = 1080;
+const proj = d3.geoConicConformal().parallels([12.47, 35.17]).rotate([-80, 0]).fitExtent([[10, 10], [W - 10, H - 10]], {type: 'FeatureCollection', features: SF});
+const gp = d3.geoPath(proj);
+const DB = new Map(DF.map(f => [f.properties.id, gp.bounds(f)]));
+const SB = new Map(SF.map(f => [f.properties.st, gp.bounds(f)]));
+// levels of detail: shared borders are thinned once, so neighbours always meet exactly
+const TOLS = [1.2, 0.4, 0.13, 0.04, 0];
+const degPerUnit = (() => { const a = proj([80, 22]), b = proj([81, 22]); return 1 / Math.hypot(b[0] - a[0], b[1] - a[1]); })();
+const absArcs = (() => { const tr = topo.transform; return topo.arcs.map(a => { if (!tr) return a; let x = 0, y = 0; return a.map(p => { x += p[0]; y += p[1]; return [x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]]; }); }); })();
+function thinArc(a, tol) { if (a.length <= 2) return a; const o = [a[0]]; let l = a[0]; for (let i = 1; i < a.length - 1; i++) { const p = a[i]; if (Math.abs(p[0] - l[0]) > tol || Math.abs(p[1] - l[1]) > tol) { o.push(p); l = p; } } o.push(a[a.length - 1]); return o; }
+const lodTopo = [];
+function topoAt(L) { if (!lodTopo[L]) { const tol = TOLS[L] * degPerUnit; lodTopo[L] = {type: 'Topology', objects: topo.objects, arcs: tol ? absArcs.map(a => thinArc(a, tol)) : absArcs}; } return lodTopo[L]; }
+const geomD = new Map(topo.objects.districts.geometries.map(g => [g.properties.id, g]));
+const geomS = new Map(topo.objects.states.geometries.map(g => [g.properties.st, g]));
+const PC = new Map();
+const toPath = geo => { const p = new Path2D(); d3.geoPath(proj, p)(geo); return p; };
+const cached = (key, make) => { let p = PC.get(key); if (!p) { p = make(); PC.set(key, p); } return p; };
+const dPath = (L, id) => cached(L + 'd' + id, () => toPath(topojson.feature(topoAt(L), geomD.get(id))));
+const sPath = (L, st) => cached(L + 's' + st, () => toPath(topojson.feature(topoAt(L), geomS.get(st))));
+const mPath = (L, st) => cached(L + 'm' + st, () => toPath(topojson.mesh(topoAt(L), topo.objects.districts, (a, b) => a !== b && a.properties.st === st && b.properties.st === st)));
+function levelFor(sc) { const target = 0.5 / sc; for (let L = 0; L < TOLS.length; L++) if (TOLS[L] <= target) return L; return TOLS.length - 1; }
+function warm(st, levels) { for (const L of levels) { sPath(L, st); mPath(L, st); for (const id of distsOf.get(st) || []) dPath(L, id); } }
+
 function polylabel(rs) {
   let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity;
   for (const r of rs) for (const [x, y] of r) { a = Math.min(a, x); b = Math.min(b, y); c = Math.max(c, x); d = Math.max(d, y); }
   const w = c - a, h = d - b, cs = Math.min(w, h); if (!(cs > 0)) return [a, b, 0];
+  const prec = cs / 40;
   const segd = (x, y, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let t = L ? ((x - ax) * dx + (y - ay) * dy) / L : 0; t = Math.max(0, Math.min(1, t)); return (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2; };
   const pd = (x, y) => { let ins = false, m = Infinity; for (const r of rs) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [ax, ay] = r[i], [bx, by] = r[j]; if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) ins = !ins; m = Math.min(m, segd(x, y, ax, ay, bx, by)); } return (ins ? 1 : -1) * Math.sqrt(m); };
   const cell = (x, y, hh) => { const v = pd(x, y); return {x, y, h: hh, d: v, max: v + hh * Math.SQRT2}; };
   const q = []; for (let x = a; x < c; x += cs) for (let y = b; y < d; y += cs) q.push(cell(x + cs / 2, y + cs / 2, cs / 2));
   let best = cell(a + w / 2, b + h / 2, 0), n = 0;
-  while (q.length && n++ < 1500) { let bi = 0; for (let i = 1; i < q.length; i++) if (q[i].max > q[bi].max) bi = i; const t = q.splice(bi, 1)[0]; if (t.d > best.d) best = t; if (t.max - best.d <= 1) continue; const h2 = t.h / 2; q.push(cell(t.x - h2, t.y - h2, h2), cell(t.x + h2, t.y - h2, h2), cell(t.x - h2, t.y + h2, h2), cell(t.x + h2, t.y + h2, h2)); }
+  while (q.length && n++ < 1200) { let bi = 0; for (let i = 1; i < q.length; i++) if (q[i].max > q[bi].max) bi = i; const t = q.splice(bi, 1)[0]; if (t.d > best.d) best = t; if (t.max - best.d <= prec) continue; const h2 = t.h / 2; q.push(cell(t.x - h2, t.y - h2, h2), cell(t.x + h2, t.y - h2, h2), cell(t.x - h2, t.y + h2, h2), cell(t.x + h2, t.y + h2, h2)); }
   return [best.x, best.y, best.d];
 }
-function ringsOf(geo, p) { const out = []; let cur; d3.geoPath(p, {moveTo(x, y) { cur = [[x, y]]; out.push(cur); }, lineTo(x, y) { cur.push([x, y]); }, closePath() {}, arc() {}, beginPath() {}})(geo); return out; }
+function ringsOf(geo) { const out = []; let cur; d3.geoPath(proj, {moveTo(x, y) { cur = [[x, y]]; out.push(cur); }, lineTo(x, y) { cur.push([x, y]); }, closePath() {}, arc() {}, beginPath() {}})(geo); return out; }
 const area = r => { let s = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) s += (r[j][0] + r[i][0]) * (r[j][1] - r[i][1]); return Math.abs(s / 2); };
-function anchor(geo, p) {
+function anchor(geo) {
   const polys = geo.type === 'Polygon' ? [geo.coordinates] : geo.type === 'MultiPolygon' ? geo.coordinates : [];
   let best = null;
-  for (const poly of polys) { const rs = ringsOf({type: 'Polygon', coordinates: poly}, p); if (!rs.length) continue; const A = area(rs[0]); if (!best || A > best.A) best = {rs, A}; }
+  for (const poly of polys) { const rs = ringsOf({type: 'Polygon', coordinates: poly}); if (!rs.length) continue; const A = area(rs[0]); if (!best || A > best.A) best = {rs, A}; }
   if (!best) return null; const [x, y, d] = polylabel(best.rs); return {x, y, d, A: best.A};
 }
-const anchorCache = new Map();
+const SA = new Map(SF.map(f => [f.properties.st, anchor(f.geometry)]));
+const DA = new Map(); const anchored = new Set();
+function anchorState(st) { if (anchored.has(st)) return; anchored.add(st); for (const id of distsOf.get(st) || []) { const f = dFeat.get(id); if (f) DA.set(id, anchor(f.geometry)); } }
+const idle = window.requestIdleCallback || (f => setTimeout(() => f({timeRemaining: () => 8}), 30));
+{ // prepare labels and the commonly used detail levels while the page is idle
+  const jobs = [...ORDER.map(st => () => warm(st, [1, 0, 2])), ...ORDER.map(st => () => anchorState(st))];
+  const step = dl => { while (jobs.length && dl.timeRemaining() > 4) jobs.shift()(); if (jobs.length) idle(step); else scheduleFrame(); }; idle(step);
+}
+const FONT = "'Public Sans', Arial, sans-serif";
 const mctx = document.createElement('canvas').getContext('2d');
-const tw = (t, size, weight) => { mctx.font = `${weight} ${size}px 'Public Sans', Arial, sans-serif`; return mctx.measureText(t).width; };
+const twCache = new Map();
+const fontOf = (size, weight, italic) => `${italic ? 'italic ' : ''}${weight} ${size}px ${FONT}`;
+const tw = (t, size, weight, italic) => { const k = t + size + weight + !!italic; let v = twCache.get(k); if (v == null) { mctx.font = fontOf(size, weight, italic); v = mctx.measureText(t).width; twCache.set(k, v); } return v; };
 
-/* ---------- render ---------- */
-let cur = null; // {p,H}
-function render() {
-  const v = S.view; const {p, H} = cur = projection(v.level, v.st);
-  p.clipExtent([[-2, -2], [W + 2, H + 2]]);
-  const path = d3.geoPath(p).digits(1);
-  const o = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${v.level === 'india' ? 'Map of India by state' : 'Map of ' + esc(ST.get(v.st).name) + ' by district'}">`, `<rect width="${W}" height="${H}" fill="${C.paper}"/>`];
-  const labels = [];
-  if (v.level === 'india') {
-    for (const f of SF) {
-      const st = f.properties.st, fill = stateFill(st) || C.land;
-      o.push(`<path d="${path(f)}" fill="${fill}" data-k="s:${st}"/>`);
+/* ---------- the map canvas and overview ---------- */
+const cv = $('#map'), ctx = cv.getContext('2d'), hctx = document.createElement('canvas').getContext('2d');
+const NSV = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs = {}, parent) => { const e = document.createElementNS(NSV, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+const thinProj = {stream: s => { let lx, ly, first; const t = {point(x, y) { if (first || Math.hypot(x - lx, y - ly) > 3) { s.point(x, y); lx = x; ly = y; first = false; } }, lineStart() { first = true; s.lineStart(); }, lineEnd() { s.lineEnd(); }, polygonStart() { s.polygonStart(); }, polygonEnd() { s.polygonEnd(); }, sphere() {}}; return proj.stream(t); }};
+const ovEl = $('#ov');
+mk('path', {d: d3.geoPath(thinProj).digits(0)({type: 'FeatureCollection', features: SF}), fill: '#E6DFD2', stroke: '#A79B83', 'stroke-width': 5}, ovEl);
+const ovFoc = mk('path', {fill: '#E8792B', opacity: .55}, ovEl);
+const ovRect = mk('rect', {fill: 'rgba(22,35,59,.12)', stroke: C.navy, 'stroke-width': 12}, ovEl);
+
+/* ---------- camera ---------- */
+let T = d3.zoomIdentity, fit = {s: 1, x: 0, y: 0}, vw = 1, vh = 1, dpr = 1;
+const zoom = d3.zoom().scaleExtent([0.8, 120]).clickDistance(6).on('zoom', e => { T = e.transform; scheduleFrame(); if (e.sourceEvent) { hideHint(); tip.style.display = 'none'; } }).on('end', onZoomEnd);
+const svg = d3.select(cv).call(zoom).on('dblclick.zoom', null);
+function layout() {
+  const r = $('#mapwrap').getBoundingClientRect(); vw = Math.max(1, r.width); vh = Math.max(1, r.height);
+  dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+  const s = Math.min(vw / W, vh / H) * 0.97; fit = {s, x: (vw - W * s) / 2, y: (vh - H * s) / 2};
+  zoom.extent([[0, 0], [vw, vh]]).translateExtent([[fit.x - vw * 0.4, fit.y - vh * 0.4], [fit.x + W * s + vw * 0.4, fit.y + H * s + vh * 0.4]]);
+}
+const toScr = (x, y) => [T.x + T.k * (fit.x + fit.s * x), T.y + T.k * (fit.y + fit.s * y)];
+const fromScr = (sx, sy) => [((sx - T.x) / T.k - fit.x) / fit.s, ((sy - T.y) / T.k - fit.y) / fit.s];
+let frameQ = 0;
+function scheduleFrame() { if (!frameQ) frameQ = requestAnimationFrame(t => { frameQ = 0; draw(t); }); }
+function camFor(b, pad = 0.08) {
+  const [[x0, y0], [x1, y1]] = b;
+  const px0 = fit.x + fit.s * x0, py0 = fit.y + fit.s * y0, px1 = fit.x + fit.s * x1, py1 = fit.y + fit.s * y1;
+  const k = Math.max(0.8, Math.min(80, (1 - 2 * pad) * Math.min(vw / Math.max(px1 - px0, 1), vh / Math.max(py1 - py0, 1))));
+  return d3.zoomIdentity.translate(vw / 2 - k * (px0 + px1) / 2, vh / 2 - k * (py0 + py1) / 2).scale(k);
+}
+function fly(t, instant) {
+  svg.interrupt('cam');
+  if (instant || REDUCE) { svg.call(zoom.transform, t); return; }
+  const c0 = T.invert([vw / 2, vh / 2]), c1 = t.invert([vw / 2, vh / 2]);
+  const dur = Math.max(450, Math.min(1400, d3.interpolateZoom([c0[0], c0[1], vw / T.k], [c1[0], c1[1], vw / t.k]).duration * 0.75));
+  svg.transition('cam').duration(dur).ease(d3.easeCubicInOut).call(zoom.transform, t);
+}
+const camState = st => camFor(SB.get(st), 0.06);
+function camDistrict(id, st) {
+  // keep the whole state in view unless the district would be too small to see
+  const t = camState(st); const [[x0, y0], [x1, y1]] = DB.get(id);
+  return Math.max(x1 - x0, y1 - y0) * fit.s * t.k < 36 ? camFor(DB.get(id), 0.36) : t;
+}
+function revealDistrict(id) {
+  const [[x0, y0], [x1, y1]] = DB.get(id); const [a, b] = toScr(x0, y0), [c, d] = toScr(x1, y1);
+  const vis = a > 0 && b > 0 && c < vw && d < vh, size = Math.max(c - a, d - b);
+  if (!vis || size < 28) fly(camFor(DB.get(id), size < 28 ? 0.36 : 0.3));
+}
+function onZoomEnd(e) {
+  if (!e.sourceEvent) return; // only sync after the person moves the map
+  if (S.focus != null && T.k < 1.3) { const st = S.focus; S.focus = null; S.sel = 's:' + st; S.listTab = null; route(false); update(); return; }
+  if (T.k >= 2.4) {
+    const ll = proj.invert(fromScr(vw / 2, vh / 2));
+    const f = ll && SF.find(f => d3.geoContains(f, ll));
+    if (f && f.properties.st !== S.focus) {
+      const st = f.properties.st; S.focus = st; S.listTab = null;
+      if (!(S.sel && S.sel.startsWith('d:') && D.get(+S.sel.slice(2)).st === st)) S.sel = null;
+      anchorState(st); idle(() => warm(st, [3, 4])); route(false); update();
     }
-    // districts grouped on their own: drawn over their state
-    for (const g of S.groups) for (const k of g.items) if (k.startsWith('d:')) { const f = dFeat.get(+k.slice(2)); if (f) o.push(`<path d="${path(f)}" fill="${g.color}" stroke="${C.paper}" stroke-width=".4" pointer-events="none"/>`); }
-    if (S.distLines) o.push(`<path d="${path(topojson.mesh(topo, topo.objects.districts, (a, b) => a !== b && a.properties.st === b.properties.st))}" fill="none" stroke="${C.border}" stroke-width=".5" pointer-events="none"/>`);
-    o.push(`<path d="${path(topojson.mesh(topo, topo.objects.states))}" fill="none" stroke="${C.state}" stroke-width="1" stroke-linejoin="round" pointer-events="none"/>`);
-    if (S.sel && S.sel.startsWith('s:')) o.push(`<path d="${path(sFeat.get(+S.sel.slice(2)))}" fill="none" stroke="${C.paper}" stroke-width="5" pointer-events="none"/><path d="${path(sFeat.get(+S.sel.slice(2)))}" fill="none" stroke="${C.navy}" stroke-width="2.2" pointer-events="none"/>`);
-    if (S.names) for (const f of SF) {
-      const st = f.properties.st, key = 'i' + st; let a = anchorCache.get(key);
-      if (!a) { a = anchor(f.geometry, p); anchorCache.set(key, a); }
-      if (a) labels.push({x: a.x, y: a.y, text: ST.get(st).name, size: 12, weight: 600, fill: stateFill(st), pri: a.A, key: 's:' + st});
-    }
-  } else {
-    const st = v.st;
-    for (const f of SF) if (f.properties.st !== st) { const d = path(f); if (d) o.push(`<path d="${d}" fill="${C.other}" stroke="#fff" stroke-width=".8" data-k="s:${f.properties.st}" opacity=".9"/>`); }
+  }
+}
+
+/* ---------- drawing ---------- */
+let COL = new Map(); const dim = new Map(ORDER.map(st => [st, 0])); let lastT = 0, hovKey = null;
+const clamp01 = v => Math.max(0, Math.min(1, v));
+function paint() {
+  COL = new Map(POP.districts.map(d => [d.id, distColor(d.id) || C.land]));
+  ovFoc.setAttribute('d', S.focus != null ? (d3.geoPath(thinProj).digits(0)(sFeat.get(S.focus)) || '') : '');
+  scheduleFrame();
+}
+function keyPath(L, k) { const [t, v] = k.split(':'); return t === 'd' ? dPath(L, +v) : sPath(L, +v); }
+function draw(now) {
+  const k = T.k, sc = fit.s * k, ox = T.x + k * fit.x, oy = T.y + k * fit.y, L = levelFor(sc), px = 1 / sc;
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = C.paper; ctx.fillRect(0, 0, cv.width, cv.height);
+  ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * ox, dpr * oy);
+  const [vx0, vy0] = fromScr(0, 0), [vx1, vy1] = fromScr(vw, vh);
+  const vis = b => b[1][0] >= vx0 && b[0][0] <= vx1 && b[1][1] >= vy0 && b[0][1] <= vy1;
+  const dt = lastT ? Math.min(100, now - lastT) : 16; lastT = now; let again = false;
+  for (const st of ORDER) { const t = S.focus != null && st !== S.focus ? 1 : 0; let v = dim.get(st); if (v !== t) { v += Math.sign(t - v) * Math.min(Math.abs(t - v), REDUCE ? 1 : dt / 380); dim.set(st, v); if (v !== t) again = true; } }
+  const visS = ORDER.filter(st => vis(SB.get(st)));
+  for (const st of visS) {
+    ctx.globalAlpha = 1 - 0.58 * dim.get(st);
+    ctx.fillStyle = stateFill(st) || C.land; ctx.fill(sPath(L, st)); // underlay hides seams between districts
+    for (const id of distsOf.get(st) || []) { if (!vis(DB.get(id))) continue; ctx.fillStyle = COL.get(id); ctx.fill(dPath(L, id)); }
+  }
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const ma = S.distLines ? 1 : clamp01((k - 1.7) / 1.3);
+  for (const st of visS) {
+    const a = st === S.focus ? 1 : ma * (1 - 0.5 * dim.get(st)); if (a < 0.02) continue;
+    ctx.globalAlpha = a; ctx.strokeStyle = st === S.focus ? '#A39680' : C.border; ctx.lineWidth = (st === S.focus ? 1 : 0.6) * px; ctx.stroke(mPath(L, st));
+  }
+  ctx.globalAlpha = 1; ctx.strokeStyle = C.state; ctx.lineWidth = 1.2 * px;
+  for (const st of visS) ctx.stroke(sPath(L, st));
+  if (S.focus != null) { ctx.strokeStyle = C.navy; ctx.lineWidth = 1.8 * px; ctx.stroke(sPath(L, S.focus)); }
+  const selK = S.sel && (S.sel.startsWith('d:') || S.focus == null) ? S.sel : null;
+  if (hovKey && hovKey !== selK) { ctx.setLineDash([4 * px, 3 * px]); ctx.strokeStyle = C.navy; ctx.lineWidth = 1.5 * px; ctx.stroke(keyPath(L, hovKey)); ctx.setLineDash([]); }
+  if (selK) { const p = keyPath(L, selK); ctx.strokeStyle = C.paper; ctx.lineWidth = 5.5 * px; ctx.stroke(p); ctx.strokeStyle = C.navy; ctx.lineWidth = 2.6 * px; ctx.stroke(p); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  drawLabels();
+  drawOverview();
+  if (again) scheduleFrame();
+}
+function drawLabels() {
+  if (!S.names) return;
+  const k = T.k, s = fit.s * k, c = [];
+  const inView = (x, y) => x > -40 && y > -20 && x < vw + 40 && y < vh + 20;
+  for (const st of ORDER) {
+    if (st === S.focus) continue; const a = SA.get(st); if (!a) continue;
+    const [x, y] = toScr(a.x, a.y); if (!inView(x, y) || a.d * s < 4) continue;
+    const ghost = S.focus != null;
+    c.push({x, y, text: ST.get(st).name, size: ghost ? 12 : 12.5, weight: ghost ? 400 : 600, ghost, fill: ghost ? null : stateFill(st), pri: 2e9 + a.A * s * s});
+  }
+  const sts = S.focus != null ? [S.focus] : [];
+  if (k >= 3) for (const st of ORDER) if (st !== S.focus) { const [[x0, y0], [x1, y1]] = SB.get(st); const [a, b] = toScr(x0, y0), [cc, d] = toScr(x1, y1); if (cc > 0 && d > 0 && a < vw && b < vh) sts.push(st); }
+  for (const st of sts) {
+    const inF = st === S.focus; if (inF) anchorState(st);
     for (const id of distsOf.get(st) || []) {
-      const f = dFeat.get(id); if (!f) continue;
-      const fl = distFill(id); const c = fl ? (fl.own ? fl.c : mix(fl.c, C.paper, 0.55)) : C.land;
-      o.push(`<path d="${path(f)}" fill="${c}" data-k="d:${id}"/>`);
-    }
-    o.push(`<path d="${path(topojson.mesh(topo, topo.objects.districts, (a, b) => a !== b && a.properties.st === st && b.properties.st === st))}" fill="none" stroke="${C.border}" stroke-width="1" pointer-events="none"/>`);
-    o.push(`<path d="${path(sFeat.get(st))}" fill="none" stroke="${C.state}" stroke-width="2" pointer-events="none"/>`);
-    if (S.sel && S.sel.startsWith('d:')) { const f = dFeat.get(+S.sel.slice(2)); if (f && f.properties.st === st) o.push(`<path d="${path(f)}" fill="none" stroke="${C.paper}" stroke-width="5.5" pointer-events="none"/><path d="${path(f)}" fill="none" stroke="${C.navy}" stroke-width="2.5" pointer-events="none"/>`); }
-    if (S.names) {
-      for (const id of distsOf.get(st) || []) {
-        const f = dFeat.get(id); if (!f) continue; const key = st + ':' + id; let a = anchorCache.get(key);
-        if (!a) { a = anchor(f.geometry, p); anchorCache.set(key, a); }
-        const fl = distFill(id);
-        if (a) labels.push({x: a.x, y: a.y, text: D.get(id).name, size: 13, weight: 600, fill: fl ? (fl.own ? fl.c : mix(fl.c, C.paper, 0.55)) : null, pri: a.A, key: 'd:' + id});
-      }
-      for (const f of SF) if (f.properties.st !== st) { // neighbours, small and grey
-        const a = anchor(f.geometry, p); if (a && a.d > 25) labels.push({x: a.x, y: a.y, text: ST.get(f.properties.st).name, size: 12, weight: 400, ghost: true, pri: a.A / 10});
-      }
+      const a = DA.get(id); if (!a) continue;
+      const [x, y] = toScr(a.x, a.y); if (!inView(x, y)) continue;
+      const r = a.d * s; if (r < (inF ? 5 : 9)) continue;
+      const name = D.get(id).name; if (!inF && tw(name, 11.5, 400, true) > r * 3.2) continue;
+      c.push({x, y, text: name, size: inF ? 12.5 : 11.5, weight: inF ? 600 : 400, ghost: !inF, fill: inF ? distColor(id) : null, pri: (inF ? 3e9 : 1e9) + a.A * s * s});
     }
   }
-  // labels: biggest areas first, skip any that would overlap one already placed
-  labels.sort((a, b) => b.pri - a.pri);
+  c.sort((a, b) => b.pri - a.pri);
   const placed = [];
-  for (const l of labels) {
-    const w = tw(l.text, l.size, l.weight) + 4, h = l.size + 3, bx = [l.x - w / 2, l.y - h / 2, l.x + w / 2, l.y + h / 2];
-    if (bx[0] < 2 || bx[2] > W - 2 || bx[1] < 2 || bx[3] > H - 2) continue;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
+  for (const l of c) {
+    const w = tw(l.text, l.size, l.weight, l.ghost) + 4, h = l.size + 3, bx = [l.x - w / 2, l.y - h / 2, l.x + w / 2, l.y + h / 2];
+    if (bx[0] < 2 || bx[2] > vw - 2 || bx[1] < 2 || bx[3] > vh - 2) continue;
     if (placed.some(q => !(bx[2] < q[0] || bx[0] > q[2] || bx[3] < q[1] || bx[1] > q[3]))) continue;
-    placed.push(bx);
-    const t = l.ghost ? {fill: '#8A8170', halo: C.other} : l.fill ? textOn(l.fill) : {fill: C.lab, halo: C.land};
-    o.push(`<text x="${l.x.toFixed(1)}" y="${(l.y + l.size * 0.35).toFixed(1)}" text-anchor="middle" font-family="'Public Sans',Arial,sans-serif" font-size="${l.size}" font-weight="${l.weight}" ${l.ghost ? 'font-style="italic"' : ''} fill="${t.fill}" stroke="${t.halo}" stroke-width="3" stroke-linejoin="round" paint-order="stroke" pointer-events="none">${esc(l.text)}</text>`);
+    placed.push(bx); if (placed.length > 220) break;
+    const t = l.ghost ? {fill: C.ghost, halo: C.paper} : l.fill ? textOn(l.fill) : {fill: C.lab, halo: C.land};
+    ctx.font = fontOf(l.size, l.weight, l.ghost); ctx.strokeStyle = t.halo; ctx.fillStyle = t.fill;
+    ctx.strokeText(l.text, l.x, l.y + 0.5); ctx.fillText(l.text, l.x, l.y + 0.5);
   }
-  o.push('</svg>');
-  $('#mapwrap').innerHTML = o.join('');
+}
+function drawOverview() {
+  const show = T.k > 1.5 && vw > 300; ovEl.classList.toggle('off', !show);
+  if (!show) return;
+  const [x0, y0] = fromScr(0, 0), [x1, y1] = fromScr(vw, vh);
+  ovRect.setAttribute('x', x0); ovRect.setAttribute('y', y0); ovRect.setAttribute('width', Math.max(8, x1 - x0)); ovRect.setAttribute('height', Math.max(8, y1 - y0));
+}
+function ovJump(e) {
+  const r = ovEl.getBoundingClientRect(), s = Math.min(r.width / W, r.height / H);
+  const bx = (e.clientX - r.left - (r.width - W * s) / 2) / s, by = (e.clientY - r.top - (r.height - H * s) / 2) / s;
+  const k = T.k, px = fit.x + fit.s * bx, py = fit.y + fit.s * by;
+  return d3.zoomIdentity.translate(vw / 2 - k * px, vh / 2 - k * py).scale(k);
+}
+let ovDrag = false;
+ovEl.addEventListener('pointerdown', e => { ovDrag = true; ovEl.setPointerCapture(e.pointerId); fly(ovJump(e), true); e.stopPropagation(); });
+ovEl.addEventListener('pointermove', e => { if (ovDrag) fly(ovJump(e), true); });
+ovEl.addEventListener('pointerup', () => { ovDrag = false; onZoomEnd({sourceEvent: true}); });
+function hitId(e) {
+  const r = cv.getBoundingClientRect(), [bx, by] = fromScr(e.clientX - r.left, e.clientY - r.top), L = levelFor(fit.s * T.k);
+  for (const [id, b] of DB) if (bx >= b[0][0] && bx <= b[1][0] && by >= b[0][1] && by <= b[1][1] && hctx.isPointInPath(dPath(L, id), bx, by)) return id;
+  return null;
 }
 
 /* ---------- side panel ---------- */
-function popRows(rows) { return `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`; }
+const popRows = rows => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+const gTag = g => g ? `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}` : '–';
+const nbHTML = st => { const n = NEIGH.get(st) || []; return n.length ? `<p class="lbl">Neighbours: click to go there</p><div class="nb">${n.map(x => `<button data-act="open" data-st="${x}">${esc(ST.get(x).name)}</button>`).join('')}</div>` : ''; };
+let lastInfo = '';
 function renderInfo() {
-  const v = S.view, box = $('#info');
-  const sel = S.sel;
+  const box = $('#info'), sel = S.sel; let h;
   if (sel && sel.startsWith('d:')) {
-    const d = D.get(+sel.slice(2)), s = ST.get(d.st), g = groupOf(sel) || groupOf('s:' + d.st);
+    const d = D.get(+sel.slice(2)), g = groupOf(sel) || groupOf('s:' + d.st);
     let body;
     if (d.p11 != null) {
       body = `<p class="sub">Census 2011 population</p><p class="big">${fmtN(d.p11)}</p><p class="sub">${short(d.p11)} people</p>
@@ -343,44 +502,48 @@ function renderInfo() {
     } else {
       body = `<p class="big" style="font-size:22px">No separate 2011 count</p><p class="note">This district was created after the 2011 census.${d.from && d.from.length ? ` In 2011 its area was part of ${d.from.map(x => `${esc(x.n11)} (${fmtN(x.p11)} people)`).join(' and ')}.` : ''}</p>`;
     }
-    box.innerHTML = `<p class="sub">District of ${esc(d.state)}</p><h2 class="title">${esc(d.name)}</h2>${body}
-      ${popRows([['LGD district code', d.lgd ?? '–'], ['Group', g ? `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}` : '–']])}
+    h = `<p class="sub">District of <button class="sm" data-act="state" style="min-height:26px">${esc(d.state)}</button></p><h2 class="title">${esc(d.name)}</h2>${body}
+      ${popRows([['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]])}
       <div class="row"><button class="sm" data-act="state">Back to ${esc(d.state)}</button><button class="sm" data-act="grp" data-k="${sel}">${groupOf(sel) && groupOf(sel) === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>`;
-    return;
-  }
-  if (v.level === 'state' || (sel && sel.startsWith('s:'))) {
-    const st = v.level === 'state' ? v.st : +sel.slice(2), s = ST.get(st), g = groupOf('s:' + st);
-    const ds = (distsOf.get(st) || []).map(id => D.get(id));
-    const nNew = ds.filter(d => d.p11 == null).length;
-    box.innerHTML = `<p class="sub">${st === 7 || [4, 31, 34, 35, 37, 38, 1].includes(st) ? 'Union territory' : 'State'}</p><h2 class="title">${esc(s.name)}</h2>
+  } else if (S.focus != null || (sel && sel.startsWith('s:'))) {
+    const open = S.focus != null, st = open ? S.focus : +sel.slice(2), s = ST.get(st), g = groupOf('s:' + st);
+    const ds = (distsOf.get(st) || []).map(id => D.get(id)), nNew = ds.filter(d => d.p11 == null).length;
+    h = `<p class="sub">${UT.has(st) ? 'Union territory' : 'State'}</p><h2 class="title">${esc(s.name)}</h2>
       <p class="sub">Census 2011 population</p><p class="big">${fmtN(s.p11)}</p><p class="sub">${short(s.p11)} people</p>
-      ${popRows([['Projected, 1 March 2026', fmtN(s.p26)], ['Districts drawn today', ds.length], ['Created since 2011', nNew], ['Group', g ? `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}` : '–']])}
+      ${popRows([['Projected, 1 March 2026', fmtN(s.p26)], ['Districts drawn today', ds.length], ['Created since 2011', nNew], ['Group', gTag(g)]])}
       ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
-      <p class="note">The 2026 figure is an official projection, not a count.</p>
-      <div class="row" style="margin-top:8px">${v.level === 'india' ? `<button class="primary sm" data-act="open" data-st="${st}">Open ${esc(s.name)}</button>` : '<button class="sm" data-act="india">Back to India</button>'}
-      <button class="sm" data-act="grp" data-k="s:${st}">${g && g === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>`;
-    return;
+      <p class="note">The 2026 figure is an official projection, not a count.${open ? ' Click a district for its population.' : ''}</p>
+      <div class="row" style="margin-top:8px">${open ? '<button class="sm" data-act="india">Back to India</button>' : `<button class="primary sm" data-act="open" data-st="${st}">Open ${esc(s.name)}</button>`}
+      <button class="sm" data-act="grp" data-k="s:${st}">${g && g === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
+      ${nbHTML(st)}`;
+  } else {
+    h = `<h2 class="title">India</h2><p class="sub">Census 2011 population</p><p class="big">${fmtN(META.india_2011)}</p><p class="sub">${short(META.india_2011)} people</p>
+      ${popRows([['Projected, 1 March 2026', fmtN(META.india_2026)], ['States and UTs', POP.states.length], ['Districts drawn', POP.districts.length]])}
+      <p class="note">Click a state to fly into it, or zoom in with the mouse wheel or a pinch. Use the state picker at the top, or the <kbd>←</kbd> <kbd>→</kbd> keys, to move from state to state. The 2026 figure is an official projection, not a count.</p>`;
   }
-  box.innerHTML = `<h2 class="title">India</h2><p class="sub">Census 2011 population</p><p class="big">${fmtN(META.india_2011)}</p><p class="sub">${short(META.india_2011)} people</p>
-    ${popRows([['Projected, 1 March 2026', fmtN(META.india_2026)], ['States and UTs', POP.states.length], ['Districts drawn', POP.districts.length]])}
-    <p class="note">Click a state to see its districts. The 2026 figure is an official projection, not a count.</p>`;
+  const key = (S.sel || '') + '|' + S.focus;
+  if (key !== lastInfo) { box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; lastInfo = key; }
+  box.innerHTML = h;
 }
 function renderList() {
-  const v = S.view, t = $('#list');
+  const t = $('#list'), tab = S.listTab || (S.focus != null ? 'd' : 's');
+  $('#tabS').classList.toggle('on', tab === 's'); $('#tabD').classList.toggle('on', tab === 'd');
+  $('#tabS').setAttribute('aria-selected', tab === 's'); $('#tabD').setAttribute('aria-selected', tab === 'd');
+  $('#tabD').disabled = S.focus == null;
+  $('#tabD').textContent = S.focus != null ? `Districts of ${ST.get(S.focus).name}` : 'Districts (open a state)';
   const head = (cols, sort) => `<thead><tr>${cols.map(([k, l, n]) => `<th class="${n ? 'n' : ''}" data-sort="${k}" aria-sort="${sort[0] === k ? (sort[1] > 0 ? 'ascending' : 'descending') : 'none'}">${l}${sort[0] === k ? (sort[1] > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>`;
-  const cmp = (sort) => (a, b) => { const x = a[sort[0]], y = b[sort[0]]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort[1]; };
-  if (v.level === 'india') {
-    $('#listTitle').textContent = 'States and union territories';
+  const cmp = sort => (a, b) => { const x = a[sort[0]], y = b[sort[0]]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort[1]; };
+  if (tab === 's' || S.focus == null) {
     const rows = [...POP.states].sort(cmp(S.sortI));
     t.innerHTML = head([['name', 'State / UT'], ['p11', '2011', 1], ['p26', '2026 proj.', 1]], S.sortI) + `<tbody>${rows.map(s => { const g = groupOf('s:' + s.id);
-      return `<tr tabindex="0" data-k="s:${s.id}" class="${S.sel === 's:' + s.id ? 'sel' : ''}"><td>${g ? `<span class="sw" style="background:${esc(g.color)}"></span>` : ''}${esc(s.name)}</td><td class="n">${fmtN(s.p11)}</td><td class="n">${fmtN(s.p26)}</td></tr>`; }).join('')}</tbody>`;
+      return `<tr tabindex="0" data-k="s:${s.id}" class="${S.sel === 's:' + s.id || S.focus === s.id ? 'sel' : ''}"><td>${g ? `<span class="sw" style="background:${esc(g.color)}"></span>` : ''}${esc(s.name)}</td><td class="n">${fmtN(s.p11)}</td><td class="n">${fmtN(s.p26)}</td></tr>`; }).join('')}</tbody>`;
   } else {
-    const s = ST.get(v.st);
-    $('#listTitle').textContent = `Districts of ${s.name}`;
-    const rows = (distsOf.get(v.st) || []).map(id => D.get(id)).sort(cmp(S.sortS));
-    t.innerHTML = head([['name', 'District'], ['p11', 'Census 2011', 1]], S.sortS) + `<tbody>${rows.map(d => { const f = distFill(d.id);
-      return `<tr tabindex="0" data-k="d:${d.id}" class="${S.sel === 'd:' + d.id ? 'sel' : ''}"><td>${f ? `<span class="sw" style="background:${esc(f.c)}"></span>` : ''}${esc(d.name)}</td><td class="n">${d.p11 != null ? fmtN(d.p11) : `<small style="color:var(--muted)">${d.noncensus ? 'not counted' : 'new since 2011'}</small>`}</td></tr>`; }).join('')}</tbody>`;
+    const rows = (distsOf.get(S.focus) || []).map(id => D.get(id)).sort(cmp(S.sortS));
+    t.innerHTML = head([['name', 'District'], ['p11', 'Census 2011', 1]], S.sortS) + `<tbody>${rows.map(d => { const c = distColor(d.id);
+      return `<tr tabindex="0" data-k="d:${d.id}" class="${S.sel === 'd:' + d.id ? 'sel' : ''}"><td>${c ? `<span class="sw" style="background:${esc(c)}"></span>` : ''}${esc(d.name)}</td><td class="n">${d.p11 != null ? fmtN(d.p11) : `<small style="color:var(--muted)">${d.noncensus ? 'not counted' : 'new since 2011'}</small>`}</td></tr>`; }).join('')}</tbody>`;
   }
+  const row = t.querySelector('tr.sel'), box = t.closest('.scroll');
+  if (row) { const top = row.offsetTop - 34; if (top < box.scrollTop || row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top); }
 }
 function renderGroups() {
   const box = $('#groups'); box.textContent = '';
@@ -395,57 +558,104 @@ function renderGroups() {
   });
   $('#undo').disabled = !undoS.length; $('#redo').disabled = !redoS.length;
 }
+$('#stSel').innerHTML = '<option value="">Choose a state…</option>' + ORDER.map(st => `<option value="${st}">${esc(ST.get(st).name)}</option>`).join('');
 function renderCrumbs() {
-  const v = S.view, c = $('#crumbs');
-  const parts = [];
-  if (v.level === 'india' && !S.sel) parts.push('<b>All states</b>');
-  else parts.push('<button data-act="india">All states</button>');
-  if (v.level === 'state') { parts.push('<span>›</span>'); const s = ST.get(v.st); parts.push(S.sel && S.sel.startsWith('d:') ? `<button data-act="state">${esc(s.name)}</button>` : `<b>${esc(s.name)}</b>`); }
-  if (S.sel && S.sel.startsWith('d:')) parts.push(`<span>›</span><b>${esc(D.get(+S.sel.slice(2)).name)}</b>`);
-  else if (v.level === 'india' && S.sel) parts.push(`<span>›</span><b>${esc(ST.get(+S.sel.slice(2)).name)}</b>`);
-  c.innerHTML = parts.join('');
+  $('#stSel').value = S.focus != null ? S.focus : '';
+  $('#cIndia').classList.toggle('here', S.focus == null && !S.sel);
+  $('#zfit').disabled = S.focus == null;
+  $('#cDist').innerHTML = S.sel && S.sel.startsWith('d:') ? `<span class="sep">›</span> <b>${esc(D.get(+S.sel.slice(2)).name)}</b>` : '';
 }
 function note(m) { const n = $('#note'); n.textContent = m; n.style.display = m ? 'block' : 'none'; }
 let raf = 0;
-function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { render(); renderInfo(); renderList(); renderGroups(); renderCrumbs(); }); persist(); }
+function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCrumbs(); }); persist(); }
 
-/* ---------- navigation ---------- */
-function openState(st, sel = null) { S.view = {level: 'state', st}; S.sel = sel; update(); }
-function goIndia(sel = null) { S.view = {level: 'india'}; S.sel = sel; update(); }
-function choose(k, shift) {
-  const [t, v] = k.split(':');
-  if (S.mode === 'add' || shift) { if (toggleItem(k)) update(); return; }
-  if (t === 's') { if (S.view.level === 'india') openState(+v); else openState(+v); }
-  else { S.sel = S.sel === k ? null : k; update(); }
+/* ---------- navigation, with browser back/forward ---------- */
+function hashFor() {
+  if (S.focus == null) return '#/';
+  let h = '#/' + slug(ST.get(S.focus).name);
+  if (S.sel && S.sel.startsWith('d:')) h += '/' + slug(D.get(+S.sel.slice(2)).name);
+  return h;
+}
+function route(push) { const h = hashFor(); if (h === location.hash || (h === '#/' && !location.hash)) return; try { history[push ? 'pushState' : 'replaceState'](null, '', h); } catch (e) {} }
+function openState(st, sel = null, opts = {}) {
+  S.focus = st; S.sel = sel; S.listTab = null; anchorState(st); idle(() => warm(st, [3, 4]));
+  fly(sel && sel.startsWith('d:') ? camDistrict(+sel.slice(2), st) : camState(st), opts.instant);
+  if (opts.push !== false) route(true); update();
+}
+function goIndia(opts = {}) {
+  const prev = S.focus; S.focus = null; S.sel = prev != null ? 's:' + prev : null; S.listTab = null;
+  fly(d3.zoomIdentity, opts.instant); if (opts.push !== false) route(true); update();
+}
+function selectDistrict(id, reveal) {
+  const st = D.get(id).st;
+  if (S.focus !== st) { openState(st, 'd:' + id); return; }
+  S.sel = 'd:' + id; route(true); update(); if (reveal) revealDistrict(id);
+}
+function stepState(dir) {
+  const cur = S.focus != null ? S.focus : (S.sel && S.sel.startsWith('s:') ? +S.sel.slice(2) : null);
+  const i = cur == null ? (dir > 0 ? -1 : 0) : ORDER.indexOf(cur);
+  openState(ORDER[(i + dir + ORDER.length) % ORDER.length]);
+}
+function fromHash(instant) {
+  const parts = decodeURIComponent(location.hash.replace(/^#\/?/, '')).split('/').filter(Boolean);
+  const st = parts[0] && POP.states.find(s => slug(s.name) === parts[0]);
+  if (!st) { if (S.focus != null || S.sel) { S.focus = null; S.sel = null; fly(d3.zoomIdentity, instant); update(); } return; }
+  const d = parts[1] && (distsOf.get(st.id) || []).map(id => D.get(id)).find(x => slug(x.name) === parts[1]);
+  openState(st.id, d ? 'd:' + d.id : null, {instant, push: false});
+}
+addEventListener('popstate', () => fromHash(false));
+function clickKey(id, shift) {
+  const st = D.get(id).st;
+  if (S.mode === 'add' || shift) { if (toggleItem(S.focus === st ? 'd:' + id : 's:' + st)) update(); return; }
+  if (S.focus === st) { if (S.sel === 'd:' + id) { S.sel = null; route(true); update(); } else selectDistrict(id, false); }
+  else openState(st);
 }
 
 /* ---------- events ---------- */
 const tip = $('#tip');
-$('#mapwrap').addEventListener('click', e => { const el = e.target.closest('[data-k]'); if (el) choose(el.dataset.k, e.shiftKey); });
-$('#mapwrap').addEventListener('pointermove', e => {
-  const el = e.target.closest && e.target.closest('[data-k]'); if (!el) { tip.style.display = 'none'; return; }
-  const [t, v] = el.dataset.k.split(':'); let h;
-  if (t === 's') { const s = ST.get(+v), g = groupOf('s:' + v); h = `<b>${esc(s.name)}</b><br>Census 2011: ${fmtN(s.p11)}<br>Projected 2026: ${fmtN(s.p26)}${g ? `<br>${esc(g.name)}` : ''}`; }
-  else { const d = D.get(+v), f = groupOf('d:' + v) || groupOf('s:' + d.st); h = `<b>${esc(d.name)}</b><br>${d.p11 != null ? `Census 2011: ${fmtN(d.p11)}` : d.noncensus ? 'Not counted in Census 2011' : 'Created after 2011: no separate count'}${f ? `<br>${esc(f.name)}` : ''}`; }
-  tip.innerHTML = h; tip.style.display = 'block';
+cv.addEventListener('click', e => { const id = hitId(e); if (id != null) clickKey(id, e.shiftKey); });
+let lastHit = null;
+cv.addEventListener('pointermove', e => {
+  if (e.buttons || e.pointerType === 'touch') { tip.style.display = 'none'; return; }
+  const id = hitId(e);
+  if (id == null) { tip.style.display = 'none'; cv.classList.remove('hot'); if (hovKey) { hovKey = null; lastHit = null; scheduleFrame(); } return; }
+  cv.classList.add('hot');
+  const d = D.get(id), inF = S.focus === d.st, key = inF ? 'd:' + id : 's:' + d.st;
+  if (key !== hovKey || lastHit !== S.mode) {
+    hovKey = key; lastHit = S.mode; scheduleFrame();
+    let h;
+    if (!inF) { const s = ST.get(d.st), g = groupOf('s:' + d.st); h = `<b>${esc(s.name)}</b><br>Census 2011: ${fmtN(s.p11)}<br>Projected 2026: ${fmtN(s.p26)}${g ? `<br>${esc(g.name)}` : ''}<br><i>${S.mode === 'add' ? 'Click to add to or remove from the group' : 'Click to open'}</i>`; }
+    else { const g = groupOf('d:' + id) || groupOf('s:' + d.st); h = `<b>${esc(d.name)}</b><br>${d.p11 != null ? `Census 2011: ${fmtN(d.p11)}` : d.noncensus ? 'Not counted in Census 2011' : 'Created after 2011: no separate count'}${g ? `<br>${esc(g.name)}` : ''}`; }
+    tip.innerHTML = h;
+  }
+  tip.style.display = 'block';
   tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
 });
-$('#mapwrap').addEventListener('pointerleave', () => { tip.style.display = 'none'; });
+cv.addEventListener('pointerleave', () => { tip.style.display = 'none'; if (hovKey) { hovKey = null; scheduleFrame(); } });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
-  if (a === 'india') goIndia(S.view.level === 'state' ? 's:' + S.view.st : null);
-  if (a === 'state') { S.sel = null; update(); }
+  if (a === 'india') goIndia();
+  if (a === 'state') { const st = S.sel && S.sel.startsWith('d:') ? D.get(+S.sel.slice(2)).st : S.focus; if (st != null) openState(st); }
   if (a === 'open') openState(+b.dataset.st);
   if (a === 'grp') { if (toggleItem(b.dataset.k)) update(); }
 });
+$('#stSel').onchange = e => { const v = e.target.value; if (v === '') goIndia(); else openState(+v); e.target.blur(); };
+$('#prevSt').onclick = () => stepState(-1);
+$('#nextSt').onclick = () => stepState(1);
+$('#zin').onclick = () => { svg.interrupt('cam'); svg.transition('cam').duration(REDUCE ? 0 : 320).call(zoom.scaleBy, 2); setTimeout(() => onZoomEnd({sourceEvent: true}), REDUCE ? 0 : 340); };
+$('#zout').onclick = () => { svg.interrupt('cam'); svg.transition('cam').duration(REDUCE ? 0 : 320).call(zoom.scaleBy, 0.5); setTimeout(() => onZoomEnd({sourceEvent: true}), REDUCE ? 0 : 340); };
+$('#zhome').onclick = () => goIndia();
+$('#zfit').onclick = () => { if (S.focus != null) fly(camState(S.focus)); };
+$('#tabS').onclick = () => { S.listTab = 's'; renderList(); };
+$('#tabD').onclick = () => { S.listTab = 'd'; renderList(); };
 $('#list').addEventListener('click', e => {
   const th = e.target.closest('th[data-sort]');
-  if (th) { const s = S.view.level === 'india' ? S.sortI : S.sortS; const k = th.dataset.sort; if (s[0] === k) s[1] *= -1; else { s[0] = k; s[1] = k === 'name' ? 1 : -1; } renderList(); persist(); return; }
+  if (th) { const s = th.closest('table').querySelector('[data-sort="p26"]') ? S.sortI : S.sortS; const k = th.dataset.sort; if (s[0] === k) s[1] *= -1; else { s[0] = k; s[1] = k === 'name' ? 1 : -1; } renderList(); persist(); return; }
   const tr = e.target.closest('tr[data-k]'); if (!tr) return;
   const k = tr.dataset.k;
   if (e.shiftKey || S.mode === 'add') { if (toggleItem(k)) update(); return; }
-  if (k.startsWith('s:')) openState(+k.slice(2)); else { S.sel = k; update(); }
+  if (k.startsWith('s:')) openState(+k.slice(2)); else selectDistrict(+k.slice(2), true);
 });
 $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('tr[data-k]')) e.target.click(); });
 $('#mOpen').onclick = () => { S.mode = 'open'; syncBar(); persist(); };
@@ -455,11 +665,20 @@ $('#showDist').onchange = e => { S.distLines = e.target.checked; update(); };
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
 function syncBar() { $('#mOpen').classList.toggle('on', S.mode === 'open'); $('#mAdd').classList.toggle('on', S.mode === 'add'); $('#mOpen').setAttribute('aria-pressed', S.mode === 'open'); $('#mAdd').setAttribute('aria-pressed', S.mode === 'add'); $('#showNames').checked = S.names; $('#showDist').checked = S.distLines; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = undo; $('#redo').onclick = redo;
+let hintT = setTimeout(hideHint, 9000);
+function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
 document.addEventListener('keydown', e => {
-  if (e.target.matches('input,textarea,select')) return;
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
-  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
-  if (e.key === 'Escape') { if (!$('#modal').hidden) $('#modal').hidden = true; else if (S.sel) { S.sel = null; update(); } else if (S.view.level === 'state') goIndia(); }
+  if (e.target.matches('input,textarea,select') || e.altKey) return;
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
+  if (e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape') { if (!$('#modal').hidden) $('#modal').hidden = true; else if (S.sel && S.sel.startsWith('d:')) { S.sel = null; route(true); update(); } else if (S.focus != null) goIndia(); else if (S.sel) { S.sel = null; update(); } return; }
+  if (!$('#modal').hidden) return;
+  if (e.key === 'ArrowRight' || e.key === ']') { e.preventDefault(); stepState(1); }
+  else if (e.key === 'ArrowLeft' || e.key === '[') { e.preventDefault(); stepState(-1); }
+  else if (e.key === '+' || e.key === '=') $('#zin').click();
+  else if (e.key === '-' || e.key === '_') $('#zout').click();
+  else if (e.key === '0') goIndia();
 });
 // groups panel
 let pend = null;
@@ -476,7 +695,7 @@ $('#groups').addEventListener('focusin', e => { if (e.target.matches('input')) {
 $('#groups').addEventListener('input', e => {
   const g = S.groups.find(x => x.id === e.target.closest('.grp').dataset.gid);
   if (e.target.type === 'color') g.color = e.target.value; else g.name = e.target.value;
-  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { render(); renderList(); renderInfo(); }); persist();
+  cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderList(); renderInfo(); }); persist();
 });
 $('#groups').addEventListener('change', () => { if (pend && pend !== snap()) checkpoint(pend); pend = snap(); update(); });
 $('#addGroup').onclick = () => { checkpoint(); const used = new Set(S.groups.map(g => g.color.toUpperCase())); const g = {id: uid(), name: `Group ${S.groups.length + 1}`, color: PAL.find(c => !used.has(c)) || PAL[S.groups.length % PAL.length], items: []}; S.groups.push(g); S.active = g.id; update(); };
@@ -486,9 +705,7 @@ function groupsJSON() {
     const d = D.get(+v); return {type: 'district', name: d.name, state: d.state, dist_lgd: d.lgd, id: d.id}; })}))}, null, 1);
 }
 $('#copyGroups').onclick = async () => { const t = groupsJSON(); try { await navigator.clipboard.writeText(t); note('Groups copied. Paste them into “Load groups…” to restore.'); } catch (e) { showText('Copy your groups', t); } };
-function showText(title, text) {
-  const b = $('#mbody'); b.innerHTML = `<h2>${esc(title)}</h2>`; const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; b.append(ta); $('#modal').hidden = false; ta.select();
-}
+function showText(title, text) { const b = $('#mbody'); b.innerHTML = `<h2>${esc(title)}</h2>`; const ta = document.createElement('textarea'); ta.value = text; ta.readOnly = true; b.append(ta); $('#modal').hidden = false; ta.select(); }
 $('#loadGroups').onclick = () => {
   const b = $('#mbody'); b.innerHTML = '<h2>Load groups</h2><p class="note">Paste groups copied from this map.</p>';
   const ta = document.createElement('textarea'); const go = document.createElement('button'); go.className = 'primary'; go.textContent = 'Load'; go.style.marginTop = '8px';
@@ -516,14 +733,23 @@ $('#q').addEventListener('input', () => {
 $('#q').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#results [data-go]')?.click(); } });
 $('#results').addEventListener('click', e => {
   const b = e.target.closest('[data-go]'); if (!b) return; const [t, v] = b.dataset.go.split(':');
-  if (t === 's') openState(+v); else openState(D.get(+v).st, 'd:' + v);
+  if (t === 's') openState(+v); else { const d = D.get(+v); openState(d.st, 'd:' + v); }
 });
+ovEl.addEventListener('click', e => e.stopPropagation());
+
+new ResizeObserver(() => {
+  const c = fromScr(vw / 2, vh / 2), k = T.k; layout();
+  const px = fit.x + fit.s * c[0], py = fit.y + fit.s * c[1];
+  svg.interrupt('cam'); svg.call(zoom.transform, d3.zoomIdentity.translate(vw / 2 - k * px, vh / 2 - k * py).scale(k));
+}).observe($('#mapwrap'));
 
 $('#credit').textContent = `${META.credit}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).`;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent.`;
-syncBar();
-render(); renderInfo(); renderList(); renderGroups(); renderCrumbs();
-if (document.fonts) document.fonts.ready.then(() => render());
+syncBar(); layout();
+svg.call(zoom.transform, d3.zoomIdentity);
+fromHash(true);
+update();
+if (document.fonts) document.fonts.ready.then(() => { twCache.clear(); scheduleFrame(); });
 }
 </script>
 </body>

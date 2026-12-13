@@ -2,11 +2,15 @@
 
 A single-file map of India. Open `index.html` in any browser; it needs no internet.
 
-- **India view:** all 36 states and union territories. Click one to open it.
-- **State view:** the state's districts. Click a district for its population.
-- **Groups:** make colour-coded groups of states or districts. Switch the map bar to **Add to group** (or shift-click), then click states, or districts inside a state. Each group shows its total population.
+- **One continuous map.** Scroll or pinch to zoom, drag to move. The +, −, **India** and **Fit state** buttons do the same. A small overview of India appears in the corner when you zoom in; click or drag on it to jump.
+- **Open a state** by clicking it. The map flies into the state, dims the rest of India, and the panel shows the state's population. Click a district for its population.
+- **Move between states without going back.** Click a neighbouring state on the map, use a neighbour button in the panel, pick a state from the list at the top, or press **←** / **→** (or the ‹ › buttons) for the previous or next state.
+- **Zoom and panel stay in step.** Zoom in on any part of India and the state in the middle of the map opens. Zoom right out and you are back at All India.
+- **Links and the back button work.** The address changes as you move (for example `#/sikkim/pakyong`), so you can share a link to a state or district. The browser's back and forward buttons retrace your steps.
+- **Groups:** make colour-coded groups of states or districts. Switch the map bar to **Add to group** (or shift-click), then click states, or districts inside the open state. Each group shows its total population.
   - Groups are saved in this browser and can be copied out and loaded back as JSON (`india-map/groups@1`).
 - **Search** finds any state or district.
+- **Keys:** **+** / **−** zoom, **0** goes back to All India, **Esc** steps back one level.
 - **Numbers** can be shown in Indian (lakh, crore) or international format.
 
 Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"**.
@@ -64,5 +68,5 @@ python3 prep/bake.py
 
 - `build_data.py` downloads the sources into `data/raw/`, checks them, and writes `data/india.topo.json` and `data/population.json`.
   - The district map is simplified to about 250 m, keeping shared borders.
-- `bake.py` inlines the data and the libraries from `vendor/` (d3-array, d3-geo, topojson-client) into `index.html`.
-- The source for the page is `src/app.html`.
+- `bake.py` inlines the data and the libraries from `vendor/` (d3 v7 and topojson-client, both ISC licence) into `index.html`.
+- The source for the page is `src/app.html`. The map is drawn on a canvas, at a level of detail that suits the zoom.

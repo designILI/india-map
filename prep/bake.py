@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VENDOR = ["d3-array.min.js", "d3-geo.min.js", "topojson-client.min.js"]
+VENDOR = ["d3.min.js", "topojson-client.min.js"]
 
 
 def js(obj, sid):
