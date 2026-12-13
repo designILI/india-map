@@ -68,6 +68,12 @@ DALIAS = {(18, "Karimganj"): "Sribhumi", (21, "Subarnapur"): "Sonepur", (27, "Ah
           (18, "Kamrup Metropolitan"): "Kamrup Metro", (22, "Baloda Bazar"): "Balodabazar-Bhatapara",
           (22, "Dantewada"): "Dakshin Bastar Dantewada", (22, "Kanker"): "Uttar Bastar Kanker",
           (29, "Bangalore Rural"): "Bengaluru Rural", (29, "Bangalore Urban"): "Bengaluru Urban", (29, "Mysore"): "Mysuru"}
+# headquarters Wikipedia names that the town lists hold under another name for the same place
+# (twin or merged municipalities, older spellings). Only the same place, never a different town.
+HALIAS = {"Kurukshetra": ["Thanesar"], "Dharwad": ["Hubli-Dharwad"], "Painavu": ["Idukki"],
+          "Waidhan": ["Singrauli"], "Boudh": ["Baudhgarh", "Baud"], "Sahibzada Ajit Singh Nagar": ["Mohali"],
+          "Sri Muktsar Sahib": ["Muktsar"], "Tarn Taran Sahib": ["Tarn Taran"], "Gopeshwar": ["Chamoli Gopeshwar"],
+          "Chinsurah": ["Hugli"], "Bengaluru South": ["Ramanagara"], "Hanamkonda": ["Warangal"]}
 # capital names as Wikipedia gives them -> the place to look for
 CALIAS = {"Leh Kargil (Joint capital)": ["Leh"], "Pondicherry": ["Puducherry"],
           "Srinagar (summer)Jammu (winter)": ["Srinagar", "Jammu"]}
@@ -327,6 +333,12 @@ def main():
             if r["did"] is None:
                 continue
             i, h = place(r["hq"], r["title"], r["st"], r["did"])
+            for alt in (HALIAS.get(r["hq"], []) if i is None else []):
+                i, h2 = place(alt, None, r["st"], r["did"])
+                if i is not None:
+                    h = h2 + " (other name)"
+                    fuzzy_hq.append(f'{r["hq"]} = {alt}')
+                    break
             how[h] += 1
             if i is None:
                 unplaced.append(f'{r["hq"]} (HQ of {r["district"]}): {h}')
