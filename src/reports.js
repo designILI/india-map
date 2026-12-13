@@ -198,8 +198,8 @@ function renderRep() {
   $('#repH').textContent = rs.name;
   $('#repB').innerHTML = repHTML(rs);
 }
-function openRep(on = true) { const el = $('#rep'); el.hidden = !on; el.dataset.key = ''; document.body.classList.toggle('repon', on); if (on) { renderRep(); el.focus(); } }
-document.addEventListener('click', e => { const b = e.target.closest('[data-act="rep"]'); if (b) { e.preventDefault(); openRep(true); } });
+function openRep(on = true) { const el = $('#rep'); el.hidden = !on; el.dataset.key = ''; document.body.classList.toggle('repon', on); const t = $('#repT'); if (t) t.setAttribute('aria-pressed', String(on)); if (on) { renderRep(); el.focus(); } }
+document.addEventListener('click', e => { const b = e.target.closest('[data-act="rep"]'); if (b) { e.preventDefault(); openRep(b.id === 'repT' ? $('#rep').hidden : true); } });
 $('#repX').onclick = () => openRep(false);
 // hover notes on chart marks
 document.addEventListener('mousemove', e => { const g = e.target.closest && e.target.closest('svg.vz [data-tip]'); if (g && g.dataset.tip) xTip(e, esc(g.dataset.tip)); else if (e.target.closest && e.target.closest('svg.vz')) xTip(e, null); });
