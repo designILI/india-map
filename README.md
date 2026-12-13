@@ -13,6 +13,15 @@ A single-file map of India. Open `index.html` in any browser; it needs no intern
 - **Census 2011 / Projected 2026 switch** ("Figures", above the map). It sets which figures the panel, tooltips, district list, group totals, children by age and saved pictures use. The choice is remembered. In Projected 2026, every district and age figure is an estimate and is marked "estimate, not official" (see below).
 - **Save picture** (on the map) downloads a PNG of what is on screen, with a legend of the groups shown (their population and children under 18, for the figures chosen) and the boundary credit.
 - **Children by age and sex.** India, every state and every district show boys and girls in the age bands under 5, 5 to 7, 8 to 9, 10 to 11, 12 to 13, 14 to 15 and 16 to 17 (completed years), from Census 2011. Groups show their children under 18.
+- **Towns and capitals** ("Towns & capitals" in the map bar). Stars mark state and UT capitals, ringed dots district headquarters, small dots towns; larger towns appear first and more appear as you zoom in. A district's panel names its headquarters and lists its largest towns with their 2011 population; a state's panel names its capital.
+- **Explore data** (top right) swaps the map for a dashboard over the same data:
+  - **Slicers:** states or districts; all India, one state, one of your groups, or all your groups; a measure; a second measure to compare it with; Census 2011 or Projected 2026.
+  - **Measures** (about 40): population 2011 and 2026, change, people per km², households, sex ratio, share living in towns, number of towns, children under 18 and each age band, girls per 1,000 boys, literacy (all, male, female, gap), Scheduled Castes and Tribes, work (share working, women working, cultivators, agricultural labourers, household industry, other work).
+  - **Charts:** headline figures (total, the area's value, highest, lowest); a ranking with the area's value as a reference line; a scatter of the measure against the comparison (dot size = people); children by age and sex for the selected place against the area; the make-up of the area and the top places (workers by type, SC/ST, towns and villages, children by age, children by sex); a sortable table.
+  - **Click** a bar, dot or row to select a place: it is highlighted in every chart, and **Open on the map** takes you there.
+  - **Colour the map by this** shades the map by the measure in five equal-sized sets, with a key; **Back to group colours** undoes it.
+  - **Download CSV** saves the table with every measure, estimates marked.
+  - Rates for a group or state are worked out from the summed counts, not averaged.
 - **Search** finds any state or district.
 - **Keys:** **+** / **−** zoom, **0** goes back to All India, **Esc** steps back one level.
 - **Numbers** can be shown in Indian (lakh, crore) or international format.
@@ -42,6 +51,10 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **Puducherry:** Yanam and Mahe are not drawn in the boundary layer. Their people are still counted in Puducherry's total.
 - **Children by age (Census 2011, C-13).** Figures are total (rural and urban); "age not stated" is left out. A district created after 2011 shows the figures for the 2011 district(s) its area came from, and says so. A district that has since lost area shows its 2011 extent. State figures add up today's state from whole 2011 districts; this is exact for every state except Andhra Pradesh and Telangana, where the seven Khammam mandals that moved to Andhra Pradesh in 2014 are counted in Telangana. All districts add up exactly to India: 44,41,53,330 children under 18 in 2011.
 
+- **Towns.** The list is the Census 2011 towns of 10,000 people or more. Each is placed on the boundary of its urban local body, matched by its 2011 town code (Swachh Bharat Mission data, via bharatlas), or else on the GeoNames place of the same name that lies in that district. 4,454 of the 5,248 towns of that size are placed; the rest, mostly census towns with no matching name, are left off. The Swachh Bharat data has no towns for West Bengal, Manipur, Meghalaya, Mizoram or Tripura, so towns there come only from GeoNames.
+- **Headquarters and capitals come from Wikipedia, not an official list** ("List of districts in India" and "List of state and union territory capitals in India"; revisions are recorded in `data/places.json`). Each is placed on the town of that name in its district, allowing for spelling (for example Rajouri and Rajauri). 58 of the 786 districts drawn have no headquarters marked: Wikipedia's list does not yet follow Delhi's new districts, and Wikipedia refused the coordinate lookups for some small headquarters. `data/places.json` lists every gap under `review`.
+- **Explore uses Census 2011 indicators** (literacy, work, SC/ST, households, towns) for 2011 districts. A district created after 2011 has none; a district that has lost area shows them for its 2011 extent and has no people per km². People per km² uses the area of the boundaries drawn.
+
 ## Sources
 
 Each file is checked against a fixed sha256. If a download fails or does not match, the prep stops; it never swaps in another source.
@@ -52,6 +65,9 @@ Each file is checked against a fixed sha256. If a download fails or does not mat
 | Sub-district boundaries (used only to trace 2011 codes) | bharatlas LGD sub-districts |
 | 2011 population | Census of India 2011, State/District/Sub-district totals (`2011-IndiaStateDistSbDistTwn-0000.xlsx`), censusindia.gov.in |
 | Children by age and sex | Census of India 2011, table C-13 *Single year age returns by residence and sex*, one file per 2011 state/UT, censusindia.gov.in |
+| Census 2011 indicators (Explore) | the same 2011 workbook: Primary Census Abstract district totals and urban rows |
+| Towns | Census 2011 town rows (same workbook); places from Swachh Bharat Mission (Urban) ULB boundaries via bharatlas, and GeoNames `cities500` (CC BY 4.0) as packaged in `geonamescache` 3.0.2 on PyPI |
+| District headquarters, state capitals | Wikipedia (CC BY-SA 4.0), revisions recorded in `data/places.json` |
 | 2026 projection | *Population Projections for India and States 2011–2036*, Table 8 (totals) and Table 18 (by age and sex) (nhm.gov.in copy) |
 
 Exact URLs and checksums are in `prep/build_data.py` and in the `meta` block of `data/population.json`.
@@ -79,11 +95,21 @@ python3 prep/build_ages.py
 ```
 
 ```bash
+python3 prep/build_indicators.py
+```
+
+```bash
+python3 prep/build_places.py
+```
+
+```bash
 python3 prep/bake.py
 ```
 
 - `build_data.py` downloads the sources into `data/raw/`, checks them, and writes `data/india.topo.json` and `data/population.json`.
   - The district map is simplified to about 250 m, keeping shared borders.
 - `build_ages.py` downloads the 36 C-13 files into `data/raw/c13/`, adds single years into the bands, checks that districts add up to their states and to India, reads Table 18 from the projections report (needs pdfplumber) for the 2026 estimates, and writes `data/ages.json`.
+- `build_indicators.py` writes `data/indicators.json`: Census 2011 counts per 2011 district and per state today, checked to add up to India.
+- `build_places.py` needs `data/raw/SBM_ULBs.parquet` (bharatlas), `data/raw/geonames/IN_cities500.json` (the India rows of `geonamescache`'s `cities500.json`) and the two Wikipedia pages in `data/raw/wiki/`. It writes `data/places.json` and prints what it could not match.
 - `bake.py` inlines the data and the libraries from `vendor/` (d3 v7 and topojson-client, both ISC licence) into `index.html`.
-- The source for the page is `src/app.html`. The map is drawn on a canvas, at a level of detail that suits the zoom.
+- The source for the page is `src/app.html`, with the Explore view in `src/explore.js`. The map is drawn on a canvas, at a level of detail that suits the zoom.
