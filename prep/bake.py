@@ -19,7 +19,8 @@ data = js(json.loads((ROOT / "data" / "india.topo.json").read_text(encoding="utf
        js(json.loads((ROOT / "data" / "ages.json").read_text(encoding="utf-8")), "ages") + "\n" + \
        js(json.loads((ROOT / "data" / "indicators.json").read_text(encoding="utf-8")), "ind") + "\n" + \
        js({k: v for k, v in json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8")).items() if k != "review"}, "places") + "\n" + \
-       js(json.loads((ROOT / "data" / "football.json").read_text(encoding="utf-8")), "fb")
+       js(json.loads((ROOT / "data" / "football.json").read_text(encoding="utf-8")), "fb") + "\n" + \
+       js(json.loads((ROOT / "data" / "schools.json").read_text(encoding="utf-8")), "sch")
 assert "<!--VENDOR-->" in html and "<!--DATA-->" in html
 assert "/*EXPLORE*/" in html
 html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "football.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "reports.js").read_text(encoding="utf-8"))

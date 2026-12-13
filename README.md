@@ -56,6 +56,15 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **Craft fixes (Impeccable's guidance):** headings in sentence case, no small label above a heading, and no coloured bar down one side of a box: notes and highlighted rows use a full thin border or a soft fill instead.
 - The PDF plan is set in Source Sans 3 too. `prep/build_pdf_fonts.py` cuts the Regular and Bold fonts down to the Windows-1252 characters the PDF uses (about 28 KB each) and, because the SIL Open Font License reserves the name "Source" for unmodified copies, renames the cut-down copy "Pitchmap Sans". It is stored in `vendor/pdf-fonts.js`; the licence is `vendor/source-sans.LICENSE`.
 
+## Government schools (Sikkim so far)
+
+- **Source:** UDISE+ (Ministry of Education), with each school's location as mapped by NCOG (BISAG-N). Compiled by DataMeet ([ramSeraph/indian_facilities](https://github.com/ramSeraph/indian_facilities), CC0 1.0) and served by bharatlas as `education/udise-schools/NCOG_UDISE_Schools.parquet`. `prep/build_schools.py` checks the file's sha256 and writes `data/schools.json`. The register does not say which school year it reflects; the compiled file is from March 2026.
+- **Government** means run by a government body: the state education department, tribal or social welfare departments, other government, Kendriya Vidyalayas, Navodaya Vidyalayas, Central Tibetan Schools and other central government or PSU schools. Government-aided schools (run privately) and private schools are not counted; the district panel gives their numbers.
+- **Level** is the highest class taught (UDISE school category): primary to class 5; elementary to class 8; high school to class 10 or 12.
+- **Sikkim:** 864 government schools: 474 primary, 171 elementary and 219 high schools, 97 of which go to class 12. There are also 19 government-aided and 376 private schools.
+- **District counts** use the district UDISE+ records for each school. **On the map**, 150 schools are not drawn, because their mapped location lies more than 0.5 km outside that district (some by 60 km or more). They are still counted.
+- **Using it:** turn on **Govt schools** under Show. The key on the map shows or hides each level. The state panel has a table by district, with a button on each row to show or hide that district's schools. The district panel has the same button. Hover a school for its name, level and UDISE code.
+
 ## Population figures
 
 | Level | Figure shown |
