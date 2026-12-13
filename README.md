@@ -38,7 +38,7 @@ Zila is a single-file map of India. Open `index.html` in any browser; it needs n
   - **Measures** (about 40): population 2011 and 2026, change, people per km², households, sex ratio, share living in towns, number of towns, children under 18 and each age band, girls per 1,000 boys, literacy (all, male, female, gap), Scheduled Castes and Tribes, work (share working, women working, cultivators, agricultural labourers, household industry, other work).
   - **Charts:** headline figures (total, the area's value, highest, lowest); a ranking with the area's value as a reference line; children by age and sex. Under **More charts**: a scatter of the measure against the comparison (dot size = people); the make-up of the area and the top places (workers by type, SC/ST, towns and villages, children by age, children by sex); a sortable table.
   - **Click** a bar, dot or row to select a place: it is highlighted in every chart, and **Open on the map** takes you there.
-  - **Colour the map by this** shades the map by the measure in five equal-sized sets, with a key; **Back to group colours** undoes it.
+  - **Colour the map by this** shades the map by the measure in five equal-sized sets, with a key; **Back to group colours** undoes it. The map always shows a rate, never a raw count, so big districts don't stand out by size alone: population becomes people per km², households becomes people per household, children (all or one age band) become a share of all people, and towns become towns per 10 lakh people. The button says which rate it will use, and hovering a place shows both the rate and the count.
   - **Download CSV** saves the table with every measure, estimates marked.
   - Rates for a group or state are worked out from the summed counts, not averaged.
 - **Search** finds any state or district.
@@ -51,7 +51,7 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 
 - **Name and mark:** Zila ("zila" means district). The mark is a blue rounded square with a white dot.
 - **Type:** Source Sans 3 throughout (Google Fonts), following Datawrapper's guide to fonts for charts and tables: a sans-serif of normal width, regular weight for text, bold only for titles and emphasis. Numbers use lining, tabular figures so they line up. No text is smaller than 12px.
-- **Charts** follow Tufte's principles: bars start at zero, one axis per chart, the same colours for the same thing everywhere (ISL blue, I-League orange), and ordered colours for ordered groups (age bands run light to dark, youngest to oldest).
+- **Charts** follow Tufte's principles: bars start at zero, one axis per chart, the map coloured by rates rather than counts, the same colours for the same thing everywhere (ISL blue, I-League orange), and ordered colours for ordered groups (age bands run light to dark, youngest to oldest).
 - The PDF plan is set in Helvetica, which jsPDF has built in.
 
 ## Population figures

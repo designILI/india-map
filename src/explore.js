@@ -85,7 +85,15 @@ const MS = [
     {k: 'ot', l: 'Other work (% of workers), 2011', f: u => rt(I(u, 'ot'), I(u, 'work')), t: 'p1'},
   ]],
 ];
-const MM = new Map(MS.flatMap(([, ms]) => ms).map(m => [m.k, m]));
+/* rates the map is coloured by when the chosen measure is a count (Tufte: standardised units, so big places don't win by size alone) */
+const MX = [
+  {k: 'dens11', l: 'People per km², 2011', f: u => u.area && u.p11 != null ? u.p11 / u.area : null, t: 'n0'},
+  {k: 'dens26', l: 'People per km², 2026 (projected)', f: u => u.area && u.p26 != null ? u.p26 / u.area : null, t: 'n0', est: () => true},
+  {k: 'townr', l: 'Towns of 10,000 or more, per 10 lakh people, 2011', f: u => rt(u.towns, u.p11, 1e6), t: 'd2'},
+  ...AGES.bands.map((b, i) => ({k: 'bp' + i, l: () => `Children aged ${b.toLowerCase()} (% of people), ${yr()}`, f: u => rt(band(u, i), band(u, i) == null ? null : popM(u)), t: 'p1', est: () => Y26()})),
+];
+const RATE = {pop: 'dens', p11: 'dens11', p26: 'dens26', hh: 'hhs', towns: 'townr', u18: 'u18p', ...Object.fromEntries(AGES.bands.map((b, i) => ['b' + i, 'bp' + i]))};
+const MM = new Map([...MS.flatMap(([, ms]) => ms), ...MX].map(m => [m.k, m]));
 const lab = m => typeof m.l === 'function' ? m.l() : m.l;
 const isEst = (m, lvl) => (m.est && m.est()) && (lvl === 'd' || lvl === 'sp' || m.k !== 'pop' && m.k !== 'p26');
 function fmtV(v, t) {
@@ -186,6 +194,8 @@ function exploreHTML() {
   $('#xC').innerHTML = MS.map(([cat, ms]) => `<optgroup label="${esc(cat)}">${ms.map(m => `<option value="${m.k}"${m.k === X.c ? ' selected' : ''}>${esc(lab(m))}</option>`).join('')}</optgroup>`).join('');
   $('#xComp').innerHTML = Object.entries(COMPS).map(([k, c]) => `<option value="${k}"${k === X.comp ? ' selected' : ''}>${esc(typeof c.l === 'function' ? c.l() : c.l)}</option>`).join('');
   $('#xTop').value = String(X.top);
+  const rk = RATE[X.m]; $('#xMap').textContent = rk ? 'Colour the map by ' + lab(MM.get(rk)).replace(/, (2011|2026).*$/, '').replace(/^./, c => c.toLowerCase()) : 'Colour the map by this';
+  $('#xMap').title = rk ? 'The map shows a rate, not the count, so big places do not stand out by size alone' : 'Shade the map by this measure';
 }
 
 let xTipEl = null;
@@ -388,23 +398,24 @@ let CM = null;
 function buildCM() {
   CM = null; if (!S.cmap) return;
   if (S.cmap.fb) { buildFbCM(); return; }
-  const m = MM.get(S.cmap.m); if (!m) { S.cmap = null; return; }
+  const m0 = MM.get(S.cmap.m); if (!m0) { S.cmap = null; return; }
+  const m = RATE[m0.k] ? MM.get(RATE[m0.k]) : m0, from = m === m0 ? null : m0;
   const lvl = m.only || S.cmap.lvl;
   const us = lvl === 's' ? POP.states.map(unitS) : POP.districts.map(d => unitD(d));
   const vals = us.map(u => [u, m.f(u)]).filter(([, v]) => v != null && isFinite(v));
   const q = d3.scaleQuantile().domain(vals.map(([, v]) => v)).range(CM_COL);
   const by = new Map(vals.map(([u, v]) => [u.key, v]));
-  CM = {m, lvl, q, by, s: new Map(), d: new Map()};
+  CM = {m, from, lvl, q, by, s: new Map(), d: new Map()}; if (from) CM.cnt = new Map(us.map(u => [u.key, from.f(u)]));
   if (lvl === 's') for (const s of POP.states) { const v = by.get('s:' + s.id); CM.s.set(s.id, v == null ? C.mute : q(v)); }
   else for (const d of POP.districts) { const v = by.get('d:' + d.id); CM.d.set(d.id, v == null ? C.mute : q(v)); }
   const th = q.quantiles(), ext = d3.extent(vals, ([, v]) => v);
   const edges = [ext[0], ...th, ext[1]];
   $('#cmleg').hidden = false;
-  $('#cmleg').innerHTML = `<b>${esc(lab(m))}</b>${isEst(m, lvl) ? ' <span class="est">estimate</span>' : ''}<br><small>${lvl === 's' ? 'States' : 'Districts'}, in five equal-sized sets</small>
+  $('#cmleg').innerHTML = `<b>${esc(lab(m))}</b>${isEst(m, lvl) ? ' <span class="est">estimate</span>' : ''}<br><small>${lvl === 's' ? 'States' : 'Districts'}, in five equal-sized sets${from ? '. A rate, so big places don\'t stand out by size alone' : ''}</small>
     ${CM_COL.map((c, i) => `<div class="cmr"><i style="background:${c}"></i>${fmtV(edges[i], m.t)} to ${fmtV(edges[i + 1], m.t)}</div>`).join('')}
     <div class="cmr"><i style="background:${C.mute}"></i>No figure</div><button class="sm" id="cmOff">Back to group colours</button>`;
 }
-function cmValue(key) { if (!CM) return ''; if (CM.tip) return CM.tip(key); const [t, v] = key.split(':'); const k = CM.lvl === 's' ? 's:' + (t === 's' ? v : D.get(+v).st) : key; const x = CM.by.get(k); return `<br>${esc(lab(CM.m))}: ${fmtV(x, CM.m.t)}`; }
+function cmValue(key) { if (!CM) return ''; if (CM.tip) return CM.tip(key); const [t, v] = key.split(':'); const k = CM.lvl === 's' ? 's:' + (t === 's' ? v : D.get(+v).st) : key; const x = CM.by.get(k); return `<br>${esc(lab(CM.m))}: ${fmtV(x, CM.m.t)}` + (CM.cnt ? `<br>${esc(lab(CM.from))}: ${fmtV(CM.cnt.get(k), CM.from.t)}` : ''); }
 
 /* ---------- key findings: worked out from the figures in view, with ideas for football development ---------- */
 const sumA = v => v ? v.reduce((a, b) => a + b, 0) : null;
