@@ -228,7 +228,7 @@ def main():
                 rec["moved"] = sorted(moved)        # parts of the 2011 district now in these districts
         else:
             par = [k for k, _ in came.get(r.dist_lgd, Counter()).most_common()]
-            rec["from"] = [dict(n11=cdist.loc[k, "Name"].strip(), p11=int(cdist.loc[k, "TOT_P"])) for k in par if k in cdist.index]
+            rec["from"] = [dict(n11=cdist.loc[k, "Name"].strip(), p11=int(cdist.loc[k, "TOT_P"]), c11=int(k)) for k in par if k in cdist.index]
             if r.dtname in NOT_ENUMERATED:
                 rec["noncensus"] = True             # Census 2011 did not enumerate this area
             elif not rec["from"]:

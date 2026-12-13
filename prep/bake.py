@@ -15,7 +15,8 @@ def js(obj, sid):
 html = (ROOT / "src" / "app.html").read_text(encoding="utf-8")
 libs = "\n".join(f"<script>/* {n} (ISC licence, see vendor/) */\n{(ROOT / 'vendor' / n).read_text(encoding='utf-8')}\n</script>" for n in VENDOR)
 data = js(json.loads((ROOT / "data" / "india.topo.json").read_text(encoding="utf-8")), "topo") + "\n" + \
-       js(json.loads((ROOT / "data" / "population.json").read_text(encoding="utf-8")), "pop")
+       js(json.loads((ROOT / "data" / "population.json").read_text(encoding="utf-8")), "pop") + "\n" + \
+       js(json.loads((ROOT / "data" / "ages.json").read_text(encoding="utf-8")), "ages")
 assert "<!--VENDOR-->" in html and "<!--DATA-->" in html
 out = html.replace("<!--VENDOR-->", libs).replace("<!--DATA-->", data)
 (ROOT / "index.html").write_text(out, encoding="utf-8")
