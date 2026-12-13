@@ -262,12 +262,11 @@ function rankChart(el, us, val, m, allV, sc, lvl) {
   const o = [...us].sort((a, b) => (val(a) - val(b)) * (X.asc ? 1 : -1));
   const n = X.top === 0 ? o.length : Math.min(X.top, o.length), rows = o.slice(0, n);
   if (X.sel && !rows.some(u => u.key === X.sel)) { const s = o.find(u => u.key === X.sel); if (s) rows.push(s); }
-  const W = el.clientWidth || 500, rh = 22, top = 16, H = rows.length * rh + 30 + top, lw = Math.min(170, W * 0.34), vw2 = 78;
+  const W = el.clientWidth || 500, rh = 22, top = 16, H = rows.length * rh + top + 10, lw = Math.min(170, W * 0.34), vw2 = 78;
   const vmax = d3.max(rows, val) || 1, vmin = Math.min(0, d3.min(rows, val) || 0);
   const x = d3.scaleLinear().domain([vmin, Math.max(vmax, allV || 0)]).range([lw, W - vw2]).nice();
   const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `Ranking by ${lab(m)}`);
-  svg.append('g').attr('transform', `translate(0,${H - 22})`).attr('class', 'ax').call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - lw - vw2) / 90))).tickFormat(v => m.t === 'p1' ? v + '%' : compactN(v)).tickSizeOuter(0));
-  svg.append('g').attr('class', 'grid').selectAll('line').data(x.ticks(Math.max(2, Math.floor((W - lw - vw2) / 90)))).join('line').attr('x1', d => x(d)).attr('x2', d => x(d)).attr('y1', top).attr('y2', H - 22);
+  svg.append('line').attr('class', 'base').attr('x1', x(0)).attr('x2', x(0)).attr('y1', top).attr('y2', H - 4);
   const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (d, i) => `translate(0,${i * rh + 4 + top})`).attr('class', d => 'row' + (d.key === X.sel ? ' on' : '')).style('cursor', 'pointer')
     .on('click', (e, d) => setSel(d.key)).on('mousemove', (e, d) => xTip(e, tipFor(d))).on('mouseleave', e => xTip(e, null));
   g.append('rect').attr('x', 0).attr('width', W).attr('height', rh).attr('fill', 'transparent');
@@ -277,7 +276,7 @@ function rankChart(el, us, val, m, allV, sc, lvl) {
   g.append('text').attr('x', d => x(Math.max(0, val(d))) + 5).attr('y', rh / 2).attr('dy', '0.35em').attr('class', 'val').text(d => fmtV(val(d), m.t));
   if (allV != null) {
     const ax = x(allV);
-    svg.append('line').attr('x1', ax).attr('x2', ax).attr('y1', top - 2).attr('y2', H - 22).attr('class', 'ref');
+    svg.append('line').attr('x1', ax).attr('x2', ax).attr('y1', top - 2).attr('y2', H - 4).attr('class', 'ref');
     const right = ax > W - 160;
     svg.append('text').attr('x', right ? ax - 4 : ax + 4).attr('y', 10).attr('text-anchor', right ? 'end' : 'start').attr('class', 'reft').text(`${sc.name}: ${fmtV(allV, m.t)}`);
   }

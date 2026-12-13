@@ -256,7 +256,7 @@ async function planPDF() {
       y += lh;
     });
   };
-  const heading = t => { ensure(32); y += 3; font(true, 12.5); doc.text(pdfClean(t).toUpperCase(), M, y + 4.5); doc.setDrawColor(14, 61, 126); doc.setLineWidth(0.6); doc.line(M, y + 6.5, M + 18, y + 6.5); y += 10; };
+  const heading = t => { ensure(32); y += 3; font(true, 12.5); doc.text(pdfClean(t), M, y + 4.5); doc.setDrawColor(14, 61, 126); doc.setLineWidth(0.6); doc.line(M, y + 6.5, M + 18, y + 6.5); y += 10; };
   const table = tb => {
     ensure(40);
     const ths = [...tb.querySelectorAll('thead th')], num = ths.map(th => th.classList.contains('n'));

@@ -80,7 +80,7 @@ body.xview #explore{display:block}
 .cv .lbl{fill:var(--ink)}.cv .lbl.b,.cv .row.on .lbl{font-weight:700}
 .cv .val,.cv .lgd,.cv .ft,.cv .reft,.cv .axt{fill:var(--muted)}.cv .hd{fill:var(--ink);font-weight:700}
 .cv .ax text{fill:var(--muted)}.cv .ax path,.cv .ax line{stroke:var(--line)}
-.cv .grid line{stroke:var(--line);stroke-opacity:.6}
+.cv .grid line{stroke:var(--line);stroke-opacity:.45}.cv .base{stroke:var(--line)}
 .cv .ref{stroke:var(--ink);stroke-dasharray:4 3;stroke-opacity:.55}
 .cv .row:hover rect:first-child{fill:var(--soft)}
 .cv .dl{fill:var(--ink);font-size:12px;paint-order:stroke;stroke:var(--panel);stroke-width:3px}.cv .dl.on{font-weight:700}
@@ -110,7 +110,7 @@ section.box h2{font-size:18px;margin-bottom:8px}
 #ipop[hidden]{display:none}
 #ipop h4{font:600 16px/1.2 'Source Sans 3',Arial,sans-serif;margin:0 0 6px}
 #ipop p{margin:0 0 7px}
-#ipop .fb{border-left:3px solid var(--accent);padding:4px 8px;background:var(--soft);border-radius:0 6px 6px 0}
+#ipop .fb{border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:6px 10px;background:var(--soft);border-radius:6px}
 #ipopX{float:right;margin-top:2px}
 details.dd{position:relative;display:inline-block}
 .chips{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.chl{font-size:13px;color:var(--muted);margin-right:2px}
@@ -129,9 +129,9 @@ details.dd .ddp{position:absolute;z-index:8;top:calc(100% + 4px);left:0;min-widt
 details.dd.up .ddp{top:auto;bottom:calc(100% + 4px)}
 details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
 .xf{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
-.find{margin-top:12px;border-left:4px solid var(--accent)}
+.find{margin-top:12px}
 .find .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 22px;margin-top:6px}
-.find h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:4px 0;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
+.find h4{font-size:15px;color:var(--ink);margin:4px 0;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
 .find ul{margin:0;padding-left:18px}.find li{margin:0 0 7px;font-size:14.5px}
 .find .ideas li::marker{content:'→  ';color:var(--accent)}
 .find .bm{color:var(--muted);font-size:13px}
@@ -140,7 +140,7 @@ details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
 #xGcmpC{margin-top:12px}
 #xMore{margin-top:12px}
 #xMore>summary{cursor:pointer;font-weight:600;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
-#xPlanC{margin-top:12px;border-left:4px solid #0e3d7e}
+#xPlanC{margin-top:12px}
 .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:4px 24px;margin-top:6px}
 .plan>.wide{grid-column:1/-1}
 .plan .tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.plan figure.viz{max-width:760px}
@@ -150,7 +150,7 @@ ol.steps,.plan ol.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gr
 ol.steps li,.plan ol.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FBFAF7;margin:0}ol.steps b{display:block;font-size:15px;margin:4px 0 2px}ol.steps p{margin:0;font-size:13.5px;line-height:1.45}
 .sn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0e3d7e;color:#fff;font-weight:700;font-size:14px}
 .xf[hidden]{display:none}
-.plan h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 4px;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
+.plan h4{font-size:16px;color:var(--ink);margin:18px 0 6px;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
 .plan ul,.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin:0 0 6px;font-size:14px}
 .plan table.xt{font-size:13px}.plan table.xt td{vertical-align:top}
 #xPlanC .cav{font-size:12.5px;color:var(--muted);margin:6px 0 0}
@@ -192,10 +192,10 @@ th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600
 th.n,td.n{text-align:right;font-variant-numeric:tabular-nums}
 td{padding:6px 8px;border-bottom:1px solid var(--line)}
 #list tr{cursor:pointer}#list tbody tr:hover{background:var(--soft)}
-#list tr.sel{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+#list tr.sel{background:var(--soft);font-weight:700}
 .sw{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;border:1px solid rgba(0,0,0,.15)}
 .grp{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}
-.grp.on{border-color:var(--accent);box-shadow:inset 4px 0 0 var(--accent);background:var(--soft)}
+.grp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}
 .grp .top{display:flex;gap:6px;align-items:center}
 .grp input[type=color]{width:36px;height:36px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}
 .grp input.name{flex:1;font-weight:700;padding:6px 8px}
@@ -204,10 +204,10 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:1px 3px 1px 9px;display:inline-flex;align-items:center;gap:2px;background:var(--panel)}
 .chip button{min-height:24px;border:0;padding:0 6px;background:none;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-#note{font-size:13px;border-left:3px solid var(--accent);padding:6px 10px;background:var(--soft);margin-top:8px;display:none;white-space:pre-line}
+#note{font-size:13px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:6px;padding:6px 10px;background:var(--soft);margin-top:8px;display:none;white-space:pre-line}
 #rep{position:fixed;right:0;top:54px;bottom:0;width:min(640px,100%);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(22,35,59,.12);z-index:30;overflow:auto;padding:0 18px 24px}
 #rep[hidden]{display:none}#rep .rh{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--line);z-index:1}
-#rep .rh .lbl{margin:0;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}#rep h2{margin:2px 0 0;font-size:21px}
+#rep .rh .lbl{margin:2px 0 0;font-size:13px;color:var(--muted)}#rep h2{margin:2px 0 0;font-size:21px}
 .repb{background:#0e3d7e;color:#fff;border-color:#0e3d7e}.repb:hover{background:#1b64be}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
 .tile{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#FBFAF7;display:flex;flex-direction:column;gap:2px}
@@ -349,7 +349,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </div></details>
 </section>
 </main>
-<aside id="rep" hidden tabindex="-1" aria-label="From the football reports"><div class="rh"><div><p class="lbl">From the football reports</p><h2 id="repH"></h2></div><button id="repX" class="sm" aria-label="Close">Close</button></div><div id="repB"></div></aside>
+<aside id="rep" hidden tabindex="-1" aria-label="From the football reports"><div class="rh"><div><h2 id="repH"></h2><p class="lbl">From the football reports</p></div><button id="repX" class="sm" aria-label="Close">Close</button></div><div id="repB"></div></aside>
 <div id="tip"></div>
 <div id="ipop" role="dialog" aria-modal="false" hidden><div id="ipopB"></div><button id="ipopX" class="sm" aria-label="Close">Close</button></div>
 <div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="mbody"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mclose">Close</button></div></div></div>
@@ -490,7 +490,10 @@ const SB = new Map(SF.map(f => [f.properties.st, gp.bounds(f)]));
 // levels of detail: shared borders are thinned once, so neighbours always meet exactly
 const TOLS = [1.2, 0.4, 0.13, 0.04, 0];
 // towns, district headquarters (kind 1) and state capitals (kind 2), in base space
-const PL = PLACES.t.map(([lon, lat, name, pop, d, kind, x2], i) => { const [x, y] = proj([lon, lat]); return {i, x, y, name, pop, d, kind, x2: !!x2}; });
+const PL = PLACES.t.map(([lon, lat, name, pop, d, kind, x2], i) => { const [x, y] = proj([lon, lat]); return {i, x, y, lon, lat, name, pop, d, kind, x2: !!x2}; });
+// label size follows population; a capital from Wikipedia has no count, so it borrows that of the largest census town
+// within about 15 km in its district (Mumbai takes Greater Mumbai's, for example)
+for (const t of PL) t.lp = t.pop || d3.max(PL.filter(u => u.d === t.d && u.pop && Math.hypot(u.lon - t.lon, (u.lat - t.lat)) < 0.14), u => u.pop) || 0;
 const PL_BY_D = d3.group(PL, t => t.d);
 // major cities: Census 2011 cities of 1 lakh or more ("Class I"), plus the three largest towns of every state, plus places added on request
 const BIG = new Set(PL.filter(t => t.pop >= 1e5 || t.x2).map(t => t.i)), BIG1 = new Set(PL.filter(t => t.pop >= 1e6).map(t => t.i));
@@ -694,7 +697,9 @@ function drawLabels() {
       const [x, y] = toScr(t.x, t.y); if (!inView(x, y)) continue;
       const m = {x, y, kind: as};
       if (as === 1 || as === 2) marks.push(m);
-      c.push({x, y, text: t.name, size: as === 2 ? 12.5 : 12, weight: as === 2 ? 700 : as ? 600 : 400, town: m,
+      // names sized by population, as on a good topographic map: bigger city, bigger name
+      const ps = t.lp >= 1e7 ? 16 : t.lp >= 4e6 ? 15 : t.lp >= 1e6 ? 14 : t.lp >= 3e5 ? 13 : 12;
+      c.push({x, y, text: t.name, size: as === 0 ? 12 : Math.max(as === 2 ? 12.5 : 12, ps), weight: as === 2 ? 700 : as ? 600 : 400, town: m,
         pri: (as === 2 ? 5e9 : as === 3 ? 3.6e9 : as ? (S.focus != null ? 3.5e9 : 2.9e9) : 0.9e9) + (t.pop || 0)});
     }
   }

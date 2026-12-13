@@ -1,5 +1,6 @@
 /* ---------- small SVG charts (strings, so they also go into the PDF) and the "From the reports" panel ---------- */
-const VC = {a: '#257de0', b: '#f47230', c: '#00b894', d: '#f2a600', ink: '#16233B', mut: '#5B6170', grid: '#E4DDCF', track: '#F2EDE3'};
+const TXC = c => ({'#257de0': '#1b5fb0', '#f47230': '#b84f16', '#00b894': '#00775f', '#f2a600': '#8a5d00'})[c] || c;
+const VC = {a: '#257de0', b: '#f47230', c: '#00b894', d: '#f2a600', ink: '#16233B', mut: '#5B6170', grid: '#EEE8DC', track: '#F2EDE3'};
 const SEQ = ['#0e3d7e', '#1b64be', '#338ced', '#84b9f3', '#cce3fd'];
 const xe = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const svgT = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 12}" font-weight="${o.w || 400}" fill="${o.c || VC.ink}"${o.a ? ` text-anchor="${o.a}"` : ''} font-family="'Source Sans 3', Arial, sans-serif">${xe(t)}</text>`;
@@ -13,8 +14,8 @@ function hbars(rows, o = {}) {
   const W = o.W || 600, lw = o.lw || 150, vw = o.vw || 60, rh = o.rh || 22, top = o.legend ? 26 : 6, H = top + rows.length * rh + 18;
   const mx = o.max || Math.max(...rows.flatMap(r => [r.a || 0, r.b || 0]), 0.01) * 1.05, x = v => lw + (W - lw - vw) * v / mx;
   let s = '';
-  if (o.legend) { let lx = lw; for (const [c, t, sh] of o.legend) { s += sh === 'd' ? `<rect x="${lx}" y="6" width="9" height="9" transform="rotate(45 ${lx + 4.5} 10.5)" fill="${c}"/>` : `<circle cx="${lx + 5}" cy="10.5" r="5" fill="${c}"/>`; s += svgT(lx + 14, 15, t, {s: 12, c: VC.mut}); lx += 26 + t.length * 6.6; } }
-  for (const t of [0, mx / 2]) s += `<line x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${H - 18}" stroke="${VC.grid}"/>`;
+  if (o.legend) { let lx = lw; for (const [c, t, sh] of o.legend) { s += sh === 'd' ? `<rect x="${lx}" y="6" width="9" height="9" transform="rotate(45 ${lx + 4.5} 10.5)" fill="${c}"/>` : `<circle cx="${lx + 5}" cy="10.5" r="5" fill="${c}"/>`; s += svgT(lx + 14, 15, t, {s: 12, w: 600, c: TXC(c)}); lx += 26 + t.length * 6.6; } }
+  s += `<line x1="${x(0)}" x2="${x(0)}" y1="${top}" y2="${H - 18}" stroke="${VC.grid}"/>`;
   rows.forEach((r, i) => {
     const y = top + i * rh, cy = y + rh / 2;
     s += `<g data-tip="${xe(r.tip || '')}">` + `<rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/>` + svgT(lw - 8, cy + 4, r.label, {a: 'end', w: r.hi ? 700 : 400, s: 12.5});
@@ -56,17 +57,18 @@ function stack100(rows, o = {}) {
 
 // two-line chart over seasons
 function lines2(xl, series, o = {}) {
-  const W = o.W || 600, H = o.H || 210, ml = 38, mr = 100, mt = 26, mb = 26;
+  const W = o.W || 600, H = o.H || 200, ml = 38, mr = 110, mt = 12, mb = 26;
   const mx = Math.max(...series.flatMap(s => s.v)) * 1.1, x = i => ml + (W - ml - mr) * i / (xl.length - 1), y = v => H - mb - (H - mt - mb) * v / mx;
-  let s = '', lx = ml;
-  for (const sr of series) { s += `<line x1="${lx}" x2="${lx + 16}" y1="11" y2="11" stroke="${sr.c}" stroke-width="2"/>` + svgT(lx + 20, 15, sr.n, {s: 12, c: VC.mut}); lx += 40 + sr.n.length * 6.6; }
+  let s = '';
   for (const t of d3.ticks(0, mx, 4)) s += `<line x1="${ml}" x2="${W - mr}" y1="${y(t)}" y2="${y(t)}" stroke="${VC.grid}"/>` + svgT(ml - 6, y(t) + 4, t + '%', {a: 'end', s: 12, c: VC.mut});
   xl.forEach((l, i) => { if (i % 2 === 0 || i === xl.length - 1) s += svgT(x(i), H - 8, l, {a: 'middle', s: 12, c: VC.mut}); });
+  const ends = series.map(sr => ({sr, y: y(sr.v[sr.v.length - 1])})).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 15) ends[i].y = ends[i - 1].y + 15;
   for (const sr of series) {
     s += `<path d="${sr.v.map((v, i) => (i ? 'L' : 'M') + x(i) + ',' + y(v)).join('')}" fill="none" stroke="${sr.c}" stroke-width="2"/>`;
     sr.v.forEach((v, i) => { s += `<g data-tip="${xe(`${sr.n}, ${xl[i]}: ${v}%`)}"><circle cx="${x(i)}" cy="${y(v)}" r="9" fill="transparent"/><circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${sr.c}" stroke="#fff" stroke-width="2"/></g>`; });
-    const last = sr.v[sr.v.length - 1]; s += svgT(W - mr + 8, y(last) + 4, `${sr.n} ${last}%`, {s: 12, w: 600, c: VC.ink});
   }
+  for (const e of ends) s += svgT(W - mr + 8, e.y + 4, `${e.sr.n} ${e.sr.v[e.sr.v.length - 1]}%`, {s: 12, w: 600, c: TXC(e.sr.c)});
   return svgWrap(W, H, s, o.label || 'Line chart');
 }
 
@@ -124,7 +126,7 @@ function clusterCard(name, f) {
   if (k.split) h += viz('Which league those minutes are in', stack100([{label: '', segs: [{v: k.split[1], c: VC.a, t: `ISL ${k.split[1]}%`, tip: `ISL: ${k.split[1]}%`}, {v: k.split[0], c: VC.b, t: `I-League ${k.split[0]}%`, tip: `I-League: ${k.split[0]}%`}]}], {lw: 0, rh: 34, label: 'League split'}));
   h += viz('National teams: share of India\'s minutes, by team', hbars(['sr', 'u23', 'u20', 'u17'].map(t => { const v = k.nt[t]; return {label: {sr: 'Senior', u23: 'Under-23', u20: 'Under-20', u17: 'Under-17'}[t], a: v[1], vl: `${p1(v[1])} · ${ordn(v[2])}`, hi: v[2] <= 3, tip: `${v[0]} players, ${p1(v[1])} of minutes, ${ordn(v[2])} of the states`}; }), {lw: 110, vw: 90, label: `${name}: national teams`}), 'Bold, darker bars: top three in India.');
   if (k.trend) h += viz('Share of Indian players\' minutes, season by season', lines2(FB.seasons, [{n: 'ISL', v: k.trend.isl, c: VC.a}, {n: 'I-League', v: k.trend.il, c: VC.b}], {label: `${name}: by season`}), 'Report A appendix.');
-  if (k.age) h += viz(`Who is playing now: ${esc(k.age.state)} players' minutes by age, 2024-25`, stack100([{label: '', segs: k.age.v.map(([a, v], i) => ({v, c: SEQ[4 - i], dark: i < 2, t: `${a} ${v}%`, tip: `${a}: ${v}% of minutes`}))}], {lw: 0, rh: 38, legend: k.age.v.map(([a, v], i) => [SEQ[4 - i], `${a} ${v}%`]), label: 'Minutes by age'}));
+  if (k.age) { const top = Math.max(...k.age.v.map(([, v]) => v)); h += viz(`Who is playing now: ${esc(k.age.state)} players' minutes by age, 2024-25`, hbars(k.age.v.map(([a, v]) => ({label: a, a: v, c: VC.a, hi: v === top, vl: `${v}%`, tip: `${a}: ${v}% of minutes`})), {lw: 110, vw: 60, max: 100, label: 'Minutes by age'}), 'Youngest at the top. Bars on a scale of 100%, so they add up to the whole.'); }
   if (k.clubs) h += viz('Clubs that recruited its players: share of the state\'s minutes', hbars(k.clubs.slice(0, 10).map(([c, loc, lvl, se, pl, stm, cm]) => ({label: c + (loc ? ' (local)' : ''), a: stm, c: loc ? VC.a : '#84b9f3', hi: !!loc, vl: `${p1(stm)}`,
     tip: `${c} (${lvl}): ${pl} players over ${se} seasons; ${p1(stm)} of the state's minutes; they were ${p1(cm)} of the club's minutes`})), {lw: 150, label: `${name}: clubs`}), 'Dark bars: the region\'s own clubs. Top 10 of 15 in the report.');
   if (k.flag) h += `<p class="vnote">${esc(k.flag)}</p>`;
