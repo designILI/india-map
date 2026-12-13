@@ -18,10 +18,11 @@ data = js(json.loads((ROOT / "data" / "india.topo.json").read_text(encoding="utf
        js(json.loads((ROOT / "data" / "population.json").read_text(encoding="utf-8")), "pop") + "\n" + \
        js(json.loads((ROOT / "data" / "ages.json").read_text(encoding="utf-8")), "ages") + "\n" + \
        js(json.loads((ROOT / "data" / "indicators.json").read_text(encoding="utf-8")), "ind") + "\n" + \
-       js({k: v for k, v in json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8")).items() if k != "review"}, "places")
+       js({k: v for k, v in json.loads((ROOT / "data" / "places.json").read_text(encoding="utf-8")).items() if k != "review"}, "places") + "\n" + \
+       js(json.loads((ROOT / "data" / "football.json").read_text(encoding="utf-8")), "fb")
 assert "<!--VENDOR-->" in html and "<!--DATA-->" in html
 assert "/*EXPLORE*/" in html
-html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8"))
+html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "football.js").read_text(encoding="utf-8"))
 out = html.replace("<!--VENDOR-->", libs).replace("<!--DATA-->", data)
 (ROOT / "index.html").write_text(out, encoding="utf-8")
 print(f"wrote index.html ({len(out.encode()) / 1024:.0f} KB)")

@@ -1,0 +1,1209 @@
+{
+ "sources": {
+  "A": {
+   "title": "Our Talent Clusters: Indian football's hotbeds & how to develop them",
+   "period": "ISL and I-League 2014-15 to 2024-25; RF Development League 2022-23 to 2024-25"
+  },
+  "B": {
+   "title": "Mapping Our Minutes: Birthplace (place of early development) in Indian football",
+   "period": "ISL and I-League 2014-15 to 2022-23; national teams"
+  },
+  "note": "Both reports say they are not formal documents and do not represent any organization or individual. Figures are copied from them as printed."
+ },
+ "d": [
+  {
+   "n": "Aizawl",
+   "ds": [
+    261
+   ],
+   "pro": 7.52,
+   "rfdl": 6.17,
+   "pl": 96,
+   "cl": "Aizawl+"
+  },
+  {
+   "n": "South Goa",
+   "ds": [
+    552
+   ],
+   "pro": 6.99,
+   "rfdl": 8.23,
+   "pl": 95,
+   "cl": "South Goa talukas"
+  },
+  {
+   "n": "Imphal East",
+   "ds": [
+    255
+   ],
+   "pro": 4.47,
+   "rfdl": 4.31,
+   "pl": 63,
+   "cl": "Imphal Valley+"
+  },
+  {
+   "n": "Hooghly",
+   "ds": [
+    312
+   ],
+   "pro": 3.63,
+   "rfdl": 2.01,
+   "pl": 29,
+   "cl": "Kolkata++"
+  },
+  {
+   "n": "Imphal West",
+   "ds": [
+    256
+   ],
+   "pro": 3.58,
+   "rfdl": 6.67,
+   "pl": 49,
+   "cl": "Imphal Valley+"
+  },
+  {
+   "n": "North 24 Parganas",
+   "ds": [
+    303
+   ],
+   "pro": 3.58,
+   "rfdl": 1.93,
+   "pl": 27,
+   "cl": "Kolkata++"
+  },
+  {
+   "n": "Mumbai",
+   "ds": [
+    482,
+    483
+   ],
+   "pro": 3.29,
+   "rfdl": 2.62,
+   "pl": 64,
+   "cl": "Mumbai Metro"
+  },
+  {
+   "n": "East Khasi Hills",
+   "ds": [
+    274
+   ],
+   "pro": 3.09,
+   "rfdl": 1.59,
+   "pl": null,
+   "cl": "Solo district"
+  },
+  {
+   "n": "Thoubal",
+   "ds": [
+    259
+   ],
+   "pro": 2.96,
+   "rfdl": 2.93,
+   "pl": 40,
+   "cl": "Imphal Valley+"
+  },
+  {
+   "n": "Navi Mumbai - Thane",
+   "ds": [
+    497
+   ],
+   "pro": 2.76,
+   "rfdl": 1.11,
+   "pl": 17,
+   "cl": "Mumbai Metro"
+  },
+  {
+   "n": "Hoshiarpur",
+   "ds": [
+    33
+   ],
+   "pro": 2.75,
+   "rfdl": null,
+   "pl": 18,
+   "cl": "North West Punjab + Chandigarh"
+  },
+  {
+   "n": "Malappuram",
+   "ds": [
+    562
+   ],
+   "pro": 2.67,
+   "rfdl": 5.08,
+   "pl": 38,
+   "cl": "North Central Kerala"
+  },
+  {
+   "n": "Lunglei",
+   "ds": [
+    265
+   ],
+   "pro": 2.47,
+   "rfdl": 1.08,
+   "pl": 29,
+   "cl": "Aizawl+"
+  },
+  {
+   "n": "Delhi",
+   "ds": [
+    84,
+    85,
+    82,
+    794,
+    81,
+    80,
+    796,
+    77,
+    795,
+    79,
+    670,
+    78,
+    83
+   ],
+   "pro": 2.47,
+   "rfdl": 1.3,
+   "pl": null,
+   "cl": "Solo district"
+  },
+  {
+   "n": "Bishnupur",
+   "ds": [
+    252
+   ],
+   "pro": 2.38,
+   "rfdl": 1.57,
+   "pl": 32,
+   "cl": "Imphal Valley+"
+  },
+  {
+   "n": "Churachandpur",
+   "ds": [
+    254
+   ],
+   "pro": 2.25,
+   "rfdl": 2.07,
+   "pl": 19,
+   "cl": "Imphal Valley+"
+  },
+  {
+   "n": "North Goa",
+   "ds": [
+    551
+   ],
+   "pro": 2.15,
+   "rfdl": 2.69,
+   "pl": 44,
+   "cl": "South Goa talukas"
+  },
+  {
+   "n": "Chandigarh",
+   "ds": [
+    44
+   ],
+   "pro": 1.82,
+   "rfdl": null,
+   "pl": 15,
+   "cl": "North West Punjab + Chandigarh"
+  },
+  {
+   "n": "Gurdaspur",
+   "ds": [
+    32
+   ],
+   "pro": 1.58,
+   "rfdl": null,
+   "pl": 13,
+   "cl": "North West Punjab + Chandigarh"
+  },
+  {
+   "n": "Jalandhar",
+   "ds": [
+    34
+   ],
+   "pro": 1.57,
+   "rfdl": null,
+   "pl": 12,
+   "cl": "North West Punjab + Chandigarh"
+  },
+  {
+   "n": "Srinagar",
+   "ds": [
+    13
+   ],
+   "pro": 1.54,
+   "rfdl": null,
+   "pl": null,
+   "cl": "Solo district"
+  },
+  {
+   "n": "Champhai",
+   "ds": [
+    262
+   ],
+   "pro": 1.48,
+   "rfdl": 1.86,
+   "pl": 16,
+   "cl": "Aizawl+"
+  },
+  {
+   "n": "Thrissur",
+   "ds": [
+    566
+   ],
+   "pro": 1.32,
+   "rfdl": 1.25,
+   "pl": 19,
+   "cl": "North Central Kerala"
+  },
+  {
+   "n": "South 24 Parganas",
+   "ds": [
+    304
+   ],
+   "pro": 1.22,
+   "rfdl": null,
+   "pl": 13,
+   "cl": "Kolkata++"
+  },
+  {
+   "n": "Kozhikode",
+   "ds": [
+    561
+   ],
+   "pro": 1.22,
+   "rfdl": 2.76,
+   "pl": 15,
+   "cl": "North Central Kerala"
+  },
+  {
+   "n": "Kolkata",
+   "ds": [
+    315
+   ],
+   "pro": 1.14,
+   "rfdl": 1.69,
+   "pl": 34,
+   "cl": "Kolkata++"
+  },
+  {
+   "n": "Bengaluru",
+   "ds": [
+    525
+   ],
+   "pro": 1.05,
+   "rfdl": 3.14,
+   "pl": null,
+   "cl": "Solo district"
+  },
+  {
+   "n": "Kolasib",
+   "ds": [
+    263
+   ],
+   "pro": 0.95,
+   "rfdl": null,
+   "pl": 19,
+   "cl": "Aizawl+"
+  },
+  {
+   "n": "Ludhiana",
+   "ds": [
+    36
+   ],
+   "pro": 0.88,
+   "rfdl": null,
+   "pl": 15,
+   "cl": "North West Punjab + Chandigarh"
+  },
+  {
+   "n": "Namchi",
+   "ds": [
+    227
+   ],
+   "pro": 0.85,
+   "rfdl": null,
+   "pl": null,
+   "cl": "Solo district"
+  },
+  {
+   "n": "Chennai",
+   "ds": [
+    568
+   ],
+   "pro": 0.85,
+   "rfdl": 0.8,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Serchhip",
+   "ds": [
+    268
+   ],
+   "pro": 0.81,
+   "rfdl": null,
+   "pl": 11,
+   "cl": "Aizawl+"
+  },
+  {
+   "n": "Mamit",
+   "ds": [
+    266
+   ],
+   "pro": 0.75,
+   "rfdl": null,
+   "pl": null,
+   "cl": "Aizawl+"
+  },
+  {
+   "n": "Kasargod",
+   "ds": [
+    558
+   ],
+   "pro": 0.7,
+   "rfdl": 0.9,
+   "pl": 5,
+   "cl": "North Central Kerala"
+  },
+  {
+   "n": "Ukhrul",
+   "ds": [
+    260
+   ],
+   "pro": 0.67,
+   "rfdl": 0.57,
+   "pl": null,
+   "cl": "Imphal Valley+"
+  },
+  {
+   "n": "Trivandrum",
+   "ds": [
+    565
+   ],
+   "pro": null,
+   "rfdl": 2.14,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Palakkad",
+   "ds": [
+    563
+   ],
+   "pro": null,
+   "rfdl": 1.96,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Kangpokpi",
+   "ds": [
+    712
+   ],
+   "pro": null,
+   "rfdl": 1.77,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Ernakulam",
+   "ds": [
+    555
+   ],
+   "pro": null,
+   "rfdl": 1.28,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Kanyakumari",
+   "ds": [
+    575
+   ],
+   "pro": null,
+   "rfdl": 1.04,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Darjeeling",
+   "ds": [
+    309
+   ],
+   "pro": null,
+   "rfdl": 1.04,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Pune",
+   "ds": [
+    490
+   ],
+   "pro": null,
+   "rfdl": 1.03,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Nadia",
+   "ds": [
+    320
+   ],
+   "pro": null,
+   "rfdl": 0.85,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Ri Bhoi",
+   "ds": [
+    276
+   ],
+   "pro": null,
+   "rfdl": 0.73,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Burdwan",
+   "ds": [
+    306,
+    704
+   ],
+   "pro": null,
+   "rfdl": 0.72,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Chandel",
+   "ds": [
+    253
+   ],
+   "pro": null,
+   "rfdl": 0.7,
+   "pl": null,
+   "cl": null
+  },
+  {
+   "n": "Kannur",
+   "ds": [
+    557
+   ],
+   "pro": null,
+   "rfdl": null,
+   "pl": 7,
+   "cl": "North Central Kerala"
+  },
+  {
+   "n": "Howrah",
+   "ds": [
+    313
+   ],
+   "pro": null,
+   "rfdl": null,
+   "pl": 10,
+   "cl": "Kolkata++"
+  }
+ ],
+ "st": {
+  "14": {
+   "all": [
+    17.58,
+    null,
+    1
+   ],
+   "isl": [
+    14.75,
+    62,
+    2
+   ],
+   "il": [
+    19.53,
+    163,
+    1
+   ],
+   "isl_deb": [
+    18.63,
+    40,
+    1
+   ],
+   "il_deb": [
+    23.63,
+    117,
+    1
+   ],
+   "sr": [
+    13.11,
+    24,
+    3
+   ],
+   "u23": [
+    12.81,
+    14,
+    3
+   ],
+   "u20": [
+    23.54,
+    23,
+    1
+   ],
+   "u17": [
+    38.54,
+    26,
+    1
+   ]
+  },
+  "15": {
+   "all": [
+    13.41,
+    null,
+    2
+   ],
+   "isl": [
+    10.47,
+    50,
+    5
+   ],
+   "il": [
+    16.15,
+    145,
+    2
+   ],
+   "isl_deb": [
+    15.53,
+    32,
+    2
+   ],
+   "il_deb": [
+    20.24,
+    98,
+    2
+   ],
+   "sr": [
+    5.1,
+    10,
+    8
+   ],
+   "u23": [
+    10.68,
+    10,
+    4
+   ],
+   "u20": [
+    14.88,
+    12,
+    3
+   ],
+   "u17": [
+    6.35,
+    10,
+    4
+   ]
+  },
+  "19": {
+   "all": [
+    13.35,
+    null,
+    3
+   ],
+   "isl": [
+    15.35,
+    59,
+    1
+   ],
+   "il": [
+    11.38,
+    103,
+    3
+   ],
+   "isl_deb": [
+    10.03,
+    25,
+    4
+   ],
+   "il_deb": [
+    10.88,
+    51,
+    3
+   ],
+   "sr": [
+    16.48,
+    21,
+    2
+   ],
+   "u23": [
+    16.45,
+    12,
+    1
+   ],
+   "u20": [
+    11.71,
+    13,
+    4
+   ],
+   "u17": [
+    12.63,
+    10,
+    2
+   ]
+  },
+  "3": {
+   "all": [
+    11.46,
+    null,
+    4
+   ],
+   "isl": [
+    14.49,
+    46,
+    3
+   ],
+   "il": [
+    8.87,
+    82,
+    4
+   ],
+   "isl_deb": [
+    12.41,
+    27,
+    3
+   ],
+   "il_deb": [
+    6.59,
+    40,
+    5
+   ],
+   "sr": [
+    16.69,
+    20,
+    1
+   ],
+   "u23": [
+    14.65,
+    18,
+    2
+   ],
+   "u20": [
+    16.28,
+    15,
+    2
+   ],
+   "u17": [
+    12.33,
+    12,
+    3
+   ]
+  },
+  "30": {
+   "all": [
+    9.71,
+    null,
+    5
+   ],
+   "isl": [
+    11.87,
+    46,
+    4
+   ],
+   "il": [
+    8.22,
+    91,
+    5
+   ],
+   "isl_deb": [
+    5.21,
+    18,
+    7
+   ],
+   "il_deb": [
+    4.56,
+    33,
+    7
+   ],
+   "sr": [
+    13.09,
+    23,
+    4
+   ],
+   "u23": [
+    5.28,
+    4,
+    7
+   ]
+  },
+  "32": {
+   "all": [
+    7.14,
+    null,
+    7
+   ],
+   "isl": [
+    6.97,
+    35,
+    7
+   ],
+   "il": [
+    7.3,
+    74,
+    7
+   ],
+   "isl_deb": [
+    7.32,
+    19,
+    5
+   ],
+   "il_deb": [
+    7.62,
+    43,
+    4
+   ],
+   "sr": [
+    9.39,
+    16,
+    5
+   ],
+   "u23": [
+    7.12,
+    7,
+    5
+   ]
+  },
+  "33": {
+   "all": [
+    3.51,
+    null,
+    8
+   ],
+   "isl": [
+    2.63,
+    13,
+    9
+   ],
+   "il": [
+    4.42,
+    34,
+    8
+   ],
+   "isl_deb": [
+    5.1,
+    8,
+    8
+   ],
+   "il_deb": [
+    4.51,
+    16,
+    8
+   ]
+  },
+  "17": {
+   "all": [
+    2.98,
+    null,
+    9
+   ],
+   "il": [
+    4.16,
+    28,
+    9
+   ],
+   "il_deb": [
+    3.39,
+    18,
+    9
+   ],
+   "u20": [
+    3.02,
+    3,
+    7
+   ]
+  },
+  "11": {
+   "all": [
+    2.65,
+    null,
+    10
+   ],
+   "isl": [
+    2.95,
+    11,
+    8
+   ],
+   "il": [
+    2.44,
+    18,
+    10
+   ],
+   "isl_deb": [
+    3.05,
+    7,
+    9
+   ]
+  },
+  "18": {
+   "isl": [
+    2.55,
+    12,
+    10
+   ],
+   "isl_deb": [
+    2.95,
+    9,
+    10
+   ],
+   "u23": [
+    4.49,
+    4,
+    10
+   ],
+   "u20": [
+    4.99,
+    4,
+    5
+   ],
+   "u17": [
+    4.2,
+    5,
+    6
+   ]
+  },
+  "7": {
+   "isl": [
+    2.55,
+    8,
+    10
+   ],
+   "sr": [
+    5.85,
+    3,
+    6
+   ],
+   "u23": [
+    5.16,
+    3,
+    8
+   ]
+  },
+  "29": {
+   "il_deb": [
+    2.31,
+    12,
+    10
+   ],
+   "sr": [
+    2.86,
+    7,
+    9
+   ],
+   "u23": [
+    4.57,
+    4,
+    9
+   ]
+  }
+ },
+ "stnote": {
+  "27": "Greater Mumbai is ranked on its own in report B: 7.44% of minutes, 6th (p.19)."
+ },
+ "clusters": {
+  "Imphal Valley+": {
+   "pop_m": 2.85,
+   "pop_pct": 0.23,
+   "nt": {
+    "sr": [
+     24,
+     13.03,
+     3
+    ],
+    "u23": [
+     17,
+     14.8,
+     1
+    ],
+    "u20": [
+     20,
+     21.3,
+     1
+    ],
+    "u17": [
+     31,
+     39.2,
+     1
+    ]
+   },
+   "reserve": [
+    21,
+    1
+   ],
+   "local": 95,
+   "local_of": "Manipuri clubs",
+   "page": 20
+  },
+  "Aizawl+": {
+   "pop_m": 1.2,
+   "pop_pct": 0.09,
+   "nt": {
+    "sr": [
+     11,
+     5.5,
+     8
+    ],
+    "u23": [
+     11,
+     10.6,
+     4
+    ],
+    "u20": [
+     14,
+     18.6,
+     2
+    ],
+    "u17": [
+     12,
+     7.5,
+     4
+    ]
+   },
+   "reserve": [
+    7.5,
+    5
+   ],
+   "local": 95,
+   "local_of": "Mizo clubs",
+   "page": 21
+  },
+  "Kolkata++": {
+   "pop_m": 100,
+   "pop_pct": 7,
+   "nt": {
+    "sr": [
+     22,
+     15.8,
+     2
+    ],
+    "u23": [
+     13,
+     13.1,
+     2
+    ],
+    "u20": [
+     17,
+     12,
+     4
+    ],
+    "u17": [
+     10,
+     12.4,
+     2
+    ]
+   },
+   "reserve": [
+    7.5,
+    5
+   ],
+   "local": 44,
+   "local_of": "West Bengal clubs",
+   "page": 22
+  },
+  "North West Punjab + Chandigarh": {
+   "pop_m": 31,
+   "pop_pct": 2.2,
+   "nt": {
+    "sr": [
+     20,
+     16,
+     1
+    ],
+    "u23": [
+     16,
+     12.9,
+     3
+    ],
+    "u20": [
+     15,
+     13.4,
+     3
+    ],
+    "u17": [
+     12,
+     11.7,
+     3
+    ]
+   },
+   "reserve": [
+    2.6,
+    10
+   ],
+   "local": 27,
+   "local_of": "Punjab-based clubs",
+   "page": 23
+  },
+  "South Goa talukas": {
+   "nt": {
+    "sr": [
+     21,
+     12.9,
+     4
+    ],
+    "u23": [
+     4,
+     2.68,
+     12
+    ],
+    "u20": [
+     2,
+     1.65,
+     13
+    ],
+    "u17": [
+     3,
+     1.09,
+     16
+    ]
+   },
+   "reserve": [
+    11.2,
+    3
+   ],
+   "local": 71,
+   "local_of": "Goan clubs",
+   "page": 24
+  },
+  "North Central Kerala": {
+   "pop_m": 36,
+   "pop_pct": 2.5,
+   "nt": {
+    "sr": [
+     15,
+     8.9,
+     5
+    ],
+    "u23": [
+     10,
+     10.6,
+     5
+    ],
+    "u20": [
+     4,
+     2.5,
+     10
+    ],
+    "u17": [
+     2,
+     0.8,
+     17
+    ]
+   },
+   "reserve": [
+    12.4,
+    2
+   ],
+   "local": 82,
+   "local_of": "Kerala-based clubs",
+   "page": 25
+  },
+  "Mumbai Metro": {
+   "pop_m": 26,
+   "pop_pct": 1.78,
+   "nt": {
+    "sr": [
+     12,
+     6.5,
+     6
+    ],
+    "u23": [
+     7,
+     6.1,
+     6
+    ],
+    "u20": [
+     3,
+     3.9,
+     7
+    ],
+    "u17": [
+     3,
+     4.1,
+     5
+    ]
+   },
+   "reserve": [
+    3.7,
+    7
+   ],
+   "local": 56.2,
+   "local_of": "Mumbai-based clubs",
+   "page": 26
+  }
+ },
+ "bench": {
+  "start_age": "4 to 6",
+  "engaged_pct": [
+   8,
+   20
+  ],
+  "weeks": 40,
+  "matches": [
+   35,
+   50
+  ],
+  "hours": [
+   4,
+   10
+  ],
+  "phases": [
+   [
+    "5 to 9",
+    30,
+    "scaled format",
+    120
+   ],
+   [
+    "9 to 13",
+    30,
+    "scaled format",
+    240
+   ],
+   [
+    "13 to 16",
+    35,
+    "11-a-side",
+    380
+   ],
+   [
+    "16 to 20",
+    40,
+    "11-a-side",
+    540
+   ]
+  ],
+  "india_games_by_20": 200,
+  "elite_games_by_20": 550,
+  "porto": {
+   "players": 19600,
+   "matches": 25600,
+   "games_5_20": 570
+  },
+  "catalunya": {
+   "players": 120000,
+   "matches": 65000,
+   "games_5_20": 500
+  },
+  "centres": {
+   "France": 16,
+   "Japan": 47,
+   "Ireland": 13,
+   "Georgia": 4,
+   "Uruguay": 2
+  }
+ },
+ "headline": {
+  "pro_top35": 80,
+  "pro_top35_pop": 7.4,
+  "pro_top20": 63.9,
+  "pro_top20_pop": 4.9,
+  "pro_districts": 198,
+  "rfdl_top35": 77,
+  "rfdl_match": 88
+ }
+}

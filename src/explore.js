@@ -231,6 +231,8 @@ function renderExplore() {
   $('#xFindH').textContent = `Key findings: ${sc.name}`;
   $('#xFind').innerHTML = findingsHTML(sc);
   groupsSideBySide(m);
+  $('#xPlanH').textContent = `Football development plan: ${sc.name}`;
+  $('#xPlan').innerHTML = planHTML(sc);
   rankChart($('#xRank'), withV, val, m, allV, sc, lvl);
   pyramid($('#xPyr'), sel, sc);
   if ($('#xMore').open) {
@@ -384,6 +386,7 @@ const CM_COL = ['#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e'];
 let CM = null;
 function buildCM() {
   CM = null; if (!S.cmap) return;
+  if (S.cmap.fb) { buildFbCM(); return; }
   const m = MM.get(S.cmap.m); if (!m) { S.cmap = null; return; }
   const lvl = m.only || S.cmap.lvl;
   const us = lvl === 's' ? POP.states.map(unitS) : POP.districts.map(d => unitD(d));
@@ -400,7 +403,7 @@ function buildCM() {
     ${CM_COL.map((c, i) => `<div class="cmr"><i style="background:${c}"></i>${fmtV(edges[i], m.t)} to ${fmtV(edges[i + 1], m.t)}</div>`).join('')}
     <div class="cmr"><i style="background:${C.mute}"></i>No figure</div><button class="sm" id="cmOff">Back to group colours</button>`;
 }
-function cmValue(key) { if (!CM) return ''; const [t, v] = key.split(':'); const k = CM.lvl === 's' ? 's:' + (t === 's' ? v : D.get(+v).st) : key; const x = CM.by.get(k); return `<br>${esc(lab(CM.m))}: ${fmtV(x, CM.m.t)}`; }
+function cmValue(key) { if (!CM) return ''; if (CM.tip) return CM.tip(key); const [t, v] = key.split(':'); const k = CM.lvl === 's' ? 's:' + (t === 's' ? v : D.get(+v).st) : key; const x = CM.by.get(k); return `<br>${esc(lab(CM.m))}: ${fmtV(x, CM.m.t)}`; }
 
 /* ---------- key findings: worked out from the figures in view, with ideas for football development ---------- */
 const sumA = v => v ? v.reduce((a, b) => a + b, 0) : null;
@@ -415,6 +418,7 @@ function findings(sc, area) {
   const mv = (k, u) => MM.get(k).f(u), fv = (k, u = A) => fmtV(mv(k, u), MM.get(k).t);
   const bm = k => { const xs = B.map(([n, u]) => `${n} ${fv(k, u)}`); return xs.length ? ` <span class="bm">(${xs.join('; ')})</span>` : ''; };
   const E = Y26() ? ' <span class="est">estimate</span>' : '';
+  fbFindings(sc, F, IDEAS);
   const dU = sc.dIds.map(id => unitD(D.get(id))).filter(u => u.p11 != null && u.ind);
   const nm = u => `<b>${esc(u.name)}</b>`;
   const extreme = (k, low) => { const us = dU.filter(u => mv(k, u) != null && isFinite(mv(k, u))); if (us.length < 3) return null; return us.reduce((a, b) => (low ? mv(k, b) < mv(k, a) : mv(k, b) > mv(k, a)) ? b : a); };
@@ -529,7 +533,7 @@ function renderCombo() {
   box.innerHTML = `<div class="cbx"><h3>Combine groups <button class="ib" data-i="combine" aria-label="About combining groups">i</button></h3>
     <div class="gl">${live.map(g => `<label class="ck"><input type="checkbox" data-cg="${g.id}"${ids.includes(g.id) ? ' checked' : ''}><span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}</label>`).join('')}</div>
     <div class="tot">${YLBL()}, together: <b>${fmtN(popM(A))}</b> people${A.miss ? ` <small>(${A.miss} district${A.miss > 1 ? 's' : ''} created since 2011 without a separate figure)</small>` : ''}${kids ? `<br>Under 18: <b>${fmtN(kids)}</b> <small>(${fmtN(u18(A, 'b'))} boys, ${fmtN(u18(A, 'g'))} girls)</small>` : ''}${Y26() ? ' ' + EST : ''}</div>
-    <ul>${fd.F.slice(1, 3).concat(fd.IDEAS.slice(0, 1)).map(x => `<li>${x}</li>`).join('')}</ul>
+    <ul>${fd.F.slice(0, 2).concat(fd.IDEAS.slice(0, 1)).map(x => `<li>${x}</li>`).join('')}</ul>
     <button class="sm primary" data-act="xfind" data-a="combo">See all key findings and charts</button></div>`;
 }
 $('#combo').addEventListener('change', e => { const cb = e.target.closest('[data-cg]'); if (cb) setCombo(cb.dataset.cg, cb.checked); });
@@ -645,6 +649,7 @@ $('#explore').addEventListener('click', e => {
   const th = e.target.closest('th[data-xs]'); if (th) { const k = th.dataset.xs; X.sort = X.sort[0] === k ? [k, -X.sort[1]] : [k, k === 'name' || k === 'sub' ? 1 : -1]; renderExplore(); return; }
   const tr = e.target.closest('tr[data-xk]'); if (tr) { setSel(tr.dataset.xk); return; }
   if (e.target.id === 'xClear') { X.sel = null; renderExplore(); }
+  if (e.target.closest('[data-act="fbmap"]')) { S.cmap = {fb: 1}; setView('map'); }
   if (e.target.id === 'xOpen' && X.sel) { const [t, v] = X.sel.split(':'); setView('map'); if (t === 's' || t === 'sp') openState(+v); else selectDistrict(+v, true); }
 });
 $('#mapwrap').addEventListener('click', e => { if (e.target.id === 'cmOff') { S.cmap = null; $('#cmleg').hidden = true; update(); } });

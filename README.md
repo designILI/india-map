@@ -18,7 +18,13 @@ A single-file map of India. Open `index.html` in any browser; it needs no intern
 - **Towns and capitals** ("Show on map" dropdown, which also holds names, district lines and the number format). Stars mark state and UT capitals, ringed dots district headquarters, small dots towns; larger towns appear first and more appear as you zoom in. A district's panel names its headquarters and lists its largest towns with their 2011 population; a state's panel names its capital.
 - **Explore data** (top right) swaps the map for a dashboard over the same data:
   - **Dropdowns:** Area (all India, the Northeast region, one of your groups, groups combined with a tick list of which ones, or one state by district); Show (states or districts); Topic, then Measure within it; Figures (Census 2011 or Projected 2026).
-  - **Key findings** for the area chosen: the five most useful facts (children, where half of them live, girls per 1,000 boys, the estimated change in children from 2011 to 2026, towns and villages), compared with India and, where the area touches it, the Northeast; then **ideas for developing football** read from those facts (where to start, girls, villages and towns, spread-out districts, age-group leagues). **Show more** adds age groups, density, literacy, Scheduled Tribes and state growth. The ideas are suggestions from population figures only: the map has no football data.
+  - **Key findings** for the area chosen: the five most useful facts (children, where half of them live, girls per 1,000 boys, the estimated change in children from 2011 to 2026, towns and villages), compared with India and, where the area touches it, the Northeast; then **ideas for developing football** read from those facts (where to start, girls, villages and towns, spread-out districts, age-group leagues). **Show more** adds age groups, density, literacy, Scheduled Tribes and state growth. Where the area has football data (below), the football findings come first.
+  - **Football development plan** for whatever area is chosen (the Northeast, a group, groups combined, a state, all India), worked out live from two football reports and the population figures:
+    - **Talent picture:** which districts in the area are among India's top 35 for minutes played by Indian professionals (ISL and I-League, 2014-15 to 2024-25), their share and rank; the next generation (RF Development League, 2022-23 to 2024-25); districts rising and districts with fewer young players coming through; state ranks for senior, U-23, U-20 and U-17 national teams and debuts; and the talent clusters.
+    - **Where to work:** every district in the area gets a role (talent district, rising district, next to a talent district, open ground), with its children under 18 and what the reports suggest doing there. **Show talent districts on the map** (or "Colour by football talent" in "Show on map") shades the map by role; district and state panels show their football figures too.
+    - **Targets:** children aged 5 to 9, 10 to 13 and 14 to 17 in the area; how many that is at the reports' benchmark of 8% to 20% playing regularly; games a season by age; organised matches at Porto's rate; 540+ competitive games before 21 against fewer than 200 for Indian players today; and possible sites for decentralised training centres, one per cluster.
+    - **Step by step:** the reports' four recommendations (access, pathways, progression platform, everyone grows), with the area's own districts and states named.
+    - The plan applies the reports' benchmarks to the area's children. It is a starting point, not a costed programme, and the reports say they are not formal documents.
   - **Groups side by side** (when groups are combined): each group, the combined total and India on the same measures, with each group's share of the combined children.
   - **Measures** (about 40): population 2011 and 2026, change, people per km², households, sex ratio, share living in towns, number of towns, children under 18 and each age band, girls per 1,000 boys, literacy (all, male, female, gap), Scheduled Castes and Tribes, work (share working, women working, cultivators, agricultural labourers, household industry, other work).
   - **Charts:** headline figures (total, the area's value, highest, lowest); a ranking with the area's value as a reference line; children by age and sex. Under **More charts**: a scatter of the measure against the comparison (dot size = people); the make-up of the area and the top places (workers by type, SC/ST, towns and villages, children by age, children by sex); a sortable table.
@@ -72,6 +78,7 @@ Each file is checked against a fixed sha256. If a download fails or does not mat
 | Census 2011 indicators (Explore) | the same 2011 workbook: Primary Census Abstract district totals and urban rows |
 | Towns | Census 2011 town rows (same workbook); places from Swachh Bharat Mission (Urban) ULB boundaries via bharatlas, and GeoNames `cities500` (CC BY 4.0) as packaged in `geonamescache` 3.0.2 on PyPI |
 | District headquarters, state capitals | Wikipedia (CC BY-SA 4.0), revisions recorded in `data/places.json` |
+| Football talent (Explore plan) | two independent reports: *Our Talent Clusters: Indian football's hotbeds & how to develop them* (district top 35 for professional and RF Development League minutes, clusters, benchmarks) and *Mapping Our Minutes: Birthplace (place of early development) in Indian football* (state ranks by category). Both say they are not formal documents. Figures typed from the reports into `prep/build_football.py` |
 | 2026 projection | *Population Projections for India and States 2011–2036*, Table 8 (totals) and Table 18 (by age and sex) (nhm.gov.in copy) |
 
 Exact URLs and checksums are in `prep/build_data.py` and in the `meta` block of `data/population.json`.
@@ -107,6 +114,10 @@ python3 prep/build_places.py
 ```
 
 ```bash
+python3 prep/build_football.py
+```
+
+```bash
 python3 prep/bake.py
 ```
 
@@ -115,5 +126,6 @@ python3 prep/bake.py
 - `build_ages.py` downloads the 36 C-13 files into `data/raw/c13/`, adds single years into the bands, checks that districts add up to their states and to India, reads Table 18 from the projections report (needs pdfplumber) for the 2026 estimates, and writes `data/ages.json`.
 - `build_indicators.py` writes `data/indicators.json`: Census 2011 counts per 2011 district and per state today, checked to add up to India.
 - `build_places.py` needs `data/raw/SBM_ULBs.parquet` (bharatlas), `data/raw/geonames/IN_cities500.json` (the India rows of `geonamescache`'s `cities500.json`) and the two Wikipedia pages in `data/raw/wiki/`. It writes `data/places.json` and prints what it could not match.
+- `build_football.py` writes `data/football.json` from the figures in the two football reports, mapping each report place to the districts drawn (Mumbai is Mumbai and Mumbai Suburban, Delhi is all of Delhi's districts, Burdwan is Purba and Paschim Bardhaman), and checks there are 35 entries in each top-35 list.
 - `bake.py` inlines the data and the libraries from `vendor/` (d3 v7 and topojson-client, both ISC licence) into `index.html`.
-- The source for the page is `src/app.html`, with the Explore view in `src/explore.js`. The map is drawn on a canvas, at a level of detail that suits the zoom.
+- The source for the page is `src/app.html`, with the Explore view in `src/explore.js` and the football plan in `src/football.js`. The map is drawn on a canvas, at a level of detail that suits the zoom.

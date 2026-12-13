@@ -131,6 +131,17 @@ details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
 #xGcmpC{margin-top:12px}
 #xMore{margin-top:12px}
 #xMore>summary{cursor:pointer;font-weight:600;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
+#xPlanC{margin-top:12px;border-left:4px solid #0e3d7e}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:4px 24px;margin-top:6px}
+.plan>.wide{grid-column:1/-1}
+.xf[hidden]{display:none}
+.plan h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:6px 0 4px;font-family:'Public Sans',Arial,sans-serif;font-weight:700}
+.plan ul,.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin:0 0 6px;font-size:14px}
+.plan table.xt{font-size:13px}.plan table.xt td{vertical-align:top}
+#xPlanC .cav{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.role{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:0 8px;white-space:nowrap;line-height:1.6}
+.r-core{background:#0e3d7e;color:#fff}.r-rising{background:#f2a600;color:#16233B}.r-next{background:#cce3fd;color:#16233B}.r-open{background:var(--mute,#ECE9E2);color:var(--ink);border:1px solid var(--line)}
+.fbrow{margin:8px 0}
 #combo{margin-top:10px}
 #combo .cbx{border:1px dashed var(--accent);border-radius:8px;padding:8px 10px;background:var(--soft)}
 #combo h3{font-size:15px;margin:0 0 4px}
@@ -234,6 +245,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <label class="ck"><input type="checkbox" id="showNames" checked> Names of states and districts</label>
    <label class="ck"><input type="checkbox" id="showTowns" checked> Towns and capitals</label>
    <label class="ck"><input type="checkbox" id="showDist"> All district lines</label>
+   <button class="sm" id="fbMap">Colour by football talent</button>
    <label class="ck">Numbers <select id="numfmt"><option value="in">Indian (lakh, crore)</option><option value="intl">International (million)</option></select></label>
   </div></details><button class="ib" data-i="layers" aria-label="About what the map shows">i</button>
  </div>
@@ -288,6 +300,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </div>
  <div class="card find" id="xFindC"><div class="ch"><h3 id="xFindH">Key findings</h3><button class="ib" data-i="find" aria-label="About key findings">i</button></div><div id="xFind"></div></div>
  <div class="card" id="xGcmpC" hidden><div class="ch"><h3>Groups side by side</h3><button class="ib" data-i="gcmp" aria-label="About groups side by side">i</button></div><div class="tscroll"><table id="xGcmp" class="xt"></table></div></div>
+ <div class="card" id="xPlanC"><div class="ch"><h3 id="xPlanH">Football development plan</h3><button class="ib" data-i="plan" aria-label="About the plan">i</button></div><div id="xPlan"></div></div>
  <div id="xKpi" class="kpis"></div>
  <p id="xNote" class="note"></p>
  <p id="xSel" class="xsel"></p>
@@ -813,6 +826,7 @@ function renderInfo() {
     h = `<p class="sub">District of <button class="sm" data-act="state" style="min-height:26px">${esc(d.state)}</button></p><h2 class="title">${esc(d.name)}</h2>${body}
       ${popRows([['Headquarters', HQ.get(d.id) ? esc(HQ.get(d.id).name) : '–'], ['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]])}
       ${townsHTML(d.id)}
+      ${fbDistHTML(d.id)}
       <div class="row"><button class="sm" data-act="state">Back to ${esc(d.state)}</button><button class="sm" data-act="grp" data-k="${sel}">${groupOf(sel) && groupOf(sel) === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
       ${districtAges(d)}`;
   } else if (S.focus != null || (sel && sel.startsWith('s:'))) {
@@ -826,6 +840,7 @@ function renderInfo() {
       <p class="note">The 2026 figure is an official projection, not a count.${open ? (Y26() ? ' Click a district for its estimated 2026 population.' : ' Click a district for its population.') : ''}</p>
       <div class="row" style="margin-top:8px">${open ? '<button class="sm" data-act="india">Back to India</button>' : `<button class="primary sm" data-act="open" data-st="${st}">Open ${esc(s.name)}</button>`}
       <button class="sm" data-act="grp" data-k="s:${st}">${g && g === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
+      ${fbStateHTML(st)}
       ${nbHTML(st)}
       ${ageHTML(ageSt(st), (STATE_AGE_NOTE[st] || '') + ageMethod(st))}`;
   } else {
