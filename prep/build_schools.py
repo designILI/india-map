@@ -14,10 +14,14 @@ Rules
     social welfare department, other state government, Kendriya Vidyalaya, Navodaya, Central
     Tibetan Schools, other central government or PSU. Government-aided (privately managed)
     and private unaided schools are left out, and counted separately for the note.
-  * Level is the highest class the school teaches (UDISE school category):
-      primary     classes 1-5          (category 1)
-      elementary  up to class 8        (2 primary with upper primary, 4 upper primary only)
-      high        up to class 10 or 12 (3, 5, 6, 7, 8, 10, 11); h12 marks those that go to class 12
+  * Stage is the highest stage the school teaches, following India's school stages
+    (UDISE school category):
+      0 primary           classes I-V      (category 1)
+      1 upper primary     up to class VIII (2 primary with upper primary, 4 upper primary only)
+      2 secondary         up to class X    (6, 7, 8)
+      3 higher secondary  up to class XII  (3, 5, 10, 11)
+    Pre-primary (nursery, LKG, UKG) is not a UDISE school category: those classes sit
+    inside primary schools, so there is no separate count.
   * The district is the one UDISE gives (LGD code); the district counts use it.
   * Map points: about one mapped location in five lies outside the district UDISE names, some
     by 60 km or more, so the location is wrong for those. A school is drawn on the map only
@@ -39,8 +43,7 @@ STATES = [11]  # Sikkim
 GOVT = {1: "Department of Education", 2: "Tribal Welfare Department", 6: "Other government",
         90: "Social Welfare Department", 92: "Kendriya Vidyalaya", 93: "Jawahar Navodaya Vidyalaya",
         96: "Central Tibetan Schools", 101: "Other central government or PSU"}
-LEVEL = {1: 0, 2: 1, 4: 1, 3: 2, 5: 2, 6: 2, 7: 2, 8: 2, 10: 2, 11: 2}
-TO12 = {3, 5, 10, 11}
+LEVEL = {1: 0, 2: 1, 4: 1, 6: 2, 7: 2, 8: 2, 3: 3, 5: 3, 10: 3, 11: 3}
 
 h = hashlib.sha256(SRC.read_bytes()).hexdigest()
 assert h == SHA, f"unexpected source file {h}"
@@ -69,13 +72,12 @@ for r in uniq:
         unk.append((r["udise_sch_"], c)); continue
     lv = LEVEL[c]
     e = dist.setdefault(d, [0, 0, 0, 0]); e[lv] += 1
-    if c in TO12: e[3] += 1
     lon, lat = r["longitude"], r["latitude"]
     if lon is None or lat is None or not (88 <= lon <= 89.1 and 27 <= lat <= 28.2):
         nocoord += 1; continue
     ok = 1 if d in geo and geo[d].distance(shapely.Point(lon, lat)) * 111 <= 0.5 else 0
     outside += 1 - ok
-    pts.append([round(lon, 5), round(lat, 5), lv + (3 if c in TO12 else 0), r["school_nam"].strip(), r["udise_sch_"], d, ok])
+    pts.append([round(lon, 5), round(lat, 5), lv, r["school_nam"].strip(), r["udise_sch_"], d, ok])
 
 out = {
     "source": "UDISE+ (Ministry of Education), school locations mapped by NCOG (BISAG-N); compiled by DataMeet (CC0 1.0), via bharatlas",
@@ -85,7 +87,7 @@ out = {
     "p": sorted(pts, key=lambda p: p[4]),
 }
 (ROOT / "data" / "schools.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-print(f"{len(rows)} rows, {len(uniq)} schools; government {sum(sum(v[:3]) for v in dist.values())}, "
+print(f"{len(rows)} rows, {len(uniq)} schools; government {sum(sum(v) for v in dist.values())}, "
       f"aided {sum(v[0] for v in other.values())}, private {sum(v[1] for v in other.values())}")
-print("by district [primary, elementary, high, of which to class 12]:", out["d"])
+print("by district [primary, upper primary, secondary, higher secondary]:", out["d"])
 print(f"no usable location: {nocoord}; more than 0.5 km outside their own district (not drawn): {outside}; unknown category: {unk}")

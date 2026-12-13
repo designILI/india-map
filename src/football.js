@@ -171,7 +171,7 @@ Object.assign(INFO, {
   targets: ['Targets', `<p>The reports' global benchmarks applied to the children of this area: in top football regions, 8 to 20% of each age group plays regularly, for 40+ weeks a year and 35 to 50 matches a season, and reaches 540+ games before age 21.</p><p>Games a season follow the report's phases: 30 small-sided games from 5 to 13, then 35 to 40 eleven-a-side games. Matches to organise use Porto's season (25,600 matches for 19,600 players).</p><p class="fb">These are targets to plan towards, not counts of players today.</p>`],
   plan: ['Football development plan', '<p>A plan for the area chosen, built from the two football reports and the Census figures: who already produces players, which districts to work in first, how many children to reach and how much football they need, and the four steps the reports recommend.</p><p>It changes as you change the area or the groups.</p>'],
 });
-$('#fbMap').onclick = () => { S.cmap = {fb: 1}; $('#layers').open = false; update(); };
+$('#fbMap').onclick = () => { S.cmap = S.cmap && S.cmap.fb ? null : {fb: 1}; if (!S.cmap) $('#cmleg').hidden = true; update(); };
 
 /* ---------- download the plan as a PDF (jsPDF + AutoTable, inlined) ---------- */
 // Source Sans 3 for the PDF (vendor/pdf-fonts.js); Helvetica if it is missing

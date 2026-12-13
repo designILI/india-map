@@ -60,10 +60,14 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 
 - **Source:** UDISE+ (Ministry of Education), with each school's location as mapped by NCOG (BISAG-N). Compiled by DataMeet ([ramSeraph/indian_facilities](https://github.com/ramSeraph/indian_facilities), CC0 1.0) and served by bharatlas as `education/udise-schools/NCOG_UDISE_Schools.parquet`. `prep/build_schools.py` checks the file's sha256 and writes `data/schools.json`. The register does not say which school year it reflects; the compiled file is from March 2026.
 - **Government** means run by a government body: the state education department, tribal or social welfare departments, other government, Kendriya Vidyalayas, Navodaya Vidyalayas, Central Tibetan Schools and other central government or PSU schools. Government-aided schools (run privately) and private schools are not counted; the district panel gives their numbers.
-- **Level** is the highest class taught (UDISE school category): primary to class 5; elementary to class 8; high school to class 10 or 12.
-- **Sikkim:** 864 government schools: 474 primary, 171 elementary and 219 high schools, 97 of which go to class 12. There are also 19 government-aided and 376 private schools.
+- **Stage** is the highest class taught (UDISE school category), following India's school stages: **primary**, classes I–V; **upper primary** (middle), up to class VIII; **secondary** (high school), up to class X; **higher secondary** (senior secondary), up to class XII. Each school is counted once. Pre-primary (nursery, LKG, UKG) is not a UDISE school category; those classes run inside primary schools.
+- **Sikkim:** 864 government schools: 474 primary, 171 upper primary, 122 secondary and 97 higher secondary. There are also 19 government-aided and 376 private schools.
 - **District counts** use the district UDISE+ records for each school. **On the map**, 150 schools are not drawn, because their mapped location lies more than 0.5 km outside that district (some by 60 km or more). They are still counted.
-- **Using it:** turn on **Govt schools** under Show. The key on the map shows or hides each level. The state panel has a table by district, with a button on each row to show or hide that district's schools. The district panel has the same button. Hover a school for its name, level and UDISE code.
+- **Using it:** turn on **Schools** under Show. The key on the map shows or hides each stage. The state panel has a table by district, with a button on each row to show or hide that district's schools. The district panel has the same button. Hover a school for its name, level and UDISE code.
+
+## Projects
+
+**Projects** (top right) saves your work under a name: the groups, what the map shows and how it is coloured, the Explore view, where you are on the map, and your own notes and insights. Open a saved project to carry on, or start a new one with a clean map. Projects are kept in the browser (localStorage key `pitchmap.projects.v1`); **Download as a file** saves one as `pitchmap-<name>.json` (`format: pitchmap/project@1`) to keep it safe or pass it on, and **Open a file** brings it back. A dot after the project name means there are changes that are not saved.
 
 ## Population figures
 

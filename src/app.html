@@ -19,7 +19,7 @@ html,body{height:100%}
 body{margin:0;font-variant-numeric:lining-nums tabular-nums;background:var(--bg);color:var(--ink);font:15px/1.45 'Source Sans 3','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:'Source Sans 3',Arial,sans-serif;font-weight:600;margin:0;line-height:1.1}
 header{background:var(--navy);color:#F8F6F1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;flex:none}
-header h1{font-size:24px}.brand{display:flex;align-items:center;gap:8px;letter-spacing:-.01em}.brand svg{flex:none}.brand small{font-size:13px;font-weight:400;opacity:.8;letter-spacing:0;margin-left:4px}@media(max-width:760px){.brand small{display:none}}
+header h1{font-size:24px}#home{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;border-radius:6px}#home:hover span{text-decoration:underline;text-underline-offset:4px}.brand{display:flex;align-items:center;gap:8px;letter-spacing:-.01em}.brand svg{flex:none}.brand small{font-size:13px;font-weight:400;opacity:.8;letter-spacing:0;margin-left:4px}@media(max-width:760px){.brand small{display:none}}
 #crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;flex:1 1 340px}
 #crumbs .sep{opacity:.55}
 #crumbs .lnk{background:none;border:0;color:#F8F6F1;text-decoration:underline;text-underline-offset:3px;padding:4px 2px;min-height:34px;cursor:pointer;font:inherit}
@@ -31,13 +31,16 @@ header h1{font-size:24px}.brand{display:flex;align-items:center;gap:8px;letter-s
 .stpick select option{color:#16233B;background:#fff}
 #cDist b{font-weight:700}
 header .bar{display:flex;gap:6px}
+#projB .dot{color:var(--accent);font-weight:700}#projB .pn{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:bottom;opacity:.85;font-weight:400}
+.pj label{display:block;margin:8px 0 4px;font-weight:600;font-size:14px}.pj input[type=text],.pj textarea{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:6px;padding:7px 9px;background:var(--bg);font-size:14px}.pj textarea{min-height:110px;resize:vertical}
+.pj .row{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.pj table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}.pj td{padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle}.pj td.a{text-align:right;white-space:nowrap}.pj tr.cur td:first-child{font-weight:700}.pj .filebtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:0 9px;min-height:32px;font-size:13px;cursor:pointer;background:var(--panel)}.pj .filebtn:hover{border-color:var(--accent)}
 header .bar button{background:transparent;color:#F8F6F1;border:1px solid rgba(248,246,241,.35);border-radius:6px;min-height:36px;padding:0 12px}
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px)}
 #stage{background:var(--stage);padding:10px 12px 8px;display:flex;flex-direction:column;gap:8px;min-height:0}
 #mapbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:14px;flex:none}
 #mapbar .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 #mapbar .seg button{border:0;border-radius:0;min-height:34px}
-#mapbar .seg button.on{background:var(--navy);color:#F8F6F1}
+#mapbar .seg button.on{background:var(--ink);color:var(--panel)}
 #mapwrap{flex:1;min-height:0;position:relative;background:#F8F6F1;box-shadow:0 1px 3px rgba(0,0,0,.18);border-radius:6px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
 #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
 #map:active{cursor:grabbing}
@@ -65,7 +68,7 @@ body.xview #explore{display:block}
 .xbar .grow{flex:1}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
 .seg button{border:0;border-radius:0;min-height:32px}
-.seg button.on{background:var(--navy);color:#F8F6F1}
+.seg button.on{background:var(--ink);color:var(--panel)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:12px 0 4px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .kpi p{margin:0}.kl{font-size:13px;color:var(--muted)}.kv1{font:600 24px/1.2 'Source Sans 3',Arial,sans-serif;margin:2px 0!important;overflow-wrap:anywhere}.kn{font-size:13px;color:var(--muted)}
@@ -91,7 +94,8 @@ table.xt{width:100%;border-collapse:collapse;font-size:13.5px}
 table.xt th{position:sticky;top:0;background:var(--panel);text-align:left;border-bottom:2px solid var(--line);padding:6px;cursor:pointer;white-space:nowrap}
 table.xt td{padding:5px 6px;border-bottom:1px solid var(--line)}table.xt .n{text-align:right;font-variant-numeric:tabular-nums}
 table.xt tr[data-xk]{cursor:pointer}table.xt tr[data-xk]:hover{background:var(--soft)}table.xt tr.sel{background:var(--soft);font-weight:700}
-#cmleg{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.95);color:#16233B;border:1px solid #CBC2B0;border-radius:6px;padding:8px 10px;font-size:12.5px;max-width:250px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#cmleg button,#schkey button{background:#fff;color:#16233B;border-color:#CBC2B0}
+#cmleg{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.95);color:#16233B;border:1px solid #CBC2B0;border-radius:6px;padding:8px 10px;font-size:12.5px;max-width:250px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #cmleg .cmr{display:flex;align-items:center;gap:6px;margin-top:3px}#cmleg .cmr i{width:16px;height:12px;border:1px solid #BDB29D;flex:none}
 #cmleg button{margin-top:6px}
 @media (max-width:700px){.xgrid{grid-template-columns:1fr}}
@@ -113,19 +117,22 @@ section.box h2{font-size:18px;margin-bottom:8px}
 #ipop .fb{border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);padding:6px 10px;background:var(--soft);border-radius:6px}
 #ipopX{float:right;margin-top:2px}
 details.dd{position:relative;display:inline-block}
-.chips{display:inline-flex;flex-wrap:wrap;gap:5px;align-items:center}.chl{font-size:13px;color:var(--muted);margin-right:2px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:4px 11px 4px 8px;font-size:13px;min-height:30px;cursor:pointer;opacity:.66;transition:opacity .12s,background-color .12s,border-color .12s,box-shadow .12s}
-.chip .g{opacity:.6}
-.chip:hover{opacity:1;border-style:solid}
-.chip[aria-pressed="true"]{opacity:1;border:1px solid var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft);color:var(--ink);font-weight:600}
-.chip[aria-pressed="true"] .g{opacity:1;color:var(--accent)}
+.chips{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}.chl{font-size:13px;color:var(--muted);margin-right:2px}
+.chip[aria-pressed]{display:inline-flex;align-items:center;gap:5px;border:1px dashed var(--line);border-radius:999px;background:transparent;color:var(--muted);padding:4px 7px 4px 8px;font-size:13px;min-height:30px;cursor:pointer;opacity:.66;transition:opacity .12s,background-color .12s,border-color .12s,box-shadow .12s}
+.chip[aria-pressed] .g{opacity:.6}
+.chip[aria-pressed]:hover{opacity:1;border-style:solid}
+.chip[aria-pressed]::after{content:'';display:inline-block;width:11px;font-weight:700;text-align:center}
+.chip[aria-pressed="true"]{opacity:1;border:1px solid var(--accent);background:var(--accent);color:#16233B;font-weight:600}
+.chip[aria-pressed="true"]::after{content:'\2713'}
+.chip[aria-pressed="true"] .g{opacity:1;color:#16233B}
 .chip .g{font-style:normal;display:inline-grid;place-items:center;width:14px;height:14px;font-size:12px;font-weight:700;line-height:1}
 .chip .g-cap{font-size:13px}.chip .g-big::before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor}
 .chip .g-hq::before{content:'';width:6px;height:6px;border-radius:50%;border:2.5px solid currentColor}
 .chip .g-town::before{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.chip .g-fb::before{content:'';width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#1b64be 50%,#f2a600 50%)}
 .chip .g-sch::before{content:'';width:8px;height:8px;border-radius:1.5px;background:currentColor}
-#schkey{position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#16233B;border:1px solid #CBC2B0;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#schkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#16233B;border:1px solid #CBC2B0;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #schkey[hidden]{display:none}
 #schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#schkey .sh b{font-size:13.5px}
 #schkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}
@@ -160,14 +167,14 @@ details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
 #xGcmpC{margin-top:12px}
 #xMore{margin-top:12px}
 #xMore>summary{cursor:pointer;font-weight:600;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:12px}
-#xPlanC{margin-top:12px}
+#xPlanC{margin-top:12px;color-scheme:light;background:#fff;color:#16233B}
 .plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(460px,100%),1fr));gap:4px 24px;margin-top:6px}
 .plan>.wide{grid-column:1/-1}
 .plan .tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.plan figure.viz{max-width:760px}
 .tg2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:4px 28px}
-.sig p{margin:4px 0;font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-right:4px}.tag.up{background:#FFF1D6;color:#7a5200}.tag.dn{background:#EDEFF3;color:#3E4350}
+.sig p{margin:4px 0;font-size:14px}.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:10px;padding:1px 8px;margin-right:4px}.tag.up{background:light-dark(#FFF1D6,#3D2E12);color:light-dark(#7a5200,#F3C979)}.tag.dn{background:light-dark(#EDEFF3,#2C3B58);color:light-dark(#3E4350,#DCE2EC)}
 ol.steps,.plan ol.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
-ol.steps li,.plan ol.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#FBFAF7;margin:0}ol.steps b{display:block;font-size:15px;margin:4px 0 2px}ol.steps p{margin:0;font-size:13.5px;line-height:1.45}
+ol.steps li,.plan ol.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:light-dark(#FBFAF7,#1E2C47);margin:0}ol.steps b{display:block;font-size:15px;margin:4px 0 2px}ol.steps p{margin:0;font-size:13.5px;line-height:1.45}
 .sn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0e3d7e;color:#fff;font-weight:700;font-size:14px}
 .xf[hidden]{display:none}
 .plan h4{font-size:16px;color:var(--ink);margin:18px 0 6px;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
@@ -205,7 +212,7 @@ label.ck{display:inline-flex;align-items:center;gap:6px;min-height:32px}
 .nb button{min-height:30px;font-size:13px;padding:0 9px;border-radius:15px}
 .tabs{display:flex;gap:4px;margin-bottom:8px}
 .tabs button{min-height:32px;font-size:13px;border-radius:16px}
-.tabs button.on{background:var(--navy);color:#F8F6F1;border-color:var(--navy)}
+.tabs button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .scroll{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{position:sticky;top:0;background:var(--panel);text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px;cursor:pointer;white-space:nowrap}
@@ -225,7 +232,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .chip button{min-height:24px;border:0;padding:0 6px;background:none;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #note{font-size:13px;border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);border-radius:6px;padding:6px 10px;background:var(--soft);margin-top:8px;display:none;white-space:pre-line}
-#rep{position:fixed;right:0;top:54px;bottom:0;width:min(640px,100%);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(22,35,59,.12);z-index:30;overflow:auto;padding:0 18px 24px}
+#rep{color-scheme:light;color:#16233B;position:fixed;right:0;top:54px;bottom:0;width:min(640px,100%);background:#fff;border-left:1px solid var(--line);box-shadow:-8px 0 24px rgba(22,35,59,.12);z-index:30;overflow:auto;padding:0 18px 24px}
 #rep[hidden]{display:none}#rep .rh{position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding:14px 0 10px;border-bottom:1px solid var(--line);z-index:1}
 #rep .rh .lbl{margin:2px 0 0;font-size:13px;color:var(--muted)}#rep h2{margin:2px 0 0;font-size:21px}
 .repb{background:#0e3d7e;color:#fff;border-color:#0e3d7e}.repb:hover{background:#1b64be}
@@ -233,10 +240,10 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 #repT:hover{opacity:1;border-color:var(--accent)}
 #repT[aria-pressed="true"]{opacity:1;background:var(--accent);color:#16233B;border-color:var(--accent);font-weight:700;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 35%,transparent),0 0 16px 3px color-mix(in srgb,var(--accent) 55%,transparent)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0}
-.tile{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#FBFAF7;display:flex;flex-direction:column;gap:2px}
-.tile b{font-family:'Source Sans 3',Arial,sans-serif;font-size:26px;font-weight:600;line-height:1.1;color:#0e3d7e}.tile span{font-size:13px;line-height:1.3}.tile small{font-size:12px;color:var(--muted);line-height:1.3}
+.tile{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:light-dark(#FBFAF7,#1E2C47);display:flex;flex-direction:column;gap:2px}
+.tile b{font-family:'Source Sans 3',Arial,sans-serif;font-size:26px;font-weight:600;line-height:1.1;color:light-dark(#0e3d7e,#9CC3F5)}.tile span{font-size:13px;line-height:1.3}.tile small{font-size:12px;color:var(--muted);line-height:1.3}
 figure.viz{margin:14px 0 6px}figure.viz figcaption{font-weight:700;font-size:14px;margin-bottom:6px}.vnote{font-size:12px;color:var(--muted);margin:4px 0 0}
-.ccard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0;background:#fff}.ccard h4{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ccard h4 small{font-weight:400;color:var(--muted);font-size:12px}
+.ccard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:16px 0;background:var(--panel)}.ccard h4{margin:0 0 4px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ccard h4 small{font-weight:400;color:var(--muted);font-size:12px}
 #rep .cav{font-size:12px;color:var(--muted);line-height:1.45;margin-top:18px}
 .rkey{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--muted);margin:2px 0 8px}.rkey i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 svg.vz{font-family:'Source Sans 3',Arial,sans-serif}svg.vz [data-tip]{cursor:default}
@@ -248,7 +255,7 @@ svg.vz{font-family:'Source Sans 3',Arial,sans-serif}svg.vz [data-tip]{cursor:def
 #spotbar{position:absolute;top:10px;left:10px;z-index:2;background:#16233B;color:#F8F6F1;border-radius:8px;padding:6px 6px 6px 12px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.2);max-width:calc(100% - 80px)}
 #spotbar[hidden]{display:none}
 #spotbar button{min-height:30px;background:#F8F6F1;color:#16233B;border:0;font-size:13px}
-.grp .spot.on{background:var(--navy);color:#F8F6F1;border-color:var(--navy)}
+.grp .spot.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
 .ages{margin-top:12px}
 .ages .cap{font-size:13px;color:var(--muted);margin:0 0 6px}
 .ages table{font-size:13px;font-variant-numeric:tabular-nums}
@@ -276,7 +283,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 </head>
 <body>
 <header>
- <h1 class="brand"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F8F6F1" stroke-width="2.5"><rect x="4" y="9" width="32" height="22" rx="2"/><path d="M20 9v22"/><circle cx="20" cy="20" r="4.5"/></g></svg><span>Pitchmap</span><small>Find the next pitch</small></h1>
+ <h1 class="brand"><a href="#/" id="home" title="Back to the start: the map of India"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F8F6F1" stroke-width="2.5"><rect x="4" y="9" width="32" height="22" rx="2"/><path d="M20 9v22"/><circle cx="20" cy="20" r="4.5"/></g></svg><span>Pitchmap</span><small>Find the next pitch</small></a></h1>
  <nav id="crumbs" aria-label="Where you are">
   <button class="lnk" id="cIndia" data-act="india">All India</button>
   <span class="sep">›</span>
@@ -285,26 +292,27 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </nav>
  <span class="vseg" role="group" aria-label="View"><button id="vMap" class="on" aria-pressed="true">Map</button><button id="vExp" aria-pressed="false">Explore data</button></span>
  <button id="repT" data-act="rep" aria-pressed="false" aria-controls="rep" title="Open or close the in-depth figures and charts from the two football reports for what you are looking at">Football reports</button>
- <div class="bar"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
+ <div class="bar"><button id="projB" title="Save your work as a project, open a saved one, or start a new one">Projects</button><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
 </header>
 <main>
 <section id="stage">
  <div id="mapbar">
   <label class="fld">Figures <select id="yr"><option value="2011">Census 2011</option><option value="2026">Projected 2026</option></select></label><button class="ib" data-i="yr" aria-label="About the figures">i</button>
   <label class="fld">Clicking the map <select id="mode"><option value="open">opens the place</option><option value="add">adds it to a group</option></select></label><button class="ib" data-i="mode" aria-label="About clicking the map">i</button>
-  <span class="chips" role="group" aria-label="Show on the map"><span class="chl">Show</span>
+  <details class="dd" id="layers"><summary>More</summary><div class="ddp">
+   <label class="ck">Numbers <select id="numfmt"><option value="in">Indian (lakh, crore)</option><option value="intl">International (million)</option></select></label>
+  </div></details>
+  <span class="chips" role="group" aria-label="Show on the map"><span class="chl" title="Orange with a tick: on. Faded: off. Click to switch.">Show</span>
    <button class="chip" data-lay="cap" aria-pressed="true" title="State and union territory capitals"><i class="g g-cap">★</i>State capitals</button>
    <button class="chip" data-lay="big" aria-pressed="true" title="Cities of 1 lakh people or more, and the three largest towns of every state"><i class="g g-big"></i>Major cities</button>
    <button class="chip" data-lay="hq" aria-pressed="false" title="The headquarters town of every district"><i class="g g-hq"></i>District HQs</button>
    <button class="chip" data-lay="town" aria-pressed="false" title="Other towns of 10,000 people or more; more appear as you zoom in"><i class="g g-town"></i>Other towns</button>
-   <button class="chip" data-lay="sch" aria-pressed="false" title="Government schools from UDISE+, by the highest class taught. Sikkim only so far"><i class="g g-sch"></i>Govt schools</button>
+   <button class="chip" data-lay="sch" aria-pressed="false" title="Government schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Sikkim only so far"><i class="g g-sch"></i>Schools</button>
+   <button class="chip" id="fbMap" aria-pressed="false" title="Colour districts by football talent, from the two football reports. Click again to go back to group colours"><i class="g g-fb"></i>Football talent</button>
    <button class="chip" data-lay="names" aria-pressed="true" title="Names of states and districts"><i class="g">Aa</i>Names</button>
    <button class="chip" data-lay="dist" aria-pressed="false" title="Lines between all districts, not only in the open state"><i class="g g-dl"></i>District lines</button>
    <button class="ib" data-i="layers" aria-label="About what the map shows">i</button></span>
-  <details class="dd" id="layers"><summary>More</summary><div class="ddp">
-   <button class="sm" id="fbMap">Colour by football talent</button>
-   <label class="ck">Numbers <select id="numfmt"><option value="in">Indian (lakh, crore)</option><option value="intl">International (million)</option></select></label>
-  </div></details>
+
  </div>
  <div id="mapwrap">
   <canvas id="map" role="img" aria-label="Map of India by state and district. Use the state picker, search or the tables to move around."></canvas>
@@ -410,7 +418,7 @@ const NEIGH = new Map();
 { const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1], schOff: [], distLines: false, numfmt: 'in', listTab: null,
+const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, sortI: ['p11', -1], sortS: ['p11', -1]};
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
@@ -524,10 +532,11 @@ const PL_BY_D = d3.group(PL, t => t.d);
 const BIG = new Set(PL.filter(t => t.pop >= 1e5 || t.x2).map(t => t.i)), BIG1 = new Set(PL.filter(t => t.pop >= 1e6).map(t => t.i));
 for (const ts of d3.group(PL.filter(t => t.pop && D.get(t.d)), t => D.get(t.d).st).values()) for (const t of [...ts].sort((a, b) => b.pop - a.pop).slice(0, 3)) { BIG.add(t.i); BIG1.add(t.i); }
 const anyPlaces = () => S.lay.cap || S.lay.big || S.lay.hq || S.lay.town;
-// government schools (UDISE+, located by NCOG); level 0 primary, 1 elementary, 2 high school; ok = location lies in its own district
+// government schools (UDISE+, located by NCOG), by the highest stage taught; ok = location lies in its own district
+if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1];
 const SCHD = JSON.parse($('#sch').textContent), SCH_ST = new Set(SCHD.states);
-const SCH_LV = [{n: 'Primary', d: 'classes 1 to 5', c: '#C98BC0'}, {n: 'Elementary', d: 'up to class 8', c: '#8E3B85'}, {n: 'High school', d: 'up to class 10 or 12', c: '#4A1046'}];
-const SCHP = SCHD.p.map(([lon, lat, lv, name, code, d, ok]) => { const [x, y] = proj([lon, lat]); return {x, y, lv: lv % 3, to12: lv >= 3, name, code, d, ok}; }).sort((a, b) => a.lv - b.lv);
+const SCH_LV = [{n: 'Primary', d: 'classes I–V', c: '#D7A8CF'}, {n: 'Upper primary', d: 'up to class VIII', c: '#A9549E'}, {n: 'Secondary', d: 'up to class X', c: '#6E1F66'}, {n: 'Higher secondary', d: 'up to class XII', c: '#3A0A36'}];
+const SCHP = SCHD.p.map(([lon, lat, lv, name, code, d, ok]) => { const [x, y] = proj([lon, lat]); return {x, y, lv, name, code, d, ok}; }).sort((a, b) => a.lv - b.lv);
 const schOn = d => !S.schOff.includes(d);
 const schShown = p => p.ok && S.schL[p.lv] && schOn(p.d);
 const SCH_NOTDRAWN = SCHP.filter(p => !p.ok).length;
@@ -691,7 +700,8 @@ function draw(now) {
   drawOverview();
   if (again) scheduleFrame();
 }
-function schMark(x, y, lv, r) { ctx.beginPath(); if (lv === 2) ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, lv ? r * 1.1 : r * 0.95, 0, 7); ctx.fill(); ctx.stroke(); }
+function schMark(x, y, lv, r) { ctx.beginPath(); if (lv === 3) { const q = r * 1.35; ctx.moveTo(x, y - q); ctx.lineTo(x + q, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q, y); ctx.closePath(); } else if (lv === 2) ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, lv ? r * 1.1 : r * 0.9, 0, 7); ctx.fill(); ctx.stroke(); }
+const schGlyph = (i, c) => `<svg width="12" height="12" aria-hidden="true">${i === 3 ? `<path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="${c}" stroke="#fff"/>` : i === 2 ? `<rect x="1.5" y="1.5" width="9" height="9" fill="${c}" stroke="#fff"/>` : `<circle cx="6" cy="6" r="${i ? 5 : 4.2}" fill="${c}" stroke="#fff"/>`}</svg>`;
 function drawSchools() {
   if (!S.lay.sch) return;
   const k = T.k, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, r = k < 2.5 ? 2 : k < 6 ? 2.8 : 3.6;
@@ -712,30 +722,30 @@ function schAt(e) {
 const schCount = ds => { const c = [0, 0, 0, 0]; for (const d of ds) { const v = SCHD.d[d]; if (v) v.forEach((n, i) => c[i] += n); } return c; };
 function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
-  const cl = $('#cmleg'); el.style.top = cl.hidden ? '10px' : (cl.offsetTop + cl.offsetHeight + 8) + 'px';
+  const cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl'); el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px'; el.style.top = cl.hidden ? '10px' : (ct.offsetTop + ct.offsetHeight + 8) + 'px';
   const sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, inSch = sel != null && SCHD.d[sel];
   const ds = inSch ? [sel] : Object.keys(SCHD.d).map(Number).filter(schOn), c = schCount(ds);
   const where = inSch ? D.get(sel).name : SCHD.states.map(s => ST.get(s).name).join(', ') + (ds.length < Object.keys(SCHD.d).length ? `, ${ds.length} of ${Object.keys(SCHD.d).length} districts` : '');
   el.innerHTML = `<div class="sh"><b>Government schools</b><button class="sm" id="schX" style="min-height:24px">Hide</button></div><small>${esc(where)}. Click a level to show or hide it.</small>
-    <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}"><svg width="12" height="12" aria-hidden="true">${i === 2 ? `<rect x="1.5" y="1.5" width="9" height="9" fill="${l.c}" stroke="#fff"/>` : `<circle cx="6" cy="6" r="${i ? 5 : 4.3}" fill="${l.c}" stroke="#fff"/>`}</svg>${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
+    <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
     <small>UDISE+, located by NCOG (BISAG-N). Sikkim only so far.${SCH_NOTDRAWN ? ` ${SCH_NOTDRAWN} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
 }
 function schoolsHTML(id) {
   const v = SCHD.d[id]; if (!v) return '';
   const o = SCHD.other[id], on = S.lay.sch && schOn(id);
   return `<div class="schrow"><p class="lbl" style="margin-top:10px">Government schools <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p>
-    <dl class="kv">${SCH_LV.map((l, i) => `<dt><span class="sw-sch" style="background:${l.c};border-radius:${i === 2 ? 1 : 6}px"></span> ${l.n} <small>(${l.d})</small></dt><dd>${fmtN(v[i])}</dd>`).join('')}<dt><b>All government schools</b></dt><dd><b>${fmtN(v[0] + v[1] + v[2])}</b></dd></dl>
-    <p class="note" style="margin:0">${v[3]} of the high schools go up to class 12.${o ? ` Not counted here: ${o[0] ? `${o[0]} government-aided and ` : ''}${o[1]} private schools.` : ''}</p>
+    <dl class="kv">${SCH_LV.map((l, i) => `<dt>${schGlyph(i, l.c)} ${l.n} <small>(${l.d})</small></dt><dd>${fmtN(v[i])}</dd>`).join('')}<dt><b>All government schools</b></dt><dd><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></dd></dl>
+    <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes run inside primary schools.${o ? ` Not counted here: ${o[0] ? `${o[0]} government-aided and ` : ''}${o[1]} private schools.` : ''}</p>
     <div class="row" style="margin-top:6px"><button class="sm tg" data-act="schd" data-d="${id}" aria-pressed="${on}">${on ? 'Showing on the map: click to hide' : 'Show on the map'}</button></div></div>`;
 }
 function schoolsStateHTML(st) {
   if (!SCH_ST.has(st)) return '';
   const ds = (distsOf.get(st) || []).filter(id => SCHD.d[id]).sort((a, b) => D.get(a).name.localeCompare(D.get(b).name)), t = schCount(ds);
   return `<div class="schrow"><p class="lbl" style="margin-top:12px">Government schools by district <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p>
-    <table class="schtab"><thead><tr><th>District</th><th>Primary</th><th>Elemen&shy;tary</th><th>High</th><th>All</th><th><span class="vh">On the map</span></th></tr></thead>
-    <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td><b>${v[0] + v[1] + v[2]}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'Shown' : 'Show'}</button></td></tr>`; }).join('')}</tbody>
-    <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[0] + t[1] + t[2]}</td><td></td></tr></tfoot></table>
-    <p class="note" style="margin:0">Primary: classes 1 to 5. Elementary: up to class 8. High: up to class 10 or 12 (${t[3]} go to class 12).</p></div>`;
+    <table class="schtab"><thead><tr><th>District</th><th>Primary<br><small>I–V</small></th><th>Upper pri&shy;mary<br><small>to VIII</small></th><th>Secon&shy;dary<br><small>to X</small></th><th>Higher sec.<br><small>to XII</small></th><th>All</th><th><span class="vh">On the map</span></th></tr></thead>
+    <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${v[0]}</td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td><td><b>${v[0] + v[1] + v[2] + v[3]}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'Shown' : 'Show'}</button></td></tr>`; }).join('')}</tbody>
+    <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td><td>${t[3]}</td><td>${t[0] + t[1] + t[2] + t[3]}</td><td></td></tr></tfoot></table>
+    <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes (nursery, LKG, UKG) run inside primary schools, so they have no separate count.</p></div>`;
 }
 function drawLabels() {
   if (!S.names && !anyPlaces()) return;
@@ -852,8 +862,8 @@ function snapshot() {
   o.fillStyle = C.navy; o.font = `600 12.5px ${FONT}`; o.fillText(META.credit, pad, y + 24);
   o.fillStyle = '#5B6170'; o.font = `400 12px ${FONT}`;
   if (S.lay.sch) { const yy = y + (anyPlaces() ? 74 : 58); let xx = pad; o.fillText('Government schools:', xx, yy); xx += o.measureText('Government schools: ').width + 4;
-    const kc = ctx; ctx = o; SCH_LV.forEach((l, i) => { ctx.fillStyle = l.c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; schMark(xx + 4, yy, i, 3.6); xx += 12; o.fillStyle = '#5B6170'; o.fillText(l.n + ' (' + l.d + ')', xx, yy); xx += o.measureText(l.n + ' (' + l.d + ')').width + 14; }); ctx = kc;
-    o.fillText('Source: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas.', xx, yy); }
+    const kc = ctx; ctx = o; SCH_LV.forEach((l, i) => { ctx.fillStyle = l.c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; schMark(xx + 4, yy, i, 3.6); xx += 12; o.fillStyle = '#5B6170'; const lt = l.n + ' ' + l.d.replace(/^(classes|up to class) /, '').replace(/^([IVX]+)$/, 'to $1'); o.fillText(lt, xx, yy); xx += o.measureText(lt).width + 14; }); ctx = kc;
+    o.fillText('UDISE+, located by NCOG; DataMeet (CC0) via bharatlas.', xx, yy); }
   if (anyPlaces()) { o.fillText('Towns: Census 2011, placed by SBM urban local body boundaries (bharatlas) and GeoNames (CC BY 4.0). Headquarters and capitals: Wikipedia.', pad, y + 58); }
   o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
   const name = 'pitchmap-' + slug(title) + '.png';
@@ -1032,7 +1042,7 @@ function renderCrumbs() {
 }
 function note(m) { const n = $('#note'); n.textContent = m; n.style.display = m ? 'block' : 'none'; }
 let raf = 0;
-function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); syncBar(); }); persist(); }
+function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); syncBar(); renderProjB(); }); persist(); }
 
 /* ---------- navigation, with browser back/forward ---------- */
 function hashFor() {
@@ -1085,7 +1095,7 @@ cv.addEventListener('pointermove', e => {
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
-    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school, ${SCH_LV[sp.lv].n.toLowerCase()} (${sp.lv === 2 ? (sp.to12 ? 'up to class 12' : 'up to class 10') : SCH_LV[sp.lv].d})<br>${esc(D.get(sp.d).name)} district<br><i>UDISE code ${esc(sp.code)}</i>`;
+    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district<br><i>UDISE code ${esc(sp.code)}</i>`;
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return;
   }
   const id = hitId(e);
@@ -1152,7 +1162,7 @@ $('#schkey').addEventListener('click', e => {
   if (e.target.closest('#schX')) { S.lay = {...S.lay, sch: 0}; update(); return; }
   const b = e.target.closest('[data-schl]'); if (!b) return; const i = +b.dataset.schl; S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
 });
-function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
+function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); $('#fbMap').setAttribute('aria-pressed', String(!!(S.cmap && S.cmap.fb))); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = undo; $('#redo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
@@ -1249,7 +1259,94 @@ new ResizeObserver(() => {
 
 $('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).<span id="tkey"> Map key: <b>★</b> state capital, <b>●</b> major city, <b>◉</b> district headquarters, <b>•</b> other town (more appear as you zoom in). Towns: Census 2011; headquarters and capitals: Wikipedia.</span><span id="skey" hidden> Schools: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas.</span>`;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
-syncBar(); layout();
+/* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
+const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
+const PJ_FIELDS = ['groups', 'active', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
+let PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
+try { const c = JSON.parse(localStorage.getItem(PJ_CUR) || 'null'); if (c) PJ = {...PJ, ...c}; } catch (e) {}
+const pjList = () => { try { const l = JSON.parse(localStorage.getItem(PJ_LIST) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
+const pjStore = l => { try { localStorage.setItem(PJ_LIST, JSON.stringify(l)); return true; } catch (e) { note('Could not save: the browser\'s storage is full. Download the project as a file instead.'); return false; } };
+const pjKeep = () => { try { localStorage.setItem(PJ_CUR, JSON.stringify(PJ)); } catch (e) {} };
+function pjState() { const o = {}; for (const k of PJ_FIELDS) o[k] = S[k] === undefined ? null : JSON.parse(JSON.stringify(S[k])); o.x = JSON.parse(JSON.stringify(X)); o.place = {focus: S.focus, sel: S.sel}; return o; }
+const pjSig = () => JSON.stringify({...pjState(), place: null}) + '|' + PJ.notes + '|' + PJ.name;
+const pjDirty = () => PJ.snap !== pjSig() && !(PJ.id == null && !S.groups.some(g => g.items.length) && !PJ.notes);
+function pjApply(st) {
+  for (const k of PJ_FIELDS) if (k in st && k !== 'groups') S[k] = st[k];
+  S.groups = (Array.isArray(st.groups) ? st.groups : []).filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem)}));
+  if (!S.groups.length) S.groups = [{id: uid(), name: 'Group 1', color: PAL[0], items: []}];
+  if (!S.groups.some(g => g.id === S.active)) S.active = null;
+  S.lay = {cap: 1, big: 1, hq: 0, town: 0, sch: 0, ...(S.lay || {})}; if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1]; if (!Array.isArray(S.schOff)) S.schOff = [];
+  for (const k of Object.keys(X)) delete X[k]; Object.assign(X, JSON.parse(JSON.stringify(X_DEF)), st.x || {}); S.x = X;
+  undoS.length = 0; redoS.length = 0; S.spot = null; $('#cmleg').hidden = !S.cmap;
+  const pl = st.place || {};
+  setView(S.view === 'explore' ? 'explore' : 'map');
+  if (pl.focus != null && ST.has(pl.focus)) openState(pl.focus, pl.sel && validItem(pl.sel) ? pl.sel : null, {instant: true}); else goIndia({instant: true});
+  syncBar(); update();
+}
+function pjSave(asNew) {
+  const l = pjList(), now = new Date().toISOString();
+  if (asNew || !PJ.id) PJ.id = uid();
+  if (asNew && l.some(p => p.name === PJ.name)) PJ.name += ' (copy)';
+  const e = {id: PJ.id, name: PJ.name, notes: PJ.notes, saved: now, state: pjState()};
+  const i = l.findIndex(p => p.id === e.id); if (i >= 0) l.splice(i, 1); l.unshift(e);
+  if (!pjStore(l)) return false;
+  PJ.saved = now; PJ.snap = pjSig(); pjKeep(); renderProjB(); return true;
+}
+function pjOpen(e) {
+  PJ = {id: e.id, name: e.name || 'Untitled project', notes: e.notes || '', saved: e.saved || null, snap: null};
+  pjApply(e.state || {}); PJ.snap = pjSig(); pjKeep(); renderProjB();
+}
+function pjNew() {
+  PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
+  pjApply({groups: [], view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
+  PJ.snap = pjSig(); pjKeep(); renderProjB();
+}
+const pjOk = what => !pjDirty() || confirm(`“${PJ.name}” has changes that are not saved. ${what} anyway? Choose Cancel, then Save, to keep them.`);
+function pjFile(e) {
+  const blob = new Blob([JSON.stringify({format: 'pitchmap/project@1', name: e.name, notes: e.notes, saved: e.saved, state: e.state}, null, 1)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pitchmap-' + slug(e.name || 'project') + '.json'; document.body.append(a); a.click(); a.remove();
+}
+function renderProjB() {
+  const b = $('#projB'); if (!b) return; const d = pjDirty();
+  b.innerHTML = `Projects <span class="pn">· ${esc(PJ.name)}</span>${d ? ' <span class="dot" title="Changes not saved">•</span>' : ''}`;
+  b.title = `${PJ.name}${d ? ': changes not saved' : PJ.saved ? ': saved' : ''}. Save your work as a project, open a saved one, or start a new one.`;
+}
+const fmtWhen = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString(undefined, {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}); };
+function openProjects() {
+  const m = $('#mbody'), l = pjList();
+  m.innerHTML = `<div class="pj"><h2>Projects</h2>
+    <p class="note">A project keeps your groups, what the map shows and how it is coloured, the Explore view, where you are on the map, and your notes. Projects are saved in this browser; download one as a file to keep it safe or to share it.</p>
+    <label for="pjName">Project name</label><input type="text" id="pjName" maxlength="80" value="${esc(PJ.name)}">
+    <label for="pjNotes">Notes and insights</label><textarea id="pjNotes" placeholder="What you found, what to check next, who to talk to…">${esc(PJ.notes)}</textarea>
+    <div class="row"><button class="primary sm" id="pjSave">${PJ.id ? 'Save' : 'Save project'}</button>${PJ.id ? '<button class="sm" id="pjSaveAs">Save as a new project</button>' : ''}<button class="sm" id="pjNew">Start a new project</button><button class="sm" id="pjDl">Download as a file</button><label class="filebtn">Open a file<input type="file" id="pjUp" accept=".json,application/json" hidden></label></div>
+    <p class="note" id="pjMsg" aria-live="polite" style="min-height:1.4em;margin:6px 0 0">${pjDirty() ? 'This project has changes that are not saved.' : PJ.saved ? `Saved ${esc(fmtWhen(PJ.saved))}.` : ''}</p>
+    <h3 style="margin:14px 0 2px;font-size:16px">Saved projects</h3>
+    ${l.length ? `<table><tbody>${l.map(p => `<tr class="${p.id === PJ.id ? 'cur' : ''}"><td>${esc(p.name)}${p.id === PJ.id ? ' <small>(open now)</small>' : ''}<br><small class="note">${esc(fmtWhen(p.saved))} · ${(p.state?.groups || []).filter(g => g.items && g.items.length).length} groups with places${p.notes ? ' · notes' : ''}</small></td>
+      <td class="a">${p.id === PJ.id ? '' : `<button class="sm" data-pj="open" data-id="${esc(p.id)}">Open</button> `}<button class="sm" data-pj="dl" data-id="${esc(p.id)}">Download</button> <button class="sm" data-pj="del" data-id="${esc(p.id)}" aria-label="Delete ${esc(p.name)}">Delete</button></td></tr>`).join('')}</tbody></table>` : '<p class="note">None yet. Save this one to start your list.</p>'}</div>`;
+  $('#modal').hidden = false;
+  const msg = t => { $('#pjMsg').textContent = t; };
+  $('#pjName').oninput = e => { PJ.name = e.target.value.trim() || 'Untitled project'; pjKeep(); renderProjB(); };
+  $('#pjNotes').oninput = e => { PJ.notes = e.target.value; pjKeep(); renderProjB(); };
+  $('#pjSave').onclick = () => { if (pjSave(false)) { openProjects(); $('#pjMsg').textContent = `Saved ${fmtWhen(PJ.saved)}.`; } };
+  if ($('#pjSaveAs')) $('#pjSaveAs').onclick = () => { if (pjSave(true)) { openProjects(); $('#pjMsg').textContent = `Saved as “${PJ.name}”.`; } };
+  $('#pjNew').onclick = () => { if (!pjOk('Start a new project')) return; pjNew(); openProjects(); $('#pjMsg').textContent = 'New project started. Your saved projects are below.'; };
+  $('#pjDl').onclick = () => pjFile({name: PJ.name, notes: PJ.notes, saved: PJ.saved || new Date().toISOString(), state: pjState()});
+  $('#pjUp').onchange = ev => { const f = ev.target.files[0]; if (!f) return; f.text().then(t => {
+    let o; try { o = JSON.parse(t); } catch (e) { msg('That file is not a Pitchmap project.'); return; }
+    if (!o || o.format !== 'pitchmap/project@1' || !o.state) { msg('That file is not a Pitchmap project.'); return; }
+    if (!pjOk('Open the file')) return;
+    pjOpen({id: uid(), name: o.name || f.name.replace(/\.json$/i, ''), notes: o.notes || '', saved: null, state: o.state}); pjSave(false); openProjects(); $('#pjMsg').textContent = `Opened “${PJ.name}” from the file and saved it in this browser.`;
+  }); };
+  m.querySelectorAll('[data-pj]').forEach(b => b.onclick = () => {
+    const e = pjList().find(p => p.id === b.dataset.id); if (!e) return;
+    if (b.dataset.pj === 'open') { if (!pjOk(`Open “${e.name}”`)) return; pjOpen(e); openProjects(); $('#pjMsg').textContent = `Opened “${e.name}”.`; }
+    if (b.dataset.pj === 'dl') pjFile(e);
+    if (b.dataset.pj === 'del' && confirm(`Delete “${e.name}” from this browser? This cannot be undone. Download it first if you may want it later.`)) { pjStore(pjList().filter(p => p.id !== e.id)); if (e.id === PJ.id) { PJ.id = null; PJ.saved = null; PJ.snap = null; pjKeep(); } openProjects(); renderProjB(); }
+  });
+}
+$('#projB').onclick = openProjects;
+if (PJ.snap == null && PJ.id == null) PJ.snap = pjSig();
+syncBar(); layout(); renderProjB();
 svg.call(zoom.transform, d3.zoomIdentity);
 fromHash(true);
 update();
