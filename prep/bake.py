@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VENDOR = [("d3.min.js", "ISC"), ("topojson-client.min.js", "ISC"), ("jspdf.umd.min.js", "MIT"), ("jspdf.plugin.autotable.min.js", "MIT"), ("pdf-fonts.js", "SIL OFL 1.1")]
+VENDOR = [("d3.min.js", "ISC"), ("topojson-client.min.js", "ISC"), ("jspdf.umd.min.js", "MIT"), ("jspdf.plugin.autotable.min.js", "MIT"), ("pdf-fonts.js", "SIL OFL 1.1"), ("qrcode.js", "MIT")]
 
 
 def js(obj, sid):
@@ -26,7 +26,7 @@ assert "/*EXPLORE*/" in html
 import base64
 def data_uri(name):
     return "'data:image/png;base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode() + "'"
-html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "football.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "reports.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "schools.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "guide.js").read_text(encoding="utf-8"))
+html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "football.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "reports.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "schools.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "guide.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "share.js").read_text(encoding="utf-8"))
 for tag, name in (("/*KBU_MARK*/''", "kbu-mark.png"),):
     assert html.count(tag) == 1, tag
     html = html.replace(tag, data_uri(name))

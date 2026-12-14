@@ -29,7 +29,7 @@ $('#gateF').addEventListener('submit', async e => {
   const h = await sha256(name + ':' + pw), u = KBU.users.find(x => x.u === name && x.h === h);
   if (!u) { $('#gateMsg').textContent = 'That name and password do not match. Check them and try again.'; $('#gateCard').classList.remove('shake'); void $('#gateCard').offsetWidth; $('#gateCard').classList.add('shake'); return; }
   localStorage.setItem(USER_KEY, JSON.stringify({u: u.u, h: u.h, t: Date.now()})); $('#gateMsg').textContent = '';
-  gate(); if (!tourState().done) setTimeout(() => tourStart(0), 300);
+  gate(); const go = () => { if (!tourState().done) setTimeout(() => tourStart(0), 300); }; if (!shInbox(go)) go();
 });
 $('#signOut').onclick = () => { $('#userM').open = false; localStorage.removeItem(USER_KEY); tourEnd(true); gate(); };
 
@@ -82,6 +82,7 @@ const STEPS = [
   {l: 4, el: '#xsFind', up: 1, t: 'Key findings', b: '<p>The most useful facts, worked out for you, then how each selection was made, the numbers side by side, charts, and every school in a table you can download.</p>'},
   {l: 5, el: '#projB', t: 'Keep your work', b: '<p><b>Projects</b> saves everything under a name, so you can come back to it or pass it on as a file.</p>', before: () => { setView('map'); }},
   {l: 5, el: '#snap', t: 'Save a picture', b: '<p>The <b>camera</b> saves the map as it is now, with a key, ready for a report or a message.</p>'},
+  {l: 5, el: '#shareB', t: 'Invite a friend', b: '<p>The <b>share</b> button sends Pitchmap to a friend by WhatsApp, email, a link or a QR code. Choose <b>with my work</b> and the link carries your groups and networks: your friend opens them as their own copy.</p>'},
   {l: 5, el: '#undo', t: 'Nothing is lost', b: '<p>The <b>Undo</b> arrow takes back the last change, as many times as you need. Every "i" button explains the thing next to it.</p>'},
   {l: 5, el: '#helpBar', t: 'Help is always here', b: '<p>The <b>compass</b> starts this tour again. The <b>speech bubble</b> lets you tell us what worked and what did not, by text, voice note or picture.</p>'},
 ];

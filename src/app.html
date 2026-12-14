@@ -109,7 +109,7 @@ body.xsch #explore>:not(.xmode):not(#xs){display:none!important}
 .cv .row.on path{stroke:var(--ink);stroke-width:1.5}
 /* sign in, guide, feedback */
 body.locked>:not(#gate):not(script){visibility:hidden}
-#gate[hidden],#tour[hidden],#fbDlg[hidden]{display:none}
+#gate[hidden],#tour[hidden],#fbDlg[hidden],#shDlg[hidden]{display:none}
 #gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 30% 15%,#3446A6 0,#1A1F3D 62%)}
 #gateCard{background:#F8F6F1;color:#1A1F3D;border-radius:14px;padding:24px 26px 18px;width:min(380px,100%);box-shadow:0 18px 50px rgba(0,0,0,.35);color-scheme:light}
 #gateCard .gbrand{display:flex;gap:10px;align-items:center}.gbrand b{font-size:24px;display:block;line-height:1}.gbrand small{color:#5B6170}
@@ -143,6 +143,13 @@ button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-ac
 #tourCard.cel{text-align:center;width:min(400px,calc(100vw - 28px))}#tourCard.cel .tnav{text-align:left}.cbadge{font-size:54px;line-height:1.1;margin-top:6px;animation:pop .6s}.clv{color:var(--muted);font-weight:600;font-size:13px;margin:6px 0 0!important}
 .cprog{display:flex;justify-content:center;gap:6px;margin:10px 0}.cprog span{font-size:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--line);filter:grayscale(1);opacity:.45}.cprog span.on{background:var(--soft);filter:none;opacity:1}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+#shDlg{position:fixed;inset:0;z-index:45;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.shc{max-width:560px}.shh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.shh h2{margin:0;font-size:21px}.shbig{font-size:40px;line-height:1}
+.shpick{display:grid;gap:6px}.shopt{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.shopt:has(input:checked){border-color:var(--accent);background:var(--soft)}.shopt small{display:block;color:var(--muted);font-size:12.5px}.shi{font-size:22px}
+.shbtns{display:flex;flex-wrap:wrap;gap:8px}.shb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}.shb:hover{border-color:var(--accent)}.shb span{font-size:18px}.shb.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.shb[disabled]{opacity:.45;cursor:not-allowed}
+#shQR{margin-top:10px;text-align:center}#shQR svg{width:220px;height:220px;background:#fff;border-radius:8px}
+#shDlg textarea#shNote{min-height:0;height:auto;font:inherit;font-size:15px;resize:vertical}#shLink{width:100%;margin-top:10px;font-size:12.5px;color:var(--muted)}#shDlg textarea,#shDlg input[type=text]{width:100%}
+.shcnt{margin:10px 0 0;font-weight:600}.shsum{margin:10px 0 14px;padding-left:4px;list-style:none;display:grid;gap:6px}
 #fbDlg{position:fixed;inset:0;z-index:45;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
 .fbc{position:relative;background:var(--panel);color:var(--ink);border-radius:12px;width:min(620px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 .fbc .tx{position:absolute;right:12px;top:12px}.fbc h2{font-size:22px;margin:0 34px 4px 0}
@@ -436,6 +443,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3l13 6.5-5.5 1.8L10.7 17z"/><path d="m12.5 11.3 5.5 5.5"/></symbol>
 <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
@@ -451,7 +459,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </nav>
  <span class="vseg" role="group" aria-label="View"><button id="vMap" class="on" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></button><button id="vExp" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Explore data</span></button></span>
  <button id="repT" data-act="rep" aria-pressed="false" aria-controls="rep" title="Open or close the in-depth figures and charts from the two football reports for what you are looking at"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg><span>Reports</span></button>
- <div class="bar" id="helpBar"><button id="guideB" class="icb" title="Guide: a short tour of Pitchmap, step by step" aria-label="Guide"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></button><button id="fbB" class="icb" title="Feedback: tell us what works and what does not" aria-label="Feedback"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></button></div>
+ <div class="bar" id="helpBar"><button id="guideB" class="icb" title="Guide: a short tour of Pitchmap, step by step" aria-label="Guide"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></button><button id="shareB" class="icb" title="Invite a friend: share Pitchmap, with your work if you like" aria-label="Invite a friend"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button><button id="fbB" class="icb" title="Feedback: tell us what works and what does not" aria-label="Feedback"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></button></div>
  <div class="bar"><button id="projB" title="Save your work as a project, open a saved one, or start a new one">Projects</button><button id="undo" class="icb" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="redo" class="icb" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
  <details class="dd" id="userM"><summary aria-label="Your account" title="Your account"><span id="ava">K</span></summary><div class="ddp"><span class="note" style="margin:0" id="who"></span><button class="sm" id="signOut">Sign out</button></div></details>
 </header>
@@ -587,6 +595,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 </div></div>
 <div id="tour" hidden><div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tb"></div><div id="tourHole"></div><div id="tourTag" hidden></div><div id="tourCard" role="dialog" aria-live="polite" aria-label="Guide"></div></div>
 <div id="note" role="status"></div>
+<div id="shDlg" hidden><div class="fbc shc" role="dialog" aria-modal="true" aria-label="Invite a friend"><button class="tx" id="shX" aria-label="Close">×</button><div id="shBody"></div></div></div>
 <div id="fbDlg" hidden><div class="fbc" role="dialog" aria-modal="true" aria-label="Feedback"><button class="tx" id="fbX" aria-label="Close">×</button><div id="fbBody"></div></div></div>
 <div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="mbody"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mclose">Close</button></div></div></div>
 <!--VENDOR-->

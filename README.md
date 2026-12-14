@@ -73,6 +73,15 @@ Pitchmap is a single-file map of India. Open `index.html` in any browser; it nee
 
 Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"**.
 
+## Share and invite
+
+- The **share** button (three joined dots, at the top) opens **Invite a friend**.
+- **What to share:** *Just Pitchmap* (a link that opens on the place you are looking at) or *Pitchmap with my work* (chosen by itself when you have groups or networks). With your work, the link carries your groups, school networks, the place you are looking at and your Explore data settings, packed and compressed into the link itself: nothing is uploaded anywhere, and there is no server. A typical link with a group and a network is under 1,000 characters; very long links (over about 8,000) may be cut by some apps, and the panel says so: then save the project as a file (Projects) and send that.
+- **Send it** by WhatsApp, email, **Copy link**, a **QR code** to scan with a phone (for links short enough to fit one), or, on phones, **Share…** (the phone's own share sheet, with a picture of the map attached if you like). Add your name and a message; the message tells your friend to ask you for the sign-in name and password.
+- **Receiving:** the friend opens the link and signs in. If the link carries work, they see who shared it and what is in it, and choose **Open it** or **Not now**. Opening it makes a new project of their own, saved under Projects (named after the shared project and who sent it); their own work is saved first and is never overwritten. After that, a first-time user's guide starts as usual. The shared data is removed from the address bar once it has been read.
+- A small counter thanks you for every friend you invite, with confetti for the first.
+- The QR codes are made in the page by qrcode-generator (Kazuhiko Arase, MIT licence, `vendor/qrcode.js`).
+
 ## Look and type
 
 - **Colours: Indigo and marigold**, chosen from five options. Pitchmap's colours are its own; KBU appears only as the "Powered by" partner logo. Every colour has one job (after Gallardo's "a colour for every job", Adobe's consistency, legibility and context, and Smashing Magazine's advice that blue reads as trust for data tools, that one colour for everything you can click makes a predictable journey, and that strong colours are used sparingly):
