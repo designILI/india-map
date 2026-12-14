@@ -517,7 +517,7 @@ function findingsHTML(sc) {
   return `<div class="cols"><div><h4>What the numbers show</h4><ul>${li(F.slice(0, NF))}</ul></div>
     <div class="ideas"><h4>Ideas for developing football</h4><ul>${li(IDEAS.slice(0, NI))}</ul></div></div>
     ${more ? `<details class="fmore"${X.fmore ? ' open' : ''}><summary>${X.fmore ? 'Show fewer' : `Show ${F.length - Math.min(NF, F.length) + IDEAS.length - Math.min(NI, IDEAS.length)} more findings and ideas`}</summary><div class="cols"><div><ul>${li(F.slice(NF))}</ul></div><div class="ideas"><ul>${li(IDEAS.slice(NI))}</ul></div></div></details>` : ''}
-    <p class="cav">The ideas are suggestions read from the Census figures and the two football reports (where players grew up). Neither has data on grounds, coaches or local clubs, so check them against what you know on the ground.${foot ? ' ' + esc(foot) : ''}${tip}</p>`;
+    <p class="cav">The ideas are suggestions read from the Census figures and the two football reports by Richard Hood (where players grew up). Neither has data on grounds, coaches or local clubs, so check them against what you know on the ground.${foot ? ' ' + esc(foot) : ''}${tip}</p>`;
 }
 $('#xFind').addEventListener('toggle', e => { if (e.target.matches('.fmore')) { X.fmore = e.target.open; e.target.querySelector('summary').textContent = X.fmore ? 'Show fewer' : 'Show more findings and ideas'; persist(); } }, true);
 

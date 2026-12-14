@@ -186,7 +186,7 @@ function repHTML(rs) {
   // clubs
   const home = india ? null : new Set(sts.filter(st => NESET.has(st)));
   if (india || home.size) h += clubsViz(india ? null : home);
-  h += `<p class="cav">From two independent reports: “${esc(FB.sources.A.title)}” (A) and “${esc(FB.sources.B.title)}” (B). ${esc(FB.sources.note)}</p>`;
+  h += `<p class="cav">From two reports by ${esc(FB.sources.by)}: “${esc(FB.sources.A.title)}” (A) and “${esc(FB.sources.B.title)}” (B). Every figure in this panel comes from his work, with thanks. ${esc(FB.sources.note)}</p>`;
   return h;
 }
 

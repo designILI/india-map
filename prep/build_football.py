@@ -197,6 +197,7 @@ BENCH = {  # A pp.12, 32-33, 40-41, 43
 
 out = {
     "sources": {
+        "by": "Richard Hood",
         "A": {"title": "Our Talent Clusters: Indian football's hotbeds & how to develop them", "period": "ISL and I-League 2014-15 to 2024-25; RF Development League 2022-23 to 2024-25"},
         "B": {"title": "Mapping Our Minutes: Birthplace (place of early development) in Indian football", "period": "ISL and I-League 2014-15 to 2022-23; national teams"},
         "note": "Both reports say they are not formal documents and do not represent any organization or individual. Figures are copied from them as printed.",
