@@ -434,19 +434,19 @@ Object.assign(INFO, {
 
 /* ---------- What it means for us: goals, plain-language takeaways, my plan ---------- */
 const XS_GOALS = [
-  {k: 'girls', sh: o => o.enr ? o.gn / o.enr : null, shv: 'of schools have 15 or more girls', ic: '👧', n: "Girls' football", q: 'Where are there enough girls in each school to start girls\' teams?',
+  {k: 'girls', sh: o => o.enr ? o.gn / o.enr : null, shv: 'of schools have 15 or more girls', ic: ico('people'), n: "Girls' football", q: 'Where are there enough girls in each school to start girls\' teams?',
     sc: o => o.gs, val: o => `${fmtN(o.gs)} girls`, why: o => `${fmtN(o.gs)} girls in ${plural(o.gn, 'school')} that each have 15 or more girls; ${o.b ? Math.round(100 * o.g / o.b) : '–'} girls for every 100 boys`,
     idea: "Start girls' teams where many schools each have enough girls for a squad of their own (15 or more), so girls play with girls from their own school."},
-  {k: 'reach', sh: o => o.nn ? o.closeN / o.nn : null, shv: 'of schools have another within 1 km', ic: '🤝', n: 'Reach the most children', q: 'Where can one coach reach the most children, because schools sit close together?',
+  {k: 'reach', sh: o => o.nn ? o.closeN / o.nn : null, shv: 'of schools have another within 1 km', ic: ico('net'), n: 'Reach the most children', q: 'Where can one coach reach the most children, because schools sit close together?',
     sc: o => o.close, val: o => `${fmtN(o.close)} ${WW()}`, why: o => `${fmtN(o.close)} ${WW()} in ${plural(o.closeN, 'school')} that have another government school within 1 km ${DWORD()}`,
     idea: 'Set up hubs where schools sit close together: one coach can walk between several schools, and children from nearby schools can meet at one ground.'},
-  {k: 'remote', sh: o => o.nn ? o.far / o.nn : null, shv: 'of schools are more than 3 km from the next', ic: '🧭', n: 'Hard-to-reach schools', q: 'Where are schools far from any other school, so children have no nearby alternative?',
+  {k: 'remote', sh: o => o.nn ? o.far / o.nn : null, shv: 'of schools are more than 3 km from the next', ic: ico('compass'), n: 'Hard-to-reach schools', q: 'Where are schools far from any other school, so children have no nearby alternative?',
     sc: o => o.far, val: o => plural(o.far, 'school'), why: o => `${plural(o.far, 'school')} more than 3 km ${DWORD()} from any other government school, out of ${fmtN(o.nn)}`,
     idea: 'Children in far-off schools have no other school nearby to play against. Plan visits by a travelling coach, or holiday camps that bring them together.'},
-  {k: 'small', sh: o => o.enr ? o.small / o.enr : null, shv: 'of schools are this small', ic: '🧩', n: 'Small schools team up', q: 'Where are schools too small to make a team on their own?',
+  {k: 'small', sh: o => o.enr ? o.small / o.enr : null, shv: 'of schools are this small', ic: ico('groups'), n: 'Small schools team up', q: 'Where are schools too small to make a team on their own?',
     sc: o => o.small, val: o => plural(o.small, 'school'), why: o => `${plural(o.small, 'school')} with fewer than 20 ${WW()}, out of ${fmtN(o.enr)} with figures`,
     idea: 'Join each small school with its nearest neighbours to make one team. Make a school network on the map to see which schools could play together and how far apart they are.'},
-  {k: 'teach', sh: o => o.enr ? o.thin / o.enr : null, shv: 'of schools', ic: '🧑‍🏫', n: 'Stretched teachers', q: 'Where do teachers have the least time to spare for sport?',
+  {k: 'teach', sh: o => o.enr ? o.thin / o.enr : null, shv: 'of schools', ic: ico('book'), n: 'Stretched teachers', q: 'Where do teachers have the least time to spare for sport?',
     sc: o => o.thin, val: o => plural(o.thin, 'school'), why: o => `${plural(o.thin, 'school')} with a single teacher or more than 30 children per teacher, out of ${fmtN(o.enr)} with figures`,
     idea: 'Where teachers are stretched, sport needs other hands: young people from the community trained as coaches, or a coach shared by nearby schools.'},
 ];
@@ -467,13 +467,13 @@ function xsWhat(sets, ne) {
   const el = $('#xsWhat'); if (!el) return;
   const all = new Map(); for (const s of sets) for (const p of s.ps) all.set(p.code, p);
   const ps = [...all.values()], u = xsStats(ps), G = XS_GOALS.find(g => g.k === X.goal) || XS_GOALS[0], hasE = sets.filter(s => s.st.enr), W = WW();
-  const pins = []; const pin = t => { pins.push(t); const on = (X.plan || []).some(x => x.t === t); return `<button type="button" class="pin${on ? ' on' : ''}" data-wpin="${pins.length - 1}" title="${on ? 'In your plan' : 'Add to my plan'}" aria-label="${on ? 'In your plan' : 'Add to my plan'}">📌</button>`; };
-  if (!ps.length) { el.innerHTML = '<div class="ch"><h3>🎯 What it means for us</h3></div><p class="note">No schools in what you are comparing. Change the sets or filters above.</p>'; return; }
+  const pins = []; const pin = t => { pins.push(t); const on = (X.plan || []).some(x => x.t === t); return `<button type="button" class="pin${on ? ' on' : ''}" data-wpin="${pins.length - 1}" title="${on ? 'In your plan' : 'Add to my plan'}" aria-label="${on ? 'In your plan' : 'Add to my plan'}">${ico('bookmark')}</button>`; };
+  if (!ps.length) { el.innerHTML = '<div class="ch"><h3>' + ico('target') + ' What it means for us</h3></div><p class="note">No schools in what you are comparing. Change the sets or filters above.</p>'; return; }
   // 1. goal and where to start
   const SH = X.wrk === 's', sc = o => SH ? G.sh(o) : G.sc(o), val = o => SH ? `${Math.round(100 * G.sh(o))}% ${G.shv}` : G.val(o);
   const rows = xsByDistrict(ps).filter(o => (!SH || o.enr >= 20) && sc(o) > 0).sort((a, b) => sc(b) - sc(a)).slice(0, 8), mx = rows.length ? sc(rows[0]) : 1;
   const rank = rows.length ? `<ol class="wrank">${rows.map((o, i) => { const nm = `${D.get(o.d).name}, ${ST.get(D.get(o.d).st).name}`, t = `${G.n}: start with ${nm}: ${SH ? val(o) + '; ' : ''}${G.why(o)}.`;
-    return `<li><span class="wn">${i + 1}</span><div class="wb"><b>${esc(D.get(o.d).name)}</b> <span class="note">${esc(ST.get(D.get(o.d).st).name)}</span><span class="wbar"><i style="width:${Math.max(2, 100 * sc(o) / mx).toFixed(1)}%"></i><em>${esc(val(o))}</em></span><small>${esc(G.why(o))}</small></div><span class="wact"><button type="button" class="sm" data-wshow="${o.d}" title="List these schools in the table above">🔍<span class="vh"> List the schools in ${esc(D.get(o.d).name)}</span></button>${pin(t)}</span></li>`; }).join('')}</ol>`
+    return `<li><span class="wn">${i + 1}</span><div class="wb"><b>${esc(D.get(o.d).name)}</b> <span class="note">${esc(ST.get(D.get(o.d).st).name)}</span><span class="wbar"><i style="width:${Math.max(2, 100 * sc(o) / mx).toFixed(1)}%"></i><em>${esc(val(o))}</em></span><small>${esc(G.why(o))}</small></div><span class="wact"><button type="button" class="sm" data-wshow="${o.d}" title="List these schools in the table above">${ico('search')}<span class="vh"> List the schools in ${esc(D.get(o.d).name)}</span></button>${pin(t)}</span></li>`; }).join('')}</ol>`
     : '<p class="note">No district in what you are comparing fits this goal. Try another goal, or tick more sets above.</p>';
   // 2. what each chart tells you, in simple words
   const by = f => [...hasE].filter(s => f(s.st) != null && isFinite(f(s.st))).sort((a, b) => f(b.st) - f(a.st));
@@ -484,20 +484,20 @@ function xsWhat(sets, ne) {
   const nr = sets.filter(s => s.st.medNear != null).map(s => `${s.name}: typically ${fmtDist(s.st.medNear)}, and ${xsPct(s.st.far3, s.st.near.length)}% are more than 3 km away`).slice(0, 4).join('. ');
   const mm = XS_MS.find(m => m[0] === X.sm) || XS_MS[2], bdr = (xsBreak.rows || []).filter(r => mm[2](r.o) != null && isFinite(mm[2](r.o))).sort((a, b) => mm[2](b.o) - mm[2](a.o));
   const C = [
-    ['📋', 'Side by side', 'Every measure for each set, in its own column, with the whole Northeast at the end to compare against.',
+    [ico('list'), 'Side by side', 'Every measure for each set, in its own column, with the whole Northeast at the end to compare against.',
       [most(o => o.enr ? o.c : null, fmtN, 'children'), most(o => o.ppt, v => v.toFixed(1), 'children per teacher')].filter(Boolean).join(' '),
       'Read down one column to get to know a place before a visit; read across a row to see which place stands out.'],
-    ['👧', 'Girls per 100 boys', 'For each stage of school, how many girls there are for every 100 boys. 100 means as many girls as boys.',
+    [ico('people'), 'Girls per 100 boys', 'For each stage of school, how many girls there are for every 100 boys. 100 means as many girls as boys.',
       [most(o => o.gpb, v => Math.round(v), 'girls for every 100 boys'), lo != null && hi != null ? `Across everything you are comparing, there are ${Math.round(lo)} girls per 100 boys in primary schools and ${Math.round(hi)} in ${hiI === 3 ? 'higher secondary' : 'secondary'} schools: girls ${hi >= lo + 3 ? 'stay in school as they grow older' : hi <= lo - 3 ? 'drop out more than boys as they grow older' : 'and boys keep about the same balance as they grow older'}.` : ''].filter(Boolean).join(' '),
       hi != null && lo != null && hi <= lo - 3 ? 'Girls leave school earlier than boys here: keeping teenage girls playing matters most, for example with girls-only sessions and women coaches.' : 'Girls are at least as many as boys: girls\' football can start from the same schools as boys\'.'],
-    ['🎒', 'Boys and girls by stage', 'How each set\'s children split between primary, upper primary, secondary and higher secondary schools, and the share of boys and girls in each.',
+    [ico('chart'), 'Boys and girls by stage', 'How each set\'s children split between primary, upper primary, secondary and higher secondary schools, and the share of boys and girls in each.',
       u.c ? `${prim}% of the children are in schools that stop at class V or class VIII (ages about 6 to 13).` : '',
       prim >= 50 ? 'Most children are young: start with football for under-11s and under-13s, in primary and upper primary schools.' : 'Many children are in secondary schools: teams for under-15s and under-17s can be built inside schools.'],
-    ['🏫', W === 'children' ? 'How big the schools are' : `How many ${W} each school has`, `How many schools fall into each size band, counting ${W}.`, sz ? sz + '.' : '',
+    [ico('school'), W === 'children' ? 'How big the schools are' : `How many ${W} each school has`, `How many schools fall into each size band, counting ${W}.`, sz ? sz + '.' : '',
       'Big schools can run their own teams. Small schools need to join their neighbours: make a network on the map to group them.'],
-    ['📍', 'How far to the nearest school', `How far each school is from the nearest other government school, ${DWORD()}.`, nr ? nr + '.' : '',
+    [ico('ruler'), 'How far to the nearest school', `How far each school is from the nearest other government school, ${DWORD()}.`, nr ? nr + '.' : '',
       'Where schools are close, one coach can serve several. Where they are far apart, plan visits and camps rather than weekly sessions.'],
-    ['📊', 'Break it down', 'Any measure, split by set, state, district, stage, size or distance.',
+    [ico('layers'), 'Break it down', 'Any measure, split by set, state, district, stage, size or distance.',
       bdr.length > 1 ? `By ${XS_DIMS.find(d => d[0] === (xsBreak.dim || 'set'))[1].toLowerCase()}, ${mm[1].toLowerCase()} is highest in ${bdr[0].l} (${mm[3](mm[2](bdr[0].o))}) and lowest in ${bdr[bdr.length - 1].l} (${mm[3](mm[2](bdr[bdr.length - 1].o))}).` : '',
       'Try "By District" with "Schools with one teacher", or "By Stage of school" with "Girls per 100 boys", to find where help is needed most.'],
   ];
@@ -506,12 +506,12 @@ function xsWhat(sets, ne) {
   xsWhat.seen = true;
   // 3. my plan
   const plan = X.plan || [];
-  const planH = `<div class="wplan"><div class="ch"><h4>📌 My plan</h4><span class="wcnt">${plan.length ? plural(plan.length, 'idea') : 'empty'}</span><span class="sp"></span>${plan.length ? '<button type="button" class="sm" id="wCopy">Copy</button><button type="button" class="sm" id="wDl">Download</button><button type="button" class="sm" id="wClr">Clear</button>' : ''}</div>
-    ${plan.length ? `<ol>${plan.map((x, i) => `<li><span>${esc(x.t)}</span><button type="button" class="nx" data-wdel="${i}" aria-label="Remove from my plan" title="Remove">×</button></li>`).join('')}</ol>` : '<p class="note">Press 📌 next to any finding or idea to collect it here. Your plan is saved with your project.</p>'}
+  const planH = `<div class="wplan"><div class="ch"><h4>${ico('bookmark')} My plan</h4><span class="wcnt">${plan.length ? plural(plan.length, 'idea') : 'empty'}</span><span class="sp"></span>${plan.length ? '<button type="button" class="sm" id="wCopy">Copy</button><button type="button" class="sm" id="wDl">Download</button><button type="button" class="sm" id="wClr">Clear</button>' : ''}</div>
+    ${plan.length ? `<ol>${plan.map((x, i) => `<li><span>${esc(x.t)}</span><button type="button" class="nx" data-wdel="${i}" aria-label="Remove from my plan" title="Remove">×</button></li>`).join('')}</ol>` : `<p class="note">Press ${ico('bookmark')} next to any finding or idea to collect it here. Your plan is saved with your project.</p>`}
     <form id="wAddF" class="wadd"><input id="wAdd" type="text" placeholder="Add your own note or next step" aria-label="Add your own note or next step"><button class="sm pri">Add</button></form></div>`;
-  el.innerHTML = `<div class="ch"><h3>🎯 What it means for us</h3><span class="sp"></span><span class="note" style="margin:0">Ideas to discuss, worked out from the ${plural(ps.length, 'school')} you are comparing above</span></div>
+  el.innerHTML = `<div class="ch"><h3>${ico('target')} What it means for us</h3><span class="sp"></span><span class="note" style="margin:0">Ideas to discuss, worked out from the ${plural(ps.length, 'school')} you are comparing above</span></div>
     <p class="wq">1. Pick a goal</p><div class="chips goals">${XS_GOALS.map(g => `<button type="button" class="chip" data-goal="${g.k}" aria-pressed="${g.k === G.k}"><span class="g">${g.ic}</span>${esc(g.n)}</button>`).join('')}</div>
-    <p class="wq">2. Where to start: <b>${esc(G.q)}</b></p><p class="wrk"><span class="note" style="margin:0">Rank districts by</span><span class="seg"><button type="button" data-wrk="n" class="${SH ? '' : 'on'}" aria-pressed="${!SH}" title="Biggest numbers first: where the most children or schools are">Number</button><button type="button" data-wrk="s" class="${SH ? 'on' : ''}" aria-pressed="${SH}" title="Highest share first: where it is most common, whatever the district's size (districts with at least 20 schools)">Share</button></span></p>${rank}<p class="widea">💡 ${esc(G.idea)} ${pin(`Idea (${G.n}): ${G.idea}`)}</p>
+    <p class="wq">2. Where to start: <b>${esc(G.q)}</b></p><p class="wrk"><span class="note" style="margin:0">Rank districts by</span><span class="seg"><button type="button" data-wrk="n" class="${SH ? '' : 'on'}" aria-pressed="${!SH}" title="Biggest numbers first: where the most children or schools are">Number</button><button type="button" data-wrk="s" class="${SH ? 'on' : ''}" aria-pressed="${SH}" title="Highest share first: where it is most common, whatever the district's size (districts with at least 20 schools)">Share</button></span></p>${rank}<p class="widea">${ico('bulb')} ${esc(G.idea)} ${pin(`Idea (${G.n}): ${G.idea}`)}</p>
     <p class="wq">3. What each chart tells you</p><div class="wcxs">${expl}</div>
     <p class="wq">4. Build your plan</p>${planH}`;
   xsWhat.pins = pins;
@@ -523,7 +523,7 @@ $('#xsWhat').addEventListener('click', e => {
   if (t.dataset.goal) { X.goal = t.dataset.goal; xsWhat(xsBuild(), xsNE()); persist(); return; }
   if (t.dataset.wshow) { const d = +t.dataset.wshow; X.sdim = 'd'; X.bsort = ['v', -1]; X.sf = {dim: 'd', k: String(d), l: `${D.get(d).name}, ${ST.get(D.get(d).st).name}`}; renderSchools(); persist(); $('#xsTabC').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'start'}); return; }
   if (t.dataset.wpin != null) { const txt = (xsWhat.pins || [])[+t.dataset.wpin]; if (!txt) return; const p = X.plan || []; const i = p.findIndex(x => x.t === txt);
-    X.plan = i >= 0 ? p.filter((_, j) => j !== i) : [...p, {t: txt}].slice(-60); if (i < 0) note('Added to your plan. 📌'); xsWhat(xsBuild(), xsNE()); persist(); return; }
+    X.plan = i >= 0 ? p.filter((_, j) => j !== i) : [...p, {t: txt}].slice(-60); if (i < 0) note('Added to your plan.'); xsWhat(xsBuild(), xsNE()); persist(); return; }
   if (t.dataset.wdel != null) { X.plan = (X.plan || []).filter((_, j) => j !== +t.dataset.wdel); xsWhat(xsBuild(), xsNE()); persist(); return; }
   if (t.id === 'wClr') { if (confirm('Remove every idea from your plan?')) { X.plan = []; xsWhat(xsBuild(), xsNE()); persist(); } return; }
   if (t.id === 'wCopy') { navigator.clipboard.writeText(xsPlanText()).then(() => note('Your plan is copied. Paste it into an email or a document.'), () => note('Copying was blocked by the browser: use Download instead.')); return; }

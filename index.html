@@ -126,28 +126,35 @@ body.locked>:not(#gate):not(script){visibility:hidden}
 #guideB{border-color:#F2A922!important}
 #tour{position:fixed;inset:0;z-index:40;pointer-events:none}
 #tour .tb{position:fixed;pointer-events:auto;background:rgba(12,14,32,.58);-webkit-backdrop-filter:grayscale(1) blur(2px) brightness(.8);backdrop-filter:grayscale(1) blur(2px) brightness(.8)}
-#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 4px #F2A922,0 0 0 10px rgba(242,169,34,.35),0 0 40px 14px rgba(242,169,34,.45);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s;animation:pulse 1.6s ease-in-out infinite}
-#tourHole.none{box-shadow:none;animation:none}
+#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 3px #F2A922,0 0 0 6px #FFFFFF;outline:3px solid #F2A922;outline-offset:6px;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s;animation:ripple 1.8s cubic-bezier(.16,1,.3,1) infinite}
+#tourHole.none{box-shadow:none;outline:0;animation:none}
 #tourTag{position:fixed;z-index:1;pointer-events:none;background:#F2A922;color:#1A1F3D;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap;transition:left .25s,top .25s;animation:bob 1.2s ease-in-out infinite}#tourTag[hidden]{display:none}
 @keyframes bob{50%{transform:translateY(-4px)}}
-@keyframes pulse{50%{box-shadow:0 0 0 4px #F2A922,0 0 0 16px rgba(242,169,34,.18),0 0 56px 20px rgba(242,169,34,.3)}}
+@keyframes ripple{0%{outline-offset:6px;outline-color:#F2A922}80%,100%{outline-offset:22px;outline-color:rgba(242,169,34,0)}}
 @media(prefers-reduced-motion:reduce){#tourHole,#tourTag{animation:none}}
-#tourCard{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 28px));background:var(--panel);color:var(--ink);border-radius:12px;border-top:5px solid #F2A922;padding:12px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+#tourCard{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 28px));background:var(--panel);color:var(--ink);border-radius:12px;border:2px solid #F2A922;padding:12px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
 #tourCard.show{opacity:1}#tourCard h3{font-size:19px;margin:8px 0 6px}#tourCard p{margin:0 0 8px;font-size:15px}#tourCard .try{background:var(--soft);border-radius:6px;padding:6px 9px}
-.tlv{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.tbadge{font-size:18px}.tx{margin-left:auto;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.tlv{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.tbadge{display:inline-grid;color:var(--accent)}.tbadge .ic{width:18px;height:18px}.tx{margin-left:auto;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .tbar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--rose);transition:width .3s}
 .tnav{display:flex;align-items:center;gap:8px;margin-top:10px}.tnav .sp{flex:1}.tdots{display:flex;gap:5px}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.tdots i.d{background:var(--accent);opacity:.5}.tdots i.c{background:var(--accent)}
 button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 .tok{color:var(--ok);font-weight:700}#tourCard.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.04)}}
 #tourCard.nudge{animation:shake .35s}
-#tourCard.cel{text-align:center;width:min(400px,calc(100vw - 28px))}#tourCard.cel .tnav{text-align:left}.cbadge{font-size:54px;line-height:1.1;margin-top:6px;animation:pop .6s}.clv{color:var(--muted);font-weight:600;font-size:13px;margin:6px 0 0!important}
+#tourCard.cel{text-align:center;width:min(400px,calc(100vw - 28px))}#tourCard.cel .tnav{text-align:left}.cbadge{line-height:1;margin:6px auto 0;animation:pop .6s;width:64px;height:64px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center}.cbadge .ic{width:34px;height:34px}.clv{color:var(--muted);font-weight:600;font-size:13px;margin:6px 0 0!important}
 .cprog{display:flex;justify-content:center;gap:6px;margin:10px 0}.cprog span{font-size:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--line);filter:grayscale(1);opacity:.45}.cprog span.on{background:var(--soft);filter:none;opacity:1}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
 #shDlg{position:fixed;inset:0;z-index:45;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
-.shc{max-width:560px}.shh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.shh h2{margin:0;font-size:21px}.shbig{font-size:40px;line-height:1}
+.shc{max-width:560px}.shh{display:flex;gap:12px;align-items:center;margin-bottom:6px}.shh h2{margin:0;font-size:21px}.shbig{width:48px;height:48px;flex:none;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center}.shbig .ic{width:26px;height:26px}.shi{color:var(--accent);display:inline-grid}.shi .ic{width:22px;height:22px}.shb .ic{color:var(--accent)}.shb.pri .ic{color:inherit}.shsum li{display:flex;gap:8px;align-items:flex-start}.shsum .ic{color:var(--accent);margin-top:1px}.ic.flip{transform:rotate(180deg)}.goals [aria-pressed="true"] .g .ic{color:inherit}#tourTag .ic{width:16px;height:16px;vertical-align:-3px;stroke-width:2.4}.wic .ic,.goals .g .ic{color:var(--accent)}.widea .ic,.ch .ic{color:var(--accent)}
 .shpick{display:grid;gap:6px}.shopt{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.shopt:has(input:checked){border-color:var(--accent);background:var(--soft)}.shopt small{display:block;color:var(--muted);font-size:12.5px}.shi{font-size:22px}
 .shbtns{display:flex;flex-wrap:wrap;gap:8px}.shb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}.shb:hover{border-color:var(--accent)}.shb span{font-size:18px}.shb.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.shb[disabled]{opacity:.45;cursor:not-allowed}
 #shQR{margin-top:10px;text-align:center}#shQR svg{width:220px;height:220px;background:#fff;border-radius:8px}
+#sndPop{position:fixed;z-index:60;width:290px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;box-shadow:0 10px 28px rgba(15,18,38,.22)}
+#sndPop .sndh{margin:0 0 8px;font-weight:700;font-size:15px}#sndPop .sndrow{display:block;margin:0 0 10px;line-height:1.35}#sndPop .sndrow small{display:block;color:var(--muted);font-size:12.5px;margin-left:24px}
+#sndPop .sndmus{display:flex;align-items:center;gap:8px;width:100%;justify-content:center;min-height:40px;border-radius:8px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font-weight:700}
+#sndPop .sndmus.on{background:var(--accent);color:var(--on-accent)}#sndPop .sndnote{margin:6px 0 12px;font-size:12.5px}
+#sndPop .sndvol{display:flex;align-items:center;gap:10px}#sndPop .sndvol input{flex:1;accent-color:var(--accent)}
+#sndPop .sndoff{width:100%;min-height:34px;background:transparent;border:1px solid var(--line);border-radius:8px;color:var(--muted)}
+#sndB[aria-pressed="false"]{opacity:.75}
 #shDlg #shNote{font:inherit;font-size:15px}#shLink{width:100%;margin-top:10px;font-size:12.5px;color:var(--muted)}#shDlg textarea,#shDlg input[type=text]{width:100%}
 .shcnt{margin:10px 0 0;font-weight:600}.shsum{margin:10px 0 14px;padding-left:4px;list-style:none;display:grid;gap:6px}
 #fbDlg{position:fixed;inset:0;z-index:45;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
@@ -297,7 +304,7 @@ a.rd{display:inline-flex;align-items:center;min-height:32px;padding:0 9px;font-s
 button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
 button:disabled{opacity:.45;cursor:default}
 input[type=search],input[type=text],textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px;width:100%}
-textarea{font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;min-height:200px}
+textarea{font:inherit;font-size:15px;line-height:1.45;min-height:200px}
 label.ck{display:inline-flex;align-items:center;gap:6px;min-height:32px}
 #results{display:grid;gap:4px;margin-top:6px}
 #results button{text-align:left}
@@ -443,6 +450,26 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <symbol id="i-pointer" viewBox="0 0 24 24"><path d="M5 3l13 6.5-5.5 1.8L10.7 17z"/><path d="m12.5 11.3 5.5 5.5"/></symbol>
 <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7.5h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.5 7 6.8 7 8.3 9 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.5-2 1.7-5 1.7z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4.1l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4-.1l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+<symbol id="i-qr" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="14" y="3.5" width="6.5" height="6.5" rx="1"/><rect x="3.5" y="14" width="6.5" height="6.5" rx="1"/><path d="M14 14h2.5v2.5M20.5 14v.01M14 20.5h.01M17.5 18v2.5h3V17"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+<symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".6"/></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M3.5 20.5h17M5.5 20.5V11l6.5-4 6.5 4v9.5M12 7V3.5h3.5M10 20.5v-4.5h4v4.5"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9.5 18h5M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2V16h5v-.1c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7.5 4h9v5a4.5 4.5 0 0 1-9 0zM7.5 6H4.5c0 3 1.5 4.5 3.3 4.7M16.5 6h3c0 3-1.5 4.5-3.3 4.7M12 13.5v3.5M8.5 20.5h7M9.5 17h5v3.5h-5z"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5v3.5"/></symbol>
+<symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="9.5" r="1.6"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.01"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></symbol>
+<symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.3 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+<symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5.5l10-2V16"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></symbol>
 <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
@@ -459,7 +486,16 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </nav>
  <span class="vseg" role="group" aria-label="View"><button id="vMap" class="on" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-map"/></svg><span>Map</span></button><button id="vExp" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Explore data</span></button></span>
  <button id="repT" data-act="rep" aria-pressed="false" aria-controls="rep" title="Open or close the in-depth figures and charts from the two football reports for what you are looking at"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg><span>Reports</span></button>
- <div class="bar" id="helpBar"><button id="guideB" class="icb" title="Guide: a short tour of Pitchmap, step by step" aria-label="Guide"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></button><button id="shareB" class="icb" title="Invite a friend: share Pitchmap, with your work if you like" aria-label="Invite a friend"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button><button id="fbB" class="icb" title="Feedback: tell us what works and what does not" aria-label="Feedback"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></button></div>
+ <div class="bar" id="helpBar"><button id="guideB" class="icb" title="Guide: a short tour of Pitchmap, step by step" aria-label="Guide"><svg class="ic" aria-hidden="true"><use href="#i-compass"/></svg></button><button id="shareB" class="icb" title="Invite a friend: share Pitchmap, with your work if you like" aria-label="Invite a friend"><svg class="ic" aria-hidden="true"><use href="#i-share"/></svg></button><button id="sndB" class="icb" aria-haspopup="true" aria-label="Sound and music"><svg class="ic" aria-hidden="true"><use href="#i-sound"/></svg></button><button id="fbB" class="icb" title="Feedback: tell us what works and what does not" aria-label="Feedback"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></button></div>
+<div id="sndPop" hidden role="dialog" aria-label="Sound and music">
+  <p class="sndh">Sound</p>
+  <label class="ck sndrow"><input type="checkbox" id="sndFx"> Sound effects <small>soft clicks, a kick when you add a school, a whistle when you finish a guide level</small></label>
+  <button type="button" id="sndMus" class="sndmus" aria-pressed="false"></button>
+  <p class="note sndnote">Calm background music, made for Pitchmap. It plays until you pause it, and starts again next time if you leave it on.</p>
+  <label class="sndrow sndvol" for="sndVol">Volume <input type="range" id="sndVol" min="0" max="100" step="5"></label>
+  <button type="button" id="sndOff" class="sndoff">Mute everything</button>
+</div>
+
  <div class="bar"><button id="projB" title="Save your work as a project, open a saved one, or start a new one">Projects</button><button id="undo" class="icb" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="redo" class="icb" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
  <details class="dd" id="userM"><summary aria-label="Your account" title="Your account"><span id="ava">K</span></summary><div class="ddp"><span class="note" style="margin:0" id="who"></span><button class="sm" id="signOut">Sign out</button></div></details>
 </header>
@@ -497,7 +533,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <svg id="ov" class="off" viewBox="0 0 1000 1080" aria-label="Overview: click to move there"></svg>
   <div id="hint">Scroll or pinch to zoom the map, drag to move it. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
  </div>
- <details id="creditD"><summary><span class="ci">ⓘ</span> <span id="creditS">Boundaries: LGD / NIC Bharatmaps via bharatlas</span> <span class="cm">· sources and map key</span></summary><p id="credit"></p></details>
+ <details id="creditD"><summary><svg class="ic ci" aria-hidden="true"><use href="#i-info"/></svg> <span id="creditS">Boundaries: LGD / NIC Bharatmaps via bharatlas</span> <span class="cm">· sources and map key</span></summary><p id="credit"></p></details>
  <p id="pwr" class="pwr"></p>
 </section>
 <aside>
@@ -3317,6 +3353,7 @@ const slug = s => norm(s).replace(/ /g, '-');
 const uid = () => Math.random().toString(36).slice(2, 9);
 const C = {navy:'#1A1F3D', paper:'#F8F6F1', land:'#F2EDE3', mute:'#ECE9E2', border:'#BDB29D', state:'#8F836C', lab:'#4A4F5C', ghost:'#857C6A'};
 const PAL = ['#B0547A', '#2F7FB0', '#C9822A', '#7A55B0', '#1F9C90', '#C0503C', '#4A6CC4', '#5E9638']; // checked for colour-blind separation and contrast, light and dark
+const ico = (n, c = '') => `<svg class="ic${c ? ' ' + c : ''}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const topo = JSON.parse($('#topo').textContent);
@@ -5143,19 +5180,19 @@ Object.assign(INFO, {
 
 /* ---------- What it means for us: goals, plain-language takeaways, my plan ---------- */
 const XS_GOALS = [
-  {k: 'girls', sh: o => o.enr ? o.gn / o.enr : null, shv: 'of schools have 15 or more girls', ic: '👧', n: "Girls' football", q: 'Where are there enough girls in each school to start girls\' teams?',
+  {k: 'girls', sh: o => o.enr ? o.gn / o.enr : null, shv: 'of schools have 15 or more girls', ic: ico('people'), n: "Girls' football", q: 'Where are there enough girls in each school to start girls\' teams?',
     sc: o => o.gs, val: o => `${fmtN(o.gs)} girls`, why: o => `${fmtN(o.gs)} girls in ${plural(o.gn, 'school')} that each have 15 or more girls; ${o.b ? Math.round(100 * o.g / o.b) : '–'} girls for every 100 boys`,
     idea: "Start girls' teams where many schools each have enough girls for a squad of their own (15 or more), so girls play with girls from their own school."},
-  {k: 'reach', sh: o => o.nn ? o.closeN / o.nn : null, shv: 'of schools have another within 1 km', ic: '🤝', n: 'Reach the most children', q: 'Where can one coach reach the most children, because schools sit close together?',
+  {k: 'reach', sh: o => o.nn ? o.closeN / o.nn : null, shv: 'of schools have another within 1 km', ic: ico('net'), n: 'Reach the most children', q: 'Where can one coach reach the most children, because schools sit close together?',
     sc: o => o.close, val: o => `${fmtN(o.close)} ${WW()}`, why: o => `${fmtN(o.close)} ${WW()} in ${plural(o.closeN, 'school')} that have another government school within 1 km ${DWORD()}`,
     idea: 'Set up hubs where schools sit close together: one coach can walk between several schools, and children from nearby schools can meet at one ground.'},
-  {k: 'remote', sh: o => o.nn ? o.far / o.nn : null, shv: 'of schools are more than 3 km from the next', ic: '🧭', n: 'Hard-to-reach schools', q: 'Where are schools far from any other school, so children have no nearby alternative?',
+  {k: 'remote', sh: o => o.nn ? o.far / o.nn : null, shv: 'of schools are more than 3 km from the next', ic: ico('compass'), n: 'Hard-to-reach schools', q: 'Where are schools far from any other school, so children have no nearby alternative?',
     sc: o => o.far, val: o => plural(o.far, 'school'), why: o => `${plural(o.far, 'school')} more than 3 km ${DWORD()} from any other government school, out of ${fmtN(o.nn)}`,
     idea: 'Children in far-off schools have no other school nearby to play against. Plan visits by a travelling coach, or holiday camps that bring them together.'},
-  {k: 'small', sh: o => o.enr ? o.small / o.enr : null, shv: 'of schools are this small', ic: '🧩', n: 'Small schools team up', q: 'Where are schools too small to make a team on their own?',
+  {k: 'small', sh: o => o.enr ? o.small / o.enr : null, shv: 'of schools are this small', ic: ico('groups'), n: 'Small schools team up', q: 'Where are schools too small to make a team on their own?',
     sc: o => o.small, val: o => plural(o.small, 'school'), why: o => `${plural(o.small, 'school')} with fewer than 20 ${WW()}, out of ${fmtN(o.enr)} with figures`,
     idea: 'Join each small school with its nearest neighbours to make one team. Make a school network on the map to see which schools could play together and how far apart they are.'},
-  {k: 'teach', sh: o => o.enr ? o.thin / o.enr : null, shv: 'of schools', ic: '🧑‍🏫', n: 'Stretched teachers', q: 'Where do teachers have the least time to spare for sport?',
+  {k: 'teach', sh: o => o.enr ? o.thin / o.enr : null, shv: 'of schools', ic: ico('book'), n: 'Stretched teachers', q: 'Where do teachers have the least time to spare for sport?',
     sc: o => o.thin, val: o => plural(o.thin, 'school'), why: o => `${plural(o.thin, 'school')} with a single teacher or more than 30 children per teacher, out of ${fmtN(o.enr)} with figures`,
     idea: 'Where teachers are stretched, sport needs other hands: young people from the community trained as coaches, or a coach shared by nearby schools.'},
 ];
@@ -5176,13 +5213,13 @@ function xsWhat(sets, ne) {
   const el = $('#xsWhat'); if (!el) return;
   const all = new Map(); for (const s of sets) for (const p of s.ps) all.set(p.code, p);
   const ps = [...all.values()], u = xsStats(ps), G = XS_GOALS.find(g => g.k === X.goal) || XS_GOALS[0], hasE = sets.filter(s => s.st.enr), W = WW();
-  const pins = []; const pin = t => { pins.push(t); const on = (X.plan || []).some(x => x.t === t); return `<button type="button" class="pin${on ? ' on' : ''}" data-wpin="${pins.length - 1}" title="${on ? 'In your plan' : 'Add to my plan'}" aria-label="${on ? 'In your plan' : 'Add to my plan'}">📌</button>`; };
-  if (!ps.length) { el.innerHTML = '<div class="ch"><h3>🎯 What it means for us</h3></div><p class="note">No schools in what you are comparing. Change the sets or filters above.</p>'; return; }
+  const pins = []; const pin = t => { pins.push(t); const on = (X.plan || []).some(x => x.t === t); return `<button type="button" class="pin${on ? ' on' : ''}" data-wpin="${pins.length - 1}" title="${on ? 'In your plan' : 'Add to my plan'}" aria-label="${on ? 'In your plan' : 'Add to my plan'}">${ico('bookmark')}</button>`; };
+  if (!ps.length) { el.innerHTML = '<div class="ch"><h3>' + ico('target') + ' What it means for us</h3></div><p class="note">No schools in what you are comparing. Change the sets or filters above.</p>'; return; }
   // 1. goal and where to start
   const SH = X.wrk === 's', sc = o => SH ? G.sh(o) : G.sc(o), val = o => SH ? `${Math.round(100 * G.sh(o))}% ${G.shv}` : G.val(o);
   const rows = xsByDistrict(ps).filter(o => (!SH || o.enr >= 20) && sc(o) > 0).sort((a, b) => sc(b) - sc(a)).slice(0, 8), mx = rows.length ? sc(rows[0]) : 1;
   const rank = rows.length ? `<ol class="wrank">${rows.map((o, i) => { const nm = `${D.get(o.d).name}, ${ST.get(D.get(o.d).st).name}`, t = `${G.n}: start with ${nm}: ${SH ? val(o) + '; ' : ''}${G.why(o)}.`;
-    return `<li><span class="wn">${i + 1}</span><div class="wb"><b>${esc(D.get(o.d).name)}</b> <span class="note">${esc(ST.get(D.get(o.d).st).name)}</span><span class="wbar"><i style="width:${Math.max(2, 100 * sc(o) / mx).toFixed(1)}%"></i><em>${esc(val(o))}</em></span><small>${esc(G.why(o))}</small></div><span class="wact"><button type="button" class="sm" data-wshow="${o.d}" title="List these schools in the table above">🔍<span class="vh"> List the schools in ${esc(D.get(o.d).name)}</span></button>${pin(t)}</span></li>`; }).join('')}</ol>`
+    return `<li><span class="wn">${i + 1}</span><div class="wb"><b>${esc(D.get(o.d).name)}</b> <span class="note">${esc(ST.get(D.get(o.d).st).name)}</span><span class="wbar"><i style="width:${Math.max(2, 100 * sc(o) / mx).toFixed(1)}%"></i><em>${esc(val(o))}</em></span><small>${esc(G.why(o))}</small></div><span class="wact"><button type="button" class="sm" data-wshow="${o.d}" title="List these schools in the table above">${ico('search')}<span class="vh"> List the schools in ${esc(D.get(o.d).name)}</span></button>${pin(t)}</span></li>`; }).join('')}</ol>`
     : '<p class="note">No district in what you are comparing fits this goal. Try another goal, or tick more sets above.</p>';
   // 2. what each chart tells you, in simple words
   const by = f => [...hasE].filter(s => f(s.st) != null && isFinite(f(s.st))).sort((a, b) => f(b.st) - f(a.st));
@@ -5193,20 +5230,20 @@ function xsWhat(sets, ne) {
   const nr = sets.filter(s => s.st.medNear != null).map(s => `${s.name}: typically ${fmtDist(s.st.medNear)}, and ${xsPct(s.st.far3, s.st.near.length)}% are more than 3 km away`).slice(0, 4).join('. ');
   const mm = XS_MS.find(m => m[0] === X.sm) || XS_MS[2], bdr = (xsBreak.rows || []).filter(r => mm[2](r.o) != null && isFinite(mm[2](r.o))).sort((a, b) => mm[2](b.o) - mm[2](a.o));
   const C = [
-    ['📋', 'Side by side', 'Every measure for each set, in its own column, with the whole Northeast at the end to compare against.',
+    [ico('list'), 'Side by side', 'Every measure for each set, in its own column, with the whole Northeast at the end to compare against.',
       [most(o => o.enr ? o.c : null, fmtN, 'children'), most(o => o.ppt, v => v.toFixed(1), 'children per teacher')].filter(Boolean).join(' '),
       'Read down one column to get to know a place before a visit; read across a row to see which place stands out.'],
-    ['👧', 'Girls per 100 boys', 'For each stage of school, how many girls there are for every 100 boys. 100 means as many girls as boys.',
+    [ico('people'), 'Girls per 100 boys', 'For each stage of school, how many girls there are for every 100 boys. 100 means as many girls as boys.',
       [most(o => o.gpb, v => Math.round(v), 'girls for every 100 boys'), lo != null && hi != null ? `Across everything you are comparing, there are ${Math.round(lo)} girls per 100 boys in primary schools and ${Math.round(hi)} in ${hiI === 3 ? 'higher secondary' : 'secondary'} schools: girls ${hi >= lo + 3 ? 'stay in school as they grow older' : hi <= lo - 3 ? 'drop out more than boys as they grow older' : 'and boys keep about the same balance as they grow older'}.` : ''].filter(Boolean).join(' '),
       hi != null && lo != null && hi <= lo - 3 ? 'Girls leave school earlier than boys here: keeping teenage girls playing matters most, for example with girls-only sessions and women coaches.' : 'Girls are at least as many as boys: girls\' football can start from the same schools as boys\'.'],
-    ['🎒', 'Boys and girls by stage', 'How each set\'s children split between primary, upper primary, secondary and higher secondary schools, and the share of boys and girls in each.',
+    [ico('chart'), 'Boys and girls by stage', 'How each set\'s children split between primary, upper primary, secondary and higher secondary schools, and the share of boys and girls in each.',
       u.c ? `${prim}% of the children are in schools that stop at class V or class VIII (ages about 6 to 13).` : '',
       prim >= 50 ? 'Most children are young: start with football for under-11s and under-13s, in primary and upper primary schools.' : 'Many children are in secondary schools: teams for under-15s and under-17s can be built inside schools.'],
-    ['🏫', W === 'children' ? 'How big the schools are' : `How many ${W} each school has`, `How many schools fall into each size band, counting ${W}.`, sz ? sz + '.' : '',
+    [ico('school'), W === 'children' ? 'How big the schools are' : `How many ${W} each school has`, `How many schools fall into each size band, counting ${W}.`, sz ? sz + '.' : '',
       'Big schools can run their own teams. Small schools need to join their neighbours: make a network on the map to group them.'],
-    ['📍', 'How far to the nearest school', `How far each school is from the nearest other government school, ${DWORD()}.`, nr ? nr + '.' : '',
+    [ico('ruler'), 'How far to the nearest school', `How far each school is from the nearest other government school, ${DWORD()}.`, nr ? nr + '.' : '',
       'Where schools are close, one coach can serve several. Where they are far apart, plan visits and camps rather than weekly sessions.'],
-    ['📊', 'Break it down', 'Any measure, split by set, state, district, stage, size or distance.',
+    [ico('layers'), 'Break it down', 'Any measure, split by set, state, district, stage, size or distance.',
       bdr.length > 1 ? `By ${XS_DIMS.find(d => d[0] === (xsBreak.dim || 'set'))[1].toLowerCase()}, ${mm[1].toLowerCase()} is highest in ${bdr[0].l} (${mm[3](mm[2](bdr[0].o))}) and lowest in ${bdr[bdr.length - 1].l} (${mm[3](mm[2](bdr[bdr.length - 1].o))}).` : '',
       'Try "By District" with "Schools with one teacher", or "By Stage of school" with "Girls per 100 boys", to find where help is needed most.'],
   ];
@@ -5215,12 +5252,12 @@ function xsWhat(sets, ne) {
   xsWhat.seen = true;
   // 3. my plan
   const plan = X.plan || [];
-  const planH = `<div class="wplan"><div class="ch"><h4>📌 My plan</h4><span class="wcnt">${plan.length ? plural(plan.length, 'idea') : 'empty'}</span><span class="sp"></span>${plan.length ? '<button type="button" class="sm" id="wCopy">Copy</button><button type="button" class="sm" id="wDl">Download</button><button type="button" class="sm" id="wClr">Clear</button>' : ''}</div>
-    ${plan.length ? `<ol>${plan.map((x, i) => `<li><span>${esc(x.t)}</span><button type="button" class="nx" data-wdel="${i}" aria-label="Remove from my plan" title="Remove">×</button></li>`).join('')}</ol>` : '<p class="note">Press 📌 next to any finding or idea to collect it here. Your plan is saved with your project.</p>'}
+  const planH = `<div class="wplan"><div class="ch"><h4>${ico('bookmark')} My plan</h4><span class="wcnt">${plan.length ? plural(plan.length, 'idea') : 'empty'}</span><span class="sp"></span>${plan.length ? '<button type="button" class="sm" id="wCopy">Copy</button><button type="button" class="sm" id="wDl">Download</button><button type="button" class="sm" id="wClr">Clear</button>' : ''}</div>
+    ${plan.length ? `<ol>${plan.map((x, i) => `<li><span>${esc(x.t)}</span><button type="button" class="nx" data-wdel="${i}" aria-label="Remove from my plan" title="Remove">×</button></li>`).join('')}</ol>` : `<p class="note">Press ${ico('bookmark')} next to any finding or idea to collect it here. Your plan is saved with your project.</p>`}
     <form id="wAddF" class="wadd"><input id="wAdd" type="text" placeholder="Add your own note or next step" aria-label="Add your own note or next step"><button class="sm pri">Add</button></form></div>`;
-  el.innerHTML = `<div class="ch"><h3>🎯 What it means for us</h3><span class="sp"></span><span class="note" style="margin:0">Ideas to discuss, worked out from the ${plural(ps.length, 'school')} you are comparing above</span></div>
+  el.innerHTML = `<div class="ch"><h3>${ico('target')} What it means for us</h3><span class="sp"></span><span class="note" style="margin:0">Ideas to discuss, worked out from the ${plural(ps.length, 'school')} you are comparing above</span></div>
     <p class="wq">1. Pick a goal</p><div class="chips goals">${XS_GOALS.map(g => `<button type="button" class="chip" data-goal="${g.k}" aria-pressed="${g.k === G.k}"><span class="g">${g.ic}</span>${esc(g.n)}</button>`).join('')}</div>
-    <p class="wq">2. Where to start: <b>${esc(G.q)}</b></p><p class="wrk"><span class="note" style="margin:0">Rank districts by</span><span class="seg"><button type="button" data-wrk="n" class="${SH ? '' : 'on'}" aria-pressed="${!SH}" title="Biggest numbers first: where the most children or schools are">Number</button><button type="button" data-wrk="s" class="${SH ? 'on' : ''}" aria-pressed="${SH}" title="Highest share first: where it is most common, whatever the district's size (districts with at least 20 schools)">Share</button></span></p>${rank}<p class="widea">💡 ${esc(G.idea)} ${pin(`Idea (${G.n}): ${G.idea}`)}</p>
+    <p class="wq">2. Where to start: <b>${esc(G.q)}</b></p><p class="wrk"><span class="note" style="margin:0">Rank districts by</span><span class="seg"><button type="button" data-wrk="n" class="${SH ? '' : 'on'}" aria-pressed="${!SH}" title="Biggest numbers first: where the most children or schools are">Number</button><button type="button" data-wrk="s" class="${SH ? 'on' : ''}" aria-pressed="${SH}" title="Highest share first: where it is most common, whatever the district's size (districts with at least 20 schools)">Share</button></span></p>${rank}<p class="widea">${ico('bulb')} ${esc(G.idea)} ${pin(`Idea (${G.n}): ${G.idea}`)}</p>
     <p class="wq">3. What each chart tells you</p><div class="wcxs">${expl}</div>
     <p class="wq">4. Build your plan</p>${planH}`;
   xsWhat.pins = pins;
@@ -5232,7 +5269,7 @@ $('#xsWhat').addEventListener('click', e => {
   if (t.dataset.goal) { X.goal = t.dataset.goal; xsWhat(xsBuild(), xsNE()); persist(); return; }
   if (t.dataset.wshow) { const d = +t.dataset.wshow; X.sdim = 'd'; X.bsort = ['v', -1]; X.sf = {dim: 'd', k: String(d), l: `${D.get(d).name}, ${ST.get(D.get(d).st).name}`}; renderSchools(); persist(); $('#xsTabC').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'start'}); return; }
   if (t.dataset.wpin != null) { const txt = (xsWhat.pins || [])[+t.dataset.wpin]; if (!txt) return; const p = X.plan || []; const i = p.findIndex(x => x.t === txt);
-    X.plan = i >= 0 ? p.filter((_, j) => j !== i) : [...p, {t: txt}].slice(-60); if (i < 0) note('Added to your plan. 📌'); xsWhat(xsBuild(), xsNE()); persist(); return; }
+    X.plan = i >= 0 ? p.filter((_, j) => j !== i) : [...p, {t: txt}].slice(-60); if (i < 0) note('Added to your plan.'); xsWhat(xsBuild(), xsNE()); persist(); return; }
   if (t.dataset.wdel != null) { X.plan = (X.plan || []).filter((_, j) => j !== +t.dataset.wdel); xsWhat(xsBuild(), xsNE()); persist(); return; }
   if (t.id === 'wClr') { if (confirm('Remove every idea from your plan?')) { X.plan = []; xsWhat(xsBuild(), xsNE()); persist(); } return; }
   if (t.id === 'wCopy') { navigator.clipboard.writeText(xsPlanText()).then(() => note('Your plan is copied. Paste it into an email or a document.'), () => note('Copying was blocked by the browser: use Download instead.')); return; }
@@ -5296,12 +5333,12 @@ const tourState = () => { try { return JSON.parse(localStorage.getItem(TOUR_KEY)
 const saveTour = o => localStorage.setItem(TOUR_KEY, JSON.stringify({...tourState(), ...o}));
 const neOpen = () => { if (S.focus == null || !SCH_ST.has(S.focus)) { setView('map'); openState(11); } };
 const LEVELS = [
-  {n: 'Find your way', badge: '🧭', done: 'You can move around India and open any state.'},
-  {n: 'See the schools', badge: '🏫', done: 'You can show government schools and read their figures.'},
-  {n: 'Build a school network', badge: '🔗', done: 'You can pick schools and join them up.'},
-  {n: 'Group places', badge: '🗺️', done: 'You can make groups of states and districts.'},
-  {n: 'Explore the data', badge: '📊', done: 'You can compare your groups and networks in charts.'},
-  {n: 'Save and share', badge: '💾', done: 'You can keep your work and share it.'},
+  {n: 'Find your way', badge: ico('compass'), done: 'You can move around India and open any state.'},
+  {n: 'See the schools', badge: ico('school'), done: 'You can show government schools and read their figures.'},
+  {n: 'Build a school network', badge: ico('net'), done: 'You can pick schools and join them up.'},
+  {n: 'Group places', badge: ico('groups'), done: 'You can make groups of states and districts.'},
+  {n: 'Explore the data', badge: ico('chart'), done: 'You can compare your groups and networks in charts.'},
+  {n: 'Save and share', badge: ico('folder'), done: 'You can keep your work and share it.'},
 ];
 let tk0 = 1;
 const STEPS = [
@@ -5357,7 +5394,7 @@ function tourGo(i, noLv) {
     <div class="tlv"><span class="tbadge">${L.badge}</span><span>Level ${s.l + 1} of ${LEVELS.length} · ${esc(L.n)}</span><button class="tx" id="tourX" aria-label="Close the guide" title="Close the guide">×</button></div>
     <div class="tbar"><i style="width:${Math.round(100 * i / STEPS.length)}%"></i></div>
     <h3>${esc(s.t)}</h3>${s.b}
-    <p class="tok" ${ok ? '' : 'hidden'}>✓ Well done!</p>
+    <p class="tok" ${ok ? '' : 'hidden'}>${ico('check')} Well done!</p>
     <div class="tnav"><span class="tdots">${inL.map((_, j) => `<i class="${j < k ? 'd' : j === k ? 'c' : ''}"></i>`).join('')}</span><span class="sp"></span>
       ${i ? '<button class="sm" id="tourBack">Back</button>' : ''}<button class="sm pri" id="tourNext">${i === 0 ? 'Let\'s start' : s.done && !ok ? 'Skip this step' : 'Next'}</button></div>`;
   if (s.done && !ok) TS_.timer = setInterval(() => { if (!TS_ || TS_.i !== i || !s.done()) return; clearInterval(TS_.timer); $('#tourCard .tok').hidden = false; $('#tourNext').textContent = 'Next'; $('#tourCard').classList.add('pop'); TS_.adv = setTimeout(() => tourGo(i + 1), 1300); }, 250);
@@ -5379,16 +5416,18 @@ function tourPlace() {
   }
   const tag = $('#tourTag');
   if (!r) tag.hidden = true;
-  else { const up = r.top >= 46; tag.hidden = false; tag.textContent = up ? '👇 Look here' : '👆 Look here'; const tw = tag.offsetWidth || 120;
+  else { const up = r.top >= 46; tag.hidden = false; tag.innerHTML = (up ? ico('arrow') : ico('arrow', 'flip')) + ' Look here'; const tw = tag.offsetWidth || 120;
     tag.style.left = Math.min(W - tw - 8, Math.max(8, (r.left + r.right) / 2 - tw / 2)) + 'px'; tag.style.top = (up ? r.top - 42 : Math.min(H - 40, r.bottom + 14)) + 'px'; }
   const cw = card.offsetWidth, ch = card.offsetHeight, m = 14; let x, y;
-  if (!r || W < 640) { x = (W - cw) / 2; y = !r ? (H - ch) / 2 : (r.bottom + ch + m < H ? r.bottom + m : r.top - ch - m >= 0 ? r.top - ch - m : H - ch - m); }
+  if (!r || W < 640) { x = (W - cw) / 2; y = !r ? (H - ch) / 2 : (r.bottom + ch + m < H ? r.bottom + m : r.top - ch - m >= 0 ? r.top - ch - m : r.top > H - r.bottom ? m : H - ch - m); } /* no room either side: sit where more of the target stays in view */
   else if (W - r.right >= cw + m * 2) { x = r.right + m; y = Math.min(Math.max(m, r.top), H - ch - m); }
   else if (r.left >= cw + m * 2) { x = r.left - cw - m; y = Math.min(Math.max(m, r.top), H - ch - m); }
   else if (H - r.bottom >= ch + m * 2) { x = Math.min(Math.max(m, r.left), W - cw - m); y = r.bottom + m; }
   else if (r.top >= ch + m * 2) { x = Math.min(Math.max(m, r.left), W - cw - m); y = r.top - ch - m; }
   else { x = W - cw - m; y = H - ch - m; }
   card.style.left = Math.max(m, x) + 'px'; card.style.top = Math.max(m, y) + 'px';
+  if (r && !tag.hidden) { const cy = Math.max(m, y), tt = parseFloat(tag.style.top); /* keep the tag off the card: just below it, pointing down at the target */
+    if (tt + 34 > cy && tt < cy + ch) { tag.style.top = (cy + ch + 8) + 'px'; tag.innerHTML = ico('arrow') + ' Look here'; } }
 }
 function tourLevelUp(l, next) {
   const L = LEVELS[l], N = LEVELS[l + 1]; TS_.i = next - 1; TS_.cel = true; saveTour({lv: Math.max(tourState().lv || 0, l + 1)});
@@ -5404,7 +5443,7 @@ function tourFinish() {
   saveTour({done: true, lv: LEVELS.length});
   const B = $('#tour').querySelectorAll('.tb'); B[0].style.cssText = `left:0;top:0;width:${innerWidth}px;height:${innerHeight}px`; for (let k = 1; k < 4; k++) B[k].style.cssText = 'display:none';
   $('#tourHole').classList.add('none'); TS_.i = STEPS.length - 1; TS_.after = null; TS_.cel = true;
-  $('#tourCard').className = 'show cel fin'; $('#tourCard').innerHTML = `<div class="cbadge">🏆</div><p class="clv">All ${LEVELS.length} levels complete</p><h3>You are ready to explore!</h3>
+  $('#tourCard').className = 'show cel fin'; $('#tourCard').innerHTML = `<div class="cbadge">${ico('trophy')}</div><p class="clv">All ${LEVELS.length} levels complete</p><h3>You are ready to explore!</h3>
     <div class="cprog">${LEVELS.map(x => `<span class="on" title="${esc(x.n)}">${x.badge}</span>`).join('')}</div>
     <p>You know the map, the schools, networks, groups, the data page and how to save. Now try your own question: which schools could one coach reach? Where are the girls?</p>
     <p class="note">Stuck? Every <b>i</b> button explains the thing beside it, and <b>Guide</b> at the top brings this tour back.</p>
@@ -5427,7 +5466,7 @@ const FBK = {ease: null, friendly: null, shots: [], voice: null, rec: null, chun
 const EASE = [['😖', 'Very hard'], ['😕', 'Hard'], ['😐', 'OK'], ['🙂', 'Easy'], ['🤩', 'Very easy']];
 const FRIEND = [['🥶', 'Cold'], ['😶', 'Meh'], ['🙂', 'Fine'], ['😊', 'Friendly'], ['🤗', 'Loved it']];
 const EASE_SAY = ['Sorry! Tell us where you got stuck.', 'Thanks for saying so: what was hardest?', 'Good to know. What would make it easier?', 'Glad to hear it!', 'Brilliant, thank you!'];
-const FRIEND_SAY = ['Brr. Help us warm it up.', 'Fair. What felt off?', 'Thanks!', 'Lovely!', 'That made our day 🎉'];
+const FRIEND_SAY = ['Brr. Help us warm it up.', 'Fair. What felt off?', 'Thanks!', 'Lovely!', 'That made our day!'];
 function fbOpen() {
   closeInfo(); FBK.ease = FBK.friendly = null;
   const face = (k, set) => set.map(([e, l], i) => `<button type="button" class="face" data-${k}="${i}" aria-pressed="false" title="${esc(l)}"><span>${e}</span><small>${esc(l)}</small></button>`).join('');
@@ -5436,8 +5475,8 @@ function fbOpen() {
     <fieldset><legend>How easy was Pitchmap to use?</legend><div class="faces">${face('ease', EASE)}</div><p class="fsay" id="fbEaseSay"></p></fieldset>
     <fieldset><legend>How friendly does it feel?</legend><div class="faces">${face('fr', FRIEND)}</div><p class="fsay" id="fbFrSay"></p></fieldset>
     <label for="fbTxt" class="fl2">What worked? What got in the way? Any ideas?</label><textarea id="fbTxt" rows="4" placeholder="Type here (optional)"></textarea>
-    <div class="fbrow"><span class="fl2">Voice note</span><button type="button" class="sm" id="fbRec">🎙 Record</button><span id="fbRecT" class="note" style="margin:0"></span><span id="fbVoice"></span></div>
-    <div class="fbrow"><span class="fl2">Pictures</span><button type="button" class="sm" id="fbShot">📸 Add the map as it is now</button><label class="sm filebtn">🖼 Attach a picture<input type="file" id="fbFile" accept="image/*" multiple hidden></label><span class="note" style="margin:0">or paste one here (Ctrl+V)</span></div>
+    <div class="fbrow"><span class="fl2">Voice note</span><button type="button" class="sm" id="fbRec">${ico('mic')} Record</button><span id="fbRecT" class="note" style="margin:0"></span><span id="fbVoice"></span></div>
+    <div class="fbrow"><span class="fl2">Pictures</span><button type="button" class="sm" id="fbShot">${ico('camera')} Add the map as it is now</button><label class="sm filebtn">${ico('image')} Attach a picture<input type="file" id="fbFile" accept="image/*" multiple hidden></label><span class="note" style="margin:0">or paste one here (Ctrl+V)</span></div>
     <div id="fbShots" class="shots"></div>
     <div class="fbrow"><label for="fbName" class="fl2">Your name</label><input id="fbName" type="text" placeholder="Optional"><label for="fbMail" class="fl2">Email</label><input id="fbMail" type="email" placeholder="Optional, if you want a reply"></div>
     <div class="fbrow" style="margin-top:12px"><button type="button" class="sm pri" id="fbSend">${KBU.contact ? 'Send to us' : 'Save my feedback'}</button><span id="fbMsg" class="note" style="margin:0"></span></div>
@@ -5457,9 +5496,9 @@ async function fbRec() {
   if (!navigator.mediaDevices || !window.MediaRecorder) { $('#fbRecT').textContent = 'This browser cannot record. Type instead, or send a voice note from your phone.'; return; }
   let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { $('#fbRecT').textContent = 'No microphone, or permission was not given.'; return; }
   FBK.chunks = []; FBK.rec = new MediaRecorder(st); FBK.rec.ondataavailable = e => e.data.size && FBK.chunks.push(e.data);
-  FBK.rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); clearInterval(FBK.tick); $('#fbRec').textContent = '🎙 Record again'; $('#fbRec').classList.remove('rec');
+  FBK.rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); clearInterval(FBK.tick); $('#fbRec').innerHTML = ico('mic') + ' Record again'; $('#fbRec').classList.remove('rec');
     const b = new Blob(FBK.chunks, {type: FBK.rec.mimeType || 'audio/webm'}); FBK.voice = await readImg(b); $('#fbRecT').textContent = ''; fbShots(); };
-  FBK.rec.start(); FBK.t0 = Date.now(); $('#fbRec').textContent = '⏹ Stop'; $('#fbRec').classList.add('rec');
+  FBK.rec.start(); FBK.t0 = Date.now(); $('#fbRec').textContent = 'Stop recording'; $('#fbRec').classList.add('rec');
   FBK.tick = setInterval(() => { const s = Math.round((Date.now() - FBK.t0) / 1000); $('#fbRecT').textContent = `Recording… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} (up to 2 minutes)`; if (s >= 120) FBK.rec.stop(); }, 250);
 }
 function fbFile() { // one HTML file with everything in it, easy to attach to an email or a message
@@ -5492,7 +5531,7 @@ $('#fbDlg').addEventListener('click', async e => {
     const r = fbFile();
     if (KBU.contact) { const body = `Ease: ${FBK.ease != null ? FBK.ease + 1 : '-'} of 5, friendly: ${FBK.friendly != null ? FBK.friendly + 1 : '-'} of 5\nWas on: ${r.where}\n\n${r.txt}\n\n(Please attach ${r.fn} from your downloads: it has the voice note and pictures.)`;
       location.href = `mailto:${encodeURIComponent(KBU.contact)}?subject=${encodeURIComponent('Pitchmap feedback' + (r.name ? ' from ' + r.name : ''))}&body=${encodeURIComponent(body)}`; }
-    $('#fbBody').innerHTML = `<div class="fbthx"><div class="cbadge">💌</div><h2>Thank you!</h2><p>Your feedback is saved as <b>${esc(r.fn)}</b> in your downloads${KBU.contact ? `. Your email app should open: attach that file and press send` : `: send that file to us`}.</p><p class="note">Every note helps us make Pitchmap easier.</p><button class="sm pri" id="fbX">Back to the map</button>${poweredBy()}</div>`;
+    $('#fbBody').innerHTML = `<div class="fbthx"><div class="cbadge">${ico('heart')}</div><h2>Thank you!</h2><p>Your feedback is saved as <b>${esc(r.fn)}</b> in your downloads${KBU.contact ? `. Your email app should open: attach that file and press send` : `: send that file to us`}.</p><p class="note">Every note helps us make Pitchmap easier.</p><button class="sm pri" id="fbX">Back to the map</button>${poweredBy()}</div>`;
     FBK.shots = []; FBK.voice = null; confetti(); return; }
 });
 $('#fbDlg').addEventListener('change', async e => { if (e.target.id === 'fbFile') { for (const f of e.target.files) if (f.type.startsWith('image/')) FBK.shots.push(await readImg(f)); e.target.value = ''; fbShots(); } });
@@ -5581,27 +5620,27 @@ async function shBuild() {
 function shOpen() {
   SH.work = shHasWork();
   const can = !!navigator.share, inv = shInvites();
-  $('#shBody').innerHTML = `<div class="shh"><span class="shbig">🤝</span><div><h2>Invite a friend</h2><p class="note" style="margin:0">Send Pitchmap to a colleague or friend, with your work if you like.</p></div></div>
+  $('#shBody').innerHTML = `<div class="shh"><span class="shbig">${ico('people')}</span><div><h2>Invite a friend</h2><p class="note" style="margin:0">Send Pitchmap to a colleague or friend, with your work if you like.</p></div></div>
     <p class="fl2">What to share</p>
     <div class="shpick" role="radiogroup">
-      <label class="shopt"><input type="radio" name="shW" value="0"${SH.work ? '' : ' checked'}><span class="shi">🗺️</span><span><b>Just Pitchmap</b><small>A link to the map, opening on ${esc(S.focus != null ? ST.get(S.focus).name : 'all of India')}</small></span></label>
-      <label class="shopt"><input type="radio" name="shW" value="1"${SH.work ? ' checked' : ''}><span class="shi">🎁</span><span><b>Pitchmap with my work</b><small>${esc(shWorkTxt())}; your friend gets their own copy</small></span></label>
+      <label class="shopt"><input type="radio" name="shW" value="0"${SH.work ? '' : ' checked'}><span class="shi">${ico('map')}</span><span><b>Just Pitchmap</b><small>A link to the map, opening on ${esc(S.focus != null ? ST.get(S.focus).name : 'all of India')}</small></span></label>
+      <label class="shopt"><input type="radio" name="shW" value="1"${SH.work ? ' checked' : ''}><span class="shi">${ico('gift')}</span><span><b>Pitchmap with my work</b><small>${esc(shWorkTxt())}; your friend gets their own copy</small></span></label>
     </div>
     <label class="fl2" for="shMe">Your name <span class="note" style="font-weight:400">(so they know who it is from)</span></label><input id="shMe" type="text" autocomplete="name" placeholder="Optional" value="${esc(localStorage.getItem(SH_ME) || '')}">
     <label class="fl2" for="shNote">Your message <span class="note" style="font-weight:400">(one line; the link goes after it)</span></label><input id="shNote" type="text" value="${esc(shNoteDef())}">
     <p class="fl2">Send it</p>
     <div class="shbtns">
-      ${can ? '<button type="button" class="shb pri" id="shNative"><span>📲</span>Share…</button>' : ''}
-      <a class="shb" id="shWa" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
-      <a class="shb" id="shMail"><span>✉️</span>Email</a>
-      <button type="button" class="shb" id="shCopy"><span>🔗</span>Copy link</button>
-      <button type="button" class="shb" id="shQRb"><span>▦</span>QR code</button>
+      ${can ? '<button type="button" class="shb pri" id="shNative">' + ico('share') + 'Share…</button>' : ''}
+      <a class="shb" id="shWa" target="_blank" rel="noopener">${ico('chat')}WhatsApp</a>
+      <a class="shb" id="shMail">${ico('mail')}Email</a>
+      <button type="button" class="shb" id="shCopy">${ico('link')}Copy link</button>
+      <button type="button" class="shb" id="shQRb">${ico('qr')}QR code</button>
     </div>
     ${can && navigator.canShare && navigator.canShare({files: [new File([''], 'a.png', {type: 'image/png'})]}) ? '<label class="ck" style="margin-top:6px"><input type="checkbox" id="shPic" checked> Attach a picture of the map (with Share…)</label>' : ''}
     <div id="shQR" hidden></div>
     <input id="shLink" readonly aria-label="The link" onclick="this.select()">
     <p class="note" id="shLen"></p>
-    <p class="shcnt" id="shCnt">${inv ? `🎉 You have invited ${plural(inv, 'friend')} so far.` : 'Pitchmap is better with company: invite the people you plan with.'}</p>`;
+    <p class="shcnt" id="shCnt">${inv ? `You have invited ${plural(inv, 'friend')} so far.` : 'Pitchmap is better with company: invite the people you plan with.'}</p>`;
   $('#shDlg').hidden = false; document.body.classList.add('fbopen');
   shBuild().then(() => shRefresh());
   setTimeout(() => ($('#shNative') || $('#shCopy')).focus(), 30);
@@ -5610,7 +5649,7 @@ function shRefresh() { const m = shMsg(); $('#shWa').href = 'https://wa.me/?text
 function shClose() { $('#shDlg').hidden = true; document.body.classList.remove('fbopen'); }
 function shDone(how) {
   const n = shInvites() + 1; localStorage.setItem(SH_INV, n);
-  $('#shCnt').textContent = `🎉 ${how} You have invited ${plural(n, 'friend')} so far.`;
+  $('#shCnt').textContent = `${how} You have invited ${plural(n, 'friend')} so far.`;
   if (n === 1 || n % 5 === 0) confetti(1400);
 }
 function shPicture() { return new Promise(res => { try { draw(performance.now()); $('#map').toBlob(b => res(b ? new File([b], 'pitchmap.png', {type: 'image/png'}) : null)); } catch (e) { res(null); } }); }
@@ -5640,9 +5679,9 @@ function shInbox(then) {
     if (o && o.v === 2) { o.state = shBig(o.s || {}); o.name = o.t; o.from = o.f; }
     if (!o || !o.state) throw new Error('empty');
     const st = o.state, g = (st.groups || []).filter(g => g.items && g.items.length).length, n = (st.nets || []).length, pl = st.place && ST.has(st.place.focus) ? ST.get(st.place.focus).name : '';
-    $('#shBody').innerHTML = `<div class="shh"><span class="shbig">🎁</span><div><h2>${o.from ? esc(o.from) + ' shared' : 'Someone shared'} their work with you</h2><p class="note" style="margin:0">${o.name && o.name !== 'Untitled project' ? `“${esc(o.name)}”, ` : ''}${o.at ? `shared on ${esc(o.at)}` : ''}</p></div></div>
-      <ul class="shsum">${g ? `<li>🗂️ ${plural(g, 'group')} of states or districts</li>` : ''}${n ? `<li>🔗 ${plural(n, 'school network')}</li>` : ''}${pl ? `<li>📍 Opens on ${esc(pl)}</li>` : ''}<li>🔒 It opens as your own copy: your work stays as it is, saved under Projects.</li></ul>
-      <div class="shbtns"><button type="button" class="shb pri" id="shTake"><span>📂</span>Open it</button><button type="button" class="shb" id="shSkip"><span>⏭️</span>Not now</button></div>`;
+    $('#shBody').innerHTML = `<div class="shh"><span class="shbig">${ico('gift')}</span><div><h2>${o.from ? esc(o.from) + ' shared' : 'Someone shared'} their work with you</h2><p class="note" style="margin:0">${o.name && o.name !== 'Untitled project' ? `“${esc(o.name)}”, ` : ''}${o.at ? `shared on ${esc(o.at)}` : ''}</p></div></div>
+      <ul class="shsum">${g ? `<li>${ico('groups')}${plural(g, 'group')} of states or districts</li>` : ''}${n ? `<li>${ico('net')}${plural(n, 'school network')}</li>` : ''}${pl ? `<li>${ico('pin')}Opens on ${esc(pl)}</li>` : ''}<li>${ico('lock')}It opens as your own copy: your work stays as it is, saved under Projects.</li></ul>
+      <div class="shbtns"><button type="button" class="shb pri" id="shTake">${ico('folder')}Open it</button><button type="button" class="shb" id="shSkip">Not now</button></div>`;
     $('#shDlg').hidden = false; document.body.classList.add('fbopen');
     const fin = take => { try { sessionStorage.removeItem(SH_IN); } catch (e) {} shClose();
       if (take) { if (PJ.id || pjDirty()) pjSave(false); pjOpen({id: uid(), name: (o.name && o.name !== 'Untitled project' ? o.name : 'Shared project') + (o.from ? ` (from ${o.from})` : ''), notes: o.from ? `Shared by ${o.from}${o.at ? ' on ' + o.at : ''}.` : '', saved: null, state: st}); pjSave(false); note(`Opened “${PJ.name}”. It is saved under Projects.`); confetti(1200); }
@@ -5652,6 +5691,144 @@ function shInbox(then) {
   return true;
 }
 setTimeout(() => { if (curUser()) shInbox(null); });
+
+/* ---------- Sound: effects and music, made in the browser with Web Audio (no sound files) ---------- */
+/* The engine (SND_ENGINE) only needs an AudioContext, so the same code can also be rendered offline for checking. */
+const SND_ENGINE = (() => {
+  const hz = m => 440 * 2 ** ((m - 69) / 12);
+  let noiseBuf = null;
+  const noise = ctx => { if (noiseBuf && noiseBuf.sampleRate === ctx.sampleRate) return noiseBuf; const b = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; return (noiseBuf = b); };
+  /* one note: oscillator through an envelope */
+  function tone(ctx, out, t, {f, f2, type = 'sine', a = 0.004, d = 0.18, v = 0.3, lp, det = 0}) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d * 0.8); o.detune.value = det;
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d);
+    let n = o; if (lp) { const f_ = ctx.createBiquadFilter(); f_.type = 'lowpass'; f_.frequency.value = lp; o.connect(f_); n = f_; } else n = o;
+    n.connect(g); g.connect(out); o.start(t); o.stop(t + a + d + 0.05);
+  }
+  function hiss(ctx, out, t, {d = 0.1, v = 0.2, hp = 4000, bp, f2, q = 1}) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise(ctx);
+    if (bp) { f.type = 'bandpass'; f.frequency.setValueAtTime(bp, t); if (f2) f.frequency.exponentialRampToValueAtTime(f2, t + d); f.Q.value = q; } else { f.type = 'highpass'; f.frequency.value = hp; }
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + Math.min(0.02, d / 3)); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    s.connect(f); f.connect(g); g.connect(out); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.05);
+  }
+  /* ---- effects: short, soft, and in the same key as the music (D major) ---- */
+  const FX = {
+    tick: (c, o, t) => tone(c, o, t, {f: 1900, type: 'sine', d: 0.035, v: 0.05}),
+    pick: (c, o, t) => { tone(c, o, t, {f: hz(74), d: 0.12, v: 0.16, type: 'triangle'}); tone(c, o, t + 0.07, {f: hz(81), d: 0.2, v: 0.14, type: 'triangle'}); },
+    whoosh: (c, o, t) => hiss(c, o, t, {d: 0.32, v: 0.12, bp: 500, f2: 2600, q: 0.8}),
+    add: (c, o, t) => { tone(c, o, t, {f: hz(78), d: 0.09, v: 0.16, type: 'triangle'}); tone(c, o, t + 0.06, {f: hz(85), d: 0.22, v: 0.15, type: 'triangle'}); },
+    remove: (c, o, t) => { tone(c, o, t, {f: hz(81), d: 0.08, v: 0.13, type: 'triangle'}); tone(c, o, t + 0.06, {f: hz(74), d: 0.18, v: 0.12, type: 'triangle'}); },
+    kick: (c, o, t) => { tone(c, o, t, {f: 190, f2: 55, d: 0.16, v: 0.45}); hiss(c, o, t, {d: 0.03, v: 0.18, hp: 2500}); tone(c, o, t + 0.05, {f: hz(86), d: 0.16, v: 0.08, type: 'triangle'}); },
+    undo: (c, o, t) => tone(c, o, t, {f: 900, f2: 420, d: 0.14, v: 0.1, type: 'triangle'}),
+    redo: (c, o, t) => tone(c, o, t, {f: 420, f2: 900, d: 0.14, v: 0.1, type: 'triangle'}),
+    step: (c, o, t) => { tone(c, o, t, {f: hz(86), d: 0.08, v: 0.07}); tone(c, o, t + 0.09, {f: hz(81), d: 0.12, v: 0.06}); },
+    level: (c, o, t) => { [74, 78, 81, 86].forEach((m, i) => tone(c, o, t + i * 0.09, {f: hz(m), d: 0.35, v: 0.15, type: 'triangle'})); FX.whistle(c, o, t + 0.45); },
+    whistle: (c, o, t) => { /* a referee's two-blast whistle, kept quiet */
+      for (const [s, d] of [[0, 0.14], [0.2, 0.32]]) { const o1 = c.createOscillator(), lfo = c.createOscillator(), lg = c.createGain(), g = c.createGain();
+        o1.frequency.value = 2650; lfo.frequency.value = 38; lg.gain.value = 140; lfo.connect(lg); lg.connect(o1.frequency);
+        g.gain.setValueAtTime(0.0001, t + s); g.gain.exponentialRampToValueAtTime(0.045, t + s + 0.015); g.gain.setValueAtTime(0.045, t + s + d - 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d);
+        o1.connect(g); g.connect(o); o1.start(t + s); lfo.start(t + s); o1.stop(t + s + d + 0.02); lfo.stop(t + s + d + 0.02); } },
+    sparkle: (c, o, t) => [86, 90, 93, 98, 102].forEach((m, i) => tone(c, o, t + i * 0.06, {f: hz(m), d: 0.25, v: 0.07})),
+    cheer: (c, o, t) => { hiss(c, o, t, {d: 1.4, v: 0.05, bp: 1200, f2: 900, q: 0.6}); FX.sparkle(c, o, t + 0.1); },
+  };
+  /* ---- music: an original, calm loop in D major, I-vi-IV-V (D, Bm, G, A), 84 beats a minute ---- */
+  const CH = [[50, [62, 66, 69, 74]], [47, [62, 66, 71, 74]], [43, [62, 67, 71, 74]], [45, [61, 64, 69, 73]]];
+  const PENTA = [62, 64, 66, 69, 71, 74, 76, 78, 81];
+  function mkMusicBus(ctx, out) {
+    const bus = ctx.createGain(), dly = ctx.createDelay(1), fb = ctx.createGain(), wet = ctx.createGain(), lp = ctx.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 5200; dly.delayTime.value = 60 / 84 * 0.75; fb.gain.value = 0.32; wet.gain.value = 0.28;
+    bus.connect(lp); lp.connect(out); bus.connect(dly); dly.connect(fb); fb.connect(dly); dly.connect(wet); wet.connect(out);
+    return bus;
+  }
+  function bar(ctx, bus, t, n, rnd) { /* one 4/4 bar starting at time t */
+    const b = 60 / 84, [root, ch] = CH[(n >> 1) % 4], sect = (n >> 3) % 4;
+    if (n % 2 === 0) for (const m of ch) for (const det of [-6, 6]) { /* pad, two bars long */
+      const o = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(); o.type = 'triangle'; o.frequency.value = hz(m - 12); o.detune.value = det; f.type = 'lowpass'; f.frequency.value = 900;
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.018, t + 1.2); g.gain.setValueAtTime(0.018, t + b * 8 - 0.9); g.gain.linearRampToValueAtTime(0.0001, t + b * 8 + 0.3);
+      o.connect(f); f.connect(g); g.connect(bus); o.start(t); o.stop(t + b * 8 + 0.4); }
+    tone(ctx, bus, t, {f: hz(root), d: b * 1.6, v: 0.16, a: 0.02, lp: 400}); tone(ctx, bus, t + b * 2, {f: hz(root), d: b * 1.2, v: 0.13, a: 0.02, lp: 400}); tone(ctx, bus, t + b * 3.5, {f: hz(root + 7), d: b * 0.4, v: 0.08, a: 0.02, lp: 400});
+    if (sect > 0) { for (const k of [0, 2]) tone(ctx, bus, t + b * k, {f: 120, f2: 48, d: 0.22, v: 0.22}); for (let k = 0; k < 4; k++) hiss(ctx, bus, t + b * (k + 0.5), {d: 0.06, v: k % 2 ? 0.035 : 0.025, hp: 7000}); }
+    if (sect > 1) for (let k = 0; k < 8; k++) hiss(ctx, bus, t + b * k / 2 + b / 4, {d: 0.03, v: 0.012, hp: 9000});
+    /* the melody wanders over chord tones, a fresh line each time */
+    let p = PENTA.indexOf(ch[1 + (n % 3)]); if (p < 0) p = 3;
+    for (let k = 0; k < 8; k++) { if (rnd() < (sect === 0 ? 0.35 : 0.55)) { p = Math.max(0, Math.min(PENTA.length - 1, p + [-2, -1, -1, 1, 1, 2][Math.floor(rnd() * 6)]));
+      tone(ctx, bus, t + b * k / 2 + (k % 2 ? 0.02 : 0), {f: hz(PENTA[p]), d: 0.45, v: 0.07 + rnd() * 0.03, type: 'triangle', a: 0.006}); } }
+  }
+  function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
+  return {FX, mkMusicBus, bar, rng, barLen: 4 * 60 / 84};
+})();
+
+/* ---------- app glue ---------- */
+const SND_KEY = 'pitchmap.sound';
+const SND = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(SND_KEY)) || {}; } catch (e) {} return {fx: o.fx !== false, music: !!o.music, vol: o.vol == null ? 0.7 : +o.vol}; })();
+const sndSave = () => { try { localStorage.setItem(SND_KEY, JSON.stringify({fx: SND.fx, music: SND.music, vol: SND.vol})); } catch (e) {} };
+let AC = null, AM = null, AFX = null, AMU = null, MUS = null;
+function sndCtx() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
+    AC = new C(); const comp = AC.createDynamicsCompressor(); AM = AC.createGain(); AFX = AC.createGain(); AMU = AC.createGain();
+    AM.gain.value = SND.vol; AMU.gain.value = 0; AFX.connect(AM); AMU.connect(AM); AM.connect(comp); comp.connect(AC.destination); }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+let sndLast = 0;
+function sfx(name) {
+  document.documentElement.dataset.sfx = name; /* the last effect asked for: for tests */
+  if (!SND.fx || document.hidden) return; const c = sndCtx(); if (!c) return;
+  const now = c.currentTime; if (name === 'tick' && now - sndLast < 0.05) return; sndLast = now;
+  try { SND_ENGINE.FX[name](c, AFX, now + 0.005); } catch (e) {}
+}
+function musicStart() {
+  const c = sndCtx(); if (!c || MUS) return;
+  const bus = SND_ENGINE.mkMusicBus(c, AMU), rnd = SND_ENGINE.rng(Date.now());
+  MUS = {n: 0, next: c.currentTime + 0.1, bus};
+  AMU.gain.cancelScheduledValues(c.currentTime); AMU.gain.setValueAtTime(AMU.gain.value, c.currentTime); AMU.gain.linearRampToValueAtTime(0.55, c.currentTime + 2.5);
+  const pump = () => { if (!MUS) return; while (MUS.next < c.currentTime + 1.2) { SND_ENGINE.bar(c, bus, MUS.next, MUS.n++, rnd); MUS.next += SND_ENGINE.barLen; } document.documentElement.dataset.bars = MUS.n; };
+  pump(); MUS.timer = setInterval(pump, 250);
+}
+function musicStop() {
+  if (!MUS || !AC) return; const m = MUS; MUS = null; clearInterval(m.timer);
+  AMU.gain.cancelScheduledValues(AC.currentTime); AMU.gain.setValueAtTime(AMU.gain.value, AC.currentTime); AMU.gain.linearRampToValueAtTime(0, AC.currentTime + 0.8);
+  setTimeout(() => { try { m.bus.disconnect(); } catch (e) {} }, 4000);
+}
+function sndSync() {
+  const b = $('#sndB'); if (!b) return; const any = SND.fx || SND.music;
+  b.querySelector('use').setAttribute('href', any ? '#i-sound' : '#i-mute'); b.setAttribute('aria-pressed', any);
+  b.title = `Sound: effects ${SND.fx ? 'on' : 'off'}, music ${SND.music ? 'playing' : 'off'}`;
+  $('#sndFx').checked = SND.fx; $('#sndVol').value = Math.round(SND.vol * 100);
+  $('#sndMus').classList.toggle('on', SND.music); $('#sndMus').setAttribute('aria-pressed', SND.music);
+  $('#sndMus').innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${SND.music ? 'i-pause' : 'i-music'}"/></svg>${SND.music ? 'Pause music' : 'Play music'}`;
+  if (AM) AM.gain.setTargetAtTime(SND.vol, AC.currentTime, 0.05);
+}
+$('#sndB').onclick = e => { e.stopPropagation(); const p = $('#sndPop'); p.hidden = !p.hidden; if (!p.hidden) { const r = $('#sndB').getBoundingClientRect(); p.style.top = (r.bottom + 8) + 'px'; p.style.right = Math.max(8, innerWidth - r.right - 8) + 'px'; } };
+document.addEventListener('click', e => { const p = $('#sndPop'); if (p && !p.hidden && !e.target.closest('#sndPop, #sndB')) p.hidden = true; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sndPop').hidden) $('#sndPop').hidden = true; });
+$('#sndFx').onchange = e => { SND.fx = e.target.checked; sndSave(); sndSync(); if (SND.fx) sfx('pick'); };
+$('#sndMus').onclick = () => { SND.music = !SND.music; sndSave(); sndSync(); SND.music ? musicStart() : musicStop(); };
+$('#sndVol').oninput = e => { SND.vol = e.target.value / 100; sndSave(); sndSync(); };
+$('#sndVol').onchange = () => sfx('pick');
+$('#sndOff').onclick = () => { SND.fx = false; SND.music = false; sndSave(); musicStop(); sndSync(); };
+sndSync();
+/* music only starts after a click (browsers require it); it carries on where it was left if it was playing */
+const sndWake = () => { if (SND.music && !MUS && curUser()) musicStart(); };
+document.addEventListener('pointerdown', sndWake, true); document.addEventListener('keydown', sndWake, true);
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (SND.fx || SND.music) AC.resume(); });
+/* a soft tick for buttons and switches */
+document.addEventListener('click', e => { const el = e.target.closest('button, summary, .chip, [role=tab], input[type=checkbox], input[type=radio], select'); if (el && !el.closest('#sndPop') && !el.disabled) sfx('tick'); }, true);
+/* the moments that matter get their own sound */
+{
+  const wrapFx = (fn, pick) => function (...a) { const before = pick.pre && pick.pre(...a); const r = fn.apply(this, a); try { const n = pick(before, r, ...a); if (n) sfx(n); } catch (e) {} return r; };
+  const nItems = () => S.groups.reduce((s, g) => s + g.items.length, 0), nCodes = () => S.nets.reduce((s, n) => s + (n.codes || []).length, 0);
+  const cnt = f => { const p = b => { const a = f(); return a > b ? 'add' : a < b ? 'remove' : null; }; p.pre = f; return p; };
+  toggleItem = wrapFx(toggleItem, cnt(nItems));
+  toggleSchool = wrapFx(toggleSchool, (() => { const p = b => { const a = nCodes(); return a > b ? 'kick' : a < b ? 'remove' : 'tick'; }; p.pre = nCodes; return p; })());
+  schSet = wrapFx(schSet, () => 'pick');
+  undo = wrapFx(undo, () => 'undo'); redo = wrapFx(redo, () => 'redo'); $('#undo').onclick = undo; $('#redo').onclick = redo;
+  openState = wrapFx(openState, (b, r, st, sel, opts) => opts && opts.instant ? null : 'pick');
+  goIndia = wrapFx(goIndia, (b, r, opts) => opts && opts.instant ? null : 'whoosh');
+  setView = wrapFx(setView, (() => { const p = (b, r, v) => b !== v ? 'whoosh' : null; p.pre = () => S.view; return p; })());
+  tourGo = wrapFx(tourGo, () => TS_ && !TS_.cel ? 'step' : null); tourLevelUp = wrapFx(tourLevelUp, () => 'level'); tourFinish = wrapFx(tourFinish, () => 'cheer');
+  shDone = wrapFx(shDone, () => 'sparkle'); pjSave = wrapFx(pjSave, (b, r) => r ? 'sparkle' : null);
+}
 
 const degPerUnit = (() => { const a = proj([80, 22]), b = proj([81, 22]); return 1 / Math.hypot(b[0] - a[0], b[1] - a[1]); })();
 const absArcs = (() => { const tr = topo.transform; return topo.arcs.map(a => { if (!tr) return a; let x = 0, y = 0; return a.map(p => { x += p[0]; y += p[1]; return [x * tr.scale[0] + tr.translate[0], y * tr.scale[1] + tr.translate[1]]; }); }); })();

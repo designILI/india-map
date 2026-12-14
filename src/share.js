@@ -75,27 +75,27 @@ async function shBuild() {
 function shOpen() {
   SH.work = shHasWork();
   const can = !!navigator.share, inv = shInvites();
-  $('#shBody').innerHTML = `<div class="shh"><span class="shbig">🤝</span><div><h2>Invite a friend</h2><p class="note" style="margin:0">Send Pitchmap to a colleague or friend, with your work if you like.</p></div></div>
+  $('#shBody').innerHTML = `<div class="shh"><span class="shbig">${ico('people')}</span><div><h2>Invite a friend</h2><p class="note" style="margin:0">Send Pitchmap to a colleague or friend, with your work if you like.</p></div></div>
     <p class="fl2">What to share</p>
     <div class="shpick" role="radiogroup">
-      <label class="shopt"><input type="radio" name="shW" value="0"${SH.work ? '' : ' checked'}><span class="shi">🗺️</span><span><b>Just Pitchmap</b><small>A link to the map, opening on ${esc(S.focus != null ? ST.get(S.focus).name : 'all of India')}</small></span></label>
-      <label class="shopt"><input type="radio" name="shW" value="1"${SH.work ? ' checked' : ''}><span class="shi">🎁</span><span><b>Pitchmap with my work</b><small>${esc(shWorkTxt())}; your friend gets their own copy</small></span></label>
+      <label class="shopt"><input type="radio" name="shW" value="0"${SH.work ? '' : ' checked'}><span class="shi">${ico('map')}</span><span><b>Just Pitchmap</b><small>A link to the map, opening on ${esc(S.focus != null ? ST.get(S.focus).name : 'all of India')}</small></span></label>
+      <label class="shopt"><input type="radio" name="shW" value="1"${SH.work ? ' checked' : ''}><span class="shi">${ico('gift')}</span><span><b>Pitchmap with my work</b><small>${esc(shWorkTxt())}; your friend gets their own copy</small></span></label>
     </div>
     <label class="fl2" for="shMe">Your name <span class="note" style="font-weight:400">(so they know who it is from)</span></label><input id="shMe" type="text" autocomplete="name" placeholder="Optional" value="${esc(localStorage.getItem(SH_ME) || '')}">
     <label class="fl2" for="shNote">Your message <span class="note" style="font-weight:400">(one line; the link goes after it)</span></label><input id="shNote" type="text" value="${esc(shNoteDef())}">
     <p class="fl2">Send it</p>
     <div class="shbtns">
-      ${can ? '<button type="button" class="shb pri" id="shNative"><span>📲</span>Share…</button>' : ''}
-      <a class="shb" id="shWa" target="_blank" rel="noopener"><span>💬</span>WhatsApp</a>
-      <a class="shb" id="shMail"><span>✉️</span>Email</a>
-      <button type="button" class="shb" id="shCopy"><span>🔗</span>Copy link</button>
-      <button type="button" class="shb" id="shQRb"><span>▦</span>QR code</button>
+      ${can ? '<button type="button" class="shb pri" id="shNative">' + ico('share') + 'Share…</button>' : ''}
+      <a class="shb" id="shWa" target="_blank" rel="noopener">${ico('chat')}WhatsApp</a>
+      <a class="shb" id="shMail">${ico('mail')}Email</a>
+      <button type="button" class="shb" id="shCopy">${ico('link')}Copy link</button>
+      <button type="button" class="shb" id="shQRb">${ico('qr')}QR code</button>
     </div>
     ${can && navigator.canShare && navigator.canShare({files: [new File([''], 'a.png', {type: 'image/png'})]}) ? '<label class="ck" style="margin-top:6px"><input type="checkbox" id="shPic" checked> Attach a picture of the map (with Share…)</label>' : ''}
     <div id="shQR" hidden></div>
     <input id="shLink" readonly aria-label="The link" onclick="this.select()">
     <p class="note" id="shLen"></p>
-    <p class="shcnt" id="shCnt">${inv ? `🎉 You have invited ${plural(inv, 'friend')} so far.` : 'Pitchmap is better with company: invite the people you plan with.'}</p>`;
+    <p class="shcnt" id="shCnt">${inv ? `You have invited ${plural(inv, 'friend')} so far.` : 'Pitchmap is better with company: invite the people you plan with.'}</p>`;
   $('#shDlg').hidden = false; document.body.classList.add('fbopen');
   shBuild().then(() => shRefresh());
   setTimeout(() => ($('#shNative') || $('#shCopy')).focus(), 30);
@@ -104,7 +104,7 @@ function shRefresh() { const m = shMsg(); $('#shWa').href = 'https://wa.me/?text
 function shClose() { $('#shDlg').hidden = true; document.body.classList.remove('fbopen'); }
 function shDone(how) {
   const n = shInvites() + 1; localStorage.setItem(SH_INV, n);
-  $('#shCnt').textContent = `🎉 ${how} You have invited ${plural(n, 'friend')} so far.`;
+  $('#shCnt').textContent = `${how} You have invited ${plural(n, 'friend')} so far.`;
   if (n === 1 || n % 5 === 0) confetti(1400);
 }
 function shPicture() { return new Promise(res => { try { draw(performance.now()); $('#map').toBlob(b => res(b ? new File([b], 'pitchmap.png', {type: 'image/png'}) : null)); } catch (e) { res(null); } }); }
@@ -134,9 +134,9 @@ function shInbox(then) {
     if (o && o.v === 2) { o.state = shBig(o.s || {}); o.name = o.t; o.from = o.f; }
     if (!o || !o.state) throw new Error('empty');
     const st = o.state, g = (st.groups || []).filter(g => g.items && g.items.length).length, n = (st.nets || []).length, pl = st.place && ST.has(st.place.focus) ? ST.get(st.place.focus).name : '';
-    $('#shBody').innerHTML = `<div class="shh"><span class="shbig">🎁</span><div><h2>${o.from ? esc(o.from) + ' shared' : 'Someone shared'} their work with you</h2><p class="note" style="margin:0">${o.name && o.name !== 'Untitled project' ? `“${esc(o.name)}”, ` : ''}${o.at ? `shared on ${esc(o.at)}` : ''}</p></div></div>
-      <ul class="shsum">${g ? `<li>🗂️ ${plural(g, 'group')} of states or districts</li>` : ''}${n ? `<li>🔗 ${plural(n, 'school network')}</li>` : ''}${pl ? `<li>📍 Opens on ${esc(pl)}</li>` : ''}<li>🔒 It opens as your own copy: your work stays as it is, saved under Projects.</li></ul>
-      <div class="shbtns"><button type="button" class="shb pri" id="shTake"><span>📂</span>Open it</button><button type="button" class="shb" id="shSkip"><span>⏭️</span>Not now</button></div>`;
+    $('#shBody').innerHTML = `<div class="shh"><span class="shbig">${ico('gift')}</span><div><h2>${o.from ? esc(o.from) + ' shared' : 'Someone shared'} their work with you</h2><p class="note" style="margin:0">${o.name && o.name !== 'Untitled project' ? `“${esc(o.name)}”, ` : ''}${o.at ? `shared on ${esc(o.at)}` : ''}</p></div></div>
+      <ul class="shsum">${g ? `<li>${ico('groups')}${plural(g, 'group')} of states or districts</li>` : ''}${n ? `<li>${ico('net')}${plural(n, 'school network')}</li>` : ''}${pl ? `<li>${ico('pin')}Opens on ${esc(pl)}</li>` : ''}<li>${ico('lock')}It opens as your own copy: your work stays as it is, saved under Projects.</li></ul>
+      <div class="shbtns"><button type="button" class="shb pri" id="shTake">${ico('folder')}Open it</button><button type="button" class="shb" id="shSkip">Not now</button></div>`;
     $('#shDlg').hidden = false; document.body.classList.add('fbopen');
     const fin = take => { try { sessionStorage.removeItem(SH_IN); } catch (e) {} shClose();
       if (take) { if (PJ.id || pjDirty()) pjSave(false); pjOpen({id: uid(), name: (o.name && o.name !== 'Untitled project' ? o.name : 'Shared project') + (o.from ? ` (from ${o.from})` : ''), notes: o.from ? `Shared by ${o.from}${o.at ? ' on ' + o.at : ''}.` : '', saved: null, state: st}); pjSave(false); note(`Opened “${PJ.name}”. It is saved under Projects.`); confetti(1200); }

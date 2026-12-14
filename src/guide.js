@@ -54,12 +54,12 @@ const tourState = () => { try { return JSON.parse(localStorage.getItem(TOUR_KEY)
 const saveTour = o => localStorage.setItem(TOUR_KEY, JSON.stringify({...tourState(), ...o}));
 const neOpen = () => { if (S.focus == null || !SCH_ST.has(S.focus)) { setView('map'); openState(11); } };
 const LEVELS = [
-  {n: 'Find your way', badge: '🧭', done: 'You can move around India and open any state.'},
-  {n: 'See the schools', badge: '🏫', done: 'You can show government schools and read their figures.'},
-  {n: 'Build a school network', badge: '🔗', done: 'You can pick schools and join them up.'},
-  {n: 'Group places', badge: '🗺️', done: 'You can make groups of states and districts.'},
-  {n: 'Explore the data', badge: '📊', done: 'You can compare your groups and networks in charts.'},
-  {n: 'Save and share', badge: '💾', done: 'You can keep your work and share it.'},
+  {n: 'Find your way', badge: ico('compass'), done: 'You can move around India and open any state.'},
+  {n: 'See the schools', badge: ico('school'), done: 'You can show government schools and read their figures.'},
+  {n: 'Build a school network', badge: ico('net'), done: 'You can pick schools and join them up.'},
+  {n: 'Group places', badge: ico('groups'), done: 'You can make groups of states and districts.'},
+  {n: 'Explore the data', badge: ico('chart'), done: 'You can compare your groups and networks in charts.'},
+  {n: 'Save and share', badge: ico('folder'), done: 'You can keep your work and share it.'},
 ];
 let tk0 = 1;
 const STEPS = [
@@ -115,7 +115,7 @@ function tourGo(i, noLv) {
     <div class="tlv"><span class="tbadge">${L.badge}</span><span>Level ${s.l + 1} of ${LEVELS.length} · ${esc(L.n)}</span><button class="tx" id="tourX" aria-label="Close the guide" title="Close the guide">×</button></div>
     <div class="tbar"><i style="width:${Math.round(100 * i / STEPS.length)}%"></i></div>
     <h3>${esc(s.t)}</h3>${s.b}
-    <p class="tok" ${ok ? '' : 'hidden'}>✓ Well done!</p>
+    <p class="tok" ${ok ? '' : 'hidden'}>${ico('check')} Well done!</p>
     <div class="tnav"><span class="tdots">${inL.map((_, j) => `<i class="${j < k ? 'd' : j === k ? 'c' : ''}"></i>`).join('')}</span><span class="sp"></span>
       ${i ? '<button class="sm" id="tourBack">Back</button>' : ''}<button class="sm pri" id="tourNext">${i === 0 ? 'Let\'s start' : s.done && !ok ? 'Skip this step' : 'Next'}</button></div>`;
   if (s.done && !ok) TS_.timer = setInterval(() => { if (!TS_ || TS_.i !== i || !s.done()) return; clearInterval(TS_.timer); $('#tourCard .tok').hidden = false; $('#tourNext').textContent = 'Next'; $('#tourCard').classList.add('pop'); TS_.adv = setTimeout(() => tourGo(i + 1), 1300); }, 250);
@@ -137,16 +137,18 @@ function tourPlace() {
   }
   const tag = $('#tourTag');
   if (!r) tag.hidden = true;
-  else { const up = r.top >= 46; tag.hidden = false; tag.textContent = up ? '👇 Look here' : '👆 Look here'; const tw = tag.offsetWidth || 120;
+  else { const up = r.top >= 46; tag.hidden = false; tag.innerHTML = (up ? ico('arrow') : ico('arrow', 'flip')) + ' Look here'; const tw = tag.offsetWidth || 120;
     tag.style.left = Math.min(W - tw - 8, Math.max(8, (r.left + r.right) / 2 - tw / 2)) + 'px'; tag.style.top = (up ? r.top - 42 : Math.min(H - 40, r.bottom + 14)) + 'px'; }
   const cw = card.offsetWidth, ch = card.offsetHeight, m = 14; let x, y;
-  if (!r || W < 640) { x = (W - cw) / 2; y = !r ? (H - ch) / 2 : (r.bottom + ch + m < H ? r.bottom + m : r.top - ch - m >= 0 ? r.top - ch - m : H - ch - m); }
+  if (!r || W < 640) { x = (W - cw) / 2; y = !r ? (H - ch) / 2 : (r.bottom + ch + m < H ? r.bottom + m : r.top - ch - m >= 0 ? r.top - ch - m : r.top > H - r.bottom ? m : H - ch - m); } /* no room either side: sit where more of the target stays in view */
   else if (W - r.right >= cw + m * 2) { x = r.right + m; y = Math.min(Math.max(m, r.top), H - ch - m); }
   else if (r.left >= cw + m * 2) { x = r.left - cw - m; y = Math.min(Math.max(m, r.top), H - ch - m); }
   else if (H - r.bottom >= ch + m * 2) { x = Math.min(Math.max(m, r.left), W - cw - m); y = r.bottom + m; }
   else if (r.top >= ch + m * 2) { x = Math.min(Math.max(m, r.left), W - cw - m); y = r.top - ch - m; }
   else { x = W - cw - m; y = H - ch - m; }
   card.style.left = Math.max(m, x) + 'px'; card.style.top = Math.max(m, y) + 'px';
+  if (r && !tag.hidden) { const cy = Math.max(m, y), tt = parseFloat(tag.style.top); /* keep the tag off the card: just below it, pointing down at the target */
+    if (tt + 34 > cy && tt < cy + ch) { tag.style.top = (cy + ch + 8) + 'px'; tag.innerHTML = ico('arrow') + ' Look here'; } }
 }
 function tourLevelUp(l, next) {
   const L = LEVELS[l], N = LEVELS[l + 1]; TS_.i = next - 1; TS_.cel = true; saveTour({lv: Math.max(tourState().lv || 0, l + 1)});
@@ -162,7 +164,7 @@ function tourFinish() {
   saveTour({done: true, lv: LEVELS.length});
   const B = $('#tour').querySelectorAll('.tb'); B[0].style.cssText = `left:0;top:0;width:${innerWidth}px;height:${innerHeight}px`; for (let k = 1; k < 4; k++) B[k].style.cssText = 'display:none';
   $('#tourHole').classList.add('none'); TS_.i = STEPS.length - 1; TS_.after = null; TS_.cel = true;
-  $('#tourCard').className = 'show cel fin'; $('#tourCard').innerHTML = `<div class="cbadge">🏆</div><p class="clv">All ${LEVELS.length} levels complete</p><h3>You are ready to explore!</h3>
+  $('#tourCard').className = 'show cel fin'; $('#tourCard').innerHTML = `<div class="cbadge">${ico('trophy')}</div><p class="clv">All ${LEVELS.length} levels complete</p><h3>You are ready to explore!</h3>
     <div class="cprog">${LEVELS.map(x => `<span class="on" title="${esc(x.n)}">${x.badge}</span>`).join('')}</div>
     <p>You know the map, the schools, networks, groups, the data page and how to save. Now try your own question: which schools could one coach reach? Where are the girls?</p>
     <p class="note">Stuck? Every <b>i</b> button explains the thing beside it, and <b>Guide</b> at the top brings this tour back.</p>
@@ -185,7 +187,7 @@ const FBK = {ease: null, friendly: null, shots: [], voice: null, rec: null, chun
 const EASE = [['😖', 'Very hard'], ['😕', 'Hard'], ['😐', 'OK'], ['🙂', 'Easy'], ['🤩', 'Very easy']];
 const FRIEND = [['🥶', 'Cold'], ['😶', 'Meh'], ['🙂', 'Fine'], ['😊', 'Friendly'], ['🤗', 'Loved it']];
 const EASE_SAY = ['Sorry! Tell us where you got stuck.', 'Thanks for saying so: what was hardest?', 'Good to know. What would make it easier?', 'Glad to hear it!', 'Brilliant, thank you!'];
-const FRIEND_SAY = ['Brr. Help us warm it up.', 'Fair. What felt off?', 'Thanks!', 'Lovely!', 'That made our day 🎉'];
+const FRIEND_SAY = ['Brr. Help us warm it up.', 'Fair. What felt off?', 'Thanks!', 'Lovely!', 'That made our day!'];
 function fbOpen() {
   closeInfo(); FBK.ease = FBK.friendly = null;
   const face = (k, set) => set.map(([e, l], i) => `<button type="button" class="face" data-${k}="${i}" aria-pressed="false" title="${esc(l)}"><span>${e}</span><small>${esc(l)}</small></button>`).join('');
@@ -194,8 +196,8 @@ function fbOpen() {
     <fieldset><legend>How easy was Pitchmap to use?</legend><div class="faces">${face('ease', EASE)}</div><p class="fsay" id="fbEaseSay"></p></fieldset>
     <fieldset><legend>How friendly does it feel?</legend><div class="faces">${face('fr', FRIEND)}</div><p class="fsay" id="fbFrSay"></p></fieldset>
     <label for="fbTxt" class="fl2">What worked? What got in the way? Any ideas?</label><textarea id="fbTxt" rows="4" placeholder="Type here (optional)"></textarea>
-    <div class="fbrow"><span class="fl2">Voice note</span><button type="button" class="sm" id="fbRec">🎙 Record</button><span id="fbRecT" class="note" style="margin:0"></span><span id="fbVoice"></span></div>
-    <div class="fbrow"><span class="fl2">Pictures</span><button type="button" class="sm" id="fbShot">📸 Add the map as it is now</button><label class="sm filebtn">🖼 Attach a picture<input type="file" id="fbFile" accept="image/*" multiple hidden></label><span class="note" style="margin:0">or paste one here (Ctrl+V)</span></div>
+    <div class="fbrow"><span class="fl2">Voice note</span><button type="button" class="sm" id="fbRec">${ico('mic')} Record</button><span id="fbRecT" class="note" style="margin:0"></span><span id="fbVoice"></span></div>
+    <div class="fbrow"><span class="fl2">Pictures</span><button type="button" class="sm" id="fbShot">${ico('camera')} Add the map as it is now</button><label class="sm filebtn">${ico('image')} Attach a picture<input type="file" id="fbFile" accept="image/*" multiple hidden></label><span class="note" style="margin:0">or paste one here (Ctrl+V)</span></div>
     <div id="fbShots" class="shots"></div>
     <div class="fbrow"><label for="fbName" class="fl2">Your name</label><input id="fbName" type="text" placeholder="Optional"><label for="fbMail" class="fl2">Email</label><input id="fbMail" type="email" placeholder="Optional, if you want a reply"></div>
     <div class="fbrow" style="margin-top:12px"><button type="button" class="sm pri" id="fbSend">${KBU.contact ? 'Send to us' : 'Save my feedback'}</button><span id="fbMsg" class="note" style="margin:0"></span></div>
@@ -215,9 +217,9 @@ async function fbRec() {
   if (!navigator.mediaDevices || !window.MediaRecorder) { $('#fbRecT').textContent = 'This browser cannot record. Type instead, or send a voice note from your phone.'; return; }
   let st; try { st = await navigator.mediaDevices.getUserMedia({audio: true}); } catch { $('#fbRecT').textContent = 'No microphone, or permission was not given.'; return; }
   FBK.chunks = []; FBK.rec = new MediaRecorder(st); FBK.rec.ondataavailable = e => e.data.size && FBK.chunks.push(e.data);
-  FBK.rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); clearInterval(FBK.tick); $('#fbRec').textContent = '🎙 Record again'; $('#fbRec').classList.remove('rec');
+  FBK.rec.onstop = async () => { st.getTracks().forEach(t => t.stop()); clearInterval(FBK.tick); $('#fbRec').innerHTML = ico('mic') + ' Record again'; $('#fbRec').classList.remove('rec');
     const b = new Blob(FBK.chunks, {type: FBK.rec.mimeType || 'audio/webm'}); FBK.voice = await readImg(b); $('#fbRecT').textContent = ''; fbShots(); };
-  FBK.rec.start(); FBK.t0 = Date.now(); $('#fbRec').textContent = '⏹ Stop'; $('#fbRec').classList.add('rec');
+  FBK.rec.start(); FBK.t0 = Date.now(); $('#fbRec').textContent = 'Stop recording'; $('#fbRec').classList.add('rec');
   FBK.tick = setInterval(() => { const s = Math.round((Date.now() - FBK.t0) / 1000); $('#fbRecT').textContent = `Recording… ${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')} (up to 2 minutes)`; if (s >= 120) FBK.rec.stop(); }, 250);
 }
 function fbFile() { // one HTML file with everything in it, easy to attach to an email or a message
@@ -250,7 +252,7 @@ $('#fbDlg').addEventListener('click', async e => {
     const r = fbFile();
     if (KBU.contact) { const body = `Ease: ${FBK.ease != null ? FBK.ease + 1 : '-'} of 5, friendly: ${FBK.friendly != null ? FBK.friendly + 1 : '-'} of 5\nWas on: ${r.where}\n\n${r.txt}\n\n(Please attach ${r.fn} from your downloads: it has the voice note and pictures.)`;
       location.href = `mailto:${encodeURIComponent(KBU.contact)}?subject=${encodeURIComponent('Pitchmap feedback' + (r.name ? ' from ' + r.name : ''))}&body=${encodeURIComponent(body)}`; }
-    $('#fbBody').innerHTML = `<div class="fbthx"><div class="cbadge">💌</div><h2>Thank you!</h2><p>Your feedback is saved as <b>${esc(r.fn)}</b> in your downloads${KBU.contact ? `. Your email app should open: attach that file and press send` : `: send that file to us`}.</p><p class="note">Every note helps us make Pitchmap easier.</p><button class="sm pri" id="fbX">Back to the map</button>${poweredBy()}</div>`;
+    $('#fbBody').innerHTML = `<div class="fbthx"><div class="cbadge">${ico('heart')}</div><h2>Thank you!</h2><p>Your feedback is saved as <b>${esc(r.fn)}</b> in your downloads${KBU.contact ? `. Your email app should open: attach that file and press send` : `: send that file to us`}.</p><p class="note">Every note helps us make Pitchmap easier.</p><button class="sm pri" id="fbX">Back to the map</button>${poweredBy()}</div>`;
     FBK.shots = []; FBK.voice = null; confetti(); return; }
 });
 $('#fbDlg').addEventListener('change', async e => { if (e.target.id === 'fbFile') { for (const f of e.target.files) if (f.type.startsWith('image/')) FBK.shots.push(await readImg(f)); e.target.value = ''; fbShots(); } });
