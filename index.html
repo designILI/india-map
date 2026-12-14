@@ -553,7 +553,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div class="ctl">
    <div class="grpb"><button id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button><button id="zout" aria-label="Zoom out" title="Zoom out (−)">−</button></div>
    <div class="grpb"><button id="zhome" title="Whole of India (0)" aria-label="Whole of India"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></button><button id="zfit" title="Fit the open state" aria-label="Fit the open state"><svg class="ic" aria-hidden="true"><use href="#i-fit"/></svg></button></div>
-   <div class="grpb"><button id="mundo" title="Undo your last change (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="mredo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
+   <div class="grpb"><button id="mundo" title="Undo your last change (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="mredo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button><button id="mreset" title="Reset everything: clear the map and start fresh (asks you first)" aria-label="Reset everything"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></button></div>
    <div class="grpb"><button id="snap" title="Save a picture of this map" aria-label="Save picture"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></button></div>
   </div>
   <div id="cmleg" hidden></div>
@@ -7147,9 +7147,10 @@ $('#loadGroups').onclick = () => {
   b.append(ta, go); $('#modal').hidden = false; ta.focus();
 };
 $('#mclose').onclick = () => { $('#modal').hidden = true; };
-$('#resetAll').onclick = openReset;
+$('#resetAll').onclick = $('#mreset').onclick = openReset;
 $('#rsChk').onchange = e => { $('#rsYes').disabled = !e.target.checked; };
-$('#rsNo').onclick = () => { $('#rsDlg').hidden = true; note('Nothing was reset.'); };
+let rsFrom = null; // the button that opened the warning gets focus back when it closes
+$('#rsNo').onclick = () => { $('#rsDlg').hidden = true; note('Nothing was reset.'); rsFrom && rsFrom.focus(); };
 $('#rsYes').onclick = () => { if (!$('#rsChk').checked) return; $('#rsDlg').hidden = true; doReset(); };
 $('#rsDlg').addEventListener('click', e => { if (e.target.id === 'rsDlg') $('#rsNo').click(); });
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').hidden = true; });
@@ -7242,6 +7243,7 @@ function resetSummary() { // what Reset would clear, in plain words
 function openReset() {
   const what = resetSummary();
   $('#rsB').innerHTML = `<p style="margin:0">This clears the map and starts fresh:</p><ul>${(what.length ? what : ['nothing yet: the map is already fresh']).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="note" style="margin:0 0 10px">Your saved projects are not touched. Right after a reset, Undo brings everything back.</p>`;
+  rsFrom = document.activeElement;
   $('#rsChk').checked = false; $('#rsYes').disabled = true; $('#rsDlg').hidden = false; $('#rsNo').focus();
 }
 function doReset() {
