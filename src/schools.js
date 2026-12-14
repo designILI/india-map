@@ -390,7 +390,7 @@ function xsCsv() {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csvT], {type: 'text/csv'})); a.download = 'pitchmap-schools.csv'; document.body.append(a); a.click(); a.remove();
 }
 function xsShow(p) {
-  setView('map'); const st = D.get(p.d).st; if (!S.lay.sch) S.lay = {...S.lay, sch: 1}; if (S.schOff.includes(p.d)) S.schOff = S.schOff.filter(d => d !== p.d);
+  setView('map'); const st = D.get(p.d).st; if (!S.lay.sch) S.lay = {...S.lay, sch: 1}; if (S.schOff.includes(p.d)) checkpoint(), S.schOff = S.schOff.filter(d => d !== p.d);
   const go = () => { const m = 0.006; fly(camFor([[p.x - m, p.y - m], [p.x + m, p.y + m]], 0.2)); note(`${p.name}, ${D.get(p.d).name}.`); };
   if (S.focus !== st) { openState(st); setTimeout(go, 700); } else go(); update();
 }

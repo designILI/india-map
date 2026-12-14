@@ -1903,6 +1903,7 @@ document.addEventListener('click', e => {
   if (a === 'schst') schSet(schDsOf(+b.dataset.st), true);
   if (a === 'schd') { // see or unsee one district's schools; showing one turns the layer on
     const d = +b.dataset.d, on = S.lay.sch && schOn(d);
+    checkpoint();
     if (on) S.schOff = [...S.schOff, d]; else { S.schOff = S.schOff.filter(x => x !== d); S.lay = {...S.lay, sch: 1}; }
     update();
   }
