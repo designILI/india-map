@@ -762,7 +762,7 @@ function renderSchKey() {
   const where = inSch ? D.get(sel).name : (fst != null ? ST.get(fst).name : `Northeast, ${SCHD.states.length} states`) + (ds.length < all.length ? `, ${ds.length} of ${all.length} districts` : '');
   el.innerHTML = `<div class="sh"><b>Government schools</b><button class="sm" id="schX" style="min-height:24px">Hide</button></div><small>${esc(where)}. Click a level to show or hide it.</small>
     <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
-    <small>UDISE+, located by NCOG (BISAG-N). Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
+    <small>UDISE+, located by NCOG (BISAG-N); Tripura from NIC School GIS, June 2021, without enrolment. Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
 }
 function schoolsHTML(id) {
   const v = SCHD.d[id]; if (!v) return '';
@@ -770,6 +770,7 @@ function schoolsHTML(id) {
   return `<div class="schrow"><p class="lbl" style="margin-top:10px">Government schools <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p>
     <dl class="kv">${SCH_LV.map((l, i) => `<dt>${schGlyph(i, l.c)} ${l.n} <small>(${l.d})</small></dt><dd>${fmtN(v[i])}</dd>`).join('')}<dt><b>All government schools</b></dt><dd><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></dd></dl>
     <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes run inside primary schools.${o ? ` Not counted here: ${andList([o[0] && `${fmtN(o[0])} government-aided`, o[1] && `${fmtN(o[1])} private`, o[2] && `${fmtN(o[2])} unrecognised`].filter(Boolean))} schools.` : ''}${SCH_ND.get(id) ? ` ${fmtN(SCH_ND.get(id))} have a mapped location outside the district, so they are not drawn.` : ''}</p>
+    ${SCHD.noenr.includes(D.get(id).st) ? `<p class="note" style="margin:4px 0 0">Tripura's schools come from NIC School GIS as copied by DataMeet in June 2021, older than the other states' data, and have no enrolment or teacher figures.</p>` : ''}
     <div class="row" style="margin-top:6px"><button class="sm tg" data-act="schd" data-d="${id}" aria-pressed="${on}">${on ? 'Showing on the map: click to hide' : 'Show on the map'}</button></div></div>`;
 }
 function schoolsStateHTML(st) {
@@ -781,6 +782,7 @@ function schoolsStateHTML(st) {
     <table class="schtab"><thead><tr><th>District</th><th title="Primary, classes I–V">Prim.<br><small>I–V</small></th><th title="Upper primary, up to class VIII">Upper<br><small>to VIII</small></th><th title="Secondary, up to class X">Sec.<br><small>to X</small></th><th title="Higher secondary, up to class XII">Higher<br><small>to XII</small></th><th>All</th><th><span class="vh">On the map</span></th></tr></thead>
     <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${fmtN(v[0])}</td><td>${fmtN(v[1])}</td><td>${fmtN(v[2])}</td><td>${fmtN(v[3])}</td><td><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'On' : 'Off'}</button></td></tr>`; }).join('')}</tbody>
     <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${fmtN(t[0])}</td><td>${fmtN(t[1])}</td><td>${fmtN(t[2])}</td><td>${fmtN(t[3])}</td><td>${fmtN(t[0] + t[1] + t[2] + t[3])}</td><td></td></tr></tfoot></table>
+    ${SCHD.noenr.includes(st) ? `<p class="note" style="margin:4px 0 0">Tripura's schools come from NIC School GIS as copied by DataMeet in June 2021, older than the other states' data, and have no enrolment or teacher figures.</p>` : ''}
     <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes (nursery, LKG, UKG) run inside primary schools, so they have no separate count.${nw.length ? ` UDISE+ does not use the newer district${nw.length > 1 ? 's' : ''} ${andList(nw.map(esc))} yet: ${nw.length > 1 ? 'their' : 'its'} schools are counted in the district${nw.length > 1 ? 's' : ''} they came from.` : ''}</p></div>`;
 }
 /* ---------- school networks: pick schools, see their children and the distances between them ---------- */
@@ -822,22 +824,24 @@ function netCard(n) {
   const head = `<div class="top"><input type="color" value="${esc(n.color)}" aria-label="Colour of ${esc(n.name)}"><input type="text" class="name" value="${esc(n.name)}" aria-label="Network name"><button class="sm vis" aria-pressed="${!n.off}" title="${n.off ? 'Show this network on the map' : 'Hide this network from the map'}">${n.off ? 'Off' : 'On'}</button><button class="sm del" aria-label="Delete ${esc(n.name)}">×</button></div>`;
   if (!on) return `<div class="net off" data-nid="${n.id}" title="Hidden. Click to show this network">${head}<div class="note" style="margin-top:4px">Hidden from the map · ${ps.length} school${ps.length === 1 ? '' : 's'}. Click to show.</div></div>`;
   if (!ps.length) return `<div class="net${act ? ' on' : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${head}<p class="note" style="margin:6px 0 0">No schools yet. Click schools on the map${act ? '' : ' after choosing this network'}, or find one by name above.</p></div>`;
-  const by = SCH_LV.map((l, i) => { const xs = ps.filter(p => p.lv === i); return [l, xs.length, d3.sum(xs, p => p.b), d3.sum(xs, p => p.g), d3.sum(xs, p => p.t)]; });
+  const by = SCH_LV.map((l, i) => { const xs = ps.filter(p => p.lv === i); return [l, xs.length, d3.sum(xs, p => p.b), d3.sum(xs, p => p.g), d3.sum(xs, p => p.t), xs.every(p => p.b == null)]; });
+  const nk = ps.filter(p => p.b == null).length, none = nk === ps.length, F = v => none ? '–' : fmtN(v);
+  const nkNote = !nk ? '' : `<p class="note" style="margin:2px 0 0">${none ? 'No enrolment or teacher figures: the source for Tripura has none.' : `${nk} of the ${ps.length} schools ${nk === 1 ? 'is' : 'are'} in Tripura, whose source has no enrolment or teacher figures; the totals leave ${nk === 1 ? 'it' : 'them'} out.`}</p>`;
   const B = d3.sum(ps, p => p.b), G = d3.sum(ps, p => p.g), Tt = d3.sum(ps, p => p.t), links = mst(ps), tot = d3.sum(links, l => l[2]);
   let far = null; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const d = hav(ps[i], ps[j]); if (!far || d > far[2]) far = [i, j, d]; }
   const nn = ps.map((p, i) => { let m = null; ps.forEach((q, j) => { if (j !== i) { const d = hav(p, q); if (!m || d < m[1]) m = [j, d]; } }); return m; });
   const short = t => t.length > 26 ? t.slice(0, 25) + '…' : t;
   return `<div class="net${act ? ' on' : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${head}
-    <p style="margin:6px 0 2px;font-size:14px"><b>${ps.length}</b> school${ps.length === 1 ? '' : 's'} · <b>${fmtN(B + G)}</b> children (${fmtN(B)} boys, ${fmtN(G)} girls) · ${fmtN(Tt)} teachers</p>
+    <p style="margin:6px 0 2px;font-size:14px"><b>${ps.length}</b> school${ps.length === 1 ? '' : 's'} · <b>${F(B + G)}</b> children (${F(B)} boys, ${F(G)} girls) · ${F(Tt)} teachers</p>${nkNote}
     <h4>Children by stage of school and gender</h4>
     <table><thead><tr><th>Stage of school</th><th>Schools</th><th>Boys</th><th>Girls</th><th>Children</th><th>Girls per 100 boys</th></tr></thead>
-    <tbody>${by.filter(r => r[1]).map(([l, c, b, g]) => `<tr><td>${schGlyph(SCH_LV.indexOf(l), l.c)} ${l.n}</td><td>${c}</td><td>${fmtN(b)}</td><td>${fmtN(g)}</td><td>${fmtN(b + g)}</td><td>${b ? Math.round(g / b * 100) : '–'}</td></tr>`).join('')}</tbody>
-    <tfoot><tr><td>All</td><td>${ps.length}</td><td>${fmtN(B)}</td><td>${fmtN(G)}</td><td>${fmtN(B + G)}</td><td>${B ? Math.round(G / B * 100) : '–'}</td></tr></tfoot></table>
+    <tbody>${by.filter(r => r[1]).map(([l, c, b, g, , rn]) => `<tr><td>${schGlyph(SCH_LV.indexOf(l), l.c)} ${l.n}</td><td>${c}</td><td>${rn ? '–' : fmtN(b)}</td><td>${rn ? '–' : fmtN(g)}</td><td>${rn ? '–' : fmtN(b + g)}</td><td>${b ? Math.round(g / b * 100) : '–'}</td></tr>`).join('')}</tbody>
+    <tfoot><tr><td>All</td><td>${ps.length}</td><td>${F(B)}</td><td>${F(G)}</td><td>${F(B + G)}</td><td>${B ? Math.round(G / B * 100) : '–'}</td></tr></tfoot></table>
     ${ps.length > 1 ? `<h4>Distances (straight line)</h4>
     <p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long; it is drawn on the map.</p>
     ${ps.length <= 8 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(hav(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}.</p>` : ''}` : ''}
     <h4>Schools</h4>
-    <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${fmtN(p.b + p.g)} children${ps.length > 1 ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span><button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
+    <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span><button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
     <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button><button class="sm fit">Show on the map</button></div></div>`;
 }
 function renderNets() {
@@ -961,7 +965,7 @@ function snapshot() {
   o.fillStyle = '#5B6170'; o.font = `400 12px ${FONT}`;
   if (S.lay.sch) { const yy = y + (anyPlaces() ? 74 : 58); let xx = pad; o.fillText('Government schools:', xx, yy); xx += o.measureText('Government schools: ').width + 4;
     const kc = ctx; ctx = o; SCH_LV.forEach((l, i) => { ctx.fillStyle = l.c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; schMark(xx + 4, yy, i, 3.6); xx += 12; o.fillStyle = '#5B6170'; const lt = l.n + ' ' + l.d.replace(/^(classes|up to class) /, '').replace(/^([IVX]+)$/, 'to $1'); o.fillText(lt, xx, yy); xx += o.measureText(lt).width + 14; }); ctx = kc;
-    o.fillText('UDISE+, located by NCOG; DataMeet (CC0) via bharatlas.', xx, yy); }
+    o.fillText(`UDISE+, located by NCOG; DataMeet (CC0) via bharatlas${SCHD.noenr.some(s => S.focus == null || S.focus === s) ? '. Tripura: NIC School GIS (June 2021), via DataMeet' : ''}.`, xx, yy); }
   if (anyPlaces()) { o.fillText('Towns: Census 2011, placed by SBM urban local body boundaries (bharatlas) and GeoNames (CC BY 4.0). Headquarters and capitals: Wikipedia.', pad, y + 58); }
   o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
   const name = 'pitchmap-' + slug(title) + '.png';
@@ -1198,7 +1202,7 @@ cv.addEventListener('pointermove', e => {
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
-    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)<br><i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
+    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br><i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return;
   }
   const id = hitId(e);
@@ -1364,7 +1368,7 @@ new ResizeObserver(() => {
   svg.interrupt('cam'); svg.call(zoom.transform, d3.zoomIdentity.translate(vw / 2 - k * px, vh / 2 - k * py).scale(k));
 }).observe($('#mapwrap'));
 
-$('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).<span id="tkey"> Map key: <b>★</b> state capital, <b>●</b> major city, <b>◉</b> district headquarters, <b>•</b> other town (more appear as you zoom in). Towns: Census 2011; headquarters and capitals: Wikipedia.</span><span id="skey" hidden> Schools: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas.</span>`;
+$('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).<span id="tkey"> Map key: <b>★</b> state capital, <b>●</b> major city, <b>◉</b> district headquarters, <b>•</b> other town (more appear as you zoom in). Towns: Census 2011; headquarters and capitals: Wikipedia.</span><span id="skey" hidden> Schools: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas; Tripura: NIC School GIS, June 2021, via DataMeet.</span>`;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
@@ -1462,7 +1466,7 @@ $('#nets').addEventListener('click', e => {
   const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
   if (e.target.closest('.del')) { checkpoint(); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }
   if (e.target.closest('.csv')) { const ps = netSchools(n), rows = [['UDISE code', 'School', 'Stage', 'District', 'State', 'Boys', 'Girls', 'Children', 'Teachers', 'Latitude', 'Longitude', 'Nearest in network (' + S.unit + ')']];
-    ps.forEach(p => { let m = Infinity; for (const q of ps) if (q !== p) m = Math.min(m, hav(p, q)); const d = D.get(p.d); rows.push([p.code, p.name, SCH_LV[p.lv].n, d.name, d.state, p.b, p.g, p.b + p.g, p.t, p.lat, p.lon, isFinite(m) ? (S.unit === 'mi' ? m / 1.609344 : m).toFixed(2) : '']); });
+    ps.forEach(p => { let m = Infinity; for (const q of ps) if (q !== p) m = Math.min(m, hav(p, q)); const d = D.get(p.d); rows.push([p.code, p.name, SCH_LV[p.lv].n, d.name, d.state, p.b ?? '', p.g ?? '', p.b == null ? '' : p.b + p.g, p.t ?? '', p.lat, p.lon, isFinite(m) ? (S.unit === 'mi' ? m / 1.609344 : m).toFixed(2) : '']); });
     const csv = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'pitchmap-' + slug(n.name) + '.csv'; document.body.append(a); a.click(); a.remove(); return; }
   if (e.target.closest('.fit')) { const ps = netSchools(n); if (!ps.length) return; const st = D.get(ps[0].d).st; if (S.focus !== st) openState(st); setTimeout(() => { const xs = ps.map(p => p.x), ys = ps.map(p => p.y), [[a0, b0], [a1, b1]] = DB.get(ps[0].d), m = Math.max(a1 - a0, b1 - b0) * 0.15; fly(camFor([[d3.min(xs) - m, d3.min(ys) - m], [d3.max(xs) + m, d3.max(ys) + m]], 0.1)); }, S.focus !== st ? 700 : 0); return; }

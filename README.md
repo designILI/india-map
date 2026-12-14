@@ -60,7 +60,11 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 ## Government schools (north-eastern states)
 
 - **Source:** UDISE+ (Ministry of Education), with each school's location as mapped by NCOG (BISAG-N). Compiled by DataMeet ([ramSeraph/indian_facilities](https://github.com/ramSeraph/indian_facilities), CC0 1.0) and served by bharatlas as `education/udise-schools/NCOG_UDISE_Schools.parquet`. `prep/build_schools.py` checks the file's sha256 and writes `data/schools.json` (columnar, coordinates delta-coded, about 3.2 MB; 0.8 MB gzipped). The register does not say which school year it reflects; the compiled file is from March 2026.
-- **States:** Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Meghalaya and Assam. **Tripura is not in the source file**, so it shows "no school data" rather than figures from another source.
+- **States:** Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Meghalaya, Assam and Tripura.
+- **Tripura comes from a second source**, because it is not in the NCOG file: NIC School GIS (the government's school map at geoportal.nic.in, same UDISE+ codes and the same management and category codes), as scraped by DataMeet in June 2021 (github.com/datameet/udise_schools, commit de9b0aa, the eight `ud_dt_n_16xx` files; the repository has no licence file). `prep/build_schools.py` checks the files' sha256 and stops if Tripura ever appears in the NCOG file. Three things differ from the other states:
+  - It is older: a June 2021 copy, against the March 2026 file for the rest. Tripura has 4,156 government schools in it.
+  - It has **no enrolment or teacher figures**. Tripura's schools show "no enrolment figures"; a school network that includes them says how many it leaves out of its totals, and its CSV leaves those cells blank.
+  - Its district LGD codes are wrong for some districts (Khowai and Gomati carry South Tripura's), so the district comes from the UDISE+ district code instead.
 - **Government** means run by a government body: the state education department, tribal or social welfare departments, local bodies, other government, Kendriya Vidyalayas, Navodaya Vidyalayas, Sainik and railway schools, Central Tibetan Schools and other central government or PSU schools. Government-aided schools (run privately), private schools (including recognised madrasas) and unrecognised schools are not counted; the district panel gives their numbers.
 - **Stage** is the highest class taught (UDISE school category), following India's school stages: **primary**, classes I–V; **upper primary** (middle), up to class VIII; **secondary** (high school), up to class X; **higher secondary** (senior secondary), up to class XII. Each school is counted once. Pre-primary (nursery, LKG, UKG) is not a UDISE school category; those classes run inside primary schools.
 
@@ -73,10 +77,11 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 | Mizoram | 1,271 | 934 | 301 | 44 | 2,550 |
 | Nagaland | 982 | 576 | 250 | 53 | 1,861 |
 | Sikkim | 474 | 171 | 122 | 97 | 864 |
-| **Total** | **45,872** | **11,067** | **4,643** | **1,794** | **63,376** |
+| Tripura (June 2021 source) | 2,103 | 1,083 | 574 | 396 | 4,156 |
+| **Total** | **47,975** | **12,150** | **5,217** | **2,190** | **67,532** |
 
 - **District counts** use the district UDISE+ records for each school. UDISE+ has not moved schools into the newest districts yet (Noklak, Shamator, Tseminyu, Chumoukedima, Niuland and Meluri in Nagaland; Bichom and Keyi Panyor in Arunachal Pradesh): their schools are counted in the district they came from, and the state panel says so.
-- **On the map**, 4,821 schools are not drawn, because their mapped location lies more than 0.5 km outside their district (some by tens of kilometres). They are still counted. A school located inside a newer district carved from its own is drawn.
+- **On the map**, 4,875 schools are not drawn (54 of them in Tripura), because their mapped location lies more than 0.5 km outside their district (some by tens of kilometres). They are still counted. A school located inside a newer district carved from its own is drawn.
 - **Using it:** turn on **Schools** under Show. The key on the map shows or hides each stage and gives the counts for the open state or district. The state panel has a table by district, with an On/Off button on each row to show or hide that district's schools; the district panel has the same button. Hover a school for its name, stage and UDISE code. Outside the open state, schools are drawn faintly.
 
 ## School networks
