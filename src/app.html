@@ -231,7 +231,7 @@ details.dd{position:relative;display:inline-block}
 .chip .g-fb::before{content:'';width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#1b64be 50%,#f2a600 50%)}
 .chip .g-sch::before{content:'';width:8px;height:8px;border-radius:1.5px;background:currentColor}
 .chip .g-gnd::before{content:'';width:12px;height:8px;border-radius:2px;background:linear-gradient(90deg,currentColor 44%,transparent 44% 56%,currentColor 56%)}
-.gndl{list-style:none;margin:0;padding:0;display:grid;gap:1px;max-height:340px;overflow:auto}.gndb{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;padding:5px 4px;border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.3}.gndb:hover,.gndb:focus-visible{background:rgba(42,138,78,.09)}.gndb:focus-visible{outline:2px solid #2A8A4E}.gndb svg{flex:none;margin-top:2px}.gndb small{display:block;color:var(--muted);font-size:12.5px}
+.gndl{list-style:none;margin:0;padding:0;display:grid;gap:1px;max-height:340px;overflow:auto}.gndb{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;padding:5px 4px;border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.3}.gndb:hover,.gndb:focus-visible{background:rgba(42,138,78,.09)}.gndb:focus-visible{outline:2px solid #2A8A4E}.gndb svg{flex:none;margin-top:2px}.gndb small{display:block;color:var(--muted);font-size:12.5px}.gtab{list-style:none;margin:0;padding:0;display:grid;gap:2px}.gtab li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.gtab .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#F2A922;color:#1F2657;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:3px}.gtab li:nth-child(n+6) .rk{background:var(--soft);color:var(--ink)}.gtab .gndb{padding:2px 0}.gtab .gd{font-size:13px;color:var(--muted);margin:1px 0 0 26px}.gtab .gd b{color:var(--ink)}
 #schkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#1A1F3D;border:1px solid #CDCBDA;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #schkey{max-height:calc(100% - 190px);overflow:auto}#schkey[hidden]{display:none}
 #nmAsk{color-scheme:light;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;background:#fff;color:#1A1F3D;border:1px solid #CDCBDA;border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;box-shadow:0 4px 14px rgba(26,31,61,.16)}#nmAsk[hidden]{display:none}#nmAsk button{background:#fff;color:#1A1F3D;border-color:#CDCBDA}#nmAsk button[data-nm="1"]{background:#E8792B;border-color:#E8792B;font-weight:600}
@@ -346,7 +346,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .net h4{font-size:13.5px;margin:8px 0 2px}.net ol,.net ul{margin:4px 0;padding-left:18px;font-size:13px}.net li{margin:1px 0}.net .sl{display:flex;flex-direction:column;gap:2px;margin:4px 0;font-size:13px}.net .sl div{display:flex;gap:6px;align-items:center}.net .sl span.nm{flex:1;min-width:0}.net .sl button{min-height:22px;padding:0 6px;border:0;background:none;font-size:14px}
 .net .mx{overflow:auto}.net .mx td,.net .mx th{white-space:nowrap}
 #netHits{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}#netHits button{min-height:30px;text-align:left;font-size:13px;justify-content:flex-start;display:flex;gap:6px;align-items:center}#netHits small{color:var(--muted)}
-#dLine[aria-pressed="true"],#dRoad[aria-pressed="true"],#nmOn[aria-pressed="true"],#nmOff[aria-pressed="true"],.net .shp button[aria-pressed="true"],#uKm[aria-pressed="true"],#uMi[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+#dLine[aria-pressed="true"],#dRoad[aria-pressed="true"],#nmOn[aria-pressed="true"],#nmOff[aria-pressed="true"],.net .shp button[aria-pressed="true"],.net .gsort[aria-pressed="true"],#uKm[aria-pressed="true"],#uMi[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
 .fold{border-top:1px solid var(--line);margin:0}.fold:last-child{border-bottom:1px solid var(--line)}
 .fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 2px;min-height:24px;font-weight:600;font-size:15px}
 .fold>summary::-webkit-details-marker{display:none}
@@ -996,6 +996,10 @@ function drawGrounds() {
     ctx.globalAlpha = sel != null && g.d !== sel ? 0.35 : 1; gndMark(ctx, x, y, g, k >= 6);
     if (g.n && k >= 4) lab.push({g, x, y});
   }
+  const an = typeof activeNet === 'function' ? activeNet() : null, aps = an ? netSchools(an) : [];
+  if (aps.length) netGrounds(aps, false).rows.slice(0, 5).forEach((o, k) => { const [x, y] = toScr(o.g.x, o.g.y); if (x < -20 || y < -20 || x > vw + 20 || y > vh + 20) return;
+    ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x - 9, y - 9, 8, 0, 7); ctx.fillStyle = '#F2A922'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
+    ctx.fillStyle = '#1F2657'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(String(k + 1), x - 9, y - 8.5); ctx.textAlign = 'left'; ctx.font = `600 11.5px ${FONT}`; });
   /* names: biggest first, and a name that would overlap one already drawn waits for a closer zoom */
   const pri = g => (g.k === 'stadium' ? 4e6 : g.s === 'osm' ? 2e6 : 0) + (g.a || 0), boxes = [];
   lab.sort((a, b) => pri(b.g) - pri(a.g));
@@ -1176,14 +1180,18 @@ function loadRoads() {
     const r = await fetch('roads.bin.gz'); if (!r.ok) throw new Error('HTTP ' + r.status);
     let buf = await r.arrayBuffer(); const h = new Uint8Array(buf, 0, 2);
     if (h[0] === 0x1f && h[1] === 0x8b) buf = await new Response(new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
-    const dv = new DataView(buf); if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'PMRD' || dv.getUint32(4, true) !== 3) throw new Error('unexpected road file');
-    const N = dv.getUint32(8, true), E = dv.getUint32(12, true), Sn = dv.getUint32(16, true); let o = 20;
+    const dv = new DataView(buf); if (String.fromCharCode(...new Uint8Array(buf, 0, 4)) !== 'PMRD' || ![3, 4].includes(dv.getUint32(4, true))) throw new Error('unexpected road file');
+    const ver = dv.getUint32(4, true), N = dv.getUint32(8, true), E = dv.getUint32(12, true), Sn = dv.getUint32(16, true), Gn = ver >= 4 ? dv.getUint32(20, true) : 0; let o = ver >= 4 ? 24 : 20;
     if (Sn !== SCHP.length) throw new Error('road file does not match the schools');
     const deg = new Uint8Array(buf, o, N); o += N; const start = new Int32Array(N + 1); for (let i = 0; i < N; i++) start[i + 1] = start[i] + deg[i];
     const adj = new Int32Array(buf.slice(o, o + 8 * E)); o += 8 * E; for (let n = 0; n < N; n++) for (let j = start[n]; j < start[n + 1]; j++) adj[j] += n;
     const w = new Uint32Array(buf.slice(o, o + 8 * E)); o += 8 * E;
-    const take = T => { const a = new T(buf.slice(o, o + 4 * Sn)); o += 4 * Sn; return a; };
+    const take = (T, n = Sn) => { const a = new T(buf.slice(o, o + 4 * n)); o += 4 * n; return a; };
     Object.assign(RD, {N, start, adj, w, u: take(Int32Array), v: take(Int32Array), du: take(Float32Array), dv: take(Float32Array), off: take(Float32Array), nd: take(Float32Array), ni: take(Int32Array), sd: take(Float32Array), sn: take(Int32Array)});
+    /* grounds come after the schools: ground g is point Sn + g in u, v, du, dv and off, so the same search measures school to ground */
+    RD.gOK = Gn === GNDP.length;
+    if (RD.gOK) { const cat = (a, b) => { const c = new a.constructor(a.length + b.length); c.set(a); c.set(b, a.length); return c; };
+      for (const [k, T] of [['u', Int32Array], ['v', Int32Array], ['du', Float32Array], ['dv', Float32Array], ['off', Float32Array]]) RD[k] = cat(RD[k], take(T, Gn)); }
     RD.dist = new Float64Array(N).fill(Infinity); RD.done = new Uint8Array(N); RD.hk = new Float64Array(1 << 16); RD.hn = new Int32Array(1 << 16);
     RD.st = 'ready';
   })().catch(e => { RD.st = 'error'; RD.err = e.message; }).finally(() => update());
@@ -1203,7 +1211,7 @@ function rdSearch(s, tg) { // metres by road from school index s to each school 
   for (const n of touched) { dist[n] = Infinity; done[n] = 0; }
   return out;
 }
-const rdKey = (a, b) => a < b ? a * 100000 + b : b * 100000 + a;
+const rdKey = (a, b) => a < b ? a * 200000 + b : b * 200000 + a;
 function roadKm(a, b) { // km by road between two schools, or NaN while it is still being worked out
   if (a === b) return 0; if (RD.st !== 'ready') { if (isRoad()) loadRoads(); return NaN; }
   const v = RD.cache.get(rdKey(a.i, b.i)); if (v != null) return v / 1000;
@@ -1314,6 +1322,42 @@ function netPlaceHTML(n) { // where this network sits: on its own, in a group, o
   const opts = [['', 'On its own'], ...S.groups.map(g => ['g:' + g.id, 'In group: ' + g.name]), ...netTree().filter(([x]) => !bad.has(x.id)).map(([x, d]) => ['n:' + x.id, '\u00a0'.repeat(d * 2) + 'Sub-group of: ' + x.name])];
   return `<div class="row" style="margin:6px 0 0;align-items:center"><label class="note" for="np-${n.id}">Put in</label><select class="npar" id="np-${n.id}" style="flex:1;min-width:0">${opts.map(([v, l]) => `<option value="${esc(v)}"${(n.parent || '') === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="sm nsub" title="Make a new network inside this one">Add a sub-group</button></div>`;
 }
+/* ---------- grounds for a network: ranked by how close they are to all its schools ---------- */
+let GSORT = 'road';
+const gIx = g => SCHP.length + g.i; // a ground's point number in the road file
+function netGrounds(ps, ask = true) {
+  if (!ps.length) return {rows: [], pend: false, road: false};
+  const all = GNDP.map(g => { const ls = ps.map(p => hav(g, p)); return {g, ls, line: d3.mean(ls), lmax: d3.max(ls)}; }).sort((a, b) => a.line - b.line);
+  const rows = all.filter(o => o.line <= 60).slice(0, 20); // the 20 nearest on average in a straight line, within 60 km, are measured by road
+  const road = RD.st === 'ready' && RD.gOK; let pend = false;
+  if (road) for (const o of rows) {
+    const rs = ps.map(p => RD.cache.get(rdKey(p.i, gIx(o.g))));
+    if (rs.some(v => v == null)) { pend = true; if (ask && !RD.queue.some(q => q[0] === gIx(o.g))) RD.queue.push([gIx(o.g), ps.map(p => p.i)]); continue; }
+    o.rs = rs.map(v => v / 1000); const ok = o.rs.filter(isFinite); o.road = ok.length === o.rs.length ? d3.mean(o.rs) : Infinity; o.rmax = d3.max(o.rs);
+  }
+  if (ask && pend) rdPump();
+  const by = road && !pend && GSORT === 'road' ? 'road' : 'line';
+  rows.sort((a, b) => (by === 'road' ? a.road - b.road || a.line - b.line : a.line - b.line));
+  return {rows, pend, road, by};
+}
+function netGroundsHTML(n, ps) {
+  if (!ps.length) return '';
+  const R = netGrounds(ps), top = R.rows.slice(0, 10);
+  const head = `<h4>Grounds near these schools</h4>`;
+  if (!top.length) return head + `<p class="note" style="margin:0">No public grounds or stadiums mapped within 60 km of these schools, on average. Grounds are mapped for ${andList(GND.states.map(st => esc(ST.get(st).name)))} so far.</p>`;
+  const roadNote = RD.st === 'error' ? `Road distances could not be loaded (${esc(RD.err)}).` : RD.st === 'ready' && !RD.gOK ? 'The road file does not include the grounds yet; straight lines only.' : RD.st !== 'ready' ? (RD.st === 'loading' ? 'Loading the road network…' : `<button class="lnk" data-act="roadload">Add road distances</button> (loads about 6 MB, once).`) : R.pend ? 'Working out the road distances…' : '';
+  const D2 = v => v == null ? '…' : isFinite(v) ? fmtDist(v) : 'no road';
+  return `${head}
+    <p class="note" style="margin:0 0 4px">Ordered by the <b>average distance from all ${ps.length} school${ps.length === 1 ? '' : 's'}</b>, ${R.by === 'road' ? 'by road' : 'in a straight line'}. "Farthest" is the school with the longest trip${R.by === 'road' ? ' by road' : ''}.${roadNote ? ' ' + roadNote : ''}</p>
+    ${R.road && !R.pend ? `<div class="row" role="group" aria-label="Order grounds by" style="margin:0 0 4px;align-items:center"><span class="note">Order by:</span><span class="seg"><button class="sm gsort" data-gs="road" aria-pressed="${GSORT === 'road'}">By road</button><button class="sm gsort" data-gs="line" aria-pressed="${GSORT === 'line'}">Straight line</button></span></div>` : ''}
+    <ol class="gtab">${top.map((o, k) => {
+      const fi = R.by === 'road' ? o.rs.indexOf(o.rmax) : o.ls.indexOf(o.lmax), fv = R.by === 'road' ? o.rmax : o.lmax, fs = fi >= 0 ? ps[fi].name : '';
+      const road = R.road ? `<b>${D2(o.road)}</b> by road · ` : '';
+      return `<li><span class="rk">${k + 1}</span><div><button class="gndb" data-act="gnd" data-g="${o.g.i}" title="Show it on the map">${gndGlyph(o.g)}<span><b>${o.g.n ? esc(o.g.n) : 'No name on the map'}</b><small>${GND.kinds[o.g.k]}${o.g.a ? ` · ${gndFit(o.g.a)}` : ''}${o.g.s === 'pl' ? ' · named place only' : ''}</small></span></button>
+        <div class="gd">Average ${road}${R.road ? '' : '<b>'}${fmtDist(o.line)}${R.road ? '' : '</b>'} straight line${fs ? `<br>Farthest: ${esc(fs.length > 26 ? fs.slice(0, 25) + '…' : fs)}, ${D2(fv)}` : ''}</div></div></li>`; }).join('')}</ol>
+    <div class="row" style="margin-top:4px"><button class="sm gcsv" title="Each ground with its distance to every school in this network">Grounds (CSV)</button></div>
+    <p class="note" style="margin:2px 0 0">Grounds from OpenStreetMap and Overture Maps, ${andList(GND.states.map(st => esc(ST.get(st).name)))} so far: check that a ground is open to the schools before planning.${R.road ? ' A road trip includes the stretch from the school and the ground to the nearest mapped road.' : ''}</p>`;
+}
 function netCard(n, depth = 0) {
   const ps = netSchools(n), on = !n.off, act = on && n.id === S.activeNet;
   const crumb = netParent(n) || netGroup(n) ? `<div class="note" style="margin:0 0 4px">${esc(netPathName(n))}</div>` : '';
@@ -1344,6 +1388,7 @@ function netCard(n, depth = 0) {
     ${pend ? '' : ps.length <= 20 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(dk(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}, ${DLAB()}.</p>` : `<p class="note" style="margin:0">The table of every pair is in <b>Distance table (CSV)</b> below.</p>`}` : ''}
     <h4>Schools</h4>
     <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 && !pend ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span>${i ? `<button data-nup="${i}" aria-label="Move ${esc(p.name)} up" title="Move up">↑</button>` : ''}<button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
+    ${netGroundsHTML(n, ps)}
     <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button>${ps.length > 1 ? '<button class="sm dcsv" title="Every pair of schools, in a straight line and by road">Distance table (CSV)</button>' : ''}<button class="sm fit">Show on the map</button>${ps.length > 1 ? `<a class="rd" target="_blank" rel="noopener" href="${roadURL(n, ps)}" title="Opens Google Maps with these schools as stops, in list order">Road route in Google Maps ↗</a>` : ''}<button class="sm clr">Clear schools</button></div></div>`;
 }
 function renderNets() {
@@ -2044,6 +2089,14 @@ $('#nets').addEventListener('click', e => {
   const sh = e.target.closest('[data-shape]'); if (sh) { checkpoint(); n.shape = sh.dataset.shape; LINK.from = null; if (n.shape === 'own') { S.activeNet = n.id; note('Click a school on the map, then another, to link them.'); } update(); return; }
   const up = e.target.closest('[data-nup]'); if (up) { checkpoint(); const i = +up.dataset.nup, ps = netSchools(n).map(p => p.code); [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]]; n.codes = ps; update(); return; }
   if (e.target.closest('a')) return;
+  const gs = e.target.closest('.gsort'); if (gs) { GSORT = gs.dataset.gs; update(); return; }
+  if (e.target.closest('.gcsv')) { const ps = netSchools(n), R = netGrounds(ps, false), cu = km => isFinite(km) ? (S.unit === 'mi' ? km / 1.609344 : km).toFixed(2) : '';
+    const rows = [['Rank', 'Ground', 'Kind', 'Source', 'Latitude', 'Longitude', 'Average by road (' + S.unit + ')', 'Average straight line (' + S.unit + ')', ...ps.flatMap(p => [p.name + ', by road', p.name + ', straight line'])]];
+    R.rows.forEach((o, k) => rows.push([k + 1, o.g.n || 'No name on the map', GND.kinds[o.g.k], o.g.s === 'osm' ? 'OpenStreetMap area' : 'Overture named place', o.g.lat, o.g.lon, o.rs ? cu(o.road) : '', cu(o.line), ...ps.flatMap((p, j) => [o.rs ? cu(o.rs[j]) : '', cu(o.ls[j])])]));
+    if (!(RD.st === 'ready' && RD.gOK) || R.pend) note('Road distances are not ready: the file has straight lines only, or some road figures missing.');
+    const csv = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'pitchmap-' + slug(n.name) + '-grounds.csv'; document.body.append(a); a.click(); a.remove(); return; }
+  if (e.target.closest('[data-act]')) return;
   if (e.target.closest('.clr')) { checkpoint(); n.codes = []; update(); note(`Cleared ${n.name}. Undo brings its schools back.`); return; }
   const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.links = (n.links || []).filter(l => !l.includes(rm.dataset.nrm)); if (LINK.from === rm.dataset.nrm) LINK.from = null; n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
   if (e.target.closest('.del')) { checkpoint(); netKids(n).forEach(k => { k.parent = n.parent || ''; }); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }

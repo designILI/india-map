@@ -22,7 +22,7 @@ Nearest For every school, the nearest other government school by road (exact, fr
         Dijkstra over the network with the schools as sources).
 
 Output  gzip of little-endian binary:
-  'PMRD' u32 version=3, u32 N nodes, u32 E undirected edges, u32 S schools
+  'PMRD' u32 version=4, u32 N nodes, u32 E undirected edges, u32 S schools, u32 G grounds
   deg   u8[N]      neighbours of each node (nodes numbered so neighbours are close: reverse Cuthill-McKee)
   adj   i32[2E]    neighbour node minus this node, in node order
   w     u32[2E]    metres, rounded
@@ -30,6 +30,8 @@ Output  gzip of little-endian binary:
   from the attachment point to nodes u and v), nd f32[S] nearest school by road (metres, incl. both
   'off's; -1 if none), ni i32[S] its index (-1 if none), sd f32[S] nearest school in a straight
   line (metres), sn i32[S] its index
+  per ground (data/grounds.json order, attached to the roads the same way as schools): u i32[G],
+  v i32[G], du f32[G], dv f32[G], goff f32[G]
 """
 import gzip, hashlib, json, struct, time
 from pathlib import Path
@@ -108,6 +110,9 @@ comp = np.where(main, big, -1)
 # attach schools to the nearest road of the main network
 sch = json.loads((ROOT / "data" / "schools.json").read_text(encoding="utf-8"))["p"]
 sx = np.cumsum(sch["x"]) / 1e4; sy = np.cumsum(sch["y"]) / 1e4; S = len(sx)
+# public grounds (prep/build_grounds.py) are attached to the roads like schools, after them
+gnd = json.loads((ROOT / "data" / "grounds.json").read_text(encoding="utf-8"))["g"]; Gn = len(gnd)
+sx = np.r_[sx, [g["x"] for g in gnd]]; sy = np.r_[sy, [g["y"] for g in gnd]]; P = len(sx)
 main_seg = np.array([bool(is_drive[k]) and main[ns[0]] and main[ns[-1]] for k, (_, ns) in enumerate(seg_conn)])
 tree = shapely.STRtree(geoms[main_seg]); mi = np.flatnonzero(main_seg)
 pts = shapely.points(sx, sy)
@@ -123,13 +128,13 @@ def hav(x1, y1, x2, y2):
     a1, a2 = np.radians(y1), np.radians(y2)
     return 2 * R * np.arcsin(np.sqrt(np.sin((a2 - a1) / 2) ** 2 + np.cos(a1) * np.cos(a2) * np.sin(np.radians(x2 - x1) / 2) ** 2))
 soff = hav(sx, sy, shapely.get_x(proj), shapely.get_y(proj))
-U, V, DU, DV = np.zeros(S, int), np.zeros(S, int), np.zeros(S), np.zeros(S)
-for i in range(S):
+U, V, DU, DV = np.zeros(P, int), np.zeros(P, int), np.zeros(P), np.zeros(P)
+for i in range(P):
     ats, ns = seg_conn[seg[i]]; L = seglen[seg[i]]; k = max(0, min(len(ats) - 2, np.searchsorted(ats, f[i], side="right") - 1))
     U[i], V[i], DU[i], DV[i] = ns[k], ns[k + 1], L * (f[i] - ats[k]), L * (ats[k + 1] - f[i])
 wf = shapely.line_locate_point(geoms[wseg], pts, normalized=True); wproj = shapely.line_interpolate_point(geoms[wseg], wf, normalized=True)
 wstraight = hav(sx, sy, shapely.get_x(wproj), shapely.get_y(wproj)); walked = 0
-for i in range(S):
+for i in range(P):
     ats, ns = seg_conn[wseg[i]]; L = seglen[wseg[i]]; k = max(0, min(len(ats) - 2, np.searchsorted(ats, wf[i], side="right") - 1))
     a_, b_ = ns[k], ns[k + 1]; ca, cb = L * (wf[i] - ats[k]) + wd[a_], L * (ats[k + 1] - wf[i]) + wd[b_]
     best, node = (ca, wsrc[a_]) if ca <= cb else (cb, wsrc[b_])
@@ -138,6 +143,9 @@ for i in range(S):
 log("schools reached on foot along paths first:", walked)
 log("schools attached; off-road median m", round(float(np.median(soff))), "p90", round(float(np.percentile(soff, 90))), "max", round(float(soff.max())))
 
+log("grounds off-road m:", [round(float(v)) for v in soff[S:]])
+UA, VA, DUA, DVA, OFFA = U, V, DU, DV, soff  # schools and grounds
+U, V, DU, DV, soff, sx, sy = U[:S], V[:S], DU[:S], DV[:S], soff[:S], sx[:S], sy[:S]
 # nearest school by road: schools as extra nodes, multi-source Dijkstra, then the cheapest link
 # between neighbouring schools' areas
 si = N + np.arange(S)
@@ -163,10 +171,10 @@ from scipy.spatial import cKDTree
 la, lo = np.radians(sy), np.radians(sx); P3 = np.c_[np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)]
 cd, ci = cKDTree(P3).query(P3, k=2); sd = 2 * R * np.arcsin(np.clip(cd[:, 1] / 2, 0, 1)); sn = ci[:, 1]
 # contract chains of degree-2 nodes (keeping school attachment nodes) to shrink the file
-keepn = np.zeros(N, bool); keepn[U] = True; keepn[V] = True
+keepn = np.zeros(N, bool); keepn[UA] = True; keepn[VA] = True
 Gm = coo_matrix((np.r_[ew, ew], (np.r_[eu, ev], np.r_[ev, eu])), shape=(N, N)).tocsr(); Gm.sum_duplicates()
 deg = np.diff(Gm.indptr); keepn |= deg != 2; keepn &= comp == big
-keepn[U] = True; keepn[V] = True
+keepn[UA] = True; keepn[VA] = True
 ind, ptr, dat = Gm.indices, Gm.indptr, Gm.data
 new_id = -np.ones(N, int); kn = np.flatnonzero(keepn); new_id[kn] = np.arange(len(kn))
 edges = {}
@@ -191,11 +199,12 @@ from scipy.sparse.csgraph import reverse_cuthill_mckee
 perm = reverse_cuthill_mckee(C, symmetric_mode=True); inv = np.empty_like(perm); inv[perm] = np.arange(Nn)
 C = C[perm][:, perm].tocsr(); C.sort_indices(); new_id = np.where(new_id >= 0, inv[np.maximum(new_id, 0)], -1)
 deg = np.diff(C.indptr); assert deg.max() < 256
-assert (new_id[U] >= 0).all() and (new_id[V] >= 0).all()
-buf = b"PMRD" + struct.pack("<4I", 3, Nn, E, S)
+assert (new_id[UA] >= 0).all() and (new_id[VA] >= 0).all()
+buf = b"PMRD" + struct.pack("<5I", 4, Nn, E, S, Gn)
 rows = np.repeat(np.arange(Nn), deg)
 buf += deg.astype("u1").tobytes() + (C.indices - rows).astype("<i4").tobytes() + np.round(C.data).astype("<u4").tobytes()
-for arr, ty in [(new_id[U], "<i4"), (new_id[V], "<i4"), (DU, "<f4"), (DV, "<f4"), (soff, "<f4"), (nd, "<f4"), (ni, "<i4"), (sd, "<f4"), (sn, "<i4")]:
+for arr, ty in [(new_id[U], "<i4"), (new_id[V], "<i4"), (DU, "<f4"), (DV, "<f4"), (soff, "<f4"), (nd, "<f4"), (ni, "<i4"), (sd, "<f4"), (sn, "<i4"),
+                (new_id[UA[S:]], "<i4"), (new_id[VA[S:]], "<i4"), (DUA[S:], "<f4"), (DVA[S:], "<f4"), (OFFA[S:], "<f4")]:
     buf += np.asarray(arr).astype(ty).tobytes()
 out = ROOT / "roads.bin.gz"; out.write_bytes(gzip.compress(buf, 9, mtime=0))
 log(f"wrote {out.name}: {len(buf) / 1e6:.1f} MB raw, {out.stat().st_size / 1e6:.1f} MB gzipped")
