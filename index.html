@@ -148,7 +148,7 @@ button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-ac
 .shpick{display:grid;gap:6px}.shopt{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.shopt:has(input:checked){border-color:var(--accent);background:var(--soft)}.shopt small{display:block;color:var(--muted);font-size:12.5px}.shi{font-size:22px}
 .shbtns{display:flex;flex-wrap:wrap;gap:8px}.shb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}.shb:hover{border-color:var(--accent)}.shb span{font-size:18px}.shb.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.shb[disabled]{opacity:.45;cursor:not-allowed}
 #shQR{margin-top:10px;text-align:center}#shQR svg{width:220px;height:220px;background:#fff;border-radius:8px}
-#sndPop{position:fixed;z-index:60;width:290px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;box-shadow:0 10px 28px rgba(15,18,38,.22)}
+#sndPop{position:fixed;z-index:60;width:min(290px,calc(100vw - 16px));background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;box-shadow:0 10px 28px rgba(15,18,38,.22)}
 #sndPop .sndh{margin:0 0 8px;font-weight:700;font-size:15px}#sndPop .sndrow{display:block;margin:0 0 10px;line-height:1.35}#sndPop .sndrow small{display:block;color:var(--muted);font-size:12.5px;margin-left:24px}
 #sndPop .sndmus{display:flex;align-items:center;gap:8px;width:100%;justify-content:center;min-height:40px;border-radius:8px;border:1px solid var(--accent);background:var(--panel);color:var(--accent);font-weight:700}
 #sndPop .sndmus.on{background:var(--accent);color:var(--on-accent)}#sndPop .sndnote{margin:6px 0 12px;font-size:12.5px}
@@ -5780,11 +5780,24 @@ const SND_KEY = 'pitchmap.sound';
 const SND = (() => { let o = {}; try { o = JSON.parse(localStorage.getItem(SND_KEY)) || {}; } catch (e) {} return {fx: o.fx !== false, music: !!o.music, vol: o.vol == null ? 0.7 : +o.vol}; })();
 const sndSave = () => { try { localStorage.setItem(SND_KEY, JSON.stringify({fx: SND.fx, music: SND.music, vol: SND.vol})); } catch (e) {} };
 let AC = null, AM = null, AFX = null, AMU = null, MUS = null;
+/* iPhones mute Web Audio when the ring/silent switch is on. Asking for a 'playback' audio session (Safari 16.4+),
+   or, on older iPhones, playing a silent looping <audio> element, makes the page play like a music app. */
+let SND_UNLOCK = null;
+function sndUnlock() {
+  try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (!SND_UNLOCK && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) && 'ontouchend' in document) {
+    const n = 2205, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, t) => [...t].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+    w(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, 22050, true); v.setUint32(28, 44100, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n * 2, true);
+    SND_UNLOCK = new Audio(URL.createObjectURL(new Blob([b], {type: 'audio/wav'}))); SND_UNLOCK.loop = true; SND_UNLOCK.setAttribute('playsinline', ''); SND_UNLOCK.volume = 0.01;
+  }
+  if (SND_UNLOCK && SND_UNLOCK.paused && (SND.fx || SND.music)) SND_UNLOCK.play().catch(() => {});
+}
 function sndCtx() {
+  sndUnlock();
   if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (!C) return null;
     AC = new C(); const comp = AC.createDynamicsCompressor(); AM = AC.createGain(); AFX = AC.createGain(); AMU = AC.createGain();
     AM.gain.value = SND.vol; AMU.gain.value = 0; AFX.connect(AM); AMU.connect(AM); AM.connect(comp); comp.connect(AC.destination); }
-  if (AC.state === 'suspended') AC.resume();
+  if (AC.state !== 'running') AC.resume().catch(() => {});
   return AC;
 }
 let sndLast = 0;
@@ -5816,19 +5829,22 @@ function sndSync() {
   $('#sndMus').innerHTML = `<svg class="ic" aria-hidden="true"><use href="#${SND.music ? 'i-pause' : 'i-music'}"/></svg>${SND.music ? 'Pause music' : 'Play music'}`;
   if (AM) AM.gain.setTargetAtTime(SND.vol, AC.currentTime, 0.05);
 }
-$('#sndB').onclick = e => { e.stopPropagation(); const p = $('#sndPop'); p.hidden = !p.hidden; if (!p.hidden) { const r = $('#sndB').getBoundingClientRect(); p.style.top = (r.bottom + 8) + 'px'; p.style.right = Math.max(8, innerWidth - r.right - 8) + 'px'; } };
+$('#sndB').onclick = e => { e.stopPropagation(); const p = $('#sndPop'); p.hidden = !p.hidden; if (!p.hidden) sndPlace(); };
+function sndPlace() { const p = $('#sndPop'), r = $('#sndB').getBoundingClientRect(), w = p.offsetWidth;
+  p.style.right = 'auto'; p.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + 'px'; p.style.top = (r.bottom + 8) + 'px'; }
+addEventListener('resize', () => { if (!$('#sndPop').hidden) sndPlace(); });
 document.addEventListener('click', e => { const p = $('#sndPop'); if (p && !p.hidden && !e.target.closest('#sndPop, #sndB')) p.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#sndPop').hidden) $('#sndPop').hidden = true; });
 $('#sndFx').onchange = e => { SND.fx = e.target.checked; sndSave(); sndSync(); if (SND.fx) sfx('pick'); };
 $('#sndMus').onclick = () => { SND.music = !SND.music; sndSave(); sndSync(); SND.music ? musicStart() : musicStop(); };
 $('#sndVol').oninput = e => { SND.vol = e.target.value / 100; sndSave(); sndSync(); };
 $('#sndVol').onchange = () => sfx('pick');
-$('#sndOff').onclick = () => { SND.fx = false; SND.music = false; sndSave(); musicStop(); sndSync(); };
+$('#sndOff').onclick = () => { SND.fx = false; SND.music = false; sndSave(); musicStop(); sndSync(); if (SND_UNLOCK) SND_UNLOCK.pause(); };
 sndSync();
 /* music only starts after a click (browsers require it); it carries on where it was left if it was playing */
-const sndWake = () => { if (SND.music && !MUS && curUser()) musicStart(); };
-document.addEventListener('pointerdown', sndWake, true); document.addEventListener('keydown', sndWake, true);
-document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) AC.suspend(); else if (SND.fx || SND.music) AC.resume(); });
+const sndWake = () => { if (AC && AC.state !== 'running' && (SND.fx || SND.music)) { sndUnlock(); AC.resume().catch(() => {}); } if (SND.music && !MUS && curUser()) musicStart(); };
+document.addEventListener('pointerdown', sndWake, true); document.addEventListener('touchend', sndWake, true); document.addEventListener('keydown', sndWake, true);
+document.addEventListener('visibilitychange', () => { if (!AC) return; if (document.hidden) { AC.suspend(); if (SND_UNLOCK) SND_UNLOCK.pause(); } else if (SND.fx || SND.music) { AC.resume().catch(() => {}); } });
 /* a soft tick for buttons and switches */
 document.addEventListener('click', e => { const el = e.target.closest('button, summary, .chip, [role=tab], input[type=checkbox], input[type=radio], select'); if (el && !el.closest('#sndPop') && !el.disabled) sfx('tick'); }, true);
 /* the moments that matter get their own sound */
