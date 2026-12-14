@@ -3,14 +3,12 @@
    h is the SHA-256 (hex) of "name:password", in lower case. */
 const KBU = {
   org: 'KBU',
-  logo: /*KBU_LOGO*/'', // full logo (mountains and name); filled in from assets/kbu-logo.png when the page is built
   mark: /*KBU_MARK*/'', // the mountains alone, for small places; from assets/kbu-mark.png
   contact: '', // the address feedback goes to; empty means "download the feedback file and send it to us"
   users: [{u: 'kbu', h: 'ad4e0d0a275140a43dc567ad8a0d7a1ef9f15cfc18186faccb5833cc46d8165d', name: 'KBU'}],
 };
-const kbuLogo = (h = 28) => h >= 40 && KBU.logo ? `<span class="kbu big"><img src="${KBU.logo}" alt="${esc(KBU.org)}: Khangchendzonga Buddhist University" height="${h}"></span>`
-  : `<span class="kbu">${KBU.mark ? `<img src="${KBU.mark}" alt="" height="${h}">` : ''}<b>${esc(KBU.org)}</b></span>`;
-const poweredBy = () => `<p class="pwr">Powered by ${kbuLogo(56)}</p>`;
+const kbuLogo = (h = 18) => `<span class="kbu" title="${esc(KBU.org)}: Khangchendzonga Buddhist University">${KBU.mark ? `<img src="${KBU.mark}" alt="" height="${h}">` : ''}<b>${esc(KBU.org)}</b></span>`;
+const poweredBy = () => `<p class="pwr">Powered by ${kbuLogo()}</p>`;
 
 /* ---------- sign in ---------- */
 const USER_KEY = 'pitchmap.user';
@@ -127,7 +125,7 @@ function tourPlace() {
   if (!TS_ || TS_.i < 0) return; const s = STEPS[TS_.i], e = TS_.cel ? null : tourTarget(s), hole = $('#tourHole'), card = $('#tourCard'), pad = 8;
   const W = innerWidth, H = innerHeight;
   let r = e ? e.getBoundingClientRect() : null;
-  if (r) r = {left: Math.max(4, r.left - pad), top: Math.max(4, r.top - pad), right: Math.min(W - 4, r.right + pad), bottom: Math.min(H - 4, r.bottom + pad)};
+  if (r) r = {left: Math.max(12, r.left - pad), top: Math.max(12, r.top - pad), right: Math.min(W - 12, r.right + pad), bottom: Math.min(H - 12, r.bottom + pad)};
   if (r && (r.right <= r.left || r.bottom <= r.top)) r = null;
   const B = $('#tour').querySelectorAll('.tb');
   if (!r) { hole.style.cssText = `left:${W / 2}px;top:${H / 2}px;width:0;height:0`; hole.classList.add('none'); B[0].style.cssText = `left:0;top:0;width:${W}px;height:${H}px`; for (let k = 1; k < 4; k++) B[k].style.cssText = 'display:none'; }
@@ -136,6 +134,10 @@ function tourPlace() {
     B[0].style.cssText = `left:0;top:0;width:${W}px;height:${r.top}px`; B[1].style.cssText = `left:0;top:${r.bottom}px;width:${W}px;height:${H - r.bottom}px`;
     B[2].style.cssText = `left:0;top:${r.top}px;width:${r.left}px;height:${r.bottom - r.top}px`; B[3].style.cssText = `left:${r.right}px;top:${r.top}px;width:${W - r.right}px;height:${r.bottom - r.top}px`;
   }
+  const tag = $('#tourTag');
+  if (!r) tag.hidden = true;
+  else { const up = r.top >= 46; tag.hidden = false; tag.textContent = up ? '👇 Look here' : '👆 Look here'; const tw = tag.offsetWidth || 120;
+    tag.style.left = Math.min(W - tw - 8, Math.max(8, (r.left + r.right) / 2 - tw / 2)) + 'px'; tag.style.top = (up ? r.top - 42 : Math.min(H - 40, r.bottom + 14)) + 'px'; }
   const cw = card.offsetWidth, ch = card.offsetHeight, m = 14; let x, y;
   if (!r || W < 640) { x = (W - cw) / 2; y = !r ? (H - ch) / 2 : (r.bottom + ch + m < H ? r.bottom + m : r.top - ch - m >= 0 ? r.top - ch - m : H - ch - m); }
   else if (W - r.right >= cw + m * 2) { x = r.right + m; y = Math.min(Math.max(m, r.top), H - ch - m); }
@@ -254,7 +256,7 @@ $('#fbDlg').addEventListener('change', async e => { if (e.target.id === 'fbFile'
 document.addEventListener('paste', async e => { if ($('#fbDlg').hidden) return; for (const it of e.clipboardData.items) if (it.type.startsWith('image/')) { FBK.shots.push(await readImg(it.getAsFile())); fbShots(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#fbDlg').hidden) { e.stopImmediatePropagation(); fbClose(); } }, true);
 $('#fbB').onclick = fbOpen;
-$('#pwr').innerHTML = 'Powered by ' + kbuLogo(18); $('#gatePwr').innerHTML = 'Powered by ' + kbuLogo(64);
+$('#pwr').innerHTML = 'Powered by ' + kbuLogo(); $('#gatePwr').innerHTML = 'Powered by ' + kbuLogo();
 
 /* start: sign in first, then the tour the first time */
 setTimeout(() => { if (gate() && !tourState().done) tourStart(tourState().at || 0); }, 400);

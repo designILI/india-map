@@ -27,7 +27,7 @@ import base64
 def data_uri(name):
     return "'data:image/png;base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode() + "'"
 html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "football.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "reports.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "schools.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "guide.js").read_text(encoding="utf-8"))
-for tag, name in (("/*KBU_LOGO*/''", "kbu-logo.png"), ("/*KBU_MARK*/''", "kbu-mark.png")):
+for tag, name in (("/*KBU_MARK*/''", "kbu-mark.png"),):
     assert html.count(tag) == 1, tag
     html = html.replace(tag, data_uri(name))
 out = html.replace("<!--VENDOR-->", libs).replace("<!--DATA-->", data)

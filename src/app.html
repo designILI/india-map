@@ -61,7 +61,9 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 #ov.off{opacity:0;pointer-events:none}
 #hint{position:absolute;right:10px;bottom:10px;background:rgba(26,31,61,.86);color:#F8F6F1;font-size:12.5px;padding:6px 10px;border-radius:6px;pointer-events:none;transition:opacity .6s;z-index:2;max-width:calc(100% - 170px)}
 #hint.off{opacity:0}
-#credit{font-size:12px;color:var(--muted);margin:0;flex:none}
+#creditD{position:relative;flex:none;font-size:12px;color:var(--muted)}#creditD>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:2px 6px;margin-left:-6px;border-radius:6px;min-height:28px}#creditD>summary::-webkit-details-marker{display:none}
+#creditD>summary:hover{background:var(--soft);color:var(--ink)}#creditD>summary::after{content:'▴';font-size:11px;margin-left:2px}#creditD[open]>summary::after{content:'▾'}#creditD .ci{font-size:14px;color:var(--accent)}#creditD .cm{color:var(--accent);font-weight:600}
+#credit{position:absolute;left:0;bottom:calc(100% + 4px);z-index:12;width:min(760px,calc(100vw - 40px));margin:0;padding:10px 14px;font-size:12.5px;line-height:1.55;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(26,31,61,.22)}
 .vseg{display:inline-flex;border:1px solid rgba(248,246,241,.4);border-radius:8px;overflow:hidden}
 .vseg button{background:transparent;color:#F8F6F1;border:0;border-radius:0;min-height:36px;padding:0 14px;font-weight:600}
 .vseg button.on{background:#F8F6F1;color:var(--navy)}
@@ -115,20 +117,22 @@ body.locked>:not(#gate):not(script){visibility:hidden}
 #gateCard button{width:100%;margin-top:6px}#gateMsg{color:#B42318;font-size:14px;min-height:1.2em;margin:6px 0 0}
 .shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 .pwr{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--muted);margin:14px 0 0}#gateCard .pwr{color:#5B5F73}
-.kbu{display:inline-flex;align-items:center;gap:6px}.kbu img{display:block;height:28px;width:auto}.kbu b{font:800 13px/1 'Source Sans 3',Arial,sans-serif;letter-spacing:.08em;background:#3446A6;color:#FFFFFF;border-radius:4px;padding:4px 7px}.kbu img+b{display:none}
-#pwr{justify-content:flex-end;margin:0;flex:none}.kbu.big img{height:auto;max-height:none}.pwr .kbu.big{background:#F8F6F1;border-radius:8px;padding:6px 8px}
-#gatePwr,.pwr:has(.kbu.big){flex-direction:column;align-items:center;gap:4px;text-align:center}#gatePwr .kbu.big img{height:64px}
-#pwr .kbu img{height:18px}#pwr .kbu b{font-size:11px;padding:3px 6px}
+.kbu{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.kbu img{display:block;height:18px;width:auto;background:#F8F6F1;border-radius:4px;padding:2px 3px;box-sizing:content-box}.kbu b{font:700 11.5px/1 'Source Sans 3',Arial,sans-serif;letter-spacing:.08em;color:var(--muted)}
+#pwr{justify-content:flex-end;margin:0;flex:none}
+
 #userM>summary{list-style:none;cursor:pointer;display:flex;border:0;background:none;padding:0;min-height:0}#userM>summary::after{display:none}#userM summary::-webkit-details-marker{display:none}#userM .ddp{left:auto;right:0;min-width:180px}#ava{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#1A1F3D;font-weight:800;display:flex;align-items:center;justify-content:center}
 @media(max-width:1560px){.brand small{display:none}}
 @media(max-width:700px){.vseg button>span,#repT>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vseg button,#repT{padding:0 12px}#helpBar button{padding:0 8px;font-size:13px;min-height:32px}#ava{width:30px;height:30px}}
 #guideB{border-color:#F2A922!important}
 #tour{position:fixed;inset:0;z-index:40;pointer-events:none}
-#tour .tb{position:fixed;pointer-events:auto;background:transparent}
-#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(26,31,61,.6);outline:3px solid #F2A922;outline-offset:0;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s;animation:pulse 1.8s ease-in-out infinite}
-#tourHole.none{outline:0;animation:none}
-@keyframes pulse{50%{outline-color:rgba(196,131,151,.35)}}
-#tourCard{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 28px));background:var(--panel);color:var(--ink);border-radius:12px;padding:12px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+#tour .tb{position:fixed;pointer-events:auto;background:rgba(12,14,32,.58);-webkit-backdrop-filter:grayscale(1) blur(2px) brightness(.8);backdrop-filter:grayscale(1) blur(2px) brightness(.8)}
+#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 4px #F2A922,0 0 0 10px rgba(242,169,34,.35),0 0 40px 14px rgba(242,169,34,.45);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s;animation:pulse 1.6s ease-in-out infinite}
+#tourHole.none{box-shadow:none;animation:none}
+#tourTag{position:fixed;z-index:1;pointer-events:none;background:#F2A922;color:#1A1F3D;font-weight:800;font-size:14px;padding:5px 12px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.35);white-space:nowrap;transition:left .25s,top .25s;animation:bob 1.2s ease-in-out infinite}#tourTag[hidden]{display:none}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 4px #F2A922,0 0 0 16px rgba(242,169,34,.18),0 0 56px 20px rgba(242,169,34,.3)}}
+@media(prefers-reduced-motion:reduce){#tourHole,#tourTag{animation:none}}
+#tourCard{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 28px));background:var(--panel);color:var(--ink);border-radius:12px;border-top:5px solid #F2A922;padding:12px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
 #tourCard.show{opacity:1}#tourCard h3{font-size:19px;margin:8px 0 6px}#tourCard p{margin:0 0 8px;font-size:15px}#tourCard .try{background:var(--soft);border-radius:6px;padding:6px 9px}
 .tlv{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.tbadge{font-size:18px}.tx{margin-left:auto;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:18px;line-height:1}
 .tbar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--rose);transition:width .3s}
@@ -485,7 +489,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <svg id="ov" class="off" viewBox="0 0 1000 1080" aria-label="Overview: click to move there"></svg>
   <div id="hint">Scroll or pinch to zoom the map, drag to move it. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
  </div>
- <p id="credit"></p>
+ <details id="creditD"><summary><span class="ci">ⓘ</span> <span id="creditS">Boundaries: LGD / NIC Bharatmaps via bharatlas</span> <span class="cm">· sources and map key</span></summary><p id="credit"></p></details>
  <p id="pwr" class="pwr"></p>
 </section>
 <aside>
@@ -581,7 +585,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <p class="note">First time here? After signing in, a short guide shows you around.</p>
  <p class="pwr" id="gatePwr"></p>
 </div></div>
-<div id="tour" hidden><div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tb"></div><div id="tourHole"></div><div id="tourCard" role="dialog" aria-live="polite" aria-label="Guide"></div></div>
+<div id="tour" hidden><div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tb"></div><div id="tourHole"></div><div id="tourTag" hidden></div><div id="tourCard" role="dialog" aria-live="polite" aria-label="Guide"></div></div>
 <div id="note" role="status"></div>
 <div id="fbDlg" hidden><div class="fbc" role="dialog" aria-modal="true" aria-label="Feedback"><button class="tx" id="fbX" aria-label="Close">×</button><div id="fbBody"></div></div></div>
 <div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="mbody"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mclose">Close</button></div></div></div>
