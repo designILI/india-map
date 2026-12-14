@@ -252,7 +252,7 @@ details.dd{position:relative;display:inline-block}
  #mapwrap{height:calc(100svh - 110px)!important;min-height:380px}
  #schkey{max-width:calc(100% - 76px);max-height:calc(100% - 130px)}
 }
-#schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#schkey .sh b{font-size:13.5px}
+#schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#schkey .sh b{white-space:nowrap}#schkey .shb{border:0;padding:0;background:none;display:flex;flex-wrap:nowrap;gap:4px;white-space:nowrap}#schkey .sh b{font-size:13.5px}
 #schkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}
 #schkey .lv button,.schrow button.tg{min-height:28px;display:flex;align-items:center;gap:7px;padding:0 8px;border-radius:6px;font-size:13px;text-align:left}
 #schkey .lv button[aria-pressed="false"],.schrow button.tg[aria-pressed="false"]{opacity:.55;border-style:dashed;background:transparent}
@@ -1155,7 +1155,7 @@ function renderSchKey() {
   const where = inSch ? D.get(sel).name : (fst != null ? ST.get(fst).name : `Northeast, ${SCHD.states.length} states`) + (ds.length < all.length ? `, ${ds.length} of ${all.length} districts` : '');
   if (fold) { const ds0 = (S.sel && S.sel.startsWith('d:') && SCHD.d[+S.sel.slice(2)]) ? [+S.sel.slice(2)] : Object.keys(SCHD.d).map(Number).filter(d => (S.focus == null || !SCH_ST.has(S.focus) || D.get(d).st === S.focus) && schOn(d)), c0 = schCount(ds0);
     el.innerHTML = `<button type="button" class="skopen" id="schOpen" aria-expanded="false" title="Show the schools key: stages, where, and source">${ico('school')}<b>Schools</b><span>${fmtN(d3.sum(c0.filter((v, i) => S.schL[i])))}</span>${ico('chev')}</button>`; return; }
-  el.innerHTML = `<div class="sh"><b>Government schools</b><span><button class="sm" id="schFold" style="min-height:24px" aria-expanded="true" title="Fold the key away to see more of the map">Fold</button> ${S.schL.every(Boolean) && !S.schOff.length ? '' : '<button class="sm" id="schR" style="min-height:24px" title="Show every stage in every state again">Reset</button> '}<button class="sm" id="schX" style="min-height:24px">Hide</button></span></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
+  el.innerHTML = `<div class="sh"><b title="Government schools">Gvt School</b><span class="shb"><button class="sm" id="schFold" style="min-height:24px" aria-expanded="true" title="Fold the key away to see more of the map">Fold</button> ${S.schL.every(Boolean) && !S.schOff.length ? '' : '<button class="sm" id="schR" style="min-height:24px" title="Show every stage in every state again">Reset</button> '}<button class="sm" id="schX" style="min-height:24px">Hide</button></span></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
     <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
     <small>UDISE+, located by NCOG (BISAG-N); Tripura from NIC School GIS, June 2021, without enrolment. Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
   el.querySelectorAll('[data-mixed]').forEach(x => { x.indeterminate = true; });
