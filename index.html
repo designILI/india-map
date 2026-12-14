@@ -607,7 +607,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <div class="card"><div class="ch"><h3>Girls per 100 boys, by stage of school</h3><button class="ib" data-i="sgen" aria-label="About this chart">i</button></div><div id="xsGen" class="cv"></div></div>
    <div class="card"><div class="ch"><h3>Boys and girls by stage of school</h3></div><div id="xsStage" class="cv"></div></div>
    <div class="card"><div class="ch"><h3 id="xsSizeH">How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
-   <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other government school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other Gvt school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
   </div>
   <div class="card wide"><div class="ch"><h3>Break it down</h3><button class="ib" data-i="sbd" aria-label="About break it down">i</button><span class="sp"></span><label class="note" style="margin:0">By <select id="xsDim"></select></label><label class="note" style="margin:0">Show <select id="xsM"></select></label></div><p class="note" id="xsBdN"></p><div id="xsBd" class="cv"></div><details class="xsbdt"><summary>Every measure, as a table</summary><div class="tscroll"><table id="xsBdT" class="xt"></table></div></details></div>
   <div class="card wide" id="xsTabC"><div class="ch"><h3>The schools</h3><span class="sp"></span><input id="xsQ" type="search" placeholder="Find a school or district" aria-label="Find a school or district"></div><p class="note" id="xsTabN"></p><div class="tscroll"><table id="xsTab" class="xt"></table></div></div>
@@ -4802,7 +4802,7 @@ const gDists = g => [...new Set(g.items.flatMap(k => { const [t, v] = k.split(':
 const SCH_BY_D = d3.group(SCHP, p => p.d);
 const schOfDs = ds => ds.flatMap(d => SCH_BY_D.get(d) || []);
 
-/* nearest other government school, in a straight line (from the road file once loaded, else a grid search) and by road */
+/* nearest other Gvt school, in a straight line (from the road file once loaded, else a grid search) and by road */
 const NEAR_L = new Float32Array(SCH_IX.length).fill(NaN);
 function nearL(p) { if (RD.st === 'ready' && RD.sn[p.i] >= 0) return RD.sd[p.i] / 1000; let v = NEAR_L[p.i]; if (Number.isNaN(v)) { const L = nearestLine(p); v = NEAR_L[p.i] = L ? L[1] : Infinity; } return v; }
 const nearR = p => RD.st === 'ready' && RD.ni[p.i] >= 0 && isFinite(RD.nd[p.i]) ? RD.nd[p.i] / 1000 : null;
@@ -4820,7 +4820,7 @@ function xsAvail() {
   }
   for (const [n, d] of netTree()) a.push({k: 'n:' + n.id, kind: 'n', name: n.name, sub: netPathName(n), col: n.color, depth: d});
   (X.sxd || []).filter(d => D.has(d) && SCH_BY_D.has(d)).forEach((d, i) => a.push({k: 'd:' + d, kind: 'd', name: D.get(d).name, sub: ST.get(D.get(d).st).name, col: XD_COL[i % XD_COL.length], depth: 0}));
-  a.push({k: 'ne', kind: 'ne', name: 'Northeast, all 8 states', sub: 'every government school in the data', col: NE_COL, depth: 0});
+  a.push({k: 'ne', kind: 'ne', name: 'Northeast, all 8 states', sub: 'every Gvt school in the data', col: NE_COL, depth: 0});
   SCHD.states.forEach((st, i) => a.push({k: 's:' + st, kind: 's', name: ST.get(st).name, sub: 'whole state', col: ST_COL[i % ST_COL.length], depth: 0}));
   return a;
 }
@@ -4909,7 +4909,7 @@ function renderSchools() {
   xsStage($('#xsStage'), sets);
   xsHist($('#xsSize'), sets, ne, 'size');
   xsHist($('#xsDist'), sets, ne, 'near');
-  $('#xsDistH').textContent = `How far to the nearest other government school, ${DWORD()}`;
+  $('#xsDistH').textContent = `How far to the nearest other Gvt school, ${DWORD()}`;
   xsBreak(sets);
   xsTable(sets);
   xsWhat(sets, ne);
@@ -4945,7 +4945,7 @@ function xsTrailHTML(sets) {
       const bySt = new Map(); for (const k of g.items) { const [t, v] = k.split(':'); const stt = t === 's' ? +v : D.get(+v).st; const o = bySt.get(stt) || {whole: false, ds: []}; if (t === 's') o.whole = true; else o.ds.push(D.get(+v).name); bySt.set(stt, o); }
       const places = [...bySt].map(([stt, o]) => o.whole ? `${esc(ST.get(stt).name)} (whole state)` : `${o.ds.length} district${o.ds.length === 1 ? '' : 's'} of ${esc(ST.get(stt).name)} (${esc(andList(o.ds.slice(0, 6)))}${o.ds.length > 6 ? '…' : ''})`);
       const noData = [...bySt.keys()].filter(x => !SCH_ST.has(x)).map(x => ST.get(x).name);
-      if (s.kind === 'g') h += `<li>On the map you put ${places.length ? andList(places) : 'no places'} in group <b>${esc(g.name)}</b>.</li>${noData.length ? `<li>No school data for ${esc(andList(noData))}: the school map covers the Northeast only.</li>` : ''}<li>UDISE+ lists <b>${plural(r.length, 'government school')}</b> in its ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`;
+      if (s.kind === 'g') h += `<li>On the map you put ${places.length ? andList(places) : 'no places'} in group <b>${esc(g.name)}</b>.</li>${noData.length ? `<li>No school data for ${esc(andList(noData))}: the school map covers the Northeast only.</li>` : ''}<li>UDISE+ lists <b>${plural(r.length, 'Gvt school')}</b> in its ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`;
       else { const nets = S.nets.filter(n => n.parent === 'g:' + g.id); h += `<li>The school networks you put in group <b>${esc(g.name)}</b>: ${andList(nets.map(n => `${esc(n.name)} (${plural(netAllSchools(n).length, 'school')})`))}.</li><li>Together, counting each school once: <b>${plural(r.length, 'school')}</b> in ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`; }
     } else if (s.kind === 'n') {
       const n = netById(s.k.slice(2)), own = netSchools(n), kids2 = netDesc(n), L = s.lines;
@@ -4953,14 +4953,14 @@ function xsTrailHTML(sets) {
       if (kids2.length) { const ownC = new Set(own.map(p => p.code)); h += `<li>Its sub-group${kids2.length === 1 ? '' : 's'} add${kids2.length === 1 ? 's' : ''}: ${andList(kids2.map(k => { const a = netSchools(k), nw = a.filter(p => !ownC.has(p.code)).length; return `${esc(k.name)} (${plural(a.length, 'school')}${nw ? `, ${fmtN(nw)} not in ${esc(n.name)} itself` : ''})`; }))}.</li><li>Together, counting each school once: <b>${plural(r.length, 'school')}</b>.</li>`; }
       h += `<li>${plural(r.length, 'school')} in ${plural(st.ds.size, 'district')} of ${andList([...st.sts].map(x => esc(ST.get(x).name)))}: ${lvTxt(st.lv) || 'none yet'}.</li>`;
       if (L) h += `<li>Lines: ${esc((NET_SHAPES.find(x => x[0] === netShape(n)) || [, ''])[1])}${kids2.length ? ' (and each sub-group\'s own)' : ''}. ${L.cnt ? `${plural(L.cnt, 'line')}, ${fmtDist(L.len)} in all ${DWORD()}${L.pend ? ' (some still being worked out)' : ''}; ${plural(L.cl, 'separate cluster')}.` : 'No lines drawn.'}</li>`;
-    } else if (s.kind === 'd') h += `<li>Every government school UDISE+ lists in <b>${esc(s.name)}</b> district, ${esc(s.sub)}: <b>${fmtN(r.length)}</b>: ${lvTxt(st.lv)}.</li>`;
-    else if (s.kind === 's') h += `<li>Every government school UDISE+ lists in <b>${esc(s.name)}</b>: <b>${fmtN(r.length)}</b> in ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`;
-    else h += `<li>Every government school in the data, in the eight states of the Northeast: <b>${fmtN(r.length)}</b>: ${lvTxt(st.lv)}.</li>`;
+    } else if (s.kind === 'd') h += `<li>Every Gvt school UDISE+ lists in <b>${esc(s.name)}</b> district, ${esc(s.sub)}: <b>${fmtN(r.length)}</b>: ${lvTxt(st.lv)}.</li>`;
+    else if (s.kind === 's') h += `<li>Every Gvt school UDISE+ lists in <b>${esc(s.name)}</b>: <b>${fmtN(r.length)}</b> in ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`;
+    else h += `<li>Every Gvt school in the data, in the eight states of the Northeast: <b>${fmtN(r.length)}</b>: ${lvTxt(st.lv)}.</li>`;
     return `<details class="trail"${sets.length <= 3 ? ' open' : ''}><summary><span class="sw" style="background:${esc(s.col)}"></span><b>${esc(s.name)}</b> <span class="note">${plural(s.ps.length, 'school')}${s.ps.length !== r.length ? ` of ${fmtN(r.length)}` : ''}</span></summary><ol>${h}${common(s, r)}</ol></details>`;
   };
   const all = new Map(), times = new Map(); for (const s of sets) for (const p of s.ps) { all.set(p.code, p); times.set(p.code, (times.get(p.code) || 0) + 1); }
   const multi = [...times.values()].filter(v => v > 1).length;
-  return sets.map(one).join('') + `<p class="note">Across the ${sets.length === 1 ? 'set' : sets.length + ' sets'}: ${plural(all.size, 'different school')}${multi ? `; ${plural(multi, 'school')} ${multi === 1 ? 'is' : 'are'} in more than one set, so ${multi === 1 ? 'it is' : 'they are'} counted in each` : ''}. Children, boys, girls and teachers are as each school reported them to UDISE+. A school's stage is the highest class it teaches, so "secondary" counts every child in a school that goes up to class X, including its younger classes. Distances to the nearest school are to any other government school, of any stage, whether or not it is in the set.</p>`;
+  return sets.map(one).join('') + `<p class="note">Across the ${sets.length === 1 ? 'set' : sets.length + ' sets'}: ${plural(all.size, 'different school')}${multi ? `; ${plural(multi, 'school')} ${multi === 1 ? 'is' : 'are'} in more than one set, so ${multi === 1 ? 'it is' : 'they are'} counted in each` : ''}. Children, boys, girls and teachers are as each school reported them to UDISE+. A school's stage is the highest class it teaches, so "secondary" counts every child in a school that goes up to class X, including its younger classes. Distances to the nearest school are to any other Gvt school, of any stage, whether or not it is in the set.</p>`;
 }
 
 /* ---------- side by side ---------- */
@@ -4997,7 +4997,7 @@ function xsFindHTML(sets, ne) {
   const F = [], gp = v => Math.round(v), hasE = sets.filter(s => s.st.enr);
   if (!sets.some(s => s.ps.length)) return '<p class="note">No schools in the sets you ticked, with these filters.</p>';
   for (const s of sets.slice(0, 8)) { const o = s.st; if (!o.n) { F.push(`<b>${esc(s.name)}</b>: no schools with these filters.`); continue; }
-    F.push(`<b>${esc(s.name)}</b>: ${plural(o.n, 'school')}${o.enr ? `, ${fmtN(o.c)} children (${gp(o.gpb ?? 0)} girls per 100 boys), ${o.ppt ? o.ppt.toFixed(0) : '–'} children per teacher` : ''}${o.medNear != null ? `; the nearest other government school is typically ${fmtDist(o.medNear)} away ${DWORD()}` : ''}.`); }
+    F.push(`<b>${esc(s.name)}</b>: ${plural(o.n, 'school')}${o.enr ? `, ${fmtN(o.c)} children (${gp(o.gpb ?? 0)} girls per 100 boys), ${o.ppt ? o.ppt.toFixed(0) : '–'} children per teacher` : ''}${o.medNear != null ? `; the nearest other Gvt school is typically ${fmtDist(o.medNear)} away ${DWORD()}` : ''}.`); }
   if (hasE.length > 1) {
     const by = (f, d = 1) => [...hasE].filter(s => f(s.st) != null).sort((a, b) => d * (f(b.st) - f(a.st)));
     const g = by(o => o.gpb); if (g.length > 1 && Math.abs(g[0].st.gpb - g[g.length - 1].st.gpb) >= 3) F.push(`Most girls for every 100 boys: <b>${esc(g[0].name)}</b> (${gp(g[0].st.gpb)}); fewest: <b>${esc(g[g.length - 1].name)}</b> (${gp(g[g.length - 1].st.gpb)}). Northeast: ${gp(ne.gpb)}.`);
@@ -5009,7 +5009,7 @@ function xsFindHTML(sets, ne) {
     if (lo != null && hi != null && Math.abs(hi - lo) >= 8) F.push(`In <b>${esc(s.name)}</b> girls ${hi > lo ? 'gain' : 'fall back'} as schools go up: ${gp(lo)} girls per 100 boys in primary schools, ${gp(hi)} in ${hiN} schools.`);
     if (o.t1 && o.t1 / o.enr >= 0.1) F.push(`${pctS(o.t1, o.enr)} of the schools in <b>${esc(s.name)}</b> (${fmtN(o.t1)}) have a single teacher${o.t0 ? `, and ${fmtN(o.t0)} report none` : ''}.`);
     if (o.over30 && o.over30 / o.enr >= 0.05) F.push(`${plural(o.over30, 'school')} in <b>${esc(s.name)}</b> ${o.over30 === 1 ? 'has' : 'have'} more than 30 children per teacher, the ratio the Right to Education Act sets for primary classes.`);
-    if (o.near.length && o.far3 / o.near.length >= 0.1) F.push(`${pctS(o.far3, o.near.length)} of the schools in <b>${esc(s.name)}</b> are more than 3 km ${DWORD()} from any other government school: these places have no nearby alternative.`);
+    if (o.near.length && o.far3 / o.near.length >= 0.1) F.push(`${pctS(o.far3, o.near.length)} of the schools in <b>${esc(s.name)}</b> are more than 3 km ${DWORD()} from any other Gvt school: these places have no nearby alternative.`);
     if (o.zero) F.push(`${plural(o.zero, 'school')} in <b>${esc(s.name)}</b> reported no children at all.`);
   }
   for (const s of sets) { const L = s.lines; if (!L || !L.cnt) continue;
@@ -5094,7 +5094,7 @@ function xsHist(el, sets, ne, kind) {
     const nv = neD.c[i] / neD.n; g.append('path').attr('d', `M${x(nv)},${y0 - 2}v${data.length * (bh + gap) + 2}`).attr('stroke', NE_COL).attr('stroke-width', 2.5).attr('stroke-linecap', 'round');
   });
   const ft = document.createElement('p'); ft.className = 'note';
-  ft.textContent = `Share of each set's schools${kind === 'size' && data.some(d => d.n < d.s.ps.length) ? ' that have figures for children' : ''}. Grey ticks: the Northeast.${kind === 'near' ? ' Distance to any other government school.' : ''}`;
+  ft.textContent = `Share of each set's schools${kind === 'size' && data.some(d => d.n < d.s.ps.length) ? ' that have figures for children' : ''}. Grey ticks: the Northeast.${kind === 'near' ? ' Distance to any other Gvt school.' : ''}`;
   el.innerHTML = xsLegend(data.map(d => d.s), `<span><i style="background:${NE_COL};width:3px;border-radius:1px"></i>Northeast</span>`); el.append(svg.node(), ft);
 }
 
@@ -5207,12 +5207,12 @@ $('#xs').addEventListener('click', e => {
 });
 setTimeout(() => setXMode(X.mode === 'schools' ? 'schools' : 'places')); // after the rest of the page has loaded
 Object.assign(INFO, {
-  ssets: ['What you can compare', '<p><b>Your groups</b>: every government school in the states and districts of a group. If a group has school networks in it, you can also take just the schools in those networks.</p><p><b>Your school networks</b>: the schools you picked on the map, together with the schools in their sub-groups.</p><p><b>Region and states</b>: every government school in the Northeast, or in one state, to set your own sets against.</p><p>Make groups and networks on the Map page; they appear here straight away.</p>'],
+  ssets: ['What you can compare', '<p><b>Your groups</b>: every Gvt school in the states and districts of a group. If a group has school networks in it, you can also take just the schools in those networks.</p><p><b>Your school networks</b>: the schools you picked on the map, together with the schools in their sub-groups.</p><p><b>Region and states</b>: every Gvt school in the Northeast, or in one state, to set your own sets against.</p><p>Make groups and networks on the Map page; they appear here straight away.</p>'],
   sfind: ['Key findings', '<p>Facts worked out from the schools in the sets you ticked, with the Northeast for comparison. They change as you change the sets, stages, school size and distance above.</p><p>They describe the schools as UDISE+ records them; check anything surprising on the ground.</p>'],
   strail: ['How this selection was made', '<p>Step by step, how each set was put together: what you chose on the map, how many schools that gives, which were left out of which figures and why, and what the filters on this page took away.</p>'],
-  scmp: ['Side by side', '<p>Each set in a column, with the whole Northeast in the last column for reference (with the same filters).</p><p><b>Children per teacher</b> divides all the children by all the teachers, in schools that report both. <b>The middle-sized school</b> is the median: half the schools have fewer children. <b>Typical distance</b> is the median distance from each school to the nearest other government school.</p>'],
+  scmp: ['Side by side', '<p>Each set in a column, with the whole Northeast in the last column for reference (with the same filters).</p><p><b>Children per teacher</b> divides all the children by all the teachers, in schools that report both. <b>The middle-sized school</b> is the median: half the schools have fewer children. <b>Typical distance</b> is the median distance from each school to the nearest other Gvt school.</p>'],
   sgen: ['Girls per 100 boys', '<p>Each dot is a set; the grey tick is the Northeast. At 100 there are as many girls as boys. Above 100, more girls.</p><p>Schools are grouped by the highest class they teach, so the row for higher secondary schools counts every child in those schools, including the younger ones.</p>'],
-  snear: ['Distance to the nearest school', '<p>For each school, how far it is to the nearest other government school of any stage, whether or not that school is in the set. A school far from any other is the only one its children can reach.</p><p>In a straight line, or by road once you choose <b>By road</b>. Road figures follow the mapped roads and paths from OpenStreetMap; where a school is far from any mapped road, they are rough.</p>'],
+  snear: ['Distance to the nearest school', '<p>For each school, how far it is to the nearest other Gvt school of any stage, whether or not that school is in the set. A school far from any other is the only one its children can reach.</p><p>In a straight line, or by road once you choose <b>By road</b>. Road figures follow the mapped roads and paths from OpenStreetMap; where a school is far from any mapped road, they are rough.</p>'],
   sbd: ['Break it down', '<p>Split the schools of all the ticked sets by set, state, district, stage, size or distance, and show any measure for each part. Click a bar or a row to list just those schools in the table below.</p>'],
 });
 
@@ -5222,10 +5222,10 @@ const XS_GOALS = [
     sc: o => o.gs, val: o => `${fmtN(o.gs)} girls`, why: o => `${fmtN(o.gs)} girls in ${plural(o.gn, 'school')} that each have 15 or more girls; ${o.b ? Math.round(100 * o.g / o.b) : '–'} girls for every 100 boys`,
     idea: "Start girls' teams where many schools each have enough girls for a squad of their own (15 or more), so girls play with girls from their own school."},
   {k: 'reach', sh: o => o.nn ? o.closeN / o.nn : null, shv: 'of schools have another within 1 km', ic: ico('net'), n: 'Reach the most children', q: 'Where can one coach reach the most children, because schools sit close together?',
-    sc: o => o.close, val: o => `${fmtN(o.close)} ${WW()}`, why: o => `${fmtN(o.close)} ${WW()} in ${plural(o.closeN, 'school')} that have another government school within 1 km ${DWORD()}`,
+    sc: o => o.close, val: o => `${fmtN(o.close)} ${WW()}`, why: o => `${fmtN(o.close)} ${WW()} in ${plural(o.closeN, 'school')} that have another Gvt school within 1 km ${DWORD()}`,
     idea: 'Set up hubs where schools sit close together: one coach can walk between several schools, and children from nearby schools can meet at one ground.'},
   {k: 'remote', sh: o => o.nn ? o.far / o.nn : null, shv: 'of schools are more than 3 km from the next', ic: ico('compass'), n: 'Hard-to-reach schools', q: 'Where are schools far from any other school, so children have no nearby alternative?',
-    sc: o => o.far, val: o => plural(o.far, 'school'), why: o => `${plural(o.far, 'school')} more than 3 km ${DWORD()} from any other government school, out of ${fmtN(o.nn)}`,
+    sc: o => o.far, val: o => plural(o.far, 'school'), why: o => `${plural(o.far, 'school')} more than 3 km ${DWORD()} from any other Gvt school, out of ${fmtN(o.nn)}`,
     idea: 'Children in far-off schools have no other school nearby to play against. Plan visits by a travelling coach, or holiday camps that bring them together.'},
   {k: 'small', sh: o => o.enr ? o.small / o.enr : null, shv: 'of schools are this small', ic: ico('groups'), n: 'Small schools team up', q: 'Where are schools too small to make a team on their own?',
     sc: o => o.small, val: o => plural(o.small, 'school'), why: o => `${plural(o.small, 'school')} with fewer than 20 ${WW()}, out of ${fmtN(o.enr)} with figures`,
@@ -5279,7 +5279,7 @@ function xsWhat(sets, ne) {
       prim >= 50 ? 'Most children are young: start with football for under-11s and under-13s, in primary and upper primary schools.' : 'Many children are in secondary schools: teams for under-15s and under-17s can be built inside schools.'],
     [ico('school'), W === 'children' ? 'How big the schools are' : `How many ${W} each school has`, `How many schools fall into each size band, counting ${W}.`, sz ? sz + '.' : '',
       'Big schools can run their own teams. Small schools need to join their neighbours: make a network on the map to group them.'],
-    [ico('ruler'), 'How far to the nearest school', `How far each school is from the nearest other government school, ${DWORD()}.`, nr ? nr + '.' : '',
+    [ico('ruler'), 'How far to the nearest school', `How far each school is from the nearest other Gvt school, ${DWORD()}.`, nr ? nr + '.' : '',
       'Where schools are close, one coach can serve several. Where they are far apart, plan visits and camps rather than weekly sessions.'],
     [ico('layers'), 'Break it down', 'Any measure, split by set, state, district, stage, size or distance.',
       bdr.length > 1 ? `By ${XS_DIMS.find(d => d[0] === (xsBreak.dim || 'set'))[1].toLowerCase()}, ${mm[1].toLowerCase()} is highest in ${bdr[0].l} (${mm[3](mm[2](bdr[0].o))}) and lowest in ${bdr[bdr.length - 1].l} (${mm[3](mm[2](bdr[bdr.length - 1].o))}).` : '',
@@ -5300,7 +5300,7 @@ function xsWhat(sets, ne) {
     <p class="wq">4. Build your plan</p>${planH}`;
   xsWhat.pins = pins;
 }
-function xsPlanText() { return `Pitchmap: my plan (${new Date().toLocaleDateString()})\n\n` + (X.plan || []).map((x, i) => `${i + 1}. ${x.t}`).join('\n') + '\n\nFrom government school data: UDISE+, located by NCOG (BISAG-N). Ideas to discuss, not decisions.\n'; }
+function xsPlanText() { return `Pitchmap: my plan (${new Date().toLocaleDateString()})\n\n` + (X.plan || []).map((x, i) => `${i + 1}. ${x.t}`).join('\n') + '\n\nFrom Gvt school data: UDISE+, located by NCOG (BISAG-N). Ideas to discuss, not decisions.\n'; }
 $('#xsWhat').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
   if (t.dataset.wrk) { X.wrk = t.dataset.wrk; xsWhat(xsBuild(), xsNE()); persist(); return; }
@@ -6001,6 +6001,7 @@ function onZoomEnd(e) {
 let COL = new Map(); const dim = new Map(ORDER.map(st => [st, 0])); let lastT = 0, hovKey = null;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 function paint() {
+  NET_PLACED = [];
   buildCM(); if (!CM) $('#cmleg').hidden = true;
   COL = new Map(POP.districts.map(d => [d.id, CM ? (CM.lvl === 'd' ? CM.d.get(d.id) : CM.s.get(d.st)) || C.mute : distColor(d.id) || C.land]));
   ovFoc.setAttribute('d', S.focus != null ? (d3.geoPath(thinProj).digits(0)(sFeat.get(S.focus)) || '') : '');
@@ -6040,6 +6041,7 @@ function draw(now) {
   drawGrounds();
   drawNets();
   drawLabels();
+  drawGroundNames();
   drawOverview();
   if (again) scheduleFrame();
 }
@@ -6062,8 +6064,14 @@ function drawGrounds() {
   if (aps.length) netGrounds(aps, false).rows.slice(0, 5).forEach((o, k) => { const [x, y] = toScr(o.g.x, o.g.y); if (x < -20 || y < -20 || x > vw + 20 || y > vh + 20) return;
     ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x - 9, y - 9, 8, 0, 7); ctx.fillStyle = '#F2A922'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
     ctx.fillStyle = '#1F2657'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(String(k + 1), x - 9, y - 8.5); ctx.textAlign = 'left'; ctx.font = `600 11.5px ${FONT}`; });
+  GND_LAB = {lab, sel}; ctx.globalAlpha = 1;
+}
+let GND_LAB = null, LBL_PLACED = [], NET_PLACED = []; // label boxes already taken this frame: your network's names win, then places, then grounds
+function drawGroundNames() { // after the place names, so a ground's name never covers a town, district or capital
+  if (!S.lay.gnd || !GND_LAB) return; const {lab, sel} = GND_LAB; GND_LAB = null;
+  ctx.font = `600 11.5px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   /* names: biggest first, and a name that would overlap one already drawn waits for a closer zoom */
-  const pri = g => (g.k === 'stadium' ? 4e6 : g.s === 'osm' ? 2e6 : 0) + (g.a || 0), boxes = [];
+  const pri = g => (g.k === 'stadium' ? 4e6 : g.s === 'osm' ? 2e6 : 0) + (g.a || 0), boxes = LBL_PLACED.slice();
   lab.sort((a, b) => pri(b.g) - pri(a.g));
   for (const {g, x, y} of lab) {
     const w = ctx.measureText(g.n).width, bx = [x + 9, y - 8, x + 13 + w, y + 8];
@@ -6173,12 +6181,16 @@ function schWhereHTML() {
 /* the grounds key: which kinds and which sources to show; it sits below the schools key */
 let gndWhereOpen = false;
 const GNDF_KEY = 'pitchmap.gndfold', gndFolded = () => { const v = localStorage.getItem(GNDF_KEY); return v == null ? innerWidth <= 700 : v === '1'; };
-function renderGndKey() {
-  const el = $('#gndkey'); el.hidden = !S.lay.gnd || S.view !== 'map'; if (el.hidden) return;
+function gndPlace() { // the grounds key sits under the schools key and stays above the small map of India
+  const el = $('#gndkey'); if (el.hidden) return;
   const sk = $('#schkey'), cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl');
   el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px';
   const top = !sk.hidden ? sk.offsetTop + sk.offsetHeight + 8 : cl.hidden ? 10 : ct.offsetTop + ct.offsetHeight + 8; el.style.top = top + 'px';
-  el.style.maxHeight = Math.max(120, $('#mapwrap').clientHeight - top - (cl.hidden ? 260 : 20)) + 'px'; // stays above the small map of India
+  el.style.maxHeight = Math.max(120, $('#mapwrap').clientHeight - top - (cl.hidden ? 260 : 20)) + 'px';
+}
+function renderGndKey() {
+  const el = $('#gndkey'); el.hidden = !S.lay.gnd || S.view !== 'map'; if (el.hidden) return;
+  gndPlace();
   const fst = GND_ST.has(S.focus) ? S.focus : null, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null;
   const base = GNDP.filter(g => sel != null && GND_ST.has(D.get(sel).st) ? g.d === sel : fst == null || (g.d != null && D.get(g.d).st === fst));
   const where = sel != null && GND_ST.has(D.get(sel).st) ? D.get(sel).name : fst != null ? ST.get(fst).name : andList(GND.states.map(st => ST.get(st).name));
@@ -6199,6 +6211,8 @@ function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
   const fold = schFolded(); el.classList.toggle('fold', fold);
   const cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl'); el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px'; el.style.top = cl.hidden ? '10px' : (ct.offsetTop + ct.offsetHeight + 8) + 'px';
+  // with the grounds key open below it, the schools key takes at most half the room (each scrolls inside)
+  const both = S.lay.gnd && !gndFolded() && cl.hidden; el.style.maxHeight = both ? Math.max(150, ($('#mapwrap').clientHeight - 10 - 260 - 8) / 2) + 'px' : '';
   const sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, inSch = sel != null && SCHD.d[sel];
   const fst = S.focus != null && SCH_ST.has(S.focus) ? S.focus : null, all = Object.keys(SCHD.d).map(Number).filter(d => fst == null || D.get(d).st === fst);
   const ds = inSch ? [sel] : all.filter(schOn), c = schCount(ds), nd = d3.sum(ds, d => SCH_ND.get(d) || 0);
@@ -6215,7 +6229,7 @@ function nearStatHTML(ds) { // median distance to the nearest other government s
   if (RD.st !== 'ready') return `<p class="note" style="margin:4px 0 0">${RD.st === 'loading' ? 'Loading the road network…' : `<button class="lnk" data-act="roadload">Show how far each school is from the next one by road</button> (loads about 6 MB)`}</p>`;
   const med = a => d3.median(a), road = med(ps.map(p => RD.nd[p.i]).filter(v => v >= 0)) / 1000, line = med(ps.map(p => RD.sd[p.i])) / 1000, far = ps.filter(p => RD.nd[p.i] > 10000).length;
   const offR = ps.filter(p => RD.off[p.i] > 1000).length;
-  return `<p class="note" style="margin:4px 0 0">Distance from a school to the nearest other government school, for the median school: <b>${fmtDist(road)} by road</b>, ${fmtDist(line)} in a straight line.${far ? ` ${fmtN(far)} school${far === 1 ? '' : 's'} ha${far === 1 ? 's' : 've'} no other government school within 10 km by road.` : ''}${offR ? ` ${fmtN(offR)} of the ${fmtN(ps.length)} schools are more than 1 km from the nearest mapped road; for them that stretch is measured in a straight line, so their road figures are rough.` : ''} Hover a school for its own figures.</p>`;
+  return `<p class="note" style="margin:4px 0 0">Distance from a school to the nearest other Gvt school, for the median school: <b>${fmtDist(road)} by road</b>, ${fmtDist(line)} in a straight line.${far ? ` ${fmtN(far)} school${far === 1 ? '' : 's'} ha${far === 1 ? 's' : 've'} no other Gvt school within 10 km by road.` : ''}${offR ? ` ${fmtN(offR)} of the ${fmtN(ps.length)} schools are more than 1 km from the nearest mapped road; for them that stretch is measured in a straight line, so their road figures are rough.` : ''} Hover a school for its own figures.</p>`;
 }
 function schoolsHTML(id) {
   const v = SCHD.d[id]; if (!v) return '';
@@ -6397,12 +6411,12 @@ function drawNets() {
   ctx.globalAlpha = 1; ctx.textAlign = 'center';
 }
 function schNearHTML(p) { // nearest other government school, in a straight line and (once loaded) by road
-  const L = nearestLine(p); let h = L ? `Nearest government school: ${fmtDist(L[1])} in a straight line (${esc(L[0].name)})` : '';
+  const L = nearestLine(p); let h = L ? `Nearest Gvt school: ${fmtDist(L[1])} in a straight line (${esc(L[0].name)})` : '';
   if (RD.st === 'ready' && RD.ni[p.i] >= 0) { const q = SCH_IX[RD.ni[p.i]]; h += `; ${fmtDist(RD.nd[p.i] / 1000)} by road${L && q === L[0] ? '' : ` (${esc(q.name)})`}`;  if (RD.off[p.i] > 1000) h += `<br><i>${fmtDist(RD.off[p.i] / 1000)} from the nearest mapped road, measured straight: road figures are rough</i>`; }
   return h ? h + '<br>' : '';
 }
 function drawNetNames() { // each network school's name beside it, placed where it overlaps no other name
-  const placed = [], fit = (x0, y0, w, h) => x0 >= 2 && y0 >= 2 && x0 + w <= vw - 2 && y0 + h <= vh - 2 && !placed.some(b => x0 < b[2] && x0 + w > b[0] && y0 < b[3] && y0 + h > b[1]);
+  const placed = NET_PLACED = [], fit = (x0, y0, w, h) => x0 >= 2 && y0 >= 2 && x0 + w <= vw - 2 && y0 + h <= vh - 2 && !placed.some(b => x0 < b[2] && x0 + w > b[0] && y0 < b[3] && y0 + h > b[1]);
   ctx.font = fontOf(12, 600, false); ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   for (const n of S.nets) {
     if (n.off) continue;
@@ -6501,7 +6515,7 @@ function netCard(n, depth = 0) {
     ${shp === 'own' ? ownLinksHTML(n, ps, links) : ''}
     <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span></div>`}
     ${pend ? '' : ps.length <= 20 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(dk(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}, ${DLAB()}.</p>` : `<p class="note" style="margin:0">The table of every pair is in <b>Distance table (CSV)</b> below.</p>`}` : ''}
-    <h4>Schools</h4>
+    <h4>${ps.length > sc.length ? 'Schools and grounds' : 'Schools'}</h4>
     <div class="sl">${ps.map((p, i) => `<div>${memGlyph(p)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${p.d != null && D.has(p.d) ? esc(D.get(p.d).name) + ' · ' : ''}${p.gnd ? GND.kinds[p.gnd.k] + (p.gnd.a ? ', ' + gndFit(p.gnd.a) : '') : p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 && !pend ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span>${i ? `<button data-nup="${i}" aria-label="Move ${esc(p.name)} up" title="Move up">↑</button>` : ''}<button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
     ${netGroundsHTML(n, netAllSchools(n), ps)}
     <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button>${ps.length > 1 ? '<button class="sm dcsv" title="Every pair of schools, in a straight line and by road">Distance table (CSV)</button>' : ''}<button class="sm fit">Show on the map</button>${ps.length > 1 ? `<a class="rd" target="_blank" rel="noopener" href="${roadURL(n, ps)}" title="Opens Google Maps with these schools as stops, in list order">Road route in Google Maps ↗</a>` : ''}<button class="sm clr">Clear schools</button></div></div>`;
@@ -6515,6 +6529,7 @@ function renderNets() {
   $('#nmOn').setAttribute('aria-pressed', !!S.netNames); $('#nmOff').setAttribute('aria-pressed', !S.netNames);
 }
 function drawLabels() {
+  LBL_PLACED = NET_PLACED.slice();
   if (!S.names && !anyPlaces()) return;
   const k = T.k, s = fit.s * k, c = [];
   const inView = (x, y) => x > -40 && y > -20 && x < vw + 40 && y < vh + 20;
@@ -6566,7 +6581,7 @@ function drawLabels() {
   };
   for (const m of marks) mark(m);
   c.sort((a, b) => b.pri - a.pri);
-  const placed = marks.map(m => [m.x - 5, m.y - 5, m.x + 5, m.y + 5]);
+  const placed = [...NET_PLACED, ...marks.map(m => [m.x - 5, m.y - 5, m.x + 5, m.y + 5])]; LBL_PLACED = placed;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
   for (const l of c) {
     const w = tw(l.text, l.size, l.weight, l.ghost) + 4, h = l.size + 3, ox = l.town ? (l.town.kind === 2 ? 8 : 5) : 0;
@@ -6911,7 +6926,7 @@ cv.addEventListener('pointermove', e => {
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
-    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br>${schNearHTML(sp)}<i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); if (n && netShape(n) === 'own') return LINK.from === sp.code ? 'keep linking from it (double-tap to take it out)' : LINK.from && sp.code === LINK.start && LINK.n >= 2 ? 'close the loop' : LINK.from ? 'link it to ' + esc(memBy(LINK.from).name) : 'start a chain or loop from it'; return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
+    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Gvt School: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br>${schNearHTML(sp)}<i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); if (n && netShape(n) === 'own') return LINK.from === sp.code ? 'keep linking from it (double-tap to take it out)' : LINK.from && sp.code === LINK.start && LINK.n >= 2 ? 'close the loop' : LINK.from ? 'link it to ' + esc(memBy(LINK.from).name) : 'start a chain or loop from it'; return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return;
   }
   const id = hitId(e);
@@ -6996,11 +7011,12 @@ $('#schkey').addEventListener('toggle', e => { if (e.target.matches('details.whe
 $('#schkey').addEventListener('change', e => {
   const t = e.target; if (t.dataset.wst) { const dd = schDsOf(+t.dataset.wst); schSet(dd, !dd.every(schOn)); } else if (t.dataset.wd) schSet([+t.dataset.wd], !schOn(+t.dataset.wd));
 });
+new ResizeObserver(() => gndPlace()).observe($('#schkey'));
 $('#gndkey').addEventListener('toggle', e => { if (e.target.matches('details.where')) gndWhereOpen = e.target.open; }, true);
 $('#gndkey').addEventListener('change', e => { const t = e.target;
   if (t.dataset.gwd) gndSetD([+t.dataset.gwd], t.checked); else if (t.dataset.gwst) gndSetD(GND_DS(+t.dataset.gwst), t.checked); });
 $('#gndkey').addEventListener('click', e => {
-  if (e.target.closest('#gndOpen, #gndFold')) { localStorage.setItem(GNDF_KEY, e.target.closest('#gndOpen') ? '0' : '1'); renderGndKey(); return; }
+  if (e.target.closest('#gndOpen, #gndFold')) { localStorage.setItem(GNDF_KEY, e.target.closest('#gndOpen') ? '0' : '1'); renderSchKey(); renderGndKey(); return; }
   if (e.target.closest('#gndR')) { checkpoint(); S.gndK = []; S.gndS = []; S.gndOff = []; update(); return; }
   if (e.target.closest('#gndX')) { S.lay = {...S.lay, gnd: 0}; gcardClose(); update(); return; }
   const wo = e.target.closest('[data-gwonly]'); if (wo) { gndOnly([+wo.dataset.gwonly]); return; }

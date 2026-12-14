@@ -607,7 +607,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <div class="card"><div class="ch"><h3>Girls per 100 boys, by stage of school</h3><button class="ib" data-i="sgen" aria-label="About this chart">i</button></div><div id="xsGen" class="cv"></div></div>
    <div class="card"><div class="ch"><h3>Boys and girls by stage of school</h3></div><div id="xsStage" class="cv"></div></div>
    <div class="card"><div class="ch"><h3 id="xsSizeH">How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
-   <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other government school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other Gvt school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
   </div>
   <div class="card wide"><div class="ch"><h3>Break it down</h3><button class="ib" data-i="sbd" aria-label="About break it down">i</button><span class="sp"></span><label class="note" style="margin:0">By <select id="xsDim"></select></label><label class="note" style="margin:0">Show <select id="xsM"></select></label></div><p class="note" id="xsBdN"></p><div id="xsBd" class="cv"></div><details class="xsbdt"><summary>Every measure, as a table</summary><div class="tscroll"><table id="xsBdT" class="xt"></table></div></details></div>
   <div class="card wide" id="xsTabC"><div class="ch"><h3>The schools</h3><span class="sp"></span><input id="xsQ" type="search" placeholder="Find a school or district" aria-label="Find a school or district"></div><p class="note" id="xsTabN"></p><div class="tscroll"><table id="xsTab" class="xt"></table></div></div>
@@ -951,6 +951,7 @@ function onZoomEnd(e) {
 let COL = new Map(); const dim = new Map(ORDER.map(st => [st, 0])); let lastT = 0, hovKey = null;
 const clamp01 = v => Math.max(0, Math.min(1, v));
 function paint() {
+  NET_PLACED = [];
   buildCM(); if (!CM) $('#cmleg').hidden = true;
   COL = new Map(POP.districts.map(d => [d.id, CM ? (CM.lvl === 'd' ? CM.d.get(d.id) : CM.s.get(d.st)) || C.mute : distColor(d.id) || C.land]));
   ovFoc.setAttribute('d', S.focus != null ? (d3.geoPath(thinProj).digits(0)(sFeat.get(S.focus)) || '') : '');
@@ -990,6 +991,7 @@ function draw(now) {
   drawGrounds();
   drawNets();
   drawLabels();
+  drawGroundNames();
   drawOverview();
   if (again) scheduleFrame();
 }
@@ -1012,8 +1014,14 @@ function drawGrounds() {
   if (aps.length) netGrounds(aps, false).rows.slice(0, 5).forEach((o, k) => { const [x, y] = toScr(o.g.x, o.g.y); if (x < -20 || y < -20 || x > vw + 20 || y > vh + 20) return;
     ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(x - 9, y - 9, 8, 0, 7); ctx.fillStyle = '#F2A922'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#FFFFFF'; ctx.stroke();
     ctx.fillStyle = '#1F2657'; ctx.font = `700 11px ${FONT}`; ctx.textAlign = 'center'; ctx.fillText(String(k + 1), x - 9, y - 8.5); ctx.textAlign = 'left'; ctx.font = `600 11.5px ${FONT}`; });
+  GND_LAB = {lab, sel}; ctx.globalAlpha = 1;
+}
+let GND_LAB = null, LBL_PLACED = [], NET_PLACED = []; // label boxes already taken this frame: your network's names win, then places, then grounds
+function drawGroundNames() { // after the place names, so a ground's name never covers a town, district or capital
+  if (!S.lay.gnd || !GND_LAB) return; const {lab, sel} = GND_LAB; GND_LAB = null;
+  ctx.font = `600 11.5px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
   /* names: biggest first, and a name that would overlap one already drawn waits for a closer zoom */
-  const pri = g => (g.k === 'stadium' ? 4e6 : g.s === 'osm' ? 2e6 : 0) + (g.a || 0), boxes = [];
+  const pri = g => (g.k === 'stadium' ? 4e6 : g.s === 'osm' ? 2e6 : 0) + (g.a || 0), boxes = LBL_PLACED.slice();
   lab.sort((a, b) => pri(b.g) - pri(a.g));
   for (const {g, x, y} of lab) {
     const w = ctx.measureText(g.n).width, bx = [x + 9, y - 8, x + 13 + w, y + 8];
@@ -1123,12 +1131,16 @@ function schWhereHTML() {
 /* the grounds key: which kinds and which sources to show; it sits below the schools key */
 let gndWhereOpen = false;
 const GNDF_KEY = 'pitchmap.gndfold', gndFolded = () => { const v = localStorage.getItem(GNDF_KEY); return v == null ? innerWidth <= 700 : v === '1'; };
-function renderGndKey() {
-  const el = $('#gndkey'); el.hidden = !S.lay.gnd || S.view !== 'map'; if (el.hidden) return;
+function gndPlace() { // the grounds key sits under the schools key and stays above the small map of India
+  const el = $('#gndkey'); if (el.hidden) return;
   const sk = $('#schkey'), cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl');
   el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px';
   const top = !sk.hidden ? sk.offsetTop + sk.offsetHeight + 8 : cl.hidden ? 10 : ct.offsetTop + ct.offsetHeight + 8; el.style.top = top + 'px';
-  el.style.maxHeight = Math.max(120, $('#mapwrap').clientHeight - top - (cl.hidden ? 260 : 20)) + 'px'; // stays above the small map of India
+  el.style.maxHeight = Math.max(120, $('#mapwrap').clientHeight - top - (cl.hidden ? 260 : 20)) + 'px';
+}
+function renderGndKey() {
+  const el = $('#gndkey'); el.hidden = !S.lay.gnd || S.view !== 'map'; if (el.hidden) return;
+  gndPlace();
   const fst = GND_ST.has(S.focus) ? S.focus : null, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null;
   const base = GNDP.filter(g => sel != null && GND_ST.has(D.get(sel).st) ? g.d === sel : fst == null || (g.d != null && D.get(g.d).st === fst));
   const where = sel != null && GND_ST.has(D.get(sel).st) ? D.get(sel).name : fst != null ? ST.get(fst).name : andList(GND.states.map(st => ST.get(st).name));
@@ -1149,6 +1161,8 @@ function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
   const fold = schFolded(); el.classList.toggle('fold', fold);
   const cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl'); el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px'; el.style.top = cl.hidden ? '10px' : (ct.offsetTop + ct.offsetHeight + 8) + 'px';
+  // with the grounds key open below it, the schools key takes at most half the room (each scrolls inside)
+  const both = S.lay.gnd && !gndFolded() && cl.hidden; el.style.maxHeight = both ? Math.max(150, ($('#mapwrap').clientHeight - 10 - 260 - 8) / 2) + 'px' : '';
   const sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, inSch = sel != null && SCHD.d[sel];
   const fst = S.focus != null && SCH_ST.has(S.focus) ? S.focus : null, all = Object.keys(SCHD.d).map(Number).filter(d => fst == null || D.get(d).st === fst);
   const ds = inSch ? [sel] : all.filter(schOn), c = schCount(ds), nd = d3.sum(ds, d => SCH_ND.get(d) || 0);
@@ -1165,7 +1179,7 @@ function nearStatHTML(ds) { // median distance to the nearest other government s
   if (RD.st !== 'ready') return `<p class="note" style="margin:4px 0 0">${RD.st === 'loading' ? 'Loading the road network…' : `<button class="lnk" data-act="roadload">Show how far each school is from the next one by road</button> (loads about 6 MB)`}</p>`;
   const med = a => d3.median(a), road = med(ps.map(p => RD.nd[p.i]).filter(v => v >= 0)) / 1000, line = med(ps.map(p => RD.sd[p.i])) / 1000, far = ps.filter(p => RD.nd[p.i] > 10000).length;
   const offR = ps.filter(p => RD.off[p.i] > 1000).length;
-  return `<p class="note" style="margin:4px 0 0">Distance from a school to the nearest other government school, for the median school: <b>${fmtDist(road)} by road</b>, ${fmtDist(line)} in a straight line.${far ? ` ${fmtN(far)} school${far === 1 ? '' : 's'} ha${far === 1 ? 's' : 've'} no other government school within 10 km by road.` : ''}${offR ? ` ${fmtN(offR)} of the ${fmtN(ps.length)} schools are more than 1 km from the nearest mapped road; for them that stretch is measured in a straight line, so their road figures are rough.` : ''} Hover a school for its own figures.</p>`;
+  return `<p class="note" style="margin:4px 0 0">Distance from a school to the nearest other Gvt school, for the median school: <b>${fmtDist(road)} by road</b>, ${fmtDist(line)} in a straight line.${far ? ` ${fmtN(far)} school${far === 1 ? '' : 's'} ha${far === 1 ? 's' : 've'} no other Gvt school within 10 km by road.` : ''}${offR ? ` ${fmtN(offR)} of the ${fmtN(ps.length)} schools are more than 1 km from the nearest mapped road; for them that stretch is measured in a straight line, so their road figures are rough.` : ''} Hover a school for its own figures.</p>`;
 }
 function schoolsHTML(id) {
   const v = SCHD.d[id]; if (!v) return '';
@@ -1347,12 +1361,12 @@ function drawNets() {
   ctx.globalAlpha = 1; ctx.textAlign = 'center';
 }
 function schNearHTML(p) { // nearest other government school, in a straight line and (once loaded) by road
-  const L = nearestLine(p); let h = L ? `Nearest government school: ${fmtDist(L[1])} in a straight line (${esc(L[0].name)})` : '';
+  const L = nearestLine(p); let h = L ? `Nearest Gvt school: ${fmtDist(L[1])} in a straight line (${esc(L[0].name)})` : '';
   if (RD.st === 'ready' && RD.ni[p.i] >= 0) { const q = SCH_IX[RD.ni[p.i]]; h += `; ${fmtDist(RD.nd[p.i] / 1000)} by road${L && q === L[0] ? '' : ` (${esc(q.name)})`}`;  if (RD.off[p.i] > 1000) h += `<br><i>${fmtDist(RD.off[p.i] / 1000)} from the nearest mapped road, measured straight: road figures are rough</i>`; }
   return h ? h + '<br>' : '';
 }
 function drawNetNames() { // each network school's name beside it, placed where it overlaps no other name
-  const placed = [], fit = (x0, y0, w, h) => x0 >= 2 && y0 >= 2 && x0 + w <= vw - 2 && y0 + h <= vh - 2 && !placed.some(b => x0 < b[2] && x0 + w > b[0] && y0 < b[3] && y0 + h > b[1]);
+  const placed = NET_PLACED = [], fit = (x0, y0, w, h) => x0 >= 2 && y0 >= 2 && x0 + w <= vw - 2 && y0 + h <= vh - 2 && !placed.some(b => x0 < b[2] && x0 + w > b[0] && y0 < b[3] && y0 + h > b[1]);
   ctx.font = fontOf(12, 600, false); ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
   for (const n of S.nets) {
     if (n.off) continue;
@@ -1451,7 +1465,7 @@ function netCard(n, depth = 0) {
     ${shp === 'own' ? ownLinksHTML(n, ps, links) : ''}
     <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span></div>`}
     ${pend ? '' : ps.length <= 20 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(dk(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}, ${DLAB()}.</p>` : `<p class="note" style="margin:0">The table of every pair is in <b>Distance table (CSV)</b> below.</p>`}` : ''}
-    <h4>Schools</h4>
+    <h4>${ps.length > sc.length ? 'Schools and grounds' : 'Schools'}</h4>
     <div class="sl">${ps.map((p, i) => `<div>${memGlyph(p)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${p.d != null && D.has(p.d) ? esc(D.get(p.d).name) + ' · ' : ''}${p.gnd ? GND.kinds[p.gnd.k] + (p.gnd.a ? ', ' + gndFit(p.gnd.a) : '') : p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 && !pend ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span>${i ? `<button data-nup="${i}" aria-label="Move ${esc(p.name)} up" title="Move up">↑</button>` : ''}<button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
     ${netGroundsHTML(n, netAllSchools(n), ps)}
     <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button>${ps.length > 1 ? '<button class="sm dcsv" title="Every pair of schools, in a straight line and by road">Distance table (CSV)</button>' : ''}<button class="sm fit">Show on the map</button>${ps.length > 1 ? `<a class="rd" target="_blank" rel="noopener" href="${roadURL(n, ps)}" title="Opens Google Maps with these schools as stops, in list order">Road route in Google Maps ↗</a>` : ''}<button class="sm clr">Clear schools</button></div></div>`;
@@ -1465,6 +1479,7 @@ function renderNets() {
   $('#nmOn').setAttribute('aria-pressed', !!S.netNames); $('#nmOff').setAttribute('aria-pressed', !S.netNames);
 }
 function drawLabels() {
+  LBL_PLACED = NET_PLACED.slice();
   if (!S.names && !anyPlaces()) return;
   const k = T.k, s = fit.s * k, c = [];
   const inView = (x, y) => x > -40 && y > -20 && x < vw + 40 && y < vh + 20;
@@ -1516,7 +1531,7 @@ function drawLabels() {
   };
   for (const m of marks) mark(m);
   c.sort((a, b) => b.pri - a.pri);
-  const placed = marks.map(m => [m.x - 5, m.y - 5, m.x + 5, m.y + 5]);
+  const placed = [...NET_PLACED, ...marks.map(m => [m.x - 5, m.y - 5, m.x + 5, m.y + 5])]; LBL_PLACED = placed;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; ctx.lineWidth = 3;
   for (const l of c) {
     const w = tw(l.text, l.size, l.weight, l.ghost) + 4, h = l.size + 3, ox = l.town ? (l.town.kind === 2 ? 8 : 5) : 0;
@@ -1861,7 +1876,7 @@ cv.addEventListener('pointermove', e => {
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
-    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br>${schNearHTML(sp)}<i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); if (n && netShape(n) === 'own') return LINK.from === sp.code ? 'keep linking from it (double-tap to take it out)' : LINK.from && sp.code === LINK.start && LINK.n >= 2 ? 'close the loop' : LINK.from ? 'link it to ' + esc(memBy(LINK.from).name) : 'start a chain or loop from it'; return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
+    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Gvt School: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br>${schNearHTML(sp)}<i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); if (n && netShape(n) === 'own') return LINK.from === sp.code ? 'keep linking from it (double-tap to take it out)' : LINK.from && sp.code === LINK.start && LINK.n >= 2 ? 'close the loop' : LINK.from ? 'link it to ' + esc(memBy(LINK.from).name) : 'start a chain or loop from it'; return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return;
   }
   const id = hitId(e);
@@ -1946,11 +1961,12 @@ $('#schkey').addEventListener('toggle', e => { if (e.target.matches('details.whe
 $('#schkey').addEventListener('change', e => {
   const t = e.target; if (t.dataset.wst) { const dd = schDsOf(+t.dataset.wst); schSet(dd, !dd.every(schOn)); } else if (t.dataset.wd) schSet([+t.dataset.wd], !schOn(+t.dataset.wd));
 });
+new ResizeObserver(() => gndPlace()).observe($('#schkey'));
 $('#gndkey').addEventListener('toggle', e => { if (e.target.matches('details.where')) gndWhereOpen = e.target.open; }, true);
 $('#gndkey').addEventListener('change', e => { const t = e.target;
   if (t.dataset.gwd) gndSetD([+t.dataset.gwd], t.checked); else if (t.dataset.gwst) gndSetD(GND_DS(+t.dataset.gwst), t.checked); });
 $('#gndkey').addEventListener('click', e => {
-  if (e.target.closest('#gndOpen, #gndFold')) { localStorage.setItem(GNDF_KEY, e.target.closest('#gndOpen') ? '0' : '1'); renderGndKey(); return; }
+  if (e.target.closest('#gndOpen, #gndFold')) { localStorage.setItem(GNDF_KEY, e.target.closest('#gndOpen') ? '0' : '1'); renderSchKey(); renderGndKey(); return; }
   if (e.target.closest('#gndR')) { checkpoint(); S.gndK = []; S.gndS = []; S.gndOff = []; update(); return; }
   if (e.target.closest('#gndX')) { S.lay = {...S.lay, gnd: 0}; gcardClose(); update(); return; }
   const wo = e.target.closest('[data-gwonly]'); if (wo) { gndOnly([+wo.dataset.gwonly]); return; }
