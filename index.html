@@ -5271,7 +5271,7 @@ $('#gateF').addEventListener('submit', async e => {
   const h = await sha256(name + ':' + pw), u = KBU.users.find(x => x.u === name && x.h === h);
   if (!u) { $('#gateMsg').textContent = 'That name and password do not match. Check them and try again.'; $('#gateCard').classList.remove('shake'); void $('#gateCard').offsetWidth; $('#gateCard').classList.add('shake'); return; }
   localStorage.setItem(USER_KEY, JSON.stringify({u: u.u, h: u.h, t: Date.now()})); $('#gateMsg').textContent = '';
-  gate(); const go = () => { if (!tourState().done) setTimeout(() => tourStart(0), 300); }; if (!shInbox(go)) go();
+  gate(); const go = () => { if (!tourState().done && !tourState().off) setTimeout(() => tourStart(0), 300); }; if (!shInbox(go)) go();
 });
 $('#signOut').onclick = () => { $('#userM').open = false; localStorage.removeItem(USER_KEY); tourEnd(true); gate(); };
 
@@ -5336,7 +5336,7 @@ function tourStart(i = 0) {
 function tourEnd(silent) {
   if (!TS_) return; cancelAnimationFrame(TS_.raf); clearInterval(TS_.timer); clearTimeout(TS_.adv); TS_ = null;
   $('#tour').hidden = true; document.body.classList.remove('touring'); $('#tourCard').className = '';
-  if (!silent) note('Tour closed. Click Guide at the top to start it again.');
+  if (!silent) note('Tour closed. It will not open by itself again: click the compass (Guide) at the top whenever you want it.');
 }
 function tourTarget(s) {
   if (!s || !s.el) return null; let e = document.querySelector(s.el); if (!e) return null;
@@ -5413,13 +5413,13 @@ function tourFinish() {
 }
 $('#tour').addEventListener('click', e => {
   if (!TS_) return;
-  if (e.target.closest('#tourX, #tourX2, #tourDone')) { tourEnd(!!e.target.closest('#tourDone')); return; }
-  if (e.target.closest('#tourFb')) { tourEnd(true); fbOpen(); return; }
+  if (e.target.closest('#tourX, #tourX2, #tourDone')) { saveTour({off: true}); tourEnd(!!e.target.closest('#tourDone')); return; }
+  if (e.target.closest('#tourFb')) { saveTour({off: true}); tourEnd(true); fbOpen(); return; }
   if (e.target.closest('#tourBack')) { if (TS_.i > 0) tourGo(TS_.i - 1, true); return; }
   if (e.target.closest('#tourNext')) { if (TS_.after != null) { const n = TS_.after; TS_.after = null; tourGo(n, true); } else tourGo(TS_.i + 1); return; }
   if (e.target.classList.contains('tb')) { const c = $('#tourCard'); c.classList.remove('nudge'); void c.offsetWidth; c.classList.add('nudge'); }
 });
-document.addEventListener('keydown', e => { if (!TS_) return; if (e.key === 'Escape') { e.stopImmediatePropagation(); tourEnd(); } }, true);
+document.addEventListener('keydown', e => { if (!TS_) return; if (e.key === 'Escape') { e.stopImmediatePropagation(); saveTour({off: true}); tourEnd(); } }, true);
 $('#guideB').onclick = () => { const st = tourState(); tourStart(st.done || !st.at ? 0 : Math.min(st.at, STEPS.length - 1)); };
 
 /* ---------- feedback ---------- */
@@ -5502,7 +5502,7 @@ $('#fbB').onclick = fbOpen;
 $('#pwr').innerHTML = 'Powered by ' + kbuLogo(); $('#gatePwr').innerHTML = 'Powered by ' + kbuLogo();
 
 /* start: sign in first, then the tour the first time */
-setTimeout(() => { if (gate() && !tourState().done) tourStart(tourState().at || 0); }, 400);
+setTimeout(() => { if (gate() && !tourState().done && !tourState().off) tourStart(tourState().at || 0); }, 400);
 
 /* ---------- Share and invite: a link to Pitchmap, optionally carrying your work ---------- */
 const SH_INV = 'pitchmap.invites', SH_ME = 'pitchmap.myname', SH_IN = 'pitchmap.inbox';
