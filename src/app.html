@@ -73,6 +73,18 @@ body.xview #explore{display:block}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .kpi p{margin:0}.kl{font-size:13px;color:var(--muted)}.kv1{font:600 24px/1.2 'Source Sans 3',Arial,sans-serif;margin:2px 0!important;overflow-wrap:anywhere}.kn{font-size:13px;color:var(--muted)}
 .xsel{font-size:14px;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+body.xsch #explore>:not(.xmode):not(#xs){display:none!important}
+.xmode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}.xmode .seg button{border:0;border-radius:0;padding:6px 14px;font-weight:600}
+#xs .card{margin-top:12px}#xs .xgrid .card{margin-top:0}#xs .xgrid{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
+#xs input[type=number]{width:70px;padding:5px 6px;font-size:14px}#xs input[type=search]{width:220px;padding:5px 8px;font-size:14px}
+#xs .seg button{border:0;border-radius:0;padding:5px 10px}
+.trail{border-top:1px solid var(--line);padding:6px 0}.trail:first-child{border-top:0}.trail summary{cursor:pointer}.trail ol{margin:6px 0 2px;padding-left:22px;font-size:14px}.trail li{margin:3px 0}
+.xslg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--ink);margin:2px 0 4px}.xslg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+#xsCmp td:first-child{white-space:nowrap}#xsTab td{white-space:nowrap}#xsTab tr[data-sc]{cursor:pointer}#xsTab tr[data-sc]:hover{background:var(--soft)}
+#xsBdT tr[data-bk]{cursor:pointer}#xsBdT tr[data-bk]:hover{background:var(--soft)}#xsBdT tr.sel{background:var(--soft);font-weight:700}
+#xsSetsP{max-height:60vh;overflow:auto;min-width:280px}
+.xsbdt summary{cursor:pointer;font-size:14px;margin-top:6px}
+.cv .row.on path{stroke:var(--ink);stroke-width:1.5}
 .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
 .card.wide{grid-column:1/-1}
@@ -248,6 +260,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .grp input[type=color]{width:36px;height:36px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}
 .grp input.name{flex:1;font-weight:700;padding:6px 8px}
 .grp .tot{font-size:13px;margin-top:6px;font-variant-numeric:tabular-nums}
+.grp .gtree ul{list-style:none;margin:0;padding-left:14px;border-left:1px solid var(--line)}.grp .gtree>ul{padding-left:0;border:0}.grp .gtree li{font-size:13px;margin:2px 0}.grp .gtree .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
 .grp .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .chip{font-size:13px;border:1px solid var(--line);border-radius:12px;padding:1px 3px 1px 9px;display:inline-flex;align-items:center;gap:2px;background:var(--panel)}
 .chip button{min-height:24px;border:0;padding:0 6px;background:none;font-size:14px}
@@ -370,7 +383,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </section>
  <section class="box" id="netbox">
   <h2>School networks <button class="ib" data-i="nets" aria-label="About school networks">i</button></h2>
-  <p class="note" style="margin:0 0 8px">Turn on <b>Schools</b> under Show, then click schools on the map to add them to the chosen network (click again to remove), or find one by name below. Click a network to choose it; its On/Off button shows or hides it.</p>
+  <p class="note" style="margin:0 0 8px">A network is a named set of schools you pick: turn on <b>Schools</b> under Show, then click schools on the map (click again to remove), or find one by name below. Keep as many as you like and compare them on the <b>Explore data</b> page. Each can sit on its own, in a group, or inside another network as a sub-group. Click a network to choose it; its On/Off button shows or hides it.</p>
   <div class="row" style="align-items:center;margin-bottom:6px"><label for="netFind" class="vh">Find a school</label><input id="netFind" type="search" placeholder="Find a school by name or UDISE code" autocomplete="off" style="flex:1;min-width:0"><span class="seg" role="group" aria-label="Distance unit"><button id="uKm" class="sm">km</button><button id="uMi" class="sm">miles</button></span></div>
   <div class="row" style="align-items:center;margin-bottom:6px"><span class="note">Distances</span><span class="seg" role="group" aria-label="How distances are measured"><button id="dLine" class="sm" title="As the crow flies">Straight line</button><button id="dRoad" class="sm" title="Along the roads (loads the road network, about 6 MB)">By road</button></span><span class="note" id="dSt"></span></div>
   <div class="row" style="align-items:center;margin-bottom:6px"><span class="note">School names on the map</span><span class="seg" role="group" aria-label="School names on the map"><button id="nmOn" class="sm">Show</button><button id="nmOff" class="sm">Hide</button></span></div>
@@ -385,6 +398,28 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <section class="box"><p class="note" id="sources" style="margin:0"></p></section>
 </aside>
 <section id="explore" aria-label="Explore the data">
+ <div class="xmode"><div class="seg" role="group" aria-label="What to explore"><button id="xmP" class="on" aria-pressed="true">Places and people</button><button id="xmS" aria-pressed="false">Schools</button></div><span class="note">Schools: compare the government schools in your groups, networks and states.</span></div>
+ <div id="xs" hidden>
+  <div class="xbar">
+   <span class="xf"><label>Compare</label><details class="dd" id="xsSets"><summary id="xsSetsS"></summary><div class="ddp" id="xsSetsP"></div></details><button class="ib" data-i="ssets" aria-label="About the sets">i</button></span>
+   <span class="xf"><label>Stages</label><details class="dd" id="xsStg"><summary id="xsStgS"></summary><div class="ddp" id="xsStgP"></div></details></span>
+   <span class="xf"><label for="xsMin">Children per school</label><input id="xsMin" type="number" min="0" placeholder="0" inputmode="numeric"><span class="note" style="margin:0">to</span><input id="xsMax" type="number" min="0" placeholder="any" inputmode="numeric" aria-label="Most children per school"></span>
+   <span class="xf"><label>Distance</label><span class="seg"><button id="xsLine">Straight line</button><button id="xsRoad">By road</button></span><span id="xsRdN" class="note" style="margin:0"></span></span>
+   <span class="grow"></span>
+   <button class="sm" id="xsCsv" title="Download the schools listed below as a spreadsheet file">Download schools (CSV)</button>
+  </div>
+  <div class="card find"><div class="ch"><h3>Key findings</h3><button class="ib" data-i="sfind" aria-label="About key findings">i</button></div><div id="xsFind"></div></div>
+  <div class="card"><div class="ch"><h3>How this selection was made</h3><button class="ib" data-i="strail" aria-label="About how the selection was made">i</button></div><div id="xsTrail"></div></div>
+  <div class="card"><div class="ch"><h3>Side by side</h3><button class="ib" data-i="scmp" aria-label="About side by side">i</button></div><div class="tscroll"><table id="xsCmp" class="xt"></table></div></div>
+  <div class="xgrid">
+   <div class="card"><div class="ch"><h3>Girls per 100 boys, by stage of school</h3><button class="ib" data-i="sgen" aria-label="About this chart">i</button></div><div id="xsGen" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3>Boys and girls by stage of school</h3></div><div id="xsStage" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3>How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other government school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
+  </div>
+  <div class="card wide"><div class="ch"><h3>Break it down</h3><button class="ib" data-i="sbd" aria-label="About break it down">i</button><span class="sp"></span><label class="note" style="margin:0">By <select id="xsDim"></select></label><label class="note" style="margin:0">Show <select id="xsM"></select></label></div><p class="note" id="xsBdN"></p><div id="xsBd" class="cv"></div><details class="xsbdt"><summary>Every measure, as a table</summary><div class="tscroll"><table id="xsBdT" class="xt"></table></div></details></div>
+  <div class="card wide" id="xsTabC"><div class="ch"><h3>The schools</h3><span class="sp"></span><input id="xsQ" type="search" placeholder="Find a school or district" aria-label="Find a school or district"></div><p class="note" id="xsTabN"></p><div class="tscroll"><table id="xsTab" class="xt"></table></div></div>
+ </div>
  <div class="xbar">
   <span class="xf"><label for="xArea">Area</label><select id="xArea"></select><button class="ib" data-i="area" aria-label="About the area">i</button></span>
   <span class="xf" id="xComboF" hidden><label>Groups</label><details class="dd" id="xCombo"><summary id="xComboS"></summary><div class="ddp" id="xComboP"></div></details><button class="ib" data-i="combine" aria-label="About combining groups">i</button></span>
@@ -829,9 +864,31 @@ const hav = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = 
 const fmtDist = km => { const v = S.unit === 'mi' ? km / 1.609344 : km; return (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-IN')) + (S.unit === 'mi' ? ' mi' : ' km'); };
 const netSchools = n => n.codes.map(c => SCH_BY.get(c)).filter(Boolean);
 const activeNet = () => S.nets.find(n => n.id === S.activeNet && !n.off) || null;
-const NET_SHAPES = [['tree', 'Shortest lines'], ['path', 'In list order'], ['loop', 'Closed loop']];
+const NET_SHAPES = [['tree', 'Shortest lines'], ['path', 'In list order'], ['loop', 'Closed loop'], ['own', 'My own links'], ['none', 'No lines']];
+const LINK = {from: null}; // the school a link starts from, while linking schools by hand
+const netShape = n => NET_SHAPES.some(x => x[0] === n.shape) ? n.shape : 'tree';
+function netClusters(ps, links) { // groups of schools joined by lines; a school with no line is a group of one
+  const par = ps.map((_, i) => i), f = i => par[i] === i ? i : (par[i] = f(par[i]));
+  for (const [a, b] of links) par[f(a)] = f(b);
+  const m = new Map(); ps.forEach((_, i) => { const r = f(i); (m.get(r) || m.set(r, []).get(r)).push(i); });
+  return [...m.values()].sort((a, b) => b.length - a.length);
+}
+// networks can sit inside a group ('g:id') or inside another network ('n:id'), as sub-groups
+const netById = id => S.nets.find(n => n.id === id) || null;
+const netParent = n => n.parent && n.parent.startsWith('n:') ? netById(n.parent.slice(2)) : null;
+const netGroup = n => { for (let x = n, k = 0; x && k < 50; x = netParent(x), k++) if (x.parent && x.parent.startsWith('g:')) return S.groups.find(g => g.id === x.parent.slice(2)) || null; return null; };
+const netKids = n => S.nets.filter(x => x.parent === 'n:' + n.id);
+const netDesc = n => netKids(n).flatMap(k => [k, ...netDesc(k)]);
+const netPathName = n => { const a = []; for (let x = n, k = 0; x && k < 50; x = netParent(x), k++) a.unshift(x.name); const g = netGroup(n); return (g ? g.name + ' › ' : '') + a.join(' › '); };
+function netTree() { // every network in display order, with its depth
+  const out = [], seen = new Set(), walk = (n, d) => { if (seen.has(n.id)) return; seen.add(n.id); out.push([n, d]); netKids(n).forEach(k => walk(k, d + 1)); };
+  S.nets.filter(n => !netParent(n)).forEach(n => walk(n, 0)); S.nets.forEach(n => walk(n, 0)); return out;
+}
+const netAllSchools = n => { const m = new Map(); for (const x of [n, ...netDesc(n)]) for (const p of netSchools(x)) m.set(p.code, p); return [...m.values()]; };
 function netLinks(n, ps) { // [i, j, km] for the lines drawn between a network's schools
-  if (n.shape !== 'path' && n.shape !== 'loop') return mst(ps);
+  const sh = netShape(n); if (sh === 'none') return [];
+  if (sh === 'own') { const ix = new Map(ps.map((p, i) => [p.code, i])); return (n.links || []).filter(([a, b]) => ix.has(a) && ix.has(b)).map(([a, b]) => [ix.get(a), ix.get(b), dk(ps[ix.get(a)], ps[ix.get(b)])]); }
+  if (sh === 'tree') return mst(ps);
   const out = []; for (let i = 1; i < ps.length; i++) out.push([i - 1, i, dk(ps[i - 1], ps[i])]);
   if (n.shape === 'loop' && ps.length > 2) out.push([ps.length - 1, 0, dk(ps[ps.length - 1], ps[0])]);
   return out;
@@ -903,9 +960,17 @@ function mst(ps) { // shortest set of straight lines joining every school (Prim)
     for (let v = 0; v < n; v++) if (!inT[v]) { const d = dk(ps[u], ps[v]); if (d < best[v]) { best[v] = d; par[v] = u; } } }
   return out;
 }
-function newNet() { const n = {id: uid(), name: 'Network ' + (S.nets.length + 1), color: NET_PAL[S.nets.length % NET_PAL.length], codes: []}; S.nets.push(n); S.activeNet = n.id; return n; }
+function newNet(parent) { const n = {id: uid(), name: (parent && parent.startsWith('n:') ? 'Sub-group ' : 'Network ') + (S.nets.length + 1), color: NET_PAL[S.nets.length % NET_PAL.length], codes: [], links: []}; if (parent) n.parent = parent; S.nets.push(n); S.activeNet = n.id; LINK.from = null; return n; }
 function toggleSchool(p) {
   checkpoint(); let n = activeNet(); if (!n) n = S.nets.find(x => !x.off) || newNet(); if (n.off) n.off = false; S.activeNet = n.id;
+  if (netShape(n) === 'own') { // click a school to start, then each next school to link (or unlink) it to the last one
+    if (!n.codes.includes(p.code)) n.codes.push(p.code);
+    if (LINK.from === p.code) { LINK.from = null; note('Stopped linking. Click a school to start again.'); update(); return; }
+    if (LINK.from && n.codes.includes(LINK.from)) { const a = LINK.from, b = p.code, L = n.links || (n.links = []), k = L.findIndex(([x, y]) => x === a && y === b || x === b && y === a);
+      if (k >= 0) L.splice(k, 1); else L.push([a, b]); note(`${k >= 0 ? 'Unlinked' : 'Linked'} ${SCH_BY.get(a).name} and ${p.name}. Click another school to link it to ${p.name}, or ${p.name} again to stop.`); }
+    else note(`Linking from ${p.name}: click another school to link it, or ${p.name} again to stop.`);
+    LINK.from = p.code; if (S.netNames == null) $('#nmAsk').hidden = false; update(); return;
+  }
   const i = n.codes.indexOf(p.code); if (i >= 0) n.codes.splice(i, 1); else n.codes.push(p.code);
   if (i < 0 && S.netNames == null) $('#nmAsk').hidden = false;
   note(`${i >= 0 ? 'Removed' : 'Added'} ${p.name} ${i >= 0 ? 'from' : 'to'} ${n.name} (${n.codes.length} school${n.codes.length === 1 ? '' : 's'}).`); update();
@@ -920,7 +985,8 @@ function drawNets() {
     if (isRoad()) ctx.setLineDash([7, 5]); // by road: the line only joins the schools; the road itself winds
     ctx.strokeStyle = n.color; ctx.lineWidth = 2.2; ctx.beginPath(); for (const [a, b] of links) { ctx.moveTo(...sc[a]); ctx.lineTo(...sc[b]); } ctx.stroke(); ctx.setLineDash([]);
     for (const [x, y] of sc) { ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = n.color; ctx.stroke(); }
-    ps.forEach((p, i) => { ctx.fillStyle = SCH_LV[p.lv].c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; schMark(sc[i][0], sc[i][1], p.lv, rr < 6 ? 2 : 2.6); });
+    ps.forEach((p, i) => { ctx.fillStyle = SCH_LV[p.lv].c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; schMark(sc[i][0], sc[i][1], p.lv, rr < 6 ? 2 : 2.6);
+      if (p.code === LINK.from && n.id === S.activeNet) { ctx.beginPath(); ctx.arc(sc[i][0], sc[i][1], rr + 6, 0, 7); ctx.setLineDash([3, 3]); ctx.lineWidth = 2; ctx.strokeStyle = n.color; ctx.stroke(); ctx.setLineDash([]); } });
     ctx.font = fontOf(12, 600, false); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     for (const [a, b, d] of links) { const [x1, y1] = sc[a], [x2, y2] = sc[b]; if (!isFinite(d) || Math.hypot(x2 - x1, y2 - y1) < 30) continue; const t = fmtDist(d) + (isRoad() ? ' by road' : ''), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, mx, my - 8); ctx.fillStyle = n.color; ctx.fillText(t, mx, my - 8); }
@@ -951,21 +1017,36 @@ function roadURL(n, ps) { // Google Maps directions through the schools in list 
   const st = ps.slice(0, 10).map(p => p.lat.toFixed(5) + ',' + p.lon.toFixed(5)); if (n.shape === 'loop' && ps.length > 2 && ps.length <= 9) st.push(st[0]);
   return 'https://www.google.com/maps/dir/' + st.join('/');
 }
-function netCard(n) {
+function ownLinksHTML(n, ps, links) { // clusters, the list of links and a form to add one
+  const cl = netClusters(ps, links), joined = cl.filter(c => c.length > 1), alone = cl.filter(c => c.length === 1), short = t => t.length > 22 ? t.slice(0, 21) + '…' : t;
+  const len = c => d3.sum(links.filter(([a]) => c.includes(a)), l => l[2]);
+  return `<p class="note" style="margin:4px 0 0"><b>${joined.length ? `${joined.length} connected cluster${joined.length === 1 ? '' : 's'}` : 'No connected clusters'}</b>${joined.length ? ` (${joined.map(c => `${c.length} schools, ${fmtDist(len(c))}`).join('; ')})` : ''}${alone.length ? ` and <b>${alone.length} school${alone.length === 1 ? '' : 's'} on ${alone.length === 1 ? 'its' : 'their'} own</b>` : ''}.
+    ${n.id === S.activeNet ? (LINK.from ? `Linking from <b>${esc(SCH_BY.get(LINK.from).name)}</b>: click another school on the map. <button class="lnk lstop">Stop linking</button>` : 'Click a school on the map, then another, to link them; click a linked pair again to unlink.') : 'Choose this network to link schools on the map.'}</p>
+    ${links.length ? `<div class="sl">${links.map(([a, b, d]) => `<div><span class="nm">${a + 1}. ${esc(short(ps[a].name))} — ${b + 1}. ${esc(short(ps[b].name))} <small class="note">${isFinite(d) ? fmtDist(d) : '…'}</small></span><button data-lrm="${esc(ps[a].code)}|${esc(ps[b].code)}" aria-label="Remove this link">×</button></div>`).join('')}</div>` : ''}
+    ${ps.length > 1 ? `<div class="row lform" style="margin:4px 0 0;align-items:center"><select class="la" aria-label="Link from">${ps.map((p, i) => `<option value="${esc(p.code)}">${i + 1}. ${esc(short(p.name))}</option>`).join('')}</select><span class="note">to</span><select class="lb" aria-label="Link to">${ps.map((p, i) => `<option value="${esc(p.code)}"${i === 1 ? ' selected' : ''}>${i + 1}. ${esc(short(p.name))}</option>`).join('')}</select><button class="sm ladd">Link</button></div>` : ''}`;
+}
+function netPlaceHTML(n) { // where this network sits: on its own, in a group, or inside another network
+  const bad = new Set([n.id, ...netDesc(n).map(x => x.id)]);
+  const opts = [['', 'On its own'], ...S.groups.map(g => ['g:' + g.id, 'In group: ' + g.name]), ...netTree().filter(([x]) => !bad.has(x.id)).map(([x, d]) => ['n:' + x.id, '\u00a0'.repeat(d * 2) + 'Sub-group of: ' + x.name])];
+  return `<div class="row" style="margin:6px 0 0;align-items:center"><label class="note" for="np-${n.id}">Put in</label><select class="npar" id="np-${n.id}" style="flex:1;min-width:0">${opts.map(([v, l]) => `<option value="${esc(v)}"${(n.parent || '') === v ? ' selected' : ''}>${esc(l)}</option>`).join('')}</select><button class="sm nsub" title="Make a new network inside this one">Add a sub-group</button></div>`;
+}
+function netCard(n, depth = 0) {
   const ps = netSchools(n), on = !n.off, act = on && n.id === S.activeNet;
+  const crumb = netParent(n) || netGroup(n) ? `<div class="note" style="margin:0 0 4px">${esc(netPathName(n))}</div>` : '';
+  const kids = netDesc(n), kidNote = kids.length ? `<p class="note" style="margin:4px 0 0">With its ${kids.length} sub-group${kids.length === 1 ? '' : 's'}: ${netAllSchools(n).length} schools in all.</p>` : '';
   const head = `<div class="top"><input type="color" value="${esc(n.color)}" aria-label="Colour of ${esc(n.name)}"><input type="text" class="name" value="${esc(n.name)}" aria-label="Network name"><button class="sm vis" aria-pressed="${!n.off}" title="${n.off ? 'Show this network on the map' : 'Hide this network from the map'}">${n.off ? 'Off' : 'On'}</button><button class="sm del" aria-label="Delete ${esc(n.name)}">×</button></div>`;
-  if (!on) return `<div class="net off" data-nid="${n.id}" title="Hidden. Click to show this network">${head}<div class="note" style="margin-top:4px">Hidden from the map · ${ps.length} school${ps.length === 1 ? '' : 's'}. Click to show.</div></div>`;
-  if (!ps.length) return `<div class="net${act ? ' on' : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${head}<p class="note" style="margin:6px 0 0">No schools yet. Click schools on the map${act ? '' : ' after choosing this network'}, or find one by name above.</p></div>`;
+  if (!on) return `<div class="net off" style="margin-left:${depth * 16}px" data-nid="${n.id}" title="Hidden. Click to show this network">${crumb}${head}${netPlaceHTML(n)}${kidNote}<div class="note" style="margin-top:4px">Hidden from the map · ${ps.length} school${ps.length === 1 ? '' : 's'}. Click to show.</div></div>`;
+  if (!ps.length) return `<div class="net${act ? ' on' : ''}" style="margin-left:${depth * 16}px;${depth ? `border-left:4px solid ${esc((netParent(n) || n).color)}` : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${crumb}${head}${netPlaceHTML(n)}${kidNote}<p class="note" style="margin:6px 0 0">No schools yet. Click schools on the map${act ? '' : ' after choosing this network'}, or find one by name above.</p></div>`;
   const by = SCH_LV.map((l, i) => { const xs = ps.filter(p => p.lv === i); return [l, xs.length, d3.sum(xs, p => p.b), d3.sum(xs, p => p.g), d3.sum(xs, p => p.t), xs.every(p => p.b == null)]; });
   const nk = ps.filter(p => p.b == null).length, none = nk === ps.length, F = v => none ? '–' : fmtN(v);
   const nkNote = !nk ? '' : `<p class="note" style="margin:2px 0 0">${none ? 'No enrolment or teacher figures: the source for Tripura has none.' : `${nk} of the ${ps.length} schools ${nk === 1 ? 'is' : 'are'} in Tripura, whose source has no enrolment or teacher figures; the totals leave ${nk === 1 ? 'it' : 'them'} out.`}</p>`;
   const road = isRoad(); if (road) { if (RD.st === 'ready') rdPrefetch(ps); else loadRoads(); }
   const pend = road && ps.length > 1 && (RD.st !== 'ready' || ps.some((p, i) => ps.some((q, j) => j > i && !RD.cache.has(rdKey(p.i, q.i)))));
-  const B = d3.sum(ps, p => p.b), G = d3.sum(ps, p => p.g), Tt = d3.sum(ps, p => p.t), links = netLinks(n, ps), tot = d3.sum(links, l => l[2]), shp = n.shape === 'path' || n.shape === 'loop' ? n.shape : 'tree';
+  const B = d3.sum(ps, p => p.b), G = d3.sum(ps, p => p.g), Tt = d3.sum(ps, p => p.t), links = netLinks(n, ps), tot = d3.sum(links, l => l[2]), shp = netShape(n);
   let far = null; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const d = dk(ps[i], ps[j]); if (!far || d > far[2]) far = [i, j, d]; }
   const nn = ps.map((p, i) => { let m = null; ps.forEach((q, j) => { if (j !== i) { const d = dk(p, q); if (!m || d < m[1]) m = [j, d]; } }); return m; });
   const short = t => t.length > 26 ? t.slice(0, 25) + '…' : t;
-  return `<div class="net${act ? ' on' : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${head}
+  return `<div class="net${act ? ' on' : ''}" style="margin-left:${depth * 16}px;${depth ? `border-left:4px solid ${esc((netParent(n) || n).color)}` : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${crumb}${head}${netPlaceHTML(n)}${kidNote}
     <p style="margin:6px 0 2px;font-size:14px"><b>${ps.length}</b> school${ps.length === 1 ? '' : 's'} · <b>${F(B + G)}</b> children (${F(B)} boys, ${F(G)} girls) · ${F(Tt)} teachers</p>${nkNote}
     <h4>Children by stage of school and gender</h4>
     <table><thead><tr><th>Stage of school</th><th>Schools</th><th>Boys</th><th>Girls</th><th>Children</th><th>Girls per 100 boys</th></tr></thead>
@@ -973,7 +1054,8 @@ function netCard(n) {
     <tfoot><tr><td>All</td><td>${ps.length}</td><td>${F(B)}</td><td>${F(G)}</td><td>${F(B + G)}</td><td>${B ? Math.round(G / B * 100) : '–'}</td></tr></tfoot></table>
     ${ps.length > 1 ? `<h4>Distances (${road ? 'by road' : 'straight line'})</h4>
     <p class="note" style="margin:0 0 2px">${road ? `Along the roads, from OpenStreetMap via Overture Maps: the shortest drive on the mapped roads, from the road point nearest each school. Lines on the map join the schools; the figures are road distances.${ps.some(p => RD.st === 'ready' && RD.off[p.i] > 500) ? ` ${andList(ps.filter(p => RD.off[p.i] > 500).map(p => `${esc(short(p.name))} is ${fmtDist(RD.off[p.i] / 1000)}`))} from the nearest mapped road; that part is measured in a straight line.` : ''}` : `In a straight line over the ground between the schools' map points, as the crow flies. Roads are longer, often much longer in the hills: choose <b>By road</b> above for road distances.`}</p>
-    ${pend ? `<p class="note" style="margin:4px 0"><b>${RD.st === 'error' ? `Road distances could not be loaded (${esc(RD.err)}).` : RD.st === 'ready' ? 'Working out the road distances…' : 'Loading the road network (about 6 MB, once)…'}</b></p>` : `<p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. ${shp === 'tree' ? `The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long` : shp === 'loop' && ps.length > 2 ? `The closed loop through all ${ps.length} schools in list order, back to the first, is <b>${fmtDist(tot)}</b> long` : `The route through the schools in list order is <b>${fmtDist(tot)}</b> long`}; it is drawn on the map.</p>
+    ${pend ? `<p class="note" style="margin:4px 0"><b>${RD.st === 'error' ? `Road distances could not be loaded (${esc(RD.err)}).` : RD.st === 'ready' ? 'Working out the road distances…' : 'Loading the road network (about 6 MB, once)…'}</b></p>` : `<p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. ${shp === 'tree' ? `The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long; it is drawn on the map.` : shp === 'loop' && ps.length > 2 ? `The closed loop through all ${ps.length} schools in list order, back to the first, is <b>${fmtDist(tot)}</b> long; it is drawn on the map.` : shp === 'path' ? `The route through the schools in list order is <b>${fmtDist(tot)}</b> long; it is drawn on the map.` : shp === 'own' ? (links.length ? `Your ${links.length} link${links.length === 1 ? ' is' : 's are'} <b>${fmtDist(tot)}</b> long in all.` : 'No links yet.') : 'No lines are drawn.'}</p>
+    ${shp === 'own' ? ownLinksHTML(n, ps, links) : ''}
     <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span></div>`}
     ${pend ? '' : ps.length <= 20 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(dk(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}, ${DLAB()}.</p>` : `<p class="note" style="margin:0">The table of every pair is in <b>Distance table (CSV)</b> below.</p>`}` : ''}
     <h4>Schools</h4>
@@ -982,7 +1064,7 @@ function netCard(n) {
 }
 function renderNets() {
   const box = $('#nets'); if (!box) return;
-  box.innerHTML = S.nets.map(netCard).join('') || '<p class="note" style="margin:0 0 6px">No networks yet. Click a school on the map to start one.</p>';
+  box.innerHTML = netTree().map(([n, d]) => netCard(n, d)).join('') || '<p class="note" style="margin:0 0 6px">No networks yet. Click a school on the map to start one.</p>';
   $('#uKm').setAttribute('aria-pressed', S.unit !== 'mi'); $('#uMi').setAttribute('aria-pressed', S.unit === 'mi');
   $('#dLine').setAttribute('aria-pressed', !isRoad()); $('#dRoad').setAttribute('aria-pressed', isRoad());
   $('#dSt').textContent = !isRoad() ? '' : RD.st === 'loading' ? 'Loading roads…' : RD.st === 'error' ? 'Could not load roads' : RD.busy || RD.queue.length ? 'Working…' : '';
@@ -1263,6 +1345,17 @@ function renderList() {
   const row = t.querySelector('tr.sel'), box = t.closest('.scroll');
   if (row) { const top = row.offsetTop - 34; if (top < box.scrollTop || row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top); }
 }
+const schN = ds => d3.sum(ds, d => SCHD.d[d] ? d3.sum(SCHD.d[d]) : 0);
+function groupTreeHTML(g) { // the group as a tree: states, then districts, then the school networks in it and their sub-groups
+  const sets = S.nets.filter(n => n.parent === 'g:' + g.id); if (!g.items.length && !sets.length) return '';
+  const sts = new Map(); for (const k of g.items) { const [t, v] = k.split(':'); const st = t === 's' ? +v : D.get(+v).st; const o = sts.get(st) || {whole: false, ds: []}; if (t === 's') o.whole = true; else o.ds.push(+v); sts.set(st, o); }
+  const netLi = n => { const a = netAllSchools(n), ds = [...new Set(a.map(p => p.d))]; return `<li><span class="sw" style="background:${esc(n.color)}"></span><button class="lnk" data-net="${n.id}">${esc(n.name)}</button> <small class="note">${a.length} school${a.length === 1 ? '' : 's'}${ds.length === 1 ? ' · ' + esc(D.get(ds[0]).name) : ''}</small>${netKids(n).length ? `<ul>${netKids(n).map(netLi).join('')}</ul>` : ''}</li>`; };
+  const where = n => { const st = [...new Set(netAllSchools(n).map(p => D.get(p.d).st))]; return st.length === 1 ? st[0] : null; };
+  const li = [...sts].map(([st, o]) => { const ds = o.whole ? (distsOf.get(st) || []) : o.ds, mine = sets.filter(n => where(n) === st);
+    return `<li><b>${esc(ST.get(st).name)}</b> <small class="note">${o.whole ? 'whole state' : `${o.ds.length} district${o.ds.length === 1 ? '' : 's'}`}${SCH_ST.has(st) ? ' · ' + fmtN(schN(ds)) + ' government schools' : ''}</small>${!o.whole || mine.length ? `<ul>${o.whole ? '' : o.ds.map(d => `<li>${esc(D.get(d).name)}${SCHD.d[d] ? ` <small class="note">${fmtN(schN([d]))} schools</small>` : ''}</li>`).join('')}${mine.map(netLi).join('')}</ul>` : ''}</li>`; });
+  const rest = sets.filter(n => !sts.has(where(n)));
+  return `<div class="gtree"><div class="note" style="margin:6px 0 2px">In this group</div><ul>${li.join('')}${rest.map(netLi).join('')}</ul><button class="sm gnew" style="margin-top:4px">New school network in this group</button></div>`;
+}
 function renderGroups() {
   const box = $('#groups'); box.textContent = '';
   S.groups.forEach((g, i) => {
@@ -1270,7 +1363,7 @@ function renderGroups() {
     el.innerHTML = `<div class="top"><input type="color" value="${esc(g.color)}" aria-label="Colour of ${esc(g.name)}"><input type="text" class="name" value="${esc(g.name)}" aria-label="Group name">
       <button class="sm spot${S.spot === g.id ? ' on' : ''}" title="Show only this group" aria-pressed="${S.spot === g.id}">Show only</button><button class="sm up" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="sm del" aria-label="Delete group">×</button></div>
       ${g.off ? `<div class="tot note">Hidden from the map · ${g.items.length} place${g.items.length === 1 ? '' : 's'}. Click to show.</div>` : `<div class="tot">${g.items.length ? groupLine(g, true).join('<br>') : '<span class="note">Empty</span>'}</div>
-      <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>`}`;
+      <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>${groupTreeHTML(g)}`}`;
     box.append(el);
   });
   $('#undo').disabled = !undoS.length; $('#redo').disabled = !redoS.length;
@@ -1341,7 +1434,7 @@ cv.addEventListener('pointermove', e => {
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
-    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br>${schNearHTML(sp)}<i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
+    tip.innerHTML = `<b>${esc(sp.name)}</b><br>Government school: ${SCH_LV[sp.lv].n.toLowerCase()}, ${SCH_LV[sp.lv].d}<br>${esc(D.get(sp.d).name)} district · ${sp.b == null ? 'no enrolment figures in the source' : `${fmtN(sp.b + sp.g)} children (${fmtN(sp.b)} boys, ${fmtN(sp.g)} girls)`}<br>${schNearHTML(sp)}<i>UDISE code ${esc(sp.code)}. Click to ${(() => { const n = activeNet() || S.nets.find(x => !x.off); if (n && netShape(n) === 'own') return LINK.from === sp.code ? 'stop linking' : LINK.from ? 'link it to ' + esc(SCH_BY.get(LINK.from).name) : 'start linking from it'; return n && n.codes.includes(sp.code) ? 'remove from ' + esc(n.name) : 'add to ' + esc(n ? n.name : 'a new network'); })()}</i>`;
     tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return;
   }
   const id = hitId(e);
@@ -1424,6 +1517,7 @@ $('#undo').onclick = undo; $('#redo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && LINK.from) { LINK.from = null; update(); }
   if (e.target.matches('input,textarea,select') || e.altKey) return;
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
@@ -1443,6 +1537,9 @@ $('#groups').addEventListener('click', e => {
   const i = S.groups.findIndex(g => g.id === el.dataset.gid), g = S.groups[i];
   const rm = e.target.closest('[data-rm]');
   if (rm) { checkpoint(); g.items = g.items.filter(x => x !== rm.dataset.rm); update(); return; }
+  const nb = e.target.closest('[data-net]'); if (nb) { const n = netById(nb.dataset.net); if (n) { n.off = false; S.activeNet = n.id; update(); setTimeout(() => document.querySelector(`#nets [data-nid="${n.id}"]`)?.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 50); } return; }
+  if (e.target.closest('.gnew')) { checkpoint(); const n = newNet('g:' + g.id); n.color = g.color; update(); note(`Made ${n.name} in ${g.name}. Turn on Schools and click schools on the map to add them.`); setTimeout(() => document.querySelector(`#nets [data-nid="${n.id}"]`)?.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 50); return; }
+  if (e.target.closest('.gtree')) return;
   if (e.target.closest('.spot')) { setSpot(S.spot === g.id ? null : g.id); return; }
   if (e.target.closest('.up') && i > 0) { checkpoint(); [S.groups[i - 1], S.groups[i]] = [S.groups[i], S.groups[i - 1]]; update(); return; }
   if (e.target.closest('.del')) { checkpoint(); if (S.spot === g.id) S.spot = null; S.groups.splice(i, 1); if (S.active === g.id) S.active = S.groups[0]?.id || null; update(); note(`Deleted ${g.name}. Undo brings it back.`); return; }
@@ -1614,18 +1711,24 @@ $('#info').addEventListener('click', e => { if (e.target.closest('details.fold >
 $('#addNet').onclick = () => { checkpoint(); newNet(); update(); };
 $('#dLine').onclick = () => { S.dist = 'line'; update(); }; $('#dRoad').onclick = () => { S.dist = 'road'; loadRoads(); update(); };
 $('#nmAsk').onclick = e => { const b = e.target.closest('[data-nm]'); if (!b) return; S.netNames = b.dataset.nm === '1'; $('#nmAsk').hidden = true; update(); note(S.netNames ? 'School names are shown on the map. Hide them under School networks.' : 'School names are hidden. Show them under School networks.'); };
+$('#nets').addEventListener('change', e => { if (!e.target.matches('.npar')) return; const n = netById(e.target.closest('.net').dataset.nid); if (!n) return; checkpoint(); n.parent = e.target.value; update(); note(n.parent ? `${n.name} is now in ${netPathName(n).split(' › ').slice(0, -1).join(' › ')}.` : `${n.name} is now on its own.`); });
 $('#clrNets').onclick = () => { if (!S.nets.length) return; checkpoint(); S.nets = []; S.activeNet = null; update(); note('Removed all school networks. Undo brings them back.'); };
 $('#nmOn').onclick = () => { S.netNames = true; $('#nmAsk').hidden = true; update(); }; $('#nmOff').onclick = () => { S.netNames = false; $('#nmAsk').hidden = true; update(); };
 $('#uKm').onclick = () => { S.unit = 'km'; update(); }; $('#uMi').onclick = () => { S.unit = 'mi'; update(); };
 $('#nets').addEventListener('click', e => {
   const el = e.target.closest('.net'); if (!el) return; const n = S.nets.find(x => x.id === el.dataset.nid); if (!n) return;
-  if (e.target.matches('input')) return;
-  const sh = e.target.closest('[data-shape]'); if (sh) { checkpoint(); n.shape = sh.dataset.shape; update(); return; }
+  if (e.target.matches('input, select, option')) return;
+  if (e.target.closest('.lstop')) { LINK.from = null; update(); return; }
+  const lr = e.target.closest('[data-lrm]'); if (lr) { checkpoint(); const [a, b] = lr.dataset.lrm.split('|'); n.links = (n.links || []).filter(([x, y]) => !(x === a && y === b || x === b && y === a)); update(); return; }
+  if (e.target.closest('.ladd')) { const a = el.querySelector('.la').value, b = el.querySelector('.lb').value; if (a === b) { note('Choose two different schools to link.'); return; }
+    if ((n.links || []).some(([x, y]) => x === a && y === b || x === b && y === a)) { note('Those two schools are already linked.'); return; } checkpoint(); (n.links || (n.links = [])).push([a, b]); update(); return; }
+  if (e.target.closest('.nsub')) { checkpoint(); const k = newNet('n:' + n.id); k.color = n.color; k.shape = 'none'; update(); note(`Made ${k.name} inside ${n.name}. Click schools on the map to add them to it.`); return; }
+  const sh = e.target.closest('[data-shape]'); if (sh) { checkpoint(); n.shape = sh.dataset.shape; LINK.from = null; if (n.shape === 'own') { S.activeNet = n.id; note('Click a school on the map, then another, to link them.'); } update(); return; }
   const up = e.target.closest('[data-nup]'); if (up) { checkpoint(); const i = +up.dataset.nup, ps = netSchools(n).map(p => p.code); [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]]; n.codes = ps; update(); return; }
   if (e.target.closest('a')) return;
   if (e.target.closest('.clr')) { checkpoint(); n.codes = []; update(); note(`Cleared ${n.name}. Undo brings its schools back.`); return; }
-  const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
-  if (e.target.closest('.del')) { checkpoint(); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }
+  const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.links = (n.links || []).filter(l => !l.includes(rm.dataset.nrm)); if (LINK.from === rm.dataset.nrm) LINK.from = null; n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
+  if (e.target.closest('.del')) { checkpoint(); netKids(n).forEach(k => { k.parent = n.parent || ''; }); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }
   if (e.target.closest('.csv')) { const ps = netSchools(n), rows = [['UDISE code', 'School', 'Stage', 'District', 'State', 'Boys', 'Girls', 'Children', 'Teachers', 'Latitude', 'Longitude', 'Nearest in network, straight line (' + S.unit + ')', 'Nearest in network, by road (' + S.unit + ')']], cu = km => (S.unit === 'mi' ? km / 1.609344 : km).toFixed(2);
     ps.forEach(p => { let m = Infinity, r = Infinity; for (const q of ps) if (q !== p) { m = Math.min(m, hav(p, q)); const v = RD.cache.get(rdKey(p.i, q.i)); r = Math.min(r, v == null ? NaN : v / 1000); } const d = D.get(p.d); rows.push([p.code, p.name, SCH_LV[p.lv].n, d.name, d.state, p.b ?? '', p.g ?? '', p.b == null ? '' : p.b + p.g, p.t ?? '', p.lat, p.lon, isFinite(m) ? cu(m) : '', isFinite(r) ? cu(r) : '']); });
     const csv = rows.map(r => r.map(v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : v).join(',')).join('\n');
@@ -1642,7 +1745,7 @@ $('#nets').addEventListener('click', e => {
 let netPend = null;
 $('#nets').addEventListener('focusin', e => { if (e.target.matches('input')) { netPend = snap(); const el = e.target.closest('.net'); if (el && S.activeNet !== el.dataset.nid) { S.activeNet = el.dataset.nid; persist(); } } });
 $('#nets').addEventListener('input', e => { const el = e.target.closest('.net'); const n = el && S.nets.find(x => x.id === el.dataset.nid); if (!n) return; if (e.target.matches('.name')) n.name = e.target.value; if (e.target.matches('[type=color]')) { n.color = e.target.value; scheduleFrame(); } persist(); });
-$('#nets').addEventListener('change', () => { if (netPend && netPend !== snap()) checkpoint(netPend); netPend = null; update(); });
+$('#nets').addEventListener('change', e => { if (e.target.matches('.la, .lb, .npar')) return; if (netPend && netPend !== snap()) checkpoint(netPend); netPend = null; update(); });
 $('#netFind').addEventListener('input', e => {
   const q = norm(e.target.value), box = $('#netHits'); if (q.length < 3) { box.innerHTML = ''; return; }
   const fs = S.focus, hits = [];

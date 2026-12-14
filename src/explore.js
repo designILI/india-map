@@ -210,6 +210,7 @@ function setSel(k) { X.sel = X.sel === k ? null : k; renderExplore(); persist();
 function renderExplore() {
   if (typeof renderRep === 'function') setTimeout(renderRep);
   if (S.view !== 'explore') return;
+  if (X.mode === 'schools' && typeof renderSchools === 'function') { renderSchools(); return; }
   exploreHTML();
   const sc = scope(), m = MM.get(X.m), c = MM.get(X.c);
   if (m.only && sc.lvl !== m.only) { $('#xNote').innerHTML = `<b>${esc(lab(m))}</b> is a state figure: there is no official projection for districts. Showing states.`; }
