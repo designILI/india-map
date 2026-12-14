@@ -417,6 +417,13 @@ svg.vz{font-family:'Source Sans 3',Arial,sans-serif}svg.vz [data-tip]{cursor:def
 #tip b{font-size:14px}#tip i{opacity:.75}
 #modal{position:fixed;inset:0;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
 #modal[hidden]{display:none}
+#rsDlg{position:fixed;inset:0;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:11}#rsDlg[hidden]{display:none}
+#rsDlg .card{background:var(--panel);border-radius:10px;max-width:460px;width:100%;padding:18px 20px;border-top:5px solid #B91C1C}
+#rsDlg h2{margin:0 0 8px;font-size:20px}#rsDlg ul{margin:6px 0 10px;padding-left:20px}#rsDlg li{margin:2px 0}
+#rsDlg .rsok{display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #F1C4C4;background:#FDF2F2;color:#7F1D1D;border-radius:8px;font-weight:600;cursor:pointer}
+#rsDlg .rsok input{width:18px;height:18px;accent-color:#B91C1C}
+button.danger{background:#B91C1C;color:#fff;border:1px solid #B91C1C;font-weight:700}button.danger:hover{background:#991B1B}
+button.danger:disabled{background:#E5E7EB;color:#6B7280;border-color:#D1D5DB;cursor:not-allowed}
 #modal .card{background:var(--panel);border-radius:10px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:18px}
 #spotbar{position:absolute;top:10px;left:10px;z-index:2;background:#1A1F3D;color:#F8F6F1;border-radius:8px;padding:6px 6px 6px 12px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.2);max-width:calc(100% - 80px)}
 #spotbar[hidden]{display:none}
@@ -455,7 +462,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></symbol>
 <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-<symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13 4 8l5-5"/><path d="M4 8h10a6 6 0 0 1 0 12h-4"/></symbol>
+<symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M9.5 9.5l5 5M14.5 9.5l-5 5"/></symbol><symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 13 4 8l5-5"/><path d="M4 8h10a6 6 0 0 1 0 12h-4"/></symbol>
 <symbol id="i-redo" viewBox="0 0 24 24"><path d="m15 13 5-5-5-5"/><path d="M20 8H10a6 6 0 0 0 0 12h4"/></symbol>
 <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5.5 9.5V20h13V9.5"/></symbol>
@@ -517,7 +524,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <button type="button" id="sndOff" class="sndoff">Mute everything</button>
 </div>
 
- <div class="bar"><button id="projB" title="Save your work as a project, open a saved one, or start a new one">Projects</button><button id="undo" class="icb" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="redo" class="icb" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
+ <div class="bar"><button id="projB" title="Save your work as a project, open a saved one, or start a new one">Projects</button><button id="undo" class="icb" title="Undo (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="redo" class="icb" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button><button id="resetAll" class="icb" title="Reset everything: clear the map and start fresh (asks you first)" aria-label="Reset everything"><svg class="ic" aria-hidden="true"><use href="#i-reset"/></svg></button></div>
  <details class="dd" id="userM"><summary aria-label="Your account" title="Your account"><span id="ava">K</span></summary><div class="ddp"><span class="note" style="margin:0" id="who"></span><button class="sm" id="signOut">Sign out</button></div></details>
 </header>
 <main>
@@ -657,6 +664,12 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <div id="note" role="status"></div>
 <div id="shDlg" hidden><div class="fbc shc" role="dialog" aria-modal="true" aria-label="Invite a friend"><button class="tx" id="shX" aria-label="Close">×</button><div id="shBody"></div></div></div>
 <div id="fbDlg" hidden><div class="fbc" role="dialog" aria-modal="true" aria-label="Feedback"><button class="tx" id="fbX" aria-label="Close">×</button><div id="fbBody"></div></div></div>
+<div id="rsDlg" hidden><div class="card" role="alertdialog" aria-modal="true" aria-labelledby="rsH" aria-describedby="rsB">
+ <h2 id="rsH">Reset everything?</h2>
+ <div id="rsB"></div>
+ <label class="rsok"><input type="checkbox" id="rsChk"> Yes, I want to clear all of this</label>
+ <div class="row" style="justify-content:flex-end;gap:8px;margin-top:12px"><button id="rsNo">Cancel</button><button id="rsYes" class="danger" disabled>Reset everything</button></div>
+</div></div>
 <div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="mbody"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mclose">Close</button></div></div></div>
 <script>/* d3.min.js (ISC licence, see vendor/) */
 // https://d3js.org v7.9.2 Copyright 2010-2026 Mike Bostock
@@ -7076,6 +7089,7 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); return; }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); return; }
   if (e.ctrlKey || e.metaKey) return;
+  if (e.key === 'Escape' && !$('#rsDlg').hidden) { $('#rsNo').click(); return; }
   if (e.key === 'Escape') { if (!$('#modal').hidden) $('#modal').hidden = true; else if (!$('#rep').hidden) openRep(false); else if (S.spot != null) setSpot(null); else if (S.sel && S.sel.startsWith('d:')) { S.sel = null; route(true); update(); } else if (S.focus != null) goIndia(); else if (S.sel) { S.sel = null; update(); } return; }
   if (!$('#modal').hidden) return;
   if (e.key === 'ArrowRight' || e.key === ']') { e.preventDefault(); stepState(1); }
@@ -7133,6 +7147,11 @@ $('#loadGroups').onclick = () => {
   b.append(ta, go); $('#modal').hidden = false; ta.focus();
 };
 $('#mclose').onclick = () => { $('#modal').hidden = true; };
+$('#resetAll').onclick = openReset;
+$('#rsChk').onchange = e => { $('#rsYes').disabled = !e.target.checked; };
+$('#rsNo').onclick = () => { $('#rsDlg').hidden = true; note('Nothing was reset.'); };
+$('#rsYes').onclick = () => { if (!$('#rsChk').checked) return; $('#rsDlg').hidden = true; doReset(); };
+$('#rsDlg').addEventListener('click', e => { if (e.target.id === 'rsDlg') $('#rsNo').click(); });
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') $('#modal').hidden = true; });
 // search
 const INDEX = [...POP.states.map(s => ({k: 's:' + s.id, n: s.name, sub: 'State / UT', q: norm(s.name)})), ...POP.districts.map(d => ({k: 'd:' + d.id, n: d.name, sub: d.state, q: norm(d.name)}))];
@@ -7211,6 +7230,25 @@ function pjSave(asNew) {
 function pjOpen(e) {
   PJ = {id: e.id, name: e.name || 'Untitled project', notes: e.notes || '', saved: e.saved || null, snap: null};
   pjApply(e.state || {}); PJ.snap = pjSig(); pjKeep(); renderProjB();
+}
+function resetSummary() { // what Reset would clear, in plain words
+  const g = S.groups.reduce((t, x) => t + x.items.length, 0), nm = S.nets.length, sc = S.nets.reduce((t, n) => t + n.codes.filter(c => !c.startsWith('g:')).length, 0), gr = S.nets.reduce((t, n) => t + n.codes.filter(c => c.startsWith('g:')).length, 0), out = [];
+  if (g) out.push(`${plural(g, 'place')} in your groups`); if (nm) out.push(`${plural(nm, 'network')} with ${plural(sc, 'school')}${gr ? ' and ' + plural(gr, 'ground') : ''}`);
+  const f = []; if (S.lay.sch) f.push('Schools'); if (S.lay.gnd) f.push('Grounds'); if (f.length) out.push(f.join(' and ') + ' turned on');
+  if (!S.schL.every(Boolean) || S.schOff.length || S.gndK.length || S.gndS.length || S.gndOff.length) out.push('the stages, kinds and districts you hid');
+  if (S.cmap) out.push('the map colouring'); if (S.focus != null) out.push('the open place (' + ST.get(S.focus).name + ')');
+  return out;
+}
+function openReset() {
+  const what = resetSummary();
+  $('#rsB').innerHTML = `<p style="margin:0">This clears the map and starts fresh:</p><ul>${(what.length ? what : ['nothing yet: the map is already fresh']).map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="note" style="margin:0 0 10px">Your saved projects are not touched. Right after a reset, Undo brings everything back.</p>`;
+  $('#rsChk').checked = false; $('#rsYes').disabled = true; $('#rsDlg').hidden = false; $('#rsNo').focus();
+}
+function doReset() {
+  const before = snap(), name = PJ.name, id = PJ.id, saved = PJ.saved;
+  pjNew(); PJ.name = name; PJ.id = id; PJ.saved = saved; PJ.snap = null; pjKeep(); renderProjB(); // same project, now changed (not saved)
+  undoS.length = 0; undoS.push(before); redoS.length = 0; UNDO_LAST = snap(); update();
+  note('Everything is reset. Changed your mind? Undo brings it all back.');
 }
 function pjNew() {
   PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};

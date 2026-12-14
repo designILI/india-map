@@ -175,6 +175,8 @@ Turn on **Grounds** under Show. Pitchmap opens Sikkim and draws each public grou
 
 Every change can be undone: layers, filters, keys' choices, the open state or district, Map or Explore data, groups, networks and settings. Use the undo and redo arrows at the top, the same arrows on the map's controls, or Ctrl+Z / Ctrl+Shift+Z. A short note says what was undone. Moving or zooming the map is not a step; opening a project starts a fresh undo history.
 
+**Reset everything** (the circular-arrow-with-a-cross button at the top, after redo) clears the map and starts fresh: groups, networks, layers, the stages, kinds and districts you hid, map colouring and the open place. It asks twice: a warning lists exactly what will be cleared, and **Reset everything** only works once you tick **Yes, I want to clear all of this**. Cancel, Esc or clicking outside leaves everything as it was. Saved projects are not touched, and right after a reset Undo brings everything back.
+
 ## School networks
 
 - **Shaded area:** once a network has two or more schools or grounds, the area they cover is shaded on the map in the network's colour, with a wider margin and a stronger shade when zoomed out to a whole state (a light fill under a dashed outline with a white edge, so it shows on any background). **Area shaded** in the network's card turns it off or on, network by network.
