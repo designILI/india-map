@@ -252,7 +252,7 @@ details.dd{position:relative;display:inline-block}
  #mapwrap{height:calc(100svh - 110px)!important;min-height:380px}
  #schkey{max-width:calc(100% - 76px);max-height:calc(100% - 130px)}
 }
-#schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#schkey .sh b{white-space:nowrap}#schkey .shb{border:0;padding:0;background:none;display:flex;flex-wrap:nowrap;gap:4px;white-space:nowrap}#schkey .sh b{font-size:13.5px}
+#schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#gndkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#gndkey .sh b{font-size:13.5px}#schkey .sh b,#gndkey .sh b{white-space:nowrap}#gndkey .shb,#schkey .shb{border:0;padding:0;background:none;display:flex;flex-wrap:nowrap;gap:4px;white-space:nowrap}#schkey .sh b{font-size:13.5px}
 #schkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}
 #schkey .lv button,.schrow button.tg{min-height:28px;display:flex;align-items:center;gap:7px;padding:0 8px;border-radius:6px;font-size:13px;text-align:left}
 #schkey .lv button[aria-pressed="false"],.schrow button.tg[aria-pressed="false"]{opacity:.55;border-style:dashed;background:transparent}
@@ -6188,7 +6188,7 @@ function renderGndKey() {
   const whereHTML = `<details class="where"${gndWhereOpen ? ' open' : ''}><summary>Showing grounds in: <b>${esc(gndWhere())}</b></summary><div class="wl">${GND.states.map(st => { const dd = GND_DS(st), n = dd.filter(gndOnD).length;
       return `<div class="ws"><label><input type="checkbox" data-gwst="${st}"${n === dd.length ? ' checked' : ''}${n && n < dd.length ? ' data-mixed' : ''}> ${esc(ST.get(st).name)}</label><span class="note">${n} of ${dd.length}</span></div><div class="wd">${dd.map(d => `<div class="ws"><label><input type="checkbox" data-gwd="${d}"${gndOnD(d) ? ' checked' : ''}> ${esc(D.get(d).name)} <span class="note">${GNDP.filter(g => g.d === d && gndKS(g)).length}</span></label><button class="lk" data-gwonly="${d}" title="Show only ${esc(D.get(d).name)}">only</button></div>`).join('')}</div>`; }).join('')}</div>
     ${S.gndOff.length ? '<button class="sm" data-gwall style="margin-top:4px;min-height:26px">Show every district</button>' : ''}</details>`;
-  el.innerHTML = `<div class="sh"><b>Grounds</b><span><button class="sm" id="gndFold" title="Fold the key">Fold</button> <button class="sm" id="gndX" title="Hide grounds">Hide</button></span></div>
+  el.innerHTML = `<div class="sh"><b>Grounds</b><span class="shb"><button class="sm" id="gndFold" style="min-height:24px" title="Fold the key">Fold</button> ${S.gndK.length || S.gndS.length || S.gndOff.length ? '<button class="sm" id="gndR" style="min-height:24px" title="Show every kind, source and district again">Reset</button> ' : ''}<button class="sm" id="gndX" style="min-height:24px" title="Hide grounds">Hide</button></span></div>
     ${whereHTML}<small>${esc(where)}: ${shown} of ${base.length} shown. Click a kind to show or hide it.</small>
     <div class="lv">${GND_ORDER.filter(k => base.some(g => g.k === k)).map(k => `<button class="sm" data-gk="${k}" aria-pressed="${!S.gndK.includes(k)}">${gndGlyph({k, s: 'osm'})}<span>${GND.kinds[k]}</span><span class="n">${kc.get(k) || 0}</span></button>`).join('')}</div>
     <div class="lv">${['osm', 'pl', 'wiki'].filter(k => base.some(g => g.s === k)).map(k => `<button class="sm" data-gs2="${k}" aria-pressed="${!S.gndS.includes(k)}">${gndGlyph({k: 'open', s: k})}<span>${GSRC[k]}</span><span class="n">${sc.get(k) || 0}</span></button>`).join('')}</div>
@@ -7000,6 +7000,7 @@ $('#gndkey').addEventListener('change', e => { const t = e.target;
   if (t.dataset.gwd) gndSetD([+t.dataset.gwd], t.checked); else if (t.dataset.gwst) gndSetD(GND_DS(+t.dataset.gwst), t.checked); });
 $('#gndkey').addEventListener('click', e => {
   if (e.target.closest('#gndOpen, #gndFold')) { localStorage.setItem(GNDF_KEY, e.target.closest('#gndOpen') ? '0' : '1'); renderGndKey(); return; }
+  if (e.target.closest('#gndR')) { checkpoint(); S.gndK = []; S.gndS = []; S.gndOff = []; update(); return; }
   if (e.target.closest('#gndX')) { S.lay = {...S.lay, gnd: 0}; gcardClose(); update(); return; }
   const wo = e.target.closest('[data-gwonly]'); if (wo) { gndOnly([+wo.dataset.gwonly]); return; }
   if (e.target.closest('[data-gwall]')) { checkpoint(); S.gndOff = []; update(); return; }
