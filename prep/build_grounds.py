@@ -11,7 +11,7 @@ Two sources, kept apart so every ground says where it came from:
         grounds and the like are left out. These are points, unchecked, and some are only a name on a phone map.
 A place within 150 m of an OpenStreetMap ground is the same ground: its name fills a missing one.
 Only grounds inside the state's own boundary (the LGD/NIC boundary drawn on the map) are kept."""
-import json, math, re, collections
+import hashlib, json, math, re, collections
 from pathlib import Path
 import pyarrow.parquet as pq
 from shapely import wkb
@@ -69,6 +69,13 @@ def kind_place(name, cat):
     if cat == 'stadium_arena': return 'stadium'
     return 'open'
 
+def gid(oid):  # a short, stable id from the Overture id, so saved networks keep their grounds after a rebuild
+    return hashlib.sha1(oid.encode()).hexdigest()[:8]
+
+# Wikipedia's articles on Sikkim's sports venues (prep/fetch_wiki_grounds.py): a ground they describe is
+# marked with the article; a venue with an article and coordinates but missing from both maps is added
+WIKI = json.loads((ROOT / 'data' / 'raw' / 'wiki' / 'grounds_sikkim.json').read_text(encoding='utf-8')) if (ROOT / 'data' / 'raw' / 'wiki' / 'grounds_sikkim.json').exists() else []
+
 out = []
 for st, name in STATES.items():
     sd = [d for d in DIST if d[1] == st]; border = unary_union([d[3] for d in sd])
@@ -85,7 +92,7 @@ for st, name in STATES.items():
         nm = ((r['names'] or {}).get('primary') or t.get('name') or '').strip()
         a = round(area_m2(g, c.y)) if g.geom_type in ('Polygon', 'MultiPolygon') else None
         if a is not None and a < 300 and not nm: continue   # a court or a strip, not a ground
-        osm.append({'k': k, 'n': nm, 'x': round(c.x, 5), 'y': round(c.y, 5), 'a': a, 's': 'osm', 'sp': t.get('sport') or '', 'g': g, 'd': where(c)})
+        osm.append({'id': gid(r['id']), 'k': k, 'n': nm, 'x': round(c.x, 5), 'y': round(c.y, 5), 'a': a, 's': 'osm', 'sp': t.get('sport') or '', 'g': g, 'd': where(c)})
     # a stadium area usually holds its own pitch: keep one, the stadium, with the pitch's sport and the larger name
     osm.sort(key=lambda o: o['k'] != 'stadium')
     keep = []
@@ -117,9 +124,24 @@ for st, name in STATES.items():
             if r['confidence'] > dup['c']: dup.update(x=round(p.x, 5), y=round(p.y, 5), c=round(r['confidence'], 2), d=where(p))
             continue
         ds = sorted({s['dataset'] for s in r['sources'] if s['dataset'] != 'Overture'})
-        out.append({'k': kind_place(nm, cat), 'n': nm, 'x': round(p.x, 5), 'y': round(p.y, 5), 'a': None, 's': 'pl', 'c': round(r['confidence'], 2), 'via': ', '.join(ds), 'd': where(p)}); places += 1
+        out.append({'id': gid(r['id']), 'k': kind_place(nm, cat), 'n': nm, 'x': round(p.x, 5), 'y': round(p.y, 5), 'a': None, 's': 'pl', 'c': round(r['confidence'], 2), 'via': ', '.join(ds), 'd': where(p)}); places += 1
     for o in keep:
         o.pop('g'); o.pop('also', None); out.append(o)
+    wadd = 0
+    for w in WIKI:
+        p = Point(w['lon'], w['lat'])
+        if not border.buffer(0.01).contains(p): continue
+        def near_km(o): return ((o['x'] - p.x) * 99.0) ** 2 + ((o['y'] - p.y) * 111.2) ** 2
+        cand = sorted((o for o in out if o['d'] is not None or True), key=near_km)
+        wk = kind_place(w['title'], 'stadium_arena' if 'stadium' in w['title'].lower() else '')
+        hit = next((o for o in cand[:5] if near_km(o) < 0.8 ** 2 and (o['k'] in ('stadium', 'cricket', 'football', 'multi') or w['title'].split()[0].lower() in o['n'].lower())), None)
+        if hit:
+            hit['w'] = w['title']
+            if hit['k'] == 'open' and wk != 'open': hit['k'] = wk
+            if not hit['n']: hit['n'] = w['title']
+        else:
+            out.append({'id': gid('wiki:' + w['title']), 'k': wk if wk != 'open' else 'stadium', 'n': w['title'], 'x': round(p.x, 5), 'y': round(p.y, 5), 's': 'wiki', 'w': w['title'], 'd': where(p)}); wadd += 1
+    print(name, 'Wikipedia venues', len(WIKI), '| added', wadd)
     print(name, 'OpenStreetMap grounds', len(keep), '| places added', places)
 
 for o in out:

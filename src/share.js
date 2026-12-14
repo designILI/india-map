@@ -22,7 +22,7 @@ const SHK_R = Object.fromEntries(Object.entries(SHK).map(([a, b]) => [b, a]));
 const shSame = (a, b) => JSON.stringify(a === undefined ? null : a) === JSON.stringify(b === undefined ? null : b);
 const shCol = c => { const i = PAL.indexOf(c), j = NET_PAL.indexOf(c); return i >= 0 ? i : j >= 0 ? -1 - j : c; };
 const shColR = (c, pal) => typeof c === 'number' ? (c >= 0 ? PAL[c] : NET_PAL[-1 - c]) || pal[0] : c;
-const shIx = code => { const p = SCH_BY.get(code); return p ? p.i.toString(36) : '~' + code; };
+const shIx = code => { const p = code.startsWith('g:') ? null : SCH_BY.get(code); return p ? p.i.toString(36) : '~' + code; }; // a ground keeps its id: '~g:1a2b3c4d'
 const shCode = t => t[0] === '~' ? t.slice(1) : (SCH_IX[parseInt(t, 36)] || {}).code;
 const shDel = ids => { const a = [...ids].sort((x, y) => x - y); let l = 0; return a.map(v => { const d = v - l; l = v; return d.toString(36); }).join('.'); };
 const shUndel = t => { let l = 0; return t ? t.split('.').map(d => (l += parseInt(d, 36))) : []; };
