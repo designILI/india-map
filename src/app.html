@@ -85,6 +85,52 @@ body.xsch #explore>:not(.xmode):not(#xs){display:none!important}
 #xsSetsP{max-height:60vh;overflow:auto;min-width:280px}
 .xsbdt summary{cursor:pointer;font-size:14px;margin-top:6px}
 .cv .row.on path{stroke:var(--ink);stroke-width:1.5}
+/* sign in, guide, feedback */
+body.locked>:not(#gate):not(script){visibility:hidden}
+#gate[hidden],#tour[hidden],#fbDlg[hidden]{display:none}
+#gate{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 30% 20%,#2E6F95 0,#16233B 60%)}
+#gateCard{background:#F8F6F1;color:#16233B;border-radius:14px;padding:24px 26px 18px;width:min(380px,100%);box-shadow:0 18px 50px rgba(0,0,0,.35);color-scheme:light}
+#gateCard .gbrand{display:flex;gap:10px;align-items:center}.gbrand b{font-size:24px;display:block;line-height:1}.gbrand small{color:#5B6170}
+#gateCard h2{margin:18px 0 8px;font-size:20px}#gateCard label{display:block;font-weight:600;font-size:14px;margin:10px 0 4px}#gateCard input{width:100%;box-sizing:border-box;padding:8px 10px;font-size:16px;border:1px solid #CBC2B0;border-radius:6px;background:#fff;color:#16233B;border-color:#CBC2B0}
+#gateCard button{width:100%;margin-top:6px}#gateMsg{color:#B91C1C;font-size:14px;min-height:1.2em;margin:6px 0 0}
+.shake{animation:shake .4s}@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.pwr{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12.5px;color:var(--muted);margin:14px 0 0}#gateCard .pwr{color:#5B6170}
+.kbu{display:inline-flex;align-items:center;gap:6px}.kbu img{display:block;height:28px;width:auto}.kbu b{font:800 13px/1 'Source Sans 3',Arial,sans-serif;letter-spacing:.08em;background:#16233B;color:#F8F6F1;border-radius:4px;padding:4px 7px}.kbu img+b{display:none}
+#pwr{justify-content:flex-end;margin:0;flex:none}#pwr .kbu img{height:18px}#pwr .kbu b{font-size:11px;padding:3px 6px}
+#userM>summary{list-style:none;cursor:pointer;display:flex;border:0;background:none;padding:0;min-height:0}#userM>summary::after{display:none}#userM summary::-webkit-details-marker{display:none}#userM .ddp{left:auto;right:0;min-width:180px}#ava{width:34px;height:34px;border-radius:50%;background:var(--accent);color:#16233B;font-weight:800;display:flex;align-items:center;justify-content:center}
+@media(max-width:1560px){.brand small{display:none}}
+@media(max-width:700px){#helpBar button{padding:0 8px;font-size:13px;min-height:32px}#ava{width:30px;height:30px}}
+#guideB{border-color:var(--accent)!important}
+#tour{position:fixed;inset:0;z-index:40;pointer-events:none}
+#tour .tb{position:fixed;pointer-events:auto;background:transparent}
+#tourHole{position:fixed;border-radius:10px;box-shadow:0 0 0 200vmax rgba(8,14,26,.62);outline:3px solid var(--accent);outline-offset:0;pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s;animation:pulse 1.8s ease-in-out infinite}
+#tourHole.none{outline:0;animation:none}
+@keyframes pulse{50%{outline-color:rgba(232,121,43,.35)}}
+#tourCard{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 28px));background:var(--panel);color:var(--ink);border-radius:12px;padding:12px 16px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35);opacity:0;transition:opacity .2s}
+#tourCard.show{opacity:1}#tourCard h3{font-size:19px;margin:8px 0 6px}#tourCard p{margin:0 0 8px;font-size:15px}#tourCard .try{background:var(--soft);border-radius:6px;padding:6px 9px}
+.tlv{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);font-weight:600}.tbadge{font-size:18px}.tx{margin-left:auto;min-height:30px;width:30px;padding:0;border-radius:50%;font-size:18px;line-height:1}
+.tbar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}.tbar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tnav{display:flex;align-items:center;gap:8px;margin-top:10px}.tnav .sp{flex:1}.tdots{display:flex;gap:5px}.tdots i{width:7px;height:7px;border-radius:50%;background:var(--line)}.tdots i.d{background:var(--accent);opacity:.5}.tdots i.c{background:var(--accent)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#16233B;font-weight:700}
+.tok{color:#2F7D32;font-weight:700}#tourCard.pop{animation:pop .45s}@keyframes pop{40%{transform:scale(1.04)}}
+#tourCard.nudge{animation:shake .35s}
+#tourCard.cel{text-align:center;width:min(400px,calc(100vw - 28px))}#tourCard.cel .tnav{text-align:left}.cbadge{font-size:54px;line-height:1.1;margin-top:6px;animation:pop .6s}.clv{color:var(--muted);font-weight:600;font-size:13px;margin:6px 0 0!important}
+.cprog{display:flex;justify-content:center;gap:6px;margin:10px 0}.cprog span{font-size:20px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--line);filter:grayscale(1);opacity:.45}.cprog span.on{background:var(--soft);filter:none;opacity:1}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:70}
+#fbDlg{position:fixed;inset:0;z-index:45;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
+.fbc{position:relative;background:var(--panel);color:var(--ink);border-radius:12px;width:min(620px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.fbc .tx{position:absolute;right:12px;top:12px}.fbc h2{font-size:22px;margin:0 34px 4px 0}
+.fbc fieldset{border:0;padding:0;margin:12px 0 0}.fbc legend{font-weight:700;padding:0;margin-bottom:6px}
+.faces{display:flex;gap:6px;flex-wrap:wrap}.face{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:84px;padding:6px 4px;border-radius:10px;transition:transform .15s}.face span{font-size:28px;line-height:1.1;filter:grayscale(.6);transition:filter .15s,transform .15s}.face small{font-size:12px;color:var(--muted)}
+.face:hover span{filter:none;transform:scale(1.12)}.face.on{border-color:var(--accent);background:var(--soft);transform:translateY(-2px)}.face.on span{filter:none;transform:scale(1.2)}
+.fsay{min-height:1.2em;margin:4px 0 0;font-size:14px;color:var(--ink)}
+.fl2{display:block;font-weight:700;margin:12px 0 4px}.fbrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.fbrow .fl2{margin:12px 0 4px;width:100%}.fbrow input{flex:1;min-width:160px;width:auto}
+.fbc .filebtn{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:6px;padding:0 9px;min-height:32px;font-size:13px;cursor:pointer}
+#fbRec.rec{background:#B91C1C;border-color:#B91C1C;color:#fff}
+.shots{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.shot{position:relative}.shot img{height:72px;border:1px solid var(--line);border-radius:6px;display:block}.shot button{position:absolute;top:-8px;right:-8px;min-height:22px;width:22px;padding:0;border-radius:50%;font-size:14px}
+#fbVoice{display:inline-flex;gap:6px;align-items:center}#fbVoice audio{height:32px}
+.fbthx{text-align:center;padding:10px 0}
+
 .xgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-width:0}
 .card.wide{grid-column:1/-1}
@@ -315,7 +361,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 @media(prefers-reduced-motion:reduce){#info{animation:none}}
 </style>
 </head>
-<body>
+<body class="locked">
 <header>
  <h1 class="brand"><a href="#/" id="home" title="Back to the start: the map of India"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#F8F6F1" stroke-width="2.5"><rect x="4" y="9" width="32" height="22" rx="2"/><path d="M20 9v22"/><circle cx="20" cy="20" r="4.5"/></g></svg><span>Pitchmap</span><small>Find the next pitch</small></a></h1>
  <nav id="crumbs" aria-label="Where you are">
@@ -326,7 +372,9 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  </nav>
  <span class="vseg" role="group" aria-label="View"><button id="vMap" class="on" aria-pressed="true">Map</button><button id="vExp" aria-pressed="false">Explore data</button></span>
  <button id="repT" data-act="rep" aria-pressed="false" aria-controls="rep" title="Open or close the in-depth figures and charts from the two football reports for what you are looking at">Football reports</button>
+ <div class="bar" id="helpBar"><button id="guideB" title="A short step-by-step guide to Pitchmap">Guide</button><button id="fbB" title="Tell us what works and what does not">Feedback</button></div>
  <div class="bar"><button id="projB" title="Save your work as a project, open a saved one, or start a new one">Projects</button><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button></div>
+ <details class="dd" id="userM"><summary aria-label="Your account" title="Your account"><span id="ava">K</span></summary><div class="ddp"><span class="note" style="margin:0" id="who"></span><button class="sm" id="signOut">Sign out</button></div></details>
 </header>
 <main>
 <section id="stage">
@@ -363,6 +411,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div id="hint">Scroll or pinch to zoom the map, drag to move it. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
  </div>
  <p id="credit"></p>
+ <p id="pwr" class="pwr"></p>
 </section>
 <aside>
  <section class="box" id="info"></section>
@@ -452,6 +501,15 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <aside id="rep" hidden tabindex="-1" aria-label="From the football reports"><div class="rh"><div><h2 id="repH"></h2><p class="lbl">From the football reports <button class="ib" data-i="reports" aria-label="About the football reports panel">i</button></p></div><button id="repX" class="sm" aria-label="Close">Close</button></div><div id="repB"></div></aside>
 <div id="tip"></div>
 <div id="ipop" role="dialog" aria-modal="false" hidden><div id="ipopB"></div><button id="ipopX" class="sm" aria-label="Close">Close</button></div>
+<div id="gate"><div id="gateCard" role="dialog" aria-modal="true" aria-labelledby="gateH">
+ <div class="gbrand"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="#16233B" stroke-width="2.5"><rect x="4" y="9" width="32" height="22" rx="2"/><path d="M20 9v22"/><circle cx="20" cy="20" r="4.5"/></g></svg><div><b>Pitchmap</b><small>Find the next pitch</small></div></div>
+ <h2 id="gateH">Sign in</h2>
+ <form id="gateF"><label for="gateU">Name</label><input id="gateU" type="text" autocomplete="username" autocapitalize="none" required><label for="gatePw">Password</label><input id="gatePw" type="password" autocomplete="current-password" required><p id="gateMsg" role="alert"></p><button class="primary" type="submit">Sign in</button></form>
+ <p class="note">First time here? After signing in, a short guide shows you around.</p>
+ <p class="pwr" id="gatePwr"></p>
+</div></div>
+<div id="tour" hidden><div class="tb"></div><div class="tb"></div><div class="tb"></div><div class="tb"></div><div id="tourHole"></div><div id="tourCard" role="dialog" aria-live="polite" aria-label="Guide"></div></div>
+<div id="fbDlg" hidden><div class="fbc" role="dialog" aria-modal="true" aria-label="Feedback"><button class="tx" id="fbX" aria-label="Close">×</button><div id="fbBody"></div></div></div>
 <div id="modal" hidden><div class="card" role="dialog" aria-modal="true"><div id="mbody"></div><div class="row" style="justify-content:flex-end;margin-top:10px"><button id="mclose">Close</button></div></div></div>
 <!--VENDOR-->
 <!--DATA-->

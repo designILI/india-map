@@ -5,6 +5,13 @@
 
 Pitchmap is a single-file map of India. Open `index.html` in any browser; it needs no internet.
 
+## Sign in, guide and feedback
+
+- **Sign in.** The page opens on a sign-in screen. For now there is one account; more can be added as extra entries in `users` at the top of `src/guide.js` (each with a name and the SHA-256 of `name:password`). This is a simple gate, not real security: everything, data included, is inside the page, so anyone who can download `index.html` can read it.
+- **Guide.** The first time someone signs in, a guide takes them through Pitchmap in 6 levels: find your way, see the schools, build a school network, group places, explore the data, save and share. Each step lights up one part of the page and fades the rest; clicks outside it are held back. Where a step says "Try it", the guide waits for the person to do it, ticks it off and moves on (or they can skip the step). Each level ends with a small celebration and a row of badges; the last one says they are ready to explore. **Guide** at the top starts it again; × or Esc closes it.
+- **Feedback** (top bar, and at the end of the guide): two rows of faces to rate how easy and how friendly it is, a comment box, a voice note (up to 2 minutes, recorded in the browser), pictures (the map as it is now, an attached image, or one pasted in), and an optional name and email. **Save my feedback** downloads one HTML file holding all of it, ready to attach to an email or message. With a contact address set in `src/guide.js`, the button reads **Send to us** and also opens an email to that address. **Contact us** is in the same panel.
+- **Powered by KBU** shows on the sign-in screen, the end of the guide, the feedback panel and under the map. To show the logo, put the file next to `index.html` and set `logo` at the top of `src/guide.js` to its name; until then a text badge stands in.
+
 - **One continuous map.** Scroll or pinch to zoom, drag to move. You can zoom in to a few metres per pixel, close enough to see the distance between neighbouring schools. A pinch anywhere on the page zooms only the map, never the page, even when the map is already at its nearest or farthest zoom. The +, −, **India** and **Fit state** buttons do the same. A small overview of India appears in the corner when you zoom in; click or drag on it to jump.
 - **Open a state** by clicking it. The map flies into the state, dims the rest of India, and the panel shows the state's population. Click a district for its population.
 - **Move between states without going back.** Click a neighbouring state on the map, use a neighbour button in the panel, pick a state from the list at the top, or press **←** / **→** (or the ‹ › buttons) for the previous or next state.
