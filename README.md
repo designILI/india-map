@@ -74,13 +74,13 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 
 ## Look and type
 
-- **Colours come from the KBU logo**, and every colour has one job (after Gallardo's "a colour for every job", Adobe's consistency, legibility and context, and Smashing Magazine's advice to build the palette from the logo and keep one colour for everything you can click):
-  - **Monastery aubergine** `#1C032B`: text and the top bar.
-  - **Prayer-hall plum** `#6E5B7B`: everything you can click or that is switched on (buttons, chips, the open view). One interactive colour makes the page predictable.
-  - **Rhododendron rose** `#C48397`: a sparing highlight on the dark top bar (the guide button, the open project, the guide's spotlight ring). Never used for text on a light background.
-  - **Butter-lamp cream** `#FBF7EE` and white: the page and the panels, calm and easy on the eyes.
+- **Colours: Indigo and marigold**, chosen from five options. Pitchmap's colours are its own; KBU appears only as the "Powered by" partner logo. Every colour has one job (after Gallardo's "a colour for every job", Adobe's consistency, legibility and context, and Smashing Magazine's advice that blue reads as trust for data tools, that one colour for everything you can click makes a predictable journey, and that strong colours are used sparingly):
+  - **Night indigo** `#1F2657`: the top bar. **Ink** `#1A1F3D`: text.
+  - **Indigo** `#3446A6`: everything you can click or that is switched on (buttons, chips, the open view). White on indigo is 8.2 to 1.
+  - **Marigold** `#F2A922`: a sparing, festive highlight on dark backgrounds (the guide button, the open project, the guide's spotlight ring, the football reports when open, celebrations). Never used for text on a light background.
+  - **Cotton** `#F8F6F1` and white: the page and the panels, calm and easy on the eyes.
   - Green and red are kept for right and wrong only, and always come with a tick, a cross or words, never colour alone.
-  - Every text colour meets WCAG AA contrast (the lowest pair is 5.7 to 1). Dark mode uses the same names with lightened steps, chosen and checked separately, not an automatic flip.
+  - Every text colour meets WCAG AA contrast (the lowest pair is 5.4 to 1). Dark mode uses the same names with lightened steps, chosen and checked separately, not an automatic flip.
   - Group colours are 8 hues picked to sit with the brand and checked with a colour-blindness validator in light and dark mode (each neighbouring pair stays apart for red-green and blue-yellow colour blindness).
 - **Icons before words.** One set of line icons (drawn in the page's own colours, so they follow light and dark mode): map and chart for the two views, a ball for the football reports, a compass for the guide, a speech bubble for feedback, a folder for projects, arrows for undo and redo, house, frame and camera on the map. Every icon-only button has a name for screen readers and a tooltip. Where a word does the job better than a picture (a measure's name, a place), the word stays.
 - **Less at once.** Things used less often sit one click away: rarely used map layers under **More**, and the sidebar folds into sections (Find, Groups, School networks, All states and districts, Sources), each with an icon and, for groups and networks, a count. Sections open by themselves when needed (School networks when you turn on Schools, Groups when clicks start adding to a group, and whichever one the guide is pointing at), and the ones you open stay open.

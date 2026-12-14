@@ -41,7 +41,7 @@ function confetti(ms = 1600) {
   const c = document.createElement('canvas'), W = innerWidth, H = innerHeight, k = devicePixelRatio || 1;
   c.className = 'confetti'; c.width = W * k; c.height = H * k; document.body.append(c);
   const g = c.getContext('2d'); g.scale(k, k);
-  const cols = ['#C48397', '#6E5B7B', '#F3EBD4', '#1C032B', '#E7B9C6', '#A892BC'];
+  const cols = ['#F2A922', '#3446A6', '#F8F6F1', '#1A1F3D', '#7D8AD6', '#F7CE6B'];
   const P = Array.from({length: 140}, () => ({x: W / 2 + (Math.random() - 0.5) * 160, y: H * 0.42, vx: (Math.random() - 0.5) * 14, vy: -6 - Math.random() * 10, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: cols[Math.floor(Math.random() * cols.length)]}));
   const t0 = performance.now();
   const step = t => { const dt = t - t0; g.clearRect(0, 0, W, H);
@@ -220,7 +220,7 @@ async function fbRec() {
 function fbFile() { // one HTML file with everything in it, easy to attach to an email or a message
   const d = new Date(), when = d.toLocaleString(), name = $('#fbName').value.trim(), mail = $('#fbMail').value.trim(), txt = $('#fbTxt').value.trim();
   const where = `${S.view === 'explore' ? 'Explore data' : 'Map'}${S.focus != null ? ', ' + ST.get(S.focus).name : ''}`;
-  const html = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Pitchmap feedback ${esc(when)}</title><body style="font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1C032B">
+  const html = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Pitchmap feedback ${esc(when)}</title><body style="font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1A1F3D">
 <h1>Pitchmap feedback</h1><p><b>When:</b> ${esc(when)}<br><b>From:</b> ${esc(name || 'not given')}${mail ? ' &lt;' + esc(mail) + '&gt;' : ''}<br><b>Signed in as:</b> ${esc((curUser() || {}).name || '')}<br><b>Was on:</b> ${esc(where)}</p>
 <p><b>How easy:</b> ${FBK.ease != null ? EASE[FBK.ease].join(' ') + ` (${FBK.ease + 1} of 5)` : 'not rated'}<br><b>How friendly:</b> ${FBK.friendly != null ? FRIEND[FBK.friendly].join(' ') + ` (${FBK.friendly + 1} of 5)` : 'not rated'}</p>
 <h2>Comments</h2><p style="white-space:pre-wrap">${esc(txt || '(none)')}</p>

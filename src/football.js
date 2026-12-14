@@ -213,7 +213,7 @@ function planMapCanvas(dIds, wpx, maxH, labels) {
       const q = DB.get(id), x = tx((q[0][0] + q[1][0]) / 2), y = ty((q[0][1] + q[1][1]) / 2), nm = D.get(id).name, w = c.measureText(nm).width / 2 + 3, h = wpx / 140;
       if (placed.some(p => Math.abs(p[0] - x) < w + p[2] && Math.abs(p[1] - y) < h * 2)) continue;
       placed.push([x, y, w]);
-      c.lineWidth = wpx / 300; c.strokeStyle = '#FFFFFF'; c.fillStyle = '#1C032B'; c.strokeText(nm, x, y); c.fillText(nm, x, y);
+      c.lineWidth = wpx / 300; c.strokeStyle = '#FFFFFF'; c.fillStyle = '#1A1F3D'; c.strokeText(nm, x, y); c.fillText(nm, x, y);
     }
   }
   return cvs;
