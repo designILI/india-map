@@ -1147,7 +1147,7 @@ const anyPlaces = () => S.lay.cap || S.lay.big || S.lay.hq || S.lay.town;
 // government schools (UDISE+, located by NCOG), by the highest stage taught; ok = location lies in its own district
 if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1];
 const SCHD = JSON.parse($('#sch').textContent), SCH_ST = new Set(SCHD.states);
-const SCH_LV = [{n: 'Primary', d: 'classes I–V', c: '#D7A8CF'}, {n: 'Upper primary', d: 'up to class VIII', c: '#A9549E'}, {n: 'Secondary', d: 'up to class X', c: '#6E1F66'}, {n: 'Higher secondary', d: 'up to class XII', c: '#3A0A36'}];
+const SCH_LV = [{n: 'Primary', d: 'classes I–V', c: '#8494E4'}, {n: 'Upper primary', d: 'up to class VIII', c: '#5D72D4'}, {n: 'Secondary', d: 'up to class X', c: '#2E3F9E'}, {n: 'Higher secondary', d: 'up to class XII', c: '#151B4D'}];
 const SCHP = (() => { const P = SCHD.p, o = []; let lx = 0, ly = 0;
   for (let i = 0; i < P.x.length; i++) { lx += P.x[i]; ly += P.y[i]; const [x, y] = proj([lx / 1e4, ly / 1e4]); o.push({i, x, y, lon: lx / 1e4, lat: ly / 1e4, lv: P.s[i] >> 1, ok: P.s[i] & 1, name: P.n[i], code: P.c[i], d: P.d[i], b: P.b[i], g: P.g[i], t: P.t[i]}); }
   return o.sort((a, b) => a.lv - b.lv); })();
