@@ -148,7 +148,7 @@ button.pri{background:var(--accent);border-color:var(--accent);color:var(--on-ac
 .shpick{display:grid;gap:6px}.shopt{display:grid;grid-template-columns:auto auto 1fr;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer}.shopt:has(input:checked){border-color:var(--accent);background:var(--soft)}.shopt small{display:block;color:var(--muted);font-size:12.5px}.shi{font-size:22px}
 .shbtns{display:flex;flex-wrap:wrap;gap:8px}.shb{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}.shb:hover{border-color:var(--accent)}.shb span{font-size:18px}.shb.pri{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}.shb[disabled]{opacity:.45;cursor:not-allowed}
 #shQR{margin-top:10px;text-align:center}#shQR svg{width:220px;height:220px;background:#fff;border-radius:8px}
-#shDlg textarea#shNote{min-height:0;height:auto;font:inherit;font-size:15px;resize:vertical}#shLink{width:100%;margin-top:10px;font-size:12.5px;color:var(--muted)}#shDlg textarea,#shDlg input[type=text]{width:100%}
+#shDlg #shNote{font:inherit;font-size:15px}#shLink{width:100%;margin-top:10px;font-size:12.5px;color:var(--muted)}#shDlg textarea,#shDlg input[type=text]{width:100%}
 .shcnt{margin:10px 0 0;font-weight:600}.shsum{margin:10px 0 14px;padding-left:4px;list-style:none;display:grid;gap:6px}
 #fbDlg{position:fixed;inset:0;z-index:45;background:rgba(10,17,30,.55);display:flex;align-items:center;justify-content:center;padding:12px}
 .fbc{position:relative;background:var(--panel);color:var(--ink);border-radius:12px;width:min(620px,100%);max-height:calc(100vh - 24px);overflow:auto;padding:16px 20px 14px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -632,6 +632,7 @@ const NEIGH = new Map();
 /* ---------- state ---------- */
 const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, nets: [], activeNet: null, unit: 'km', folds: {}, sortI: ['p11', -1], sortS: ['p11', -1]};
+const S0 = JSON.parse(JSON.stringify(S)); /* the defaults, for short share links */
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
   if (o.towns === false && !o.lay) o.lay = {cap: 0, big: 0, hq: 0, town: 0};
