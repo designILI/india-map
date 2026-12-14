@@ -1,6 +1,6 @@
 /* ---------- small SVG charts (strings, so they also go into the PDF) and the "From the reports" panel ---------- */
 const TXC = c => ({'#257de0': '#1b5fb0', '#f47230': '#b84f16', '#00b894': '#00775f', '#f2a600': '#8a5d00'})[c] || c;
-const VC = {a: '#257de0', b: '#f47230', c: '#00b894', d: '#f2a600', ink: '#16233B', mut: '#5B6170', grid: '#EEE8DC', track: '#F2EDE3'};
+const VC = {a: '#257de0', b: '#f47230', c: '#00b894', d: '#f2a600', ink: '#1C032B', mut: '#5B6170', grid: '#EEE8DC', track: '#F2EDE3'};
 const SEQ = ['#0e3d7e', '#1b64be', '#338ced', '#84b9f3', '#cce3fd'];
 const xe = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const svgT = (x, y, t, o = {}) => `<text x="${x}" y="${y}" font-size="${o.s || 12}" font-weight="${o.w || 400}" fill="${o.c || VC.ink}"${o.a ? ` text-anchor="${o.a}"` : ''} font-family="'Source Sans 3', Arial, sans-serif">${xe(t)}</text>`;

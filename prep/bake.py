@@ -23,7 +23,13 @@ data = js(json.loads((ROOT / "data" / "india.topo.json").read_text(encoding="utf
        js(json.loads((ROOT / "data" / "schools.json").read_text(encoding="utf-8")), "sch")
 assert "<!--VENDOR-->" in html and "<!--DATA-->" in html
 assert "/*EXPLORE*/" in html
+import base64
+def data_uri(name):
+    return "'data:image/png;base64," + base64.b64encode((ROOT / "assets" / name).read_bytes()).decode() + "'"
 html = html.replace("/*EXPLORE*/", (ROOT / "src" / "explore.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "football.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "reports.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "schools.js").read_text(encoding="utf-8") + "\n" + (ROOT / "src" / "guide.js").read_text(encoding="utf-8"))
+for tag, name in (("/*KBU_LOGO*/''", "kbu-logo.png"), ("/*KBU_MARK*/''", "kbu-mark.png")):
+    assert html.count(tag) == 1, tag
+    html = html.replace(tag, data_uri(name))
 out = html.replace("<!--VENDOR-->", libs).replace("<!--DATA-->", data)
 (ROOT / "index.html").write_text(out, encoding="utf-8")
 print(f"wrote index.html ({len(out.encode()) / 1024:.0f} KB)")

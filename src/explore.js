@@ -258,7 +258,7 @@ function renderExplore() {
 }
 
 const fitTxt = (t, w, size = 12, weight = 400) => { if (tw(t, size, weight) <= w) return t; while (t.length > 3 && tw(t + '…', size, weight) > w) t = t.slice(0, -1); return t.trimEnd() + '…'; };
-const inkOn = c => c.startsWith('#') && lum(c) > 0.3 ? '#16233B' : '#FFFFFF';
+const inkOn = c => c.startsWith('#') && lum(c) > 0.3 ? '#1C032B' : '#FFFFFF';
 /* ranked bars */
 function rankChart(el, us, val, m, allV, sc, lvl) {
   const o = [...us].sort((a, b) => (val(a) - val(b)) * (X.asc ? 1 : -1));
@@ -640,6 +640,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#ipop'
 
 /* ---------- switching views ---------- */
 function setView(v) {
+  if (S.view !== v) note('');
   S.view = v; document.body.classList.toggle('xview', v === 'explore');
   $('#vMap').classList.toggle('on', v !== 'explore'); $('#vExp').classList.toggle('on', v === 'explore');
   $('#vMap').setAttribute('aria-pressed', v !== 'explore'); $('#vExp').setAttribute('aria-pressed', v === 'explore');

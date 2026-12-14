@@ -3,12 +3,14 @@
    h is the SHA-256 (hex) of "name:password", in lower case. */
 const KBU = {
   org: 'KBU',
-  logo: '', // e.g. 'kbu-logo.png': put the file next to index.html and name it here; until then a text badge shows
+  logo: /*KBU_LOGO*/'', // full logo (mountains and name); filled in from assets/kbu-logo.png when the page is built
+  mark: /*KBU_MARK*/'', // the mountains alone, for small places; from assets/kbu-mark.png
   contact: '', // the address feedback goes to; empty means "download the feedback file and send it to us"
   users: [{u: 'kbu', h: 'ad4e0d0a275140a43dc567ad8a0d7a1ef9f15cfc18186faccb5833cc46d8165d', name: 'KBU'}],
 };
-const kbuLogo = (h = 28) => `<span class="kbu">${KBU.logo ? `<img src="${esc(KBU.logo)}" alt="${esc(KBU.org)}" height="${h}" onerror="this.remove()">` : ''}<b>${esc(KBU.org)}</b></span>`;
-const poweredBy = () => `<p class="pwr">Powered by ${kbuLogo()}</p>`;
+const kbuLogo = (h = 28) => h >= 40 && KBU.logo ? `<span class="kbu big"><img src="${KBU.logo}" alt="${esc(KBU.org)}: Khangchendzonga Buddhist University" height="${h}"></span>`
+  : `<span class="kbu">${KBU.mark ? `<img src="${KBU.mark}" alt="" height="${h}">` : ''}<b>${esc(KBU.org)}</b></span>`;
+const poweredBy = () => `<p class="pwr">Powered by ${kbuLogo(56)}</p>`;
 
 /* ---------- sign in ---------- */
 const USER_KEY = 'pitchmap.user';
@@ -39,7 +41,7 @@ function confetti(ms = 1600) {
   const c = document.createElement('canvas'), W = innerWidth, H = innerHeight, k = devicePixelRatio || 1;
   c.className = 'confetti'; c.width = W * k; c.height = H * k; document.body.append(c);
   const g = c.getContext('2d'); g.scale(k, k);
-  const cols = ['#E8792B', '#2E6F95', '#5B8C3A', '#C9A227', '#B5467B', '#2A9D8F'];
+  const cols = ['#C48397', '#6E5B7B', '#F3EBD4', '#1C032B', '#E7B9C6', '#A892BC'];
   const P = Array.from({length: 140}, () => ({x: W / 2 + (Math.random() - 0.5) * 160, y: H * 0.42, vx: (Math.random() - 0.5) * 14, vy: -6 - Math.random() * 10, r: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.4, w: 6 + Math.random() * 6, h: 4 + Math.random() * 4, c: cols[Math.floor(Math.random() * cols.length)]}));
   const t0 = performance.now();
   const step = t => { const dt = t - t0; g.clearRect(0, 0, W, H);
@@ -73,17 +75,17 @@ const STEPS = [
   {l: 2, el: '#netFind', t: 'Pick schools', b: '<p>A <b>school network</b> is a set of schools you choose: the schools one coach could serve, say.</p><p>Click schools on the map to add them, or type a school\'s name here.</p><p class="try">Try it: add two schools.</p>', before: () => { if (!S.lay.sch) { S.lay = {...S.lay, sch: 1}; update(); } }, done: () => S.nets.some(n => n.codes.length >= 2)},
   {l: 2, el: '#nets', t: 'Join them up', b: '<p>Your network\'s card. Under <b>Join</b>, choose how lines are drawn: the shortest lines, in your order, a closed loop, or <b>My own links</b>, where each click links to the last school and clicking the first one again closes the loop.</p><p>The card adds up the children, boys, girls and teachers, and the distances.</p>'},
   {l: 2, el: '#dLine', up: 1, t: 'Straight line or by road', b: '<p>Distances can be measured straight across, or <b>by road</b> along the mapped roads. In the hills the road is often two or three times longer.</p>'},
-  {l: 3, el: '#mode', up: 1, t: 'Make a group', b: '<p>A <b>group</b> is a set of states or districts, such as the districts where you plan to work.</p><p class="try">Try it: set <b>Clicking the map</b> to <b>adds it to a group</b>.</p>', before: () => { setView('map'); }, done: () => S.mode === 'add'},
+  {l: 3, el: '#mode', up: 1, t: 'Make a group', b: '<p>A <b>group</b> is a set of states or districts, such as the districts where you plan to work.</p><p class="try">Try it: set the pointer menu to <b>Click adds to a group</b>.</p>', before: () => { setView('map'); }, done: () => S.mode === 'add'},
   {l: 3, el: '#mapwrap', t: 'Click places to add them', b: '<p>Now click a state, or a district inside an open state. It takes the group\'s colour. Click it again to take it out.</p><p class="try">Try it: add one place.</p>', done: () => S.groups.some(g => g.items.length)},
-  {l: 3, el: '#groups', t: 'Your group', b: '<p>The group shows its people and children. You can rename it, change its colour, and put school networks inside it.</p><p>When you are done adding, set <b>Clicking the map</b> back to <b>opens the place</b>.</p>'},
-  {l: 4, el: '.vseg', t: 'Explore the data', b: '<p><b>Explore data</b> turns the map into charts and tables for the same places.</p><p class="try">Try it: click <b>Explore data</b>.</p>', done: () => S.view === 'explore'},
+  {l: 3, el: '#groups', t: 'Your group', b: '<p>The group shows its people and children. You can rename it, change its colour, and put school networks inside it.</p><p>When you are done adding, set the pointer menu back to <b>Click opens a place</b>.</p>'},
+  {l: 4, el: '.vseg', t: 'Explore the data', b: '<p><b>Explore data</b> turns the map into charts and tables for the same places.</p><p class="try">Try it: click <b>Explore data</b> (the chart icon).</p>', done: () => S.view === 'explore'},
   {l: 4, el: '.xmode', t: 'Places or schools', b: '<p><b>Places and people</b> compares states and districts. <b>Schools</b> compares your groups, networks and states school by school.</p><p class="try">Try it: click <b>Schools</b>.</p>', done: () => X.mode === 'schools'},
   {l: 4, el: '#xs .xbar', t: 'Choose what to compare', b: '<p>Tick the sets to compare, and narrow them by stage, size of school and distance. Everything below changes as you go.</p>'},
   {l: 4, el: '#xsFind', up: 1, t: 'Key findings', b: '<p>The most useful facts, worked out for you, then how each selection was made, the numbers side by side, charts, and every school in a table you can download.</p>'},
   {l: 5, el: '#projB', t: 'Keep your work', b: '<p><b>Projects</b> saves everything under a name, so you can come back to it or pass it on as a file.</p>', before: () => { setView('map'); }},
-  {l: 5, el: '#snap', t: 'Save a picture', b: '<p>Saves the map as it is now, with a key, ready for a report or a message.</p>'},
-  {l: 5, el: '#undo', t: 'Nothing is lost', b: '<p><b>Undo</b> takes back the last change, as many times as you need. Every "i" button explains the thing next to it.</p>'},
-  {l: 5, el: '#helpBar', t: 'Help is always here', b: '<p><b>Guide</b> starts this tour again. <b>Feedback</b> lets you tell us what worked and what did not, by text, voice note or picture.</p>'},
+  {l: 5, el: '#snap', t: 'Save a picture', b: '<p>The <b>camera</b> saves the map as it is now, with a key, ready for a report or a message.</p>'},
+  {l: 5, el: '#undo', t: 'Nothing is lost', b: '<p>The <b>Undo</b> arrow takes back the last change, as many times as you need. Every "i" button explains the thing next to it.</p>'},
+  {l: 5, el: '#helpBar', t: 'Help is always here', b: '<p>The <b>compass</b> starts this tour again. The <b>speech bubble</b> lets you tell us what worked and what did not, by text, voice note or picture.</p>'},
 ];
 let TS_ = null; // {i, raf, timer}
 function tourStart(i = 0) {
@@ -98,6 +100,7 @@ function tourEnd(silent) {
 function tourTarget(s) {
   if (!s || !s.el) return null; let e = document.querySelector(s.el); if (!e) return null;
   if (s.up) e = e.closest('.fld, .seg, .card, .row') || e;
+  const sd = e.closest('details.secd'); if (sd && !sd.open) sd.open = true;
   const r = e.getBoundingClientRect(); return r.width && r.height ? e : null;
 }
 function tourGo(i, noLv) {
@@ -217,7 +220,7 @@ async function fbRec() {
 function fbFile() { // one HTML file with everything in it, easy to attach to an email or a message
   const d = new Date(), when = d.toLocaleString(), name = $('#fbName').value.trim(), mail = $('#fbMail').value.trim(), txt = $('#fbTxt').value.trim();
   const where = `${S.view === 'explore' ? 'Explore data' : 'Map'}${S.focus != null ? ', ' + ST.get(S.focus).name : ''}`;
-  const html = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Pitchmap feedback ${esc(when)}</title><body style="font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#16233B">
+  const html = `<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Pitchmap feedback ${esc(when)}</title><body style="font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1C032B">
 <h1>Pitchmap feedback</h1><p><b>When:</b> ${esc(when)}<br><b>From:</b> ${esc(name || 'not given')}${mail ? ' &lt;' + esc(mail) + '&gt;' : ''}<br><b>Signed in as:</b> ${esc((curUser() || {}).name || '')}<br><b>Was on:</b> ${esc(where)}</p>
 <p><b>How easy:</b> ${FBK.ease != null ? EASE[FBK.ease].join(' ') + ` (${FBK.ease + 1} of 5)` : 'not rated'}<br><b>How friendly:</b> ${FBK.friendly != null ? FRIEND[FBK.friendly].join(' ') + ` (${FBK.friendly + 1} of 5)` : 'not rated'}</p>
 <h2>Comments</h2><p style="white-space:pre-wrap">${esc(txt || '(none)')}</p>
@@ -251,7 +254,7 @@ $('#fbDlg').addEventListener('change', async e => { if (e.target.id === 'fbFile'
 document.addEventListener('paste', async e => { if ($('#fbDlg').hidden) return; for (const it of e.clipboardData.items) if (it.type.startsWith('image/')) { FBK.shots.push(await readImg(it.getAsFile())); fbShots(); } });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#fbDlg').hidden) { e.stopImmediatePropagation(); fbClose(); } }, true);
 $('#fbB').onclick = fbOpen;
-$('#pwr').innerHTML = 'Powered by ' + kbuLogo(18); $('#gatePwr').innerHTML = 'Powered by ' + kbuLogo();
+$('#pwr').innerHTML = 'Powered by ' + kbuLogo(18); $('#gatePwr').innerHTML = 'Powered by ' + kbuLogo(64);
 
 /* start: sign in first, then the tour the first time */
 setTimeout(() => { if (gate() && !tourState().done) tourStart(tourState().at || 0); }, 400);
