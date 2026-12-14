@@ -147,6 +147,12 @@ for st, name in STATES.items():
 for o in out:
     if not o.get('sp'): o.pop('sp', None)
     if o.get('a') is None: o.pop('a', None)
+# district corrections the boundaries get wrong, by ground id (a ground on a district line)
+DIST_FIX = {
+    '982e0745': 741,  # Mining Ground (Mining Cricket Stadium), Rangpo: Pakyong district, not Namchi (user's correction, December 2026)
+}
+for o in out:
+    if o['id'] in DIST_FIX: o['d'] = DIST_FIX[o['id']]
 out.sort(key=lambda o: (o['d'] or 0, o['k'], o['n']))
 c = collections.Counter(o['k'] for o in out)
 print('total', len(out), dict(c), '| named', sum(1 for o in out if o['n']))
