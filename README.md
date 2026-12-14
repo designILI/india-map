@@ -145,6 +145,25 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **Using it:** turn on **Schools** under Show. The key on the map shows or hides each stage and gives the counts for the open state or district. The state panel has a table by district, with an On/Off button on each row to show or hide that district's schools; the district panel has the same button. Hover a school for its name, stage and UDISE code. Outside the open state, schools are drawn faintly.
 - **Showing only some places:** "Showing schools in", at the top of the schools key, lists the states with a tick box each; ▾ opens a state's districts. Tick or untick any mix of states and districts, or click **only** beside one to show just that. The state panel has **Show only [state]'s schools** and the district panel **Show only this district**; **Show all** brings every state back. Undo covers these choices, and they are saved with the project.
 
+## Grounds and stadiums (Sikkim so far)
+
+Turn on **Grounds** under Show. Pitchmap opens Sikkim and draws each public ground or stadium as a small pitch: **filled** if it is mapped as an area on OpenStreetMap, **hollow** if it is only a named place. Hover or tap one for its kind, its district, roughly how big it is, and how many government schools are within 1 km and 2 km (straight line), with the nearest one. The state and district panels have a **Grounds and stadiums** list; click a ground to zoom to it.
+
+| Kind | Sikkim |
+|---|---|
+| Stadium | 8 |
+| Football ground | 7 |
+| Cricket ground | 2 |
+| Open ground (no sport recorded, or a recreation ground) | 19 |
+| Futsal arena | 3 |
+| **Total** | **39** (24 mapped as areas, 15 named places only; 21 with a name) |
+
+- **OpenStreetMap** (via Overture Maps' land-use layer): areas tagged stadium, pitch or recreation ground. Courts (basketball, tennis and the like) are left out, and so are unnamed patches under 300 m². A pitch inside a stadium counts as the stadium.
+- **Overture Maps places** (mostly from Meta): stadiums, sports fields and playgrounds, and places whose name says ground, stadium, maidan, football or futsal. Gyms, indoor halls, shops, camps and picnic spots are left out. A place within 150 m of an OpenStreetMap ground counts as that ground and gives it its name.
+- **Size guide** (from the mapped area): 6,500 m² or more, room for a full-size pitch; 2,000, 7-a-side; 600, 5-a-side; less, small. A stadium's area includes its stands and track.
+- **Limits:** neither source is an official list. Some grounds are missing, some may be private or used for other things, and the named places are unchecked. UDISE+ has no field for a school playground, so school grounds are only here if someone mapped them. Check on the ground before planning.
+- Built by `prep/fetch_grounds.py` (Overture release 2026-11-18.0, read straight from its public S3 bucket for a box around Sikkim) and `prep/build_grounds.py` (clipped to Sikkim's border) into `data/grounds.json`. To add a state, give the fetch script its name and box, and add it to `STATES` in the build script.
+
 ## School networks
 
 - **Build one:** turn on **Schools**, then click schools on the map to add them to the chosen network (click again to take one out), or find a school by name or UDISE code. Several networks can be kept; each has a colour, a name and an On/Off button that shows or hides it on the map. Networks are saved with the project and covered by Undo.
@@ -214,6 +233,7 @@ Each file is checked against a fixed sha256. If a download fails or does not mat
 | Towns | Census 2011 town rows (same workbook); places from Swachh Bharat Mission (Urban) ULB boundaries via bharatlas, and GeoNames `cities500` (CC BY 4.0) as packaged in `geonamescache` 3.0.2 on PyPI |
 | District headquarters, state capitals | Wikipedia (CC BY-SA 4.0), revisions recorded in `data/places.json` |
 | Football talent (Explore plan) | two reports by **Richard Hood**, on whose work all of Pitchmap's football figures rest: *Our Talent Clusters: Indian football's hotbeds & how to develop them* (district top 35 for professional and RF Development League minutes, clusters, benchmarks) and *Mapping Our Minutes: Birthplace (place of early development) in Indian football* (state ranks by category). Both say they are not formal documents. Figures typed from the reports into `prep/build_football.py`, with page numbers. Two cluster pages in report A repeat figures from other pages (North West Punjab's % of pro minutes, South Goa's population); those cells are left out |
+| Grounds and stadiums (Sikkim) | Overture Maps release 2026-11-18.0: land use from © OpenStreetMap contributors (ODbL), and places (CDLA Permissive 2.0) |
 | 2026 projection | *Population Projections for India and States 2011–2036*, Table 8 (totals) and Table 18 (by age and sex) (nhm.gov.in copy) |
 
 Exact URLs and checksums are in `prep/build_data.py` and in the `meta` block of `data/population.json`.
@@ -250,6 +270,14 @@ python3 prep/build_places.py
 
 ```bash
 python3 prep/build_football.py
+```
+
+```bash
+python3 prep/fetch_grounds.py sikkim 88.0 88.95 27.05 28.15
+```
+
+```bash
+python3 prep/build_grounds.py
 ```
 
 ```bash

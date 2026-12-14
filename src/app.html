@@ -230,6 +230,8 @@ details.dd{position:relative;display:inline-block}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .chip .g-fb::before{content:'';width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#1b64be 50%,#f2a600 50%)}
 .chip .g-sch::before{content:'';width:8px;height:8px;border-radius:1.5px;background:currentColor}
+.chip .g-gnd::before{content:'';width:12px;height:8px;border-radius:2px;background:linear-gradient(90deg,currentColor 44%,transparent 44% 56%,currentColor 56%)}
+.gndl{list-style:none;margin:0;padding:0;display:grid;gap:1px;max-height:340px;overflow:auto}.gndb{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;padding:5px 4px;border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.3}.gndb:hover,.gndb:focus-visible{background:rgba(42,138,78,.09)}.gndb:focus-visible{outline:2px solid #2A8A4E}.gndb svg{flex:none;margin-top:2px}.gndb small{display:block;color:var(--muted);font-size:12.5px}
 #schkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#1A1F3D;border:1px solid #CDCBDA;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #schkey{max-height:calc(100% - 190px);overflow:auto}#schkey[hidden]{display:none}
 #nmAsk{color-scheme:light;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;background:#fff;color:#1A1F3D;border:1px solid #CDCBDA;border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;box-shadow:0 4px 14px rgba(26,31,61,.16)}#nmAsk[hidden]{display:none}#nmAsk button{background:#fff;color:#1A1F3D;border-color:#CDCBDA}#nmAsk button[data-nm="1"]{background:#E8792B;border-color:#E8792B;font-weight:600}
@@ -523,6 +525,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <button class="chip" data-lay="cap" aria-pressed="true" title="State and union territory capitals"><i class="g g-cap">★</i>State capitals</button>
    <button class="chip" data-lay="big" aria-pressed="true" title="Cities of 1 lakh people or more, and the three largest towns of every state"><i class="g g-big"></i>Major cities</button>
    <button class="chip" data-lay="sch" aria-pressed="false" title="Government schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Northeast states so far"><i class="g g-sch"></i>Schools</button>
+   <button class="chip" data-lay="gnd" aria-pressed="false" title="Public grounds and stadiums, from OpenStreetMap and Overture Maps. Sikkim so far"><i class="g g-gnd"></i>Grounds</button>
    <button class="chip" id="fbMap" aria-pressed="false" title="Colour districts by football talent, from the two football reports. Click again to go back to group colours"><i class="g g-fb"></i>Football talent</button>
    <details class="dd" id="layers"><summary title="More things to show, and settings"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>More</span></summary><div class="ddp">
    <button class="chip" data-lay="hq" aria-pressed="false" title="The headquarters town of every district"><i class="g g-hq"></i>District HQs</button>
@@ -682,7 +685,7 @@ const NEIGH = new Map();
 { const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, numfmt: 'in', listTab: null,
+const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, nets: [], activeNet: null, unit: 'km', folds: {}, sortI: ['p11', -1], sortS: ['p11', -1]};
 const S0 = JSON.parse(JSON.stringify(S)); /* the defaults, for short share links */
 const KEY = 'india-map.v1';
@@ -801,6 +804,10 @@ const anyPlaces = () => S.lay.cap || S.lay.big || S.lay.hq || S.lay.town;
 // government schools (UDISE+, located by NCOG), by the highest stage taught; ok = location lies in its own district
 if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1];
 const SCHD = JSON.parse($('#sch').textContent), SCH_ST = new Set(SCHD.states);
+/* public grounds and stadiums (prep/build_grounds.py): Sikkim so far */
+const GND = JSON.parse($('#gnd').textContent), GND_ST = new Set(GND.states);
+const GNDP = GND.g.map((g, i) => { const [x, y] = proj([g.x, g.y]); return {...g, i, lon: g.x, lat: g.y, x, y}; });
+const GND_C = {stadium: '#17653A', football: '#2A8A4E', multi: '#2A8A4E', cricket: '#5E8A2E', open: '#4E9E6A', futsal: '#2A8A4E'};
 const SCH_LV = [{n: 'Primary', d: 'classes I–V', c: '#8494E4'}, {n: 'Upper primary', d: 'up to class VIII', c: '#5D72D4'}, {n: 'Secondary', d: 'up to class X', c: '#2E3F9E'}, {n: 'Higher secondary', d: 'up to class XII', c: '#151B4D'}];
 const SCHP = (() => { const P = SCHD.p, o = []; let lx = 0, ly = 0;
   for (let i = 0; i < P.x.length; i++) { lx += P.x[i]; ly += P.y[i]; const [x, y] = proj([lx / 1e4, ly / 1e4]); o.push({i, x, y, lon: lx / 1e4, lat: ly / 1e4, lv: P.s[i] >> 1, ok: P.s[i] & 1, name: P.n[i], code: P.c[i], d: P.d[i], b: P.b[i], g: P.g[i], t: P.t[i]}); }
@@ -968,11 +975,73 @@ function draw(now) {
   if (selK) { const p = keyPath(L, selK); ctx.strokeStyle = C.paper; ctx.lineWidth = 5.5 * px; ctx.stroke(p); ctx.strokeStyle = C.navy; ctx.lineWidth = 2.6 * px; ctx.stroke(p); }
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawSchools();
+  drawGrounds();
   drawNets();
   drawLabels();
   drawOverview();
   if (again) scheduleFrame();
 }
+/* ---------- grounds layer ---------- */
+function gndMark(o, x, y, g, big) { // a small pitch: filled when mapped as an area (OpenStreetMap), hollow when only a named place
+  const s = big ? 1.25 : 1, w = (g.k === 'stadium' ? 15 : g.k === 'futsal' ? 9 : 12) * s, h = (g.k === 'futsal' ? 9 : g.k === 'stadium' ? 10 : 8) * s, c = GND_C[g.k] || GND_C.open, hollow = g.s === 'pl', ln = hollow ? c : '#FFFFFF';
+  o.beginPath(); o.roundRect(x - w / 2, y - h / 2, w, h, 2); o.fillStyle = hollow ? '#FFFFFF' : c; o.fill(); o.lineWidth = hollow ? 1.6 : 1.2; o.strokeStyle = hollow ? c : '#FFFFFF'; o.stroke();
+  o.beginPath(); o.moveTo(x, y - h / 2 + 1.5); o.lineTo(x, y + h / 2 - 1.5); if (g.k !== 'futsal') { o.moveTo(x + 2, y); o.arc(x, y, 2, 0, 7); } o.lineWidth = 1; o.strokeStyle = ln; o.stroke();
+}
+const gndGlyph = g => { const c = GND_C[g.k], h = g.s === 'pl', ln = h ? c : '#fff'; return `<svg width="18" height="13" viewBox="0 0 18 13" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="10" rx="2" fill="${h ? '#fff' : c}" stroke="${h ? c : '#fff'}" stroke-width="1.4"/><path d="M9 3v7" stroke="${ln}"/><circle cx="9" cy="6.5" r="1.8" fill="none" stroke="${ln}"/></svg>`; };
+function drawGrounds() {
+  if (!S.lay.gnd) return; const k = T.k, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null;
+  ctx.font = `600 11.5px ${FONT}`; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; const lab = [];
+  for (const g of GNDP) {
+    const [x, y] = toScr(g.x, g.y); if (x < -20 || y < -20 || x > vw + 20 || y > vh + 20) continue;
+    ctx.globalAlpha = sel != null && g.d !== sel ? 0.35 : 1; gndMark(ctx, x, y, g, k >= 6);
+    if (g.n && k >= 4) lab.push({g, x, y});
+  }
+  /* names: biggest first, and a name that would overlap one already drawn waits for a closer zoom */
+  const pri = g => (g.k === 'stadium' ? 4e6 : g.s === 'osm' ? 2e6 : 0) + (g.a || 0), boxes = [];
+  lab.sort((a, b) => pri(b.g) - pri(a.g));
+  for (const {g, x, y} of lab) {
+    const w = ctx.measureText(g.n).width, bx = [x + 9, y - 8, x + 13 + w, y + 8];
+    if (bx[2] > vw - 70 || boxes.some(q => bx[0] < q[2] && bx[2] > q[0] && bx[1] < q[3] && bx[3] > q[1])) continue; boxes.push(bx);
+    ctx.globalAlpha = sel != null && g.d !== sel ? 0.5 : 1; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.92)'; ctx.strokeText(g.n, x + 11, y); ctx.fillStyle = '#17442A'; ctx.fillText(g.n, x + 11, y);
+  }
+  ctx.globalAlpha = 1;
+}
+function gndAt(e) {
+  if (!S.lay.gnd) return null; const rc = cv.getBoundingClientRect(), mx = e.clientX - rc.left, my = e.clientY - rc.top; let best = null, bd = e.pointerType === 'touch' ? 400 : 110;
+  for (const g of GNDP) { const [x, y] = toScr(g.x, g.y), dd = (x - mx) ** 2 + (y - my) ** 2; if (dd < bd) { bd = dd; best = g; } }
+  return best;
+}
+const GND_NEAR = new Map();
+function gndNear(g) { // government schools within 1 and 2 km, and the nearest one
+  if (GND_NEAR.has(g.i)) return GND_NEAR.get(g.i); let n1 = 0, n2 = 0, best = null, bd = 1e9;
+  for (const p of SCHP) { if (Math.abs(p.lat - g.lat) > 0.06 || Math.abs(p.lon - g.lon) > 0.07) continue; const d = hav(g, p); if (d <= 1) n1++; if (d <= 2) n2++; if (d < bd) { bd = d; best = p; } }
+  const o = {n1, n2, best, bd}; GND_NEAR.set(g.i, o); return o;
+}
+const gndFit = a => a >= 6500 ? 'full-size' : a >= 2000 ? '7-a-side' : a >= 600 ? '5-a-side' : 'small';
+function gndSize(a, k) {
+  const fit = {'full-size': 'room for a full-size pitch', '7-a-side': 'room for a 7-a-side pitch', '5-a-side': 'room for 5-a-side', small: 'small: room for small-sided games and drills'}[gndFit(a)];
+  return `Mapped area about ${fmtN(Math.round(a / 100) * 100)} m²${k === 'stadium' ? ' (with stands and track)' : ''}: ${fit}`;
+}
+const gndSport = sp => sp ? sp.split(/[;,]/).map(x => ({soccer: 'football', multi: 'several sports'}[x.trim()] || x.trim().replace(/_/g, ' '))).join(', ') : '';
+function gndHTML(g) {
+  const nr = gndNear(g), sp = gndSport(g.sp);
+  return `<b>${g.n ? esc(g.n) : 'Ground with no name on the map'}</b><br>${GND.kinds[g.k]}${sp && g.k !== 'football' ? ` (${esc(sp)})` : ''}${g.d != null && D.has(g.d) ? ` · ${esc(D.get(g.d).name)} district` : ''}`
+    + (g.a ? `<br>${gndSize(g.a, g.k)}` : '')
+    + `<br>Government schools: ${nr.n1} within 1 km, ${nr.n2} within 2 km${nr.best ? `; nearest: ${esc(nr.best.name)}, ${fmtDist(nr.bd)}` : ''}`
+    + `<br><i>${g.s === 'osm' ? 'Mapped as an area on OpenStreetMap' : `A named place on Overture Maps${g.via ? ` (from ${esc(g.via === 'meta' ? 'Meta' : g.via)})` : ''}, not mapped as an area${g.c != null && g.c < 0.5 ? '; low confidence' : ''}`}. Check it on the ground before planning.</i>`;
+}
+const GND_ORDER = ['stadium', 'football', 'multi', 'cricket', 'open', 'futsal'];
+const gndPl = (k, n) => { const l = GND.kinds[k].toLowerCase(); return n === 1 ? l : k === 'multi' ? 'grounds for several sports' : l + 's'; };
+function groundsHTML(list, where, many) {
+  if (!list.length) return `<p class="note" style="margin:0">No public grounds or stadiums found in ${esc(where)} on OpenStreetMap or Overture Maps. That does not mean there are none: they may not be mapped yet.</p>`;
+  const c = d3.rollup(list, v => v.length, g => g.k), on = S.lay.gnd;
+  const rows = [...list].sort((a, b) => GND_ORDER.indexOf(a.k) - GND_ORDER.indexOf(b.k) || (!a.n - !b.n) || (b.a || 0) - (a.a || 0));
+  return `<p class="note" style="margin:0 0 6px">${andList(GND_ORDER.filter(k => c.get(k)).map(k => `${c.get(k)} ${gndPl(k, c.get(k))}`))}. Filled: mapped as an area; hollow: a named place only.</p>
+    <ul class="gndl">${rows.map(g => `<li><button class="gndb" data-act="gnd" data-g="${g.i}" title="Show it on the map">${gndGlyph(g)}<span><b>${g.n ? esc(g.n) : 'No name on the map'}</b><small>${GND.kinds[g.k]}${g.a ? ` · ${gndFit(g.a)}` : ''}${many && g.d != null && D.has(g.d) ? ` · ${esc(D.get(g.d).name)}` : ''}</small></span></button></li>`).join('')}</ul>
+    <div class="row" style="margin-top:6px"><button class="sm" data-act="gndlay" aria-pressed="${!!on}">${on ? 'Hide grounds on the map' : 'Show grounds on the map'}</button></div>
+    <p class="note" style="margin:6px 0 0">From OpenStreetMap and Overture Maps: what volunteers and apps have mapped, not an official list. Some grounds will be missing; some may be private, or used for other things. Sizes are the area drawn on the map.</p>`;
+}
+const gndOf = ids => { const s = new Set(ids); return GNDP.filter(g => s.has(g.d)); };
 function schMark(x, y, lv, r) { ctx.beginPath(); if (lv === 3) { const q = r * 1.35; ctx.moveTo(x, y - q); ctx.lineTo(x + q, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q, y); ctx.closePath(); } else if (lv === 2) ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, lv ? r * 1.1 : r * 0.9, 0, 7); ctx.fill(); ctx.stroke(); }
 const schGlyph = (i, c) => `<svg width="12" height="12" aria-hidden="true">${i === 3 ? `<path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="${c}" stroke="#fff"/>` : i === 2 ? `<rect x="1.5" y="1.5" width="9" height="9" fill="${c}" stroke="#fff"/>` : `<circle cx="6" cy="6" r="${i ? 5 : 4.2}" fill="${c}" stroke="#fff"/>`}</svg>`;
 function drawSchools() {
@@ -1370,7 +1439,7 @@ function snapshot() {
   const gs = S.groups.filter(g => !g.off && g.items.length && (!sg || sg.has(g.id)));
   const title = sg ? (S.spot === 'all' ? 'India: my groups' : 'India: ' + S.groups.find(g => g.id === S.spot).name)
     : S.focus != null ? ST.get(S.focus).name + (S.sel && S.sel.startsWith('d:') ? ' › ' + D.get(+S.sel.slice(2)).name : '') : 'India';
-  const lineH = 64, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = 54 + (anyPlaces() ? 16 : 0) + (S.lay.sch ? 16 : 0);
+  const lineH = 64, headH = 62, legH = gs.length ? 14 + gs.length * lineH : 0, footH = 54 + (anyPlaces() ? 16 : 0) + (S.lay.sch ? 16 : 0) + (S.lay.gnd ? 16 : 0);
   const out = document.createElement('canvas'); out.width = vw * k; out.height = (headH + vh + legH + footH) * k;
   const o = out.getContext('2d'); o.scale(k, k);
   o.fillStyle = '#FFFFFF'; o.fillRect(0, 0, vw, headH + vh + legH + footH);
@@ -1402,6 +1471,7 @@ function snapshot() {
   if (S.lay.sch) { const yy = y + (anyPlaces() ? 74 : 58); let xx = pad; o.fillText('Government schools:', xx, yy); xx += o.measureText('Government schools: ').width + 4;
     const kc = ctx; ctx = o; SCH_LV.forEach((l, i) => { ctx.fillStyle = l.c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 1; schMark(xx + 4, yy, i, 3.6); xx += 12; o.fillStyle = '#5B6170'; const lt = l.n + ' ' + l.d.replace(/^(classes|up to class) /, '').replace(/^([IVX]+)$/, 'to $1'); o.fillText(lt, xx, yy); xx += o.measureText(lt).width + 14; }); ctx = kc;
     o.fillText(`UDISE+, located by NCOG; DataMeet (CC0) via bharatlas${SCHD.noenr.some(s => S.focus == null || S.focus === s) ? '. Tripura: NIC School GIS (June 2021), via DataMeet' : ''}${isRoad() && S.nets.some(n => !n.off && n.codes.length > 1) ? '. Road distances: © OpenStreetMap contributors, via Overture Maps (ODbL)' : ''}.`, xx, yy); }
+  if (S.lay.gnd) o.fillText(GND.credit + '. Filled pitch: mapped area; hollow: named place only.', pad, y + 58 + (anyPlaces() ? 16 : 0) + (S.lay.sch ? 16 : 0));
   if (anyPlaces()) { o.fillText('Towns: Census 2011, placed by SBM urban local body boundaries (bharatlas) and GeoNames (CC BY 4.0). Headquarters and capitals: Wikipedia.', pad, y + 58); }
   o.fillText(`Population: Census of India 2011${Y26() ? '; 2026: Technical Group on Population Projections (2020), Tables 8 and 18; district and age figures estimated from them' : ''}. ${location.href.startsWith('http') ? location.href.split('#')[0] : ''}`.slice(0, 260), pad, y + 42);
   const name = 'pitchmap-' + slug(title) + '.png';
@@ -1512,6 +1582,7 @@ function renderInfo() {
       ${fold('dpop', 'District details', popRows([['Headquarters', HQ.get(d.id) ? esc(HQ.get(d.id).name) : '–'], ['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]]), {extra: HQ.get(d.id) ? 'HQ: ' + esc(HQ.get(d.id).name) : ''})}
       ${fold('towns', 'Largest towns', townsHTML(d.id))}
       ${fold('sch', 'Government schools', schoolsHTML(d.id), {i: 'schools', extra: SCHD.d[d.id] ? fmtN(d3.sum(SCHD.d[d.id])) + ' schools' : ''})}
+      ${GND_ST.has(d.st) ? fold('gnd', 'Grounds and stadiums', groundsHTML(gndOf([d.id]), d.name, false), {i: 'grounds', extra: gndOf([d.id]).length + ' found'}) : ''}
       ${fold('fb', 'Football', fbDistHTML(d.id), {i: 'fbdata', extra: ROLE[fbRole(d.id)] ? ROLE[fbRole(d.id)][0] : ''})}
       ${fold('age', 'Children by age', districtAges(d))}`;
   } else if (S.focus != null || (sel && sel.startsWith('s:'))) {
@@ -1526,6 +1597,7 @@ function renderInfo() {
 ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
 <p class="note">The 2026 figure is an official projection, not a count.${open ? (Y26() ? ' Click a district for its estimated 2026 population.' : ' Click a district for its population.') : ''}</p>`, {extra: CAP.get(st) ? 'Capital: ' + CAP.get(st).map(t => esc(t.name)).join(' and ') : ''})}
       ${fold('sch', 'Government schools', schoolsStateHTML(st), {i: 'schools', extra: SCH_ST.has(st) ? fmtN(d3.sum(schCount((distsOf.get(st) || []).filter(id => SCHD.d[id])))) + ' schools' : ''})}
+      ${GND_ST.has(st) ? fold('gnd', 'Grounds and stadiums', groundsHTML(gndOf(distsOf.get(st) || []), s.name, true), {i: 'grounds', extra: gndOf(distsOf.get(st) || []).length + ' found'}) : ''}
       ${fold('fb', 'Football', fbStateHTML(st), {i: 'fbdata'})}
       ${fold('nb', 'Neighbours', nbHTML(st), {extra: (xs => xs.length > 3 ? xs.length + ' states' : andList(xs))((NEIGH.get(st) || []).map(x => esc(ST.get(x).name)))})}
       ${fold('age', 'Children by age, ' + (Y26() ? '2026 estimate' : '2011'), ageHTML(ageSt(st), (STATE_AGE_NOTE[st] || '') + ageMethod(st)), {extra: (v => v ? compactN(v.reduce((x, y) => x + y, 0)) + ' under 18' : '')(ageSt(st))})}`;
@@ -1657,10 +1729,16 @@ function clickKey(id, shift) {
 
 /* ---------- events ---------- */
 const tip = $('#tip');
-cv.addEventListener('click', e => { const sp = schAt(e); if (sp) { toggleSchool(sp); return; } const id = hitId(e); if (id != null) clickKey(id, e.shiftKey); });
+function gndPin(g, e) { /* a tap (phones) or click shows the ground's card */
+  if (typeof sfx === 'function') sfx('pick'); tip.innerHTML = gndHTML(g); tip.style.display = 'block';
+  const w = Math.min(280, innerWidth - 16); tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, e.clientX - w / 2)) + 'px'; tip.style.top = Math.max(8, Math.min(innerHeight - 170, e.clientY + 16)) + 'px';
+}
+cv.addEventListener('click', e => { const gp = gndAt(e); if (gp) { gndPin(gp, e); return; } if (S.lay.gnd) tip.style.display = 'none'; const sp = schAt(e); if (sp) { toggleSchool(sp); return; } const id = hitId(e); if (id != null) clickKey(id, e.shiftKey); });
 let lastHit = null;
 cv.addEventListener('pointermove', e => {
   if (e.buttons || e.pointerType === 'touch') { tip.style.display = 'none'; return; }
+  const gp = gndAt(e);
+  if (gp) { if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot'); tip.innerHTML = gndHTML(gp); tip.style.display = 'block'; tip.style.left = Math.min(innerWidth - 290, e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; return; }
   const sp = schAt(e);
   if (sp) {
     if (hovKey) { hovKey = null; scheduleFrame(); } lastHit = null; cv.classList.add('hot');
@@ -1691,6 +1769,11 @@ document.addEventListener('click', e => {
   if (a === 'grp') { if (toggleItem(b.dataset.k)) update(); }
   if (a === 'dist') selectDistrict(+b.dataset.d, true);
   if (a === 'roadload') loadRoads();
+  if (a === 'gndlay') { S.lay = {...S.lay, gnd: S.lay.gnd ? 0 : 1}; update(); }
+  if (a === 'gnd') { const g = GNDP[+b.dataset.g]; if (!g) return; S.lay = {...S.lay, gnd: 1}; if (S.view !== 'map') setView('map'); update(); tip.style.display = 'none';
+    { const r = $('#mapwrap').getBoundingClientRect(); if (r.top < 0 || r.bottom > innerHeight + 40) $('#mapwrap').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'end'}); }
+    const e = 1.5; fly(camFor([[g.x - e, g.y - e], [g.x + e, g.y + e]], 0.1));
+    setTimeout(() => { const [x, y] = toScr(g.x, g.y), rc = cv.getBoundingClientRect(); gndPin(g, {clientX: rc.left + x, clientY: rc.top + y}); }, REDUCE ? 60 : 1300); }
   if (a === 'schonly') schOnly([b.dataset.k]);
   if (a === 'schall') { checkpoint(); S.schOff = []; S.lay = {...S.lay, sch: 1}; update(); }
   if (a === 'schst') schSet(schDsOf(+b.dataset.st), true);
@@ -1729,6 +1812,8 @@ document.querySelectorAll('.chip[data-lay]').forEach(b => b.onclick = () => {
   const k = b.dataset.lay;
   if (k === 'names') S.names = !S.names; else if (k === 'dist') S.distLines = !S.distLines; else S.lay = {...S.lay, [k]: S.lay[k] ? 0 : 1};
   if (k === 'sch' && S.lay.sch) secOpen('nets');
+  if (k === 'gnd' && S.lay.gnd) S.folds = {...S.folds, gnd: true};
+  if (k === 'gnd' && S.lay.gnd && !GND_ST.has(S.focus) && !(S.sel && S.sel.startsWith('d:') && GND_ST.has(D.get(+S.sel.slice(2)).st))) { if (S.focus == null) { openState(GND.states[0]); return; } note('Grounds and stadiums are mapped for Sikkim so far.'); noteLater(5000); }
   update();
 });
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
@@ -1850,8 +1935,8 @@ new ResizeObserver(() => {
   svg.interrupt('cam'); svg.call(zoom.transform, d3.zoomIdentity.translate(vw / 2 - k * px, vh / 2 - k * py).scale(k));
 }).observe($('#mapwrap'));
 
-$('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).<span id="tkey"> Map key: <b>★</b> state capital, <b>●</b> major city, <b>◉</b> district headquarters, <b>•</b> other town (more appear as you zoom in). Towns: Census 2011; headquarters and capitals: Wikipedia.</span> Football: two reports by ${esc(FB.sources.by)}, “${esc(FB.sources.A.title)}” and “${esc(FB.sources.B.title)}”.<span id="skey" hidden> Schools: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas; Tripura: NIC School GIS, June 2021, via DataMeet. Road distances: © OpenStreetMap contributors, via Overture Maps (ODbL).</span>`;
-$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
+$('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).<span id="tkey"> Map key: <b>★</b> state capital, <b>●</b> major city, <b>◉</b> district headquarters, <b>•</b> other town (more appear as you zoom in). Towns: Census 2011; headquarters and capitals: Wikipedia.</span> Football: two reports by ${esc(FB.sources.by)}, “${esc(FB.sources.A.title)}” and “${esc(FB.sources.B.title)}”.<span id="skey" hidden> Schools: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas; Tripura: NIC School GIS, June 2021, via DataMeet. Road distances: © OpenStreetMap contributors, via Overture Maps (ODbL).</span> ${esc(GND.credit)}.`;
+$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). <b>Grounds and stadiums</b> (Sikkim so far): ${esc(GND.credit)}; OpenStreetMap stadiums, pitches and recreation grounds (courts left out), and Overture places that are stadiums, sports fields or playgrounds or are named as grounds. Not an official list. ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
 const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'dist', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
@@ -1868,7 +1953,7 @@ function pjApply(st) {
   S.groups = (Array.isArray(st.groups) ? st.groups : []).filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
   if (!S.groups.length) S.groups = [{id: uid(), name: 'Group 1', color: PAL[0], items: []}];
   if (!S.groups.some(g => g.id === S.active)) S.active = null;
-  S.lay = {cap: 1, big: 1, hq: 0, town: 0, sch: 0, ...(S.lay || {})}; if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1]; if (!Array.isArray(S.schOff)) S.schOff = []; if (!Array.isArray(S.nets)) S.nets = []; if (!['km', 'mi'].includes(S.unit)) S.unit = 'km';
+  S.lay = {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0, ...(S.lay || {})}; if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1]; if (!Array.isArray(S.schOff)) S.schOff = []; if (!Array.isArray(S.nets)) S.nets = []; if (!['km', 'mi'].includes(S.unit)) S.unit = 'km';
   for (const k of Object.keys(X)) delete X[k]; Object.assign(X, JSON.parse(JSON.stringify(X_DEF)), st.x || {}); S.x = X;
   undoS.length = 0; redoS.length = 0; S.spot = null; $('#cmleg').hidden = !S.cmap;
   const pl = st.place || {};
@@ -1891,7 +1976,7 @@ function pjOpen(e) {
 }
 function pjNew() {
   PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
-  pjApply({groups: [], nets: [], activeNet: null, view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
+  pjApply({groups: [], nets: [], activeNet: null, view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0}, schL: [1, 1, 1, 1], schOff: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
   PJ.snap = pjSig(); pjKeep(); renderProjB();
 }
 const pjOk = what => !pjDirty() || confirm(`“${PJ.name}” has changes that are not saved. ${what} anyway? Choose Cancel, then Save, to keep them.`);
