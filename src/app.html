@@ -231,8 +231,10 @@ details.dd{position:relative;display:inline-block}
 .chip .g-fb::before{content:'';width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#1b64be 50%,#f2a600 50%)}
 .chip .g-sch::before{content:'';width:8px;height:8px;border-radius:1.5px;background:currentColor}
 .chip .g-gnd::before{content:'';width:12px;height:8px;border-radius:2px;background:linear-gradient(90deg,currentColor 44%,transparent 44% 56%,currentColor 56%)}
-.gndl{list-style:none;margin:0;padding:0;display:grid;gap:1px;max-height:340px;overflow:auto}.gndb{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;padding:5px 4px;border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.3}.gndb:hover,.gndb:focus-visible{background:rgba(42,138,78,.09)}.gndb:focus-visible{outline:2px solid #2A8A4E}.gndb svg{flex:none;margin-top:2px}.gndb small{display:block;color:var(--muted);font-size:12.5px}.gtab{list-style:none;margin:0;padding:0;display:grid;gap:2px}.gtab li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.gtab .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#F2A922;color:#1F2657;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:3px}.gtab li:nth-child(n+6) .rk{background:var(--soft);color:var(--ink)}.gtab .gndb{padding:2px 0}.gtab .gd{font-size:13px;color:var(--muted);margin:1px 0 0 26px}.gtab .gd b{color:var(--ink)}.net .gtab .gjoin,.net .glink{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-size:13px}.net .gtab .gjoin{margin:2px 0 0 26px;display:inline-block}.net .gtab .gjoin:focus-visible,.net .glink:focus-visible{outline:2px solid var(--accent);border-radius:2px}.gbest{display:flex;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(242,169,34,.14);border:1px solid rgba(242,169,34,.55);font-size:14px;line-height:1.4}.gbest .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#F2A922;color:#1F2657;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
-#gndkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#1A1F3D;border:1px solid #CDCBDA;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15);max-height:calc(100% - 20px);overflow:auto}#gndkey[hidden]{display:none}#gndkey.fold{padding:0;border-radius:999px;max-width:none}#gndkey button{background:#fff;color:#1A1F3D;border-color:#CDCBDA}#gndkey .skopen{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;font-size:13.5px}#gndkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#gndkey .sh b{font-size:13.5px}#gndkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}#gndkey .lv button{min-height:28px;display:flex;align-items:center;gap:7px;padding:0 8px;border-radius:6px;font-size:13px;text-align:left}#gndkey .lv button[aria-pressed="false"]{opacity:.55;border-style:dashed;background:transparent}#gndkey .lv button[aria-pressed="false"] .n{text-decoration:line-through}#gndkey .lv .n{margin-left:auto;font-weight:600}#gndkey small{display:block;color:#5B6170;font-size:12px;line-height:1.35}
+.gdt{width:100%;border-collapse:collapse;font-size:13.5px;margin:0 0 8px}.gdt th{text-align:left;font-weight:600;color:var(--muted);font-size:12.5px;padding:2px 4px}.gdt td{padding:3px 4px;border-top:1px solid var(--line)}.gdt td:nth-child(2),.gdt td:nth-child(3),.gdt th:nth-child(2),.gdt th:nth-child(3){text-align:right}.gdt tr.off td:not(:last-child){opacity:.5}.gdt .gdb{display:inline-flex;gap:4px}.gdt .gdb .sm{min-height:28px;padding:0 8px}.gdt button[aria-pressed="false"]{border-style:dashed}.gdh{margin:8px 0 2px;font-size:13.5px;display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:2px}.gdh span{color:var(--muted);font-weight:400;font-size:12.5px}.gdh.off{opacity:.6}
+.gndl{list-style:none;margin:0;padding:0;display:grid;gap:1px;max-height:340px;overflow:auto}.gndb{all:unset;box-sizing:border-box;display:flex;gap:8px;align-items:flex-start;width:100%;padding:5px 4px;border-radius:6px;cursor:pointer;color:var(--ink);font-size:14px;line-height:1.3}.gndb:hover,.gndb:focus-visible{background:rgba(42,138,78,.09)}.gndb:focus-visible{outline:2px solid #2A8A4E}.gndb svg{flex:none;margin-top:2px}.gndb small{display:block;color:var(--muted);font-size:12.5px}.gtab{list-style:none;margin:0;padding:0;display:grid;gap:2px}.gtab li{display:flex;gap:8px;padding:6px 0;border-top:1px solid var(--line)}.gtab .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#F2A922;color:#1F2657;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:3px}.gtab li:nth-child(n+6) .rk{background:var(--soft);color:var(--ink)}.gtab .gndb{padding:2px 0}.gtab .gd{font-size:13px;color:var(--muted);margin:1px 0 0 26px}.gtab .gd b{color:var(--ink)}.net .gtab .gjoin,.glink{all:unset;cursor:pointer;color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-size:13px}.net .gtab .gjoin{margin:2px 0 0 26px;display:inline-block}.net .gtab .gjoin:focus-visible,.glink:focus-visible{outline:2px solid var(--accent);border-radius:2px}.gbest{display:flex;gap:8px;padding:8px 10px;border-radius:8px;background:rgba(242,169,34,.14);border:1px solid rgba(242,169,34,.55);font-size:14px;line-height:1.4}.gbest .rk{flex:none;width:22px;height:22px;border-radius:50%;background:#F2A922;color:#1F2657;font-weight:700;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+#gndkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#1A1F3D;border:1px solid #CDCBDA;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15);max-height:calc(100% - 20px);overflow:auto}#gndkey[hidden]{display:none}#gndkey.fold{padding:0;border-radius:999px;max-width:none}#gndkey button{background:#fff;color:#1A1F3D;border-color:#CDCBDA}#gndkey .skopen{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;font-size:13.5px}#gndkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#gndkey .sh b{font-size:13.5px}#gndkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}#gndkey .lv button{min-height:28px;display:flex;align-items:center;gap:7px;padding:0 8px;border-radius:6px;font-size:13px;text-align:left}#gndkey .lv button[aria-pressed="false"]{opacity:.55;border-style:dashed;background:transparent}#gndkey .lv button[aria-pressed="false"] .n{text-decoration:line-through}#gndkey .lv .n{margin-left:auto;font-weight:600}#gndkey .where{margin:6px 0 4px;border:1px solid #E2DACB;border-radius:6px;padding:4px 6px}#gndkey .where>summary{cursor:pointer;font-size:13px}#gndkey .wl{max-height:240px;overflow:auto;margin-top:4px}#gndkey .ws{display:flex;align-items:center;gap:6px;font-size:13px;min-height:26px}#gndkey .ws label{flex:1;display:flex;align-items:center;gap:5px}#gndkey .wd{margin-left:18px}#gndkey .lk{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;min-height:24px;padding:0 4px}#gndkey .note{color:#5B6170;font-size:12px}
+#gndkey small{display:block;color:#5B6170;font-size:12px;line-height:1.35}
 #schkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#1A1F3D;border:1px solid #CDCBDA;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #schkey{max-height:calc(100% - 190px);overflow:auto}#schkey[hidden]{display:none}
 #nmAsk{color-scheme:light;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;background:#fff;color:#1A1F3D;border:1px solid #CDCBDA;border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;box-shadow:0 4px 14px rgba(26,31,61,.16)}#nmAsk[hidden]{display:none}#nmAsk button{background:#fff;color:#1A1F3D;border-color:#CDCBDA}#nmAsk button[data-nm="1"]{background:#E8792B;border-color:#E8792B;font-weight:600}
@@ -688,13 +690,13 @@ const NEIGH = new Map();
 { const gs = topo.objects.states.geometries; topojson.neighbors(gs).forEach((ns, i) => NEIGH.set(gs[i].properties.st, ns.map(j => gs[j].properties.st).sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)))); }
 
 /* ---------- state ---------- */
-const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0}, schL: [1, 1, 1, 1], schOff: [], gndK: [], gndS: [], distLines: false, numfmt: 'in', listTab: null,
+const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null, combo: null, data: '2011', mode: 'open', names: true, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0}, schL: [1, 1, 1, 1], schOff: [], gndK: [], gndS: [], gndOff: [], distLines: false, numfmt: 'in', listTab: null,
   groups: [{id: uid(), name: 'Group 1', color: PAL[0], items: []}], active: null, nets: [], activeNet: null, unit: 'km', folds: {}, sortI: ['p11', -1], sortS: ['p11', -1]};
 const S0 = JSON.parse(JSON.stringify(S)); /* the defaults, for short share links */
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
   if (o.towns === false && !o.lay) o.lay = {cap: 0, big: 0, hq: 0, town: 0};
-  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit', 'folds', 'netNames', 'dist', 'gndK', 'gndS']) if (k in o) S[k] = o[k];
+  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit', 'folds', 'netNames', 'dist', 'gndK', 'gndS', 'gndOff']) if (k in o) S[k] = o[k];
   S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
@@ -702,9 +704,9 @@ function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? 
 let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, spot, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
-const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff});
+const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff, gndOff: S.gndOff});
 function checkpoint(t) { undoS.push(t || snap()); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
-function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; }
+function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; if (o.gndOff) S.gndOff = o.gndOff; }
 function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.pop()); update(); }
 function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
 
@@ -821,7 +823,9 @@ const SCH_BY = new Map(SCHP.map(p => [p.code, p]));
 const GM_BY = new Map(GNDP.map(g => ['g:' + g.id, {i: SCHP.length + g.i, x: g.x, y: g.y, lon: g.lon, lat: g.lat, name: g.n || GND.kinds[g.k] + ' (no name on the map)', code: 'g:' + g.id, d: g.d, gnd: g}]));
 const memBy = c => SCH_BY.get(c) || GM_BY.get(c);
 const GSRC = {osm: 'Mapped as an area', pl: 'Named place only', wiki: 'On Wikipedia only'};
-const gndShown = g => !S.gndK.includes(g.k) && !S.gndS.includes(g.s);
+const gndKS = g => !S.gndK.includes(g.k) && !S.gndS.includes(g.s);
+const gndOnD = d => !S.gndOff.includes(d);
+const gndShown = g => gndKS(g) && gndOnD(g.d);
 const SCH_ND = d3.rollup(SCHP.filter(p => !p.ok), v => v.length, p => p.d);
 const schOn = d => !S.schOff.includes(d);
 const SCHF_KEY = 'pitchmap.schfold';
@@ -1049,13 +1053,31 @@ const gndPl = (k, n) => { const l = GND.kinds[k].toLowerCase(); return n === 1 ?
 function groundsHTML(list, where, many) {
   if (!list.length) return `<p class="note" style="margin:0">No public grounds or stadiums found in ${esc(where)} on OpenStreetMap or Overture Maps. That does not mean there are none: they may not be mapped yet.</p>`;
   const c = d3.rollup(list, v => v.length, g => g.k), on = S.lay.gnd;
-  const rows = [...list].sort((a, b) => GND_ORDER.indexOf(a.k) - GND_ORDER.indexOf(b.k) || (!a.n - !b.n) || (b.a || 0) - (a.a || 0));
+  const srt = xs => [...xs].sort((a, b) => GND_ORDER.indexOf(a.k) - GND_ORDER.indexOf(b.k) || (!a.n - !b.n) || (b.a || 0) - (a.a || 0)), rows = srt(list);
+  const item = g => `<li><button class="gndb" data-act="gnd" data-g="${g.i}" title="Show it on the map">${gndGlyph(g)}<span><b>${g.n ? esc(g.n) : 'No name on the map'}</b><small>${GND.kinds[g.k]}${g.a ? ` · ${gndFit(g.a)}` : ''}</small></span></button></li>`;
+  const byD = many ? d3.groups(list, g => g.d).sort((a, b) => (D.get(a[0])?.name || '').localeCompare(D.get(b[0])?.name || '')) : null;
   return `<p class="note" style="margin:0 0 6px">${andList(GND_ORDER.filter(k => c.get(k)).map(k => `${c.get(k)} ${gndPl(k, c.get(k))}`))}. Filled: mapped as an area; hollow: a named place only.</p>
-    <ul class="gndl">${rows.map(g => `<li><button class="gndb" data-act="gnd" data-g="${g.i}" title="Show it on the map">${gndGlyph(g)}<span><b>${g.n ? esc(g.n) : 'No name on the map'}</b><small>${GND.kinds[g.k]}${g.a ? ` · ${gndFit(g.a)}` : ''}${many && g.d != null && D.has(g.d) ? ` · ${esc(D.get(g.d).name)}` : ''}</small></span></button></li>`).join('')}</ul>
+    ${many ? byD.map(([d, xs]) => `<h5 class="gdh${gndOnD(d) ? '' : ' off'}">${esc(D.get(d)?.name || 'Outside the districts')} <span>${xs.length}${gndOnD(d) ? '' : ' · hidden on the map'}</span></h5><ul class="gndl">${srt(xs).map(item).join('')}</ul>`).join('') : `<ul class="gndl">${rows.map(item).join('')}</ul>`}${!many && list.length && !gndOnD(list[0].d) ? `<p class="note" style="margin:4px 0 0">This district's grounds are hidden on the map. <button class="glink" data-act="gndd" data-d="${list[0].d}">Show them</button></p>` : ''}
     <div class="row" style="margin-top:6px"><button class="sm" data-act="gndlay" aria-pressed="${!!on}">${on ? 'Hide grounds on the map' : 'Show grounds on the map'}</button></div>
     <p class="note" style="margin:6px 0 0">From OpenStreetMap and Overture Maps: what volunteers and apps have mapped, not an official list. Some grounds will be missing; some may be private, or used for other things. Sizes are the area drawn on the map.</p>`;
 }
-const gndOf = ids => { const s = new Set(ids); return GNDP.filter(g => s.has(g.d) && gndShown(g)); };
+const gndOf = ids => { const s = new Set(ids); return GNDP.filter(g => s.has(g.d) && gndKS(g)); }; // the chosen kinds; every district
+const GND_DS = st => (distsOf.get(st) || []).filter(d => D.has(d)).sort((a, b) => D.get(a).name.localeCompare(D.get(b).name));
+const GND_ALLD = () => GND.states.flatMap(GND_DS);
+function gndWhere() { // a short name for the districts whose grounds are shown
+  const all = GND_ALLD(), on = all.filter(gndOnD);
+  if (on.length === all.length) return andList(GND.states.map(st => ST.get(st).name)) + ', every district';
+  if (!on.length) return 'no districts';
+  return on.length <= 3 ? andList(on.map(d => D.get(d).name)) : `${on.length} of ${all.length} districts`;
+}
+function gndOnly(ds) { checkpoint(); const k = new Set(ds); S.gndOff = GND_ALLD().filter(d => !k.has(d)); S.lay = {...S.lay, gnd: 1}; update(); }
+function gndSetD(ds, on) { checkpoint(); S.gndOff = on ? S.gndOff.filter(d => !ds.includes(d)) : [...new Set([...S.gndOff, ...ds])]; S.lay = {...S.lay, gnd: 1}; update(); }
+function gndByDistHTML(st) { // the state panel: grounds district by district, each district on or off the map
+  const ds = GND_DS(st), all = gndOf(ds), nOn = ds.filter(gndOnD).length;
+  return `<p class="note" style="margin:0 0 4px">Showing ${nOn === ds.length ? 'every district' : `<b>${nOn} of ${ds.length} districts</b>`} on the map.${nOn < ds.length ? ` <button class="glink" data-act="gndall">Show all</button>` : ''}</p>
+    <table class="gdt"><thead><tr><th>District</th><th>Grounds</th><th>Stadiums</th><th></th></tr></thead><tbody>${ds.map(d => { const xs = all.filter(g => g.d === d), on = gndOnD(d);
+      return `<tr class="${on ? '' : 'off'}"><td>${esc(D.get(d).name)}</td><td>${xs.length}</td><td>${xs.filter(g => g.k === 'stadium').length}</td><td><span class="gdb"><button class="sm" data-act="gndd" data-d="${d}" aria-pressed="${on}" title="${on ? 'Hide' : 'Show'} this district's grounds">${on ? 'On' : 'Off'}</button><button class="sm" data-act="gndonly" data-d="${d}" title="Show only ${esc(D.get(d).name)}">Only</button></span></td></tr>`; }).join('')}</tbody></table>`;
+}
 function schMark(x, y, lv, r) { ctx.beginPath(); if (lv === 3) { const q = r * 1.35; ctx.moveTo(x, y - q); ctx.lineTo(x + q, y); ctx.lineTo(x, y + q); ctx.lineTo(x - q, y); ctx.closePath(); } else if (lv === 2) ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, lv ? r * 1.1 : r * 0.9, 0, 7); ctx.fill(); ctx.stroke(); }
 const schGlyph = (i, c) => `<svg width="12" height="12" aria-hidden="true">${i === 3 ? `<path d="M6 .8 11.2 6 6 11.2.8 6Z" fill="${c}" stroke="#fff"/>` : i === 2 ? `<rect x="1.5" y="1.5" width="9" height="9" fill="${c}" stroke="#fff"/>` : `<circle cx="6" cy="6" r="${i ? 5 : 4.2}" fill="${c}" stroke="#fff"/>`}</svg>`;
 function drawSchools() {
@@ -1099,23 +1121,29 @@ function schWhereHTML() {
     ${all ? '' : '<button class="sm" data-wall style="margin-top:4px;min-height:26px">Show all states</button>'}</details>`;
 }
 /* the grounds key: which kinds and which sources to show; it sits below the schools key */
+let gndWhereOpen = false;
 const GNDF_KEY = 'pitchmap.gndfold', gndFolded = () => { const v = localStorage.getItem(GNDF_KEY); return v == null ? innerWidth <= 700 : v === '1'; };
 function renderGndKey() {
   const el = $('#gndkey'); el.hidden = !S.lay.gnd || S.view !== 'map'; if (el.hidden) return;
   const sk = $('#schkey'), cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl');
   el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px';
-  el.style.top = (!sk.hidden ? sk.offsetTop + sk.offsetHeight + 8 : cl.hidden ? 10 : ct.offsetTop + ct.offsetHeight + 8) + 'px';
+  const top = !sk.hidden ? sk.offsetTop + sk.offsetHeight + 8 : cl.hidden ? 10 : ct.offsetTop + ct.offsetHeight + 8; el.style.top = top + 'px';
+  el.style.maxHeight = Math.max(120, $('#mapwrap').clientHeight - top - (cl.hidden ? 260 : 20)) + 'px'; // stays above the small map of India
   const fst = GND_ST.has(S.focus) ? S.focus : null, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null;
   const base = GNDP.filter(g => sel != null && GND_ST.has(D.get(sel).st) ? g.d === sel : fst == null || (g.d != null && D.get(g.d).st === fst));
   const where = sel != null && GND_ST.has(D.get(sel).st) ? D.get(sel).name : fst != null ? ST.get(fst).name : andList(GND.states.map(st => ST.get(st).name));
   const shown = base.filter(gndShown).length, fold = gndFolded(); el.classList.toggle('fold', fold);
   if (fold) { el.innerHTML = `<button type="button" class="skopen" id="gndOpen" aria-expanded="false" title="Show the grounds key: kinds and sources">${gndGlyph({k: 'football', s: 'osm'})}<b>Grounds</b><span>${shown}</span>${ico('chev')}</button>`; return; }
-  const kc = d3.rollup(base.filter(g => !S.gndS.includes(g.s)), v => v.length, g => g.k), sc = d3.rollup(base.filter(g => !S.gndK.includes(g.k)), v => v.length, g => g.s);
+  const bD = base.filter(g => gndOnD(g.d)), kc = d3.rollup(bD.filter(g => !S.gndS.includes(g.s)), v => v.length, g => g.k), sc = d3.rollup(bD.filter(g => !S.gndK.includes(g.k)), v => v.length, g => g.s);
+  const whereHTML = `<details class="where"${gndWhereOpen ? ' open' : ''}><summary>Showing grounds in: <b>${esc(gndWhere())}</b></summary><div class="wl">${GND.states.map(st => { const dd = GND_DS(st), n = dd.filter(gndOnD).length;
+      return `<div class="ws"><label><input type="checkbox" data-gwst="${st}"${n === dd.length ? ' checked' : ''}${n && n < dd.length ? ' data-mixed' : ''}> ${esc(ST.get(st).name)}</label><span class="note">${n} of ${dd.length}</span></div><div class="wd">${dd.map(d => `<div class="ws"><label><input type="checkbox" data-gwd="${d}"${gndOnD(d) ? ' checked' : ''}> ${esc(D.get(d).name)} <span class="note">${GNDP.filter(g => g.d === d && gndKS(g)).length}</span></label><button class="lk" data-gwonly="${d}" title="Show only ${esc(D.get(d).name)}">only</button></div>`).join('')}</div>`; }).join('')}</div>
+    ${S.gndOff.length ? '<button class="sm" data-gwall style="margin-top:4px;min-height:26px">Show every district</button>' : ''}</details>`;
   el.innerHTML = `<div class="sh"><b>Grounds</b><span><button class="sm" id="gndFold" title="Fold the key">Fold</button> <button class="sm" id="gndX" title="Hide grounds">Hide</button></span></div>
-    <small>${esc(where)}: ${shown} of ${base.length} shown. Click a kind to show or hide it.</small>
+    ${whereHTML}<small>${esc(where)}: ${shown} of ${base.length} shown. Click a kind to show or hide it.</small>
     <div class="lv">${GND_ORDER.filter(k => base.some(g => g.k === k)).map(k => `<button class="sm" data-gk="${k}" aria-pressed="${!S.gndK.includes(k)}">${gndGlyph({k, s: 'osm'})}<span>${GND.kinds[k]}</span><span class="n">${kc.get(k) || 0}</span></button>`).join('')}</div>
     <div class="lv">${['osm', 'pl', 'wiki'].filter(k => base.some(g => g.s === k)).map(k => `<button class="sm" data-gs2="${k}" aria-pressed="${!S.gndS.includes(k)}">${gndGlyph({k: 'open', s: k})}<span>${GSRC[k]}</span><span class="n">${sc.get(k) || 0}</span></button>`).join('')}</div>
     <small>Filled: mapped as an area on OpenStreetMap. Hollow: a named place only (Overture Maps), or a venue only Wikipedia has. Click a ground for its card, and to add it to a network.</small>`;
+  el.querySelectorAll('[data-mixed]').forEach(x => { x.indeterminate = true; });
 }
 function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
@@ -1377,7 +1405,7 @@ function netGrounds(ps, ask = true) {
 function netGroundsHTML(n, ps, ms = []) { // ps: every school in the network and its sub-groups
   if (!ps.length) return '';
   const R = netGrounds(ps), top = R.rows.slice(0, 10), own = new Set(ms.filter(p => p.gnd).map(p => p.code)), sub = ps.length > ms.filter(p => !p.gnd).length;
-  const head = `<h4>Grounds for this network</h4>`, flt = S.gndK.length || S.gndS.length ? ` Only the kinds of ground chosen in the grounds key are counted (${GNDP.filter(gndShown).length} of ${GNDP.length}).` : '';
+  const head = `<h4>Grounds for this network</h4>`, flt = S.gndK.length || S.gndS.length || S.gndOff.length ? ` Only the grounds shown on the map are counted: the kinds and districts chosen in the grounds key (${GNDP.filter(gndShown).length} of ${GNDP.length}).` : '';
   if (!top.length) return head + `<p class="note" style="margin:0">No public grounds or stadiums mapped within 60 km of these schools, on average.${flt} Grounds are mapped for ${andList(GND.states.map(st => esc(ST.get(st).name)))} so far.</p>`;
   const roadNote = RD.st === 'error' ? `Road distances could not be loaded (${esc(RD.err)}).` : RD.st === 'ready' && !RD.gOK ? 'The road file does not include the grounds yet; straight lines only.' : RD.st !== 'ready' ? (RD.st === 'loading' ? 'Loading the road network…' : `<button class="glink" data-act="roadload">Add road distances</button> (loads about 6 MB, once).`) : R.pend ? 'Working out the road distances…' : '';
   const D2 = v => v == null ? '…' : isFinite(v) ? fmtDist(v) : 'no road', nm = g => g.n ? esc(g.n) : 'a ground with no name on the map';
@@ -1664,7 +1692,7 @@ function renderInfo() {
       ${fold('dpop', 'District details', popRows([['Headquarters', HQ.get(d.id) ? esc(HQ.get(d.id).name) : '–'], ['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]]), {extra: HQ.get(d.id) ? 'HQ: ' + esc(HQ.get(d.id).name) : ''})}
       ${fold('towns', 'Largest towns', townsHTML(d.id))}
       ${fold('sch', 'Government schools', schoolsHTML(d.id), {i: 'schools', extra: SCHD.d[d.id] ? fmtN(d3.sum(SCHD.d[d.id])) + ' schools' : ''})}
-      ${GND_ST.has(d.st) ? fold('gnd', 'Grounds and stadiums', groundsHTML(gndOf([d.id]), d.name, false), {i: 'grounds', extra: gndOf([d.id]).length + ' found'}) : ''}
+      ${GND_ST.has(d.st) ? fold('gnd', 'Grounds and stadiums', `<div class="row" style="margin:0 0 6px"><button class="sm" data-act="gndonly" data-d="${d.id}">Show only this district's grounds</button></div>` + groundsHTML(gndOf([d.id]), d.name, false), {i: 'grounds', extra: gndOf([d.id]).length + ' found'}) : ''}
       ${fold('fb', 'Football', fbDistHTML(d.id), {i: 'fbdata', extra: ROLE[fbRole(d.id)] ? ROLE[fbRole(d.id)][0] : ''})}
       ${fold('age', 'Children by age', districtAges(d))}`;
   } else if (S.focus != null || (sel && sel.startsWith('s:'))) {
@@ -1679,7 +1707,7 @@ function renderInfo() {
 ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
 <p class="note">The 2026 figure is an official projection, not a count.${open ? (Y26() ? ' Click a district for its estimated 2026 population.' : ' Click a district for its population.') : ''}</p>`, {extra: CAP.get(st) ? 'Capital: ' + CAP.get(st).map(t => esc(t.name)).join(' and ') : ''})}
       ${fold('sch', 'Government schools', schoolsStateHTML(st), {i: 'schools', extra: SCH_ST.has(st) ? fmtN(d3.sum(schCount((distsOf.get(st) || []).filter(id => SCHD.d[id])))) + ' schools' : ''})}
-      ${GND_ST.has(st) ? fold('gnd', 'Grounds and stadiums', groundsHTML(gndOf(distsOf.get(st) || []), s.name, true), {i: 'grounds', extra: gndOf(distsOf.get(st) || []).length + ' found'}) : ''}
+      ${GND_ST.has(st) ? fold('gnd', 'Grounds and stadiums', gndByDistHTML(st) + groundsHTML(gndOf(distsOf.get(st) || []), s.name, true), {i: 'grounds', extra: gndOf(distsOf.get(st) || []).length + ' found'}) : ''}
       ${fold('fb', 'Football', fbStateHTML(st), {i: 'fbdata'})}
       ${fold('nb', 'Neighbours', nbHTML(st), {extra: (xs => xs.length > 3 ? xs.length + ' states' : andList(xs))((NEIGH.get(st) || []).map(x => esc(ST.get(x).name)))})}
       ${fold('age', 'Children by age, ' + (Y26() ? '2026 estimate' : '2011'), ageHTML(ageSt(st), (STATE_AGE_NOTE[st] || '') + ageMethod(st)), {extra: (v => v ? compactN(v.reduce((x, y) => x + y, 0)) + ' under 18' : '')(ageSt(st))})}`;
@@ -1861,6 +1889,9 @@ document.addEventListener('click', e => {
   if (a === 'dist') selectDistrict(+b.dataset.d, true);
   if (a === 'roadload') loadRoads();
   if (a === 'gcls') { gcardClose(); return; }
+  if (a === 'gndd') { const d = +b.dataset.d; gndSetD([d], !gndOnD(d)); return; }
+  if (a === 'gndonly') { gndOnly([+b.dataset.d]); return; }
+  if (a === 'gndall') { checkpoint(); S.gndOff = []; update(); return; }
   if (a === 'gadd') { const p = GM_BY.get(b.dataset.code); if (!p) return; toggleSchool(p); if (GCARD) $('#gcard').innerHTML = gcardHTML(GCARD); return; }
   if (a === 'gndlay') { S.lay = {...S.lay, gnd: S.lay.gnd ? 0 : 1}; update(); }
   if (a === 'gnd') { const g = GNDP[+b.dataset.g]; if (!g) return; S.lay = {...S.lay, gnd: 1}; if (S.view !== 'map') setView('map'); update(); tip.style.display = 'none';
@@ -1914,9 +1945,14 @@ $('#schkey').addEventListener('toggle', e => { if (e.target.matches('details.whe
 $('#schkey').addEventListener('change', e => {
   const t = e.target; if (t.dataset.wst) { const dd = schDsOf(+t.dataset.wst); schSet(dd, !dd.every(schOn)); } else if (t.dataset.wd) schSet([+t.dataset.wd], !schOn(+t.dataset.wd));
 });
+$('#gndkey').addEventListener('toggle', e => { if (e.target.matches('details.where')) gndWhereOpen = e.target.open; }, true);
+$('#gndkey').addEventListener('change', e => { const t = e.target;
+  if (t.dataset.gwd) gndSetD([+t.dataset.gwd], t.checked); else if (t.dataset.gwst) gndSetD(GND_DS(+t.dataset.gwst), t.checked); });
 $('#gndkey').addEventListener('click', e => {
   if (e.target.closest('#gndOpen, #gndFold')) { localStorage.setItem(GNDF_KEY, e.target.closest('#gndOpen') ? '0' : '1'); renderGndKey(); return; }
   if (e.target.closest('#gndX')) { S.lay = {...S.lay, gnd: 0}; gcardClose(); update(); return; }
+  const wo = e.target.closest('[data-gwonly]'); if (wo) { gndOnly([+wo.dataset.gwonly]); return; }
+  if (e.target.closest('[data-gwall]')) { checkpoint(); S.gndOff = []; update(); return; }
   const k = e.target.closest('[data-gk]'), r = e.target.closest('[data-gs2]'); if (!k && !r) return;
   if (k) S.gndK = S.gndK.includes(k.dataset.gk) ? S.gndK.filter(x => x !== k.dataset.gk) : [...S.gndK, k.dataset.gk];
   else S.gndS = S.gndS.includes(r.dataset.gs2) ? S.gndS.filter(x => x !== r.dataset.gs2) : [...S.gndS, r.dataset.gs2];
@@ -2041,7 +2077,7 @@ $('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). <b>Grounds and stadiums</b> (Sikkim so far): ${esc(GND.credit)}; OpenStreetMap stadiums, pitches and recreation grounds (courts left out), and Overture places that are stadiums, sports fields or playgrounds or are named as grounds. Not an official list. ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
-const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'dist', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'gndK', 'gndS', 'distLines', 'numfmt', 'sortI', 'sortS'];
+const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'dist', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'gndK', 'gndS', 'gndOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
 let PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
 try { const c = JSON.parse(localStorage.getItem(PJ_CUR) || 'null'); if (c) PJ = {...PJ, ...c}; } catch (e) {}
 const pjList = () => { try { const l = JSON.parse(localStorage.getItem(PJ_LIST) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
@@ -2052,7 +2088,7 @@ const pjSig = () => JSON.stringify({...pjState(), place: null}) + '|' + PJ.notes
 const pjDirty = () => PJ.snap !== pjSig() && !(PJ.id == null && !S.groups.some(g => g.items.length) && !PJ.notes);
 function pjApply(st) {
   for (const k of PJ_FIELDS) if (k in st && k !== 'groups') S[k] = st[k];
-  if (!Array.isArray(S.gndK)) S.gndK = []; if (!Array.isArray(S.gndS)) S.gndS = [];
+  if (!Array.isArray(S.gndK)) S.gndK = []; if (!Array.isArray(S.gndS)) S.gndS = []; if (!Array.isArray(S.gndOff)) S.gndOff = [];
   S.groups = (Array.isArray(st.groups) ? st.groups : []).filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
   if (!S.groups.length) S.groups = [{id: uid(), name: 'Group 1', color: PAL[0], items: []}];
   if (!S.groups.some(g => g.id === S.active)) S.active = null;
@@ -2079,7 +2115,7 @@ function pjOpen(e) {
 }
 function pjNew() {
   PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
-  pjApply({groups: [], nets: [], activeNet: null, view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0}, schL: [1, 1, 1, 1], schOff: [], gndK: [], gndS: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
+  pjApply({groups: [], nets: [], activeNet: null, view: 'map', cmap: null, combo: null, lay: {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0}, schL: [1, 1, 1, 1], schOff: [], gndK: [], gndS: [], gndOff: [], distLines: false, names: true, data: S.data, mode: 'open', numfmt: S.numfmt, sortI: ['p11', -1], sortS: ['p11', -1], place: {}});
   PJ.snap = pjSig(); pjKeep(); renderProjB();
 }
 const pjOk = what => !pjDirty() || confirm(`“${PJ.name}” has changes that are not saved. ${what} anyway? Choose Cancel, then Save, to keep them.`);
