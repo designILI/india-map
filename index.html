@@ -56,7 +56,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax
 .ctl button{background:#fff;color:#1A1F3D;border:0;border-radius:0;min-height:40px;min-width:40px;padding:0 10px;font-size:20px;line-height:1}
 .ctl .grpb button+button{border-top:1px solid #E8E6EF}
 .ctl .txt{font-size:13px;font-weight:600}
-.ctl button:hover{background:#E9ECF8}
+.ctl button:hover{background:#E9ECF8}.ctl button:disabled{opacity:.38;cursor:default;background:#fff}
 #ov{position:absolute;left:10px;bottom:10px;width:132px;height:143px;background:rgba(248,246,241,.92);border:1px solid #CDCBDA;border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.15);cursor:pointer;transition:opacity .3s;z-index:2}
 #ov.off{opacity:0;pointer-events:none}
 #hint{position:absolute;right:10px;bottom:10px;background:rgba(26,31,61,.86);color:#F8F6F1;font-size:12.5px;padding:6px 10px;border-radius:6px;pointer-events:none;transition:opacity .6s;z-index:2;max-width:calc(100% - 170px)}
@@ -546,6 +546,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div class="ctl">
    <div class="grpb"><button id="zin" aria-label="Zoom in" title="Zoom in (+)">+</button><button id="zout" aria-label="Zoom out" title="Zoom out (−)">−</button></div>
    <div class="grpb"><button id="zhome" title="Whole of India (0)" aria-label="Whole of India"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></button><button id="zfit" title="Fit the open state" aria-label="Fit the open state"><svg class="ic" aria-hidden="true"><use href="#i-fit"/></svg></button></div>
+   <div class="grpb"><button id="mundo" title="Undo your last change (Ctrl+Z)" aria-label="Undo"><svg class="ic" aria-hidden="true"><use href="#i-undo"/></svg></button><button id="mredo" title="Redo (Ctrl+Shift+Z)" aria-label="Redo"><svg class="ic" aria-hidden="true"><use href="#i-redo"/></svg></button></div>
    <div class="grpb"><button id="snap" title="Save a picture of this map" aria-label="Save picture"><svg class="ic" aria-hidden="true"><use href="#i-camera"/></svg></button></div>
   </div>
   <div id="cmleg" hidden></div>
@@ -3413,11 +3414,24 @@ function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? 
 let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, spot, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
-const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff, gndOff: S.gndOff, gndK: S.gndK, gndS: S.gndS, schL: S.schL});
-function checkpoint(t) { undoS.push(t || snap()); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
-function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; if (o.gndOff) S.gndOff = o.gndOff; if (o.gndK) S.gndK = o.gndK; if (o.gndS) S.gndS = o.gndS; if (o.schL) S.schL = o.schL; }
-function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.pop()); update(); }
-function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
+// undo covers every change you make: what is shown, the open place, groups, networks, filters and settings
+const UNDO_F = () => [...PJ_FIELDS, 'focus', 'sel', 'spot'];
+const snap = () => JSON.stringify(Object.fromEntries(UNDO_F().map(f => [f, S[f] === undefined ? null : S[f]])));
+let UNDO_LAST = null, UNDO_MUTE = false;
+function autoCheckpoint() { // called on every update: a change since the last one becomes an undo step
+  if (UNDO_MUTE) return; const sig = snap(); if (UNDO_LAST == null) { UNDO_LAST = sig; return; } if (sig === UNDO_LAST) return;
+  if (undoS[undoS.length - 1] !== UNDO_LAST) { undoS.push(UNDO_LAST); if (undoS.length > 300) undoS.shift(); } redoS.length = 0; UNDO_LAST = sig;
+}
+function checkpoint(t) { const c = t || snap(); if (undoS[undoS.length - 1] === c) { redoS.length = 0; return; } undoS.push(c); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
+function restore(t) { const o = JSON.parse(t), f0 = S.focus, s0 = S.sel, v0 = S.view;
+  for (const f of UNDO_F()) if (f in o) S[f] = o[f];
+  if (S.view !== v0 && typeof setView === 'function') { const v = S.view; S.view = v0; setView(v); }
+  if (S.focus !== f0 || S.sel !== s0) { if (S.focus != null) anchorState(S.focus); fly(S.focus == null ? d3.zoomIdentity : S.sel && S.sel.startsWith('d:') ? camDistrict(+S.sel.slice(2), S.focus) : camState(S.focus)); route(true); }
+}
+const UNDO_NAMES = {groups: 'groups', active: 'active group', nets: 'networks', activeNet: 'active network', unit: 'units', netNames: 'school names', dist: 'distance setting', view: 'view', cmap: 'map colours', combo: 'measure', data: 'data year', mode: 'click mode', names: 'place names', lay: 'layers shown', schL: 'school stages', schOff: 'school districts', gndK: 'ground kinds', gndS: 'ground sources', gndOff: 'ground districts', distLines: 'distance lines', numfmt: 'number format', sortI: 'sorting', sortS: 'sorting', focus: 'open place', sel: 'selected place', spot: 'groups shown'};
+function undoWhat(a, b) { const x = JSON.parse(a), y = JSON.parse(b), ch = [...new Set(UNDO_F().filter(f => JSON.stringify(x[f]) !== JSON.stringify(y[f])).map(f => UNDO_NAMES[f] || f))]; return ch.slice(0, 3).join(', ') || 'change'; }
+function undo() { if (!undoS.length) return; const cur = snap(), t = undoS.pop(); redoS.push(cur); UNDO_MUTE = true; restore(t); UNDO_MUTE = false; UNDO_LAST = snap(); update(); note('Undone: ' + undoWhat(cur, t) + '. Redo with Ctrl+Shift+Z or ↷.'); }
+function redo() { if (!redoS.length) return; const cur = snap(), t = redoS.pop(); undoS.push(cur); UNDO_MUTE = true; restore(t); UNDO_MUTE = false; UNDO_LAST = snap(); update(); note('Redone: ' + undoWhat(cur, t) + '.'); }
 
 /* ---------- numbers ---------- */
 function fmtN(n) { if (n == null) return '–'; return S.numfmt === 'in' ? n.toLocaleString('en-IN') : n.toLocaleString('en-GB'); }
@@ -6039,6 +6053,7 @@ function draw(now) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   drawSchools();
   drawGrounds();
+  drawNetAreas(); // over the background dots, under the network's own lines and markers
   drawNets();
   drawLabels();
   drawGroundNames();
@@ -6371,7 +6386,7 @@ function toggleSchool(p) {
   if (netShape(n) === 'own') { // each click links the last school to this one; clicking the first school again closes the loop; a double tap takes a school out
     const now = performance.now(), tap = LINK.tap;
     if (tap && tap.code === p.code && now - tap.t < 450) { // double tap: undo the first tap, then remove the school and its links
-      undoS.pop(); restore(tap.before); Object.assign(LINK, tap.link, {tap: null});
+      undoS.pop(); restore(tap.before); UNDO_LAST = tap.before; Object.assign(LINK, tap.link, {tap: null});
       const m = S.nets.find(x => x.id === n.id) || n; m.codes = m.codes.filter(c => c !== p.code); m.links = (m.links || []).filter(l => !l.includes(p.code));
       if (LINK.from === p.code || LINK.start === p.code) linkEnd();
       note(`Took ${p.name} out of ${m.name}, with its links.${LINK.from ? ` Still linking from ${memBy(LINK.from).name}.` : ''}`); update(); return;
@@ -6390,6 +6405,20 @@ function toggleSchool(p) {
   const i = n.codes.indexOf(p.code); if (i >= 0) n.codes.splice(i, 1); else n.codes.push(p.code);
   if (i < 0 && S.netNames == null) $('#nmAsk').hidden = false;
   note(`${i >= 0 ? 'Removed' : 'Added'} ${p.name} ${i >= 0 ? 'from' : 'to'} ${n.name} (${memCount(n)}).`); update();
+}
+function drawNetAreas() { // a soft shade in the network's colour over the area its schools and grounds cover
+  for (const n of S.nets) {
+    if (n.off || n.area === false) continue; const ps = netMembers(n); if (ps.length < 2) continue;
+    const pad = T.k < 4 ? 14 : 20, ring = [];
+    for (const p of ps) { const [x, y] = toScr(p.x, p.y); for (let j = 0; j < 16; j++) { const a = j * Math.PI / 8; ring.push([x + pad * Math.cos(a), y + pad * Math.sin(a)]); } }
+    const h = d3.polygonHull(ring); if (!h) continue;
+    const path = new Path2D(); h.forEach(([x, y], i) => i ? path.lineTo(x, y) : path.moveTo(x, y)); path.closePath();
+    ctx.save(); ctx.lineJoin = 'round';
+    ctx.globalAlpha = 0.2; ctx.fillStyle = n.color; ctx.fill(path);
+    ctx.globalAlpha = 0.95; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4.5; ctx.stroke(path);
+    ctx.globalAlpha = 1; ctx.strokeStyle = n.color; ctx.lineWidth = 2; ctx.setLineDash([9, 5]); ctx.stroke(path);
+    ctx.restore();
+  }
 }
 function drawNets() {
   const k = T.k;
@@ -6513,7 +6542,7 @@ function netCard(n, depth = 0) {
     <p class="note" style="margin:0 0 2px">${road ? `Along the roads, from OpenStreetMap via Overture Maps: the shortest drive on the mapped roads, from the road point nearest each school. Lines on the map join the schools; the figures are road distances.${ps.some(p => RD.st === 'ready' && RD.off[p.i] > 500) ? ` ${andList(ps.filter(p => RD.off[p.i] > 500).map(p => `${esc(short(p.name))} is ${fmtDist(RD.off[p.i] / 1000)}`))} from the nearest mapped road; that part is measured in a straight line.` : ''}` : `In a straight line over the ground between the schools' map points, as the crow flies. Roads are longer, often much longer in the hills: choose <b>By road</b> above for road distances.`}</p>
     ${pend ? `<p class="note" style="margin:4px 0"><b>${RD.st === 'error' ? `Road distances could not be loaded (${esc(RD.err)}).` : RD.st === 'ready' ? 'Working out the road distances…' : 'Loading the road network (about 6 MB, once)…'}</b></p>` : `<p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. ${shp === 'tree' ? `The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long; it is drawn on the map.` : shp === 'loop' && ps.length > 2 ? `The closed loop through all ${ps.length} schools in list order, back to the first, is <b>${fmtDist(tot)}</b> long; it is drawn on the map.` : shp === 'path' ? `The route through the schools in list order is <b>${fmtDist(tot)}</b> long; it is drawn on the map.` : shp === 'own' ? (links.length ? `Your ${links.length} link${links.length === 1 ? ' is' : 's are'} <b>${fmtDist(tot)}</b> long in all.` : 'No links yet.') : 'No lines are drawn.'}</p>
     ${shp === 'own' ? ownLinksHTML(n, ps, links) : ''}
-    <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span></div>`}
+    <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span>${ps.length > 1 ? `<button class="sm" data-area aria-pressed="${n.area !== false}" title="Shade the area the network covers, in its colour">${n.area !== false ? 'Area shaded' : 'Shade the area'}</button>` : ''}</div>`}
     ${pend ? '' : ps.length <= 20 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(dk(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}, ${DLAB()}.</p>` : `<p class="note" style="margin:0">The table of every pair is in <b>Distance table (CSV)</b> below.</p>`}` : ''}
     <h4>${ps.length > sc.length ? 'Schools and grounds' : 'Schools'}</h4>
     <div class="sl">${ps.map((p, i) => `<div>${memGlyph(p)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${p.d != null && D.has(p.d) ? esc(D.get(p.d).name) + ' · ' : ''}${p.gnd ? GND.kinds[p.gnd.k] + (p.gnd.a ? ', ' + gndFit(p.gnd.a) : '') : p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 && !pend ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span>${i ? `<button data-nup="${i}" aria-label="Move ${esc(p.name)} up" title="Move up">↑</button>` : ''}<button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
@@ -6828,7 +6857,7 @@ function renderGroups() {
       <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>${groupTreeHTML(g)}`}`;
     box.append(el);
   });
-  $('#undo').disabled = !undoS.length; $('#redo').disabled = !redoS.length;
+  $('#undo').disabled = $('#mundo').disabled = !undoS.length; $('#redo').disabled = $('#mredo').disabled = !redoS.length;
   if (S.spot != null && S.spot !== 'all' && !S.groups.find(g => g.id === S.spot)) S.spot = null;
   $('#spotAll').classList.toggle('primary', S.spot === 'all'); $('#spotAll').textContent = S.spot === 'all' ? 'Show everything' : 'Show only groups';
   $('#spotbar').hidden = S.spot == null;
@@ -6858,7 +6887,7 @@ function secCounts() { const g = $('#secnG'), n = $('#secnN');
   if (g) g.textContent = S.groups && S.groups.length ? S.groups.length : '';
   if (n) n.textContent = S.nets && S.nets.length ? S.nets.length : ''; }
 let raf = 0;
-function update() { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); renderGndKey(); renderNets(); syncBar(); renderProjB(); secCounts(); }); persist(); }
+function update() { autoCheckpoint(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); renderGndKey(); renderNets(); syncBar(); renderProjB(); secCounts(); }); persist(); }
 
 /* ---------- navigation, with browser back/forward ---------- */
 function hashFor() {
@@ -7036,7 +7065,7 @@ $('#schkey').addEventListener('click', e => {
   const b = e.target.closest('[data-schl]'); if (!b) return; const i = +b.dataset.schl; checkpoint(); S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
 });
 function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); $('#fbMap').setAttribute('aria-pressed', String(!!(S.cmap && S.cmap.fb))); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
-$('#undo').onclick = undo; $('#redo').onclick = redo;
+$('#undo').onclick = $('#mundo').onclick = undo; $('#redo').onclick = $('#mredo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
 document.addEventListener('keydown', e => {
@@ -7163,7 +7192,7 @@ function pjApply(st) {
   if (!S.groups.some(g => g.id === S.active)) S.active = null;
   S.lay = {cap: 1, big: 1, hq: 0, town: 0, sch: 0, gnd: 0, ...(S.lay || {})}; if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1]; if (!Array.isArray(S.schOff)) S.schOff = []; if (!Array.isArray(S.nets)) S.nets = []; if (!['km', 'mi'].includes(S.unit)) S.unit = 'km';
   for (const k of Object.keys(X)) delete X[k]; Object.assign(X, JSON.parse(JSON.stringify(X_DEF)), st.x || {}); S.x = X;
-  undoS.length = 0; redoS.length = 0; S.spot = null; $('#cmleg').hidden = !S.cmap;
+  undoS.length = 0; redoS.length = 0; UNDO_LAST = null; S.spot = null; $('#cmleg').hidden = !S.cmap;
   const pl = st.place || {};
   setView(S.view === 'explore' ? 'explore' : 'map');
   if (pl.focus != null && ST.has(pl.focus)) openState(pl.focus, pl.sel && validItem(pl.sel) ? pl.sel : null, {instant: true}); else goIndia({instant: true});
@@ -7249,6 +7278,7 @@ $('#nets').addEventListener('click', e => {
   if (e.target.closest('.ladd')) { const a = el.querySelector('.la').value, b = el.querySelector('.lb').value; if (a === b) { note('Choose two different schools to link.'); return; }
     if ((n.links || []).some(([x, y]) => x === a && y === b || x === b && y === a)) { note('Those two schools are already linked.'); return; } checkpoint(); (n.links || (n.links = [])).push([a, b]); update(); return; }
   if (e.target.closest('.nsub')) { checkpoint(); const k = newNet('n:' + n.id); k.color = n.color; k.shape = 'none'; update(); note(`Made ${k.name} inside ${n.name}. Click schools on the map to add them to it.`); return; }
+  if (e.target.closest('[data-area]')) { n.area = n.area === false; update(); note(n.area ? `The area ${n.name} covers is shaded on the map.` : `Shading off for ${n.name}.`); return; }
   const sh = e.target.closest('[data-shape]'); if (sh) { checkpoint(); n.shape = sh.dataset.shape; LINK.from = null; if (n.shape === 'own') { S.activeNet = n.id; note('Click a school on the map, then another, to link them.'); } update(); return; }
   const up = e.target.closest('[data-nup]'); if (up) { checkpoint(); const i = +up.dataset.nup, ps = netMembers(n).map(p => p.code); [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]]; n.codes = ps; update(); return; }
   if (e.target.closest('a')) return;
