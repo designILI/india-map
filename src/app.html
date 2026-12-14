@@ -133,13 +133,15 @@ details.dd{position:relative;display:inline-block}
 .chip .g-fb::before{content:'';width:10px;height:10px;border-radius:2px;background:linear-gradient(135deg,#1b64be 50%,#f2a600 50%)}
 .chip .g-sch::before{content:'';width:8px;height:8px;border-radius:1.5px;background:currentColor}
 #schkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#16233B;border:1px solid #CBC2B0;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
-#schkey[hidden]{display:none}
+#schkey{max-height:calc(100% - 190px);overflow:auto}#schkey[hidden]{display:none}
+#nmAsk{color-scheme:light;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;background:#fff;color:#16233B;border:1px solid #CBC2B0;border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;box-shadow:0 4px 14px rgba(22,35,59,.16)}#nmAsk[hidden]{display:none}#nmAsk button{background:#fff;color:#16233B;border-color:#CBC2B0}#nmAsk button[data-nm="1"]{background:#E8792B;border-color:#E8792B;font-weight:600}
 #schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#schkey .sh b{font-size:13.5px}
 #schkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}
 #schkey .lv button,.schrow button.tg{min-height:28px;display:flex;align-items:center;gap:7px;padding:0 8px;border-radius:6px;font-size:13px;text-align:left}
 #schkey .lv button[aria-pressed="false"],.schrow button.tg[aria-pressed="false"]{opacity:.55;border-style:dashed;background:transparent}
 #schkey .lv button[aria-pressed="false"] .n{text-decoration:line-through}
 #schkey .lv .n{margin-left:auto;font-weight:600}
+#schkey .where{margin:6px 0 4px;border:1px solid #E2DACB;border-radius:6px;padding:4px 6px}#schkey .where>summary{cursor:pointer;font-size:13px}#schkey .wl{max-height:240px;overflow:auto;margin-top:4px}#schkey .ws{display:flex;align-items:center;gap:6px;font-size:13px;min-height:24px}#schkey .ws label{flex:1;display:flex;align-items:center;gap:5px;cursor:pointer}#schkey .wd{padding-left:18px;border-left:2px solid #E2DACB;margin:2px 0 4px 6px}#schkey .lk{border:0;background:none;color:#8A4B12;text-decoration:underline;padding:0 2px;min-height:22px;font-size:12px;cursor:pointer}
 #schkey small{display:block;color:#5B6170;font-size:12px;line-height:1.35}
 .sw-sch{display:inline-block;width:10px;height:10px;border:1px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.15);flex:none}
 .schtab{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.schtab th,.schtab td{padding:3px 2px;text-align:right;border-bottom:1px solid var(--line)}.schtab th:first-child,.schtab td:first-child{text-align:left}.schtab th{font-weight:600;color:var(--muted);font-size:12px;line-height:1.2;vertical-align:bottom}.schtab tfoot td{font-weight:700;border-bottom:0}
@@ -229,7 +231,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .net h4{font-size:13.5px;margin:8px 0 2px}.net ol,.net ul{margin:4px 0;padding-left:18px;font-size:13px}.net li{margin:1px 0}.net .sl{display:flex;flex-direction:column;gap:2px;margin:4px 0;font-size:13px}.net .sl div{display:flex;gap:6px;align-items:center}.net .sl span.nm{flex:1;min-width:0}.net .sl button{min-height:22px;padding:0 6px;border:0;background:none;font-size:14px}
 .net .mx{overflow:auto}.net .mx td,.net .mx th{white-space:nowrap}
 #netHits{display:flex;flex-direction:column;gap:2px;margin-bottom:6px}#netHits button{min-height:30px;text-align:left;font-size:13px;justify-content:flex-start;display:flex;gap:6px;align-items:center}#netHits small{color:var(--muted)}
-#uKm[aria-pressed="true"],#uMi[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
+#nmOn[aria-pressed="true"],#nmOff[aria-pressed="true"],.net .shp button[aria-pressed="true"],#uKm[aria-pressed="true"],#uMi[aria-pressed="true"]{background:var(--ink);color:var(--panel)}
 .fold{border-top:1px solid var(--line);margin:0}.fold:last-child{border-bottom:1px solid var(--line)}
 .fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 2px;min-height:24px;font-weight:600;font-size:15px}
 .fold>summary::-webkit-details-marker{display:none}
@@ -341,6 +343,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   </div>
   <div id="cmleg" hidden></div>
   <div id="schkey" hidden></div>
+  <div id="nmAsk" role="dialog" aria-label="School names" hidden><span>Show the names of the schools you pick on the map?</span><button class="sm" data-nm="1">Show names</button><button class="sm" data-nm="0">No</button></div>
   <div id="spotbar" hidden><span id="spotTxt"></span><button id="spotOff">Show everything</button></div>
   <svg id="ov" class="off" viewBox="0 0 1000 1080" aria-label="Overview: click to move there"></svg>
   <div id="hint">Scroll or pinch to zoom the map, drag to move it. <kbd>←</kbd> <kbd>→</kbd> switch state.</div>
@@ -368,6 +371,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <h2>School networks <button class="ib" data-i="nets" aria-label="About school networks">i</button></h2>
   <p class="note" style="margin:0 0 8px">Turn on <b>Schools</b> under Show, then click schools on the map to add them to the chosen network (click again to remove), or find one by name below. Click a network to choose it; its On/Off button shows or hides it.</p>
   <div class="row" style="align-items:center;margin-bottom:6px"><label for="netFind" class="vh">Find a school</label><input id="netFind" type="search" placeholder="Find a school by name or UDISE code" autocomplete="off" style="flex:1;min-width:0"><span class="seg" role="group" aria-label="Distance unit"><button id="uKm" class="sm">km</button><button id="uMi" class="sm">miles</button></span></div>
+  <div class="row" style="align-items:center;margin-bottom:6px"><span class="note">School names on the map</span><span class="seg" role="group" aria-label="School names on the map"><button id="nmOn" class="sm">Show</button><button id="nmOff" class="sm">Hide</button></span></div>
   <div id="netHits"></div>
   <div id="nets"></div>
   <div class="row"><button id="addNet" class="sm">Add network</button></div>
@@ -449,7 +453,7 @@ const S = {focus: null, sel: null, spot: null, view: 'map', x: null, cmap: null,
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
   if (o.towns === false && !o.lay) o.lay = {cap: 0, big: 0, hq: 0, town: 0};
-  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit', 'folds']) if (k in o) S[k] = o[k];
+  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit', 'folds', 'netNames']) if (k in o) S[k] = o[k];
   S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
@@ -457,9 +461,9 @@ function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? 
 let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, spot, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
-const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet});
+const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff});
 function checkpoint(t) { undoS.push(t || snap()); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
-function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } }
+function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; }
 function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.pop()); update(); }
 function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
 
@@ -753,6 +757,26 @@ function schAt(e) {
   return best;
 }
 const schCount = ds => { const c = [0, 0, 0, 0]; for (const d of ds) { const v = SCHD.d[d]; if (v) v.forEach((n, i) => c[i] += n); } return c; };
+let schExp = null, schWhereOpen = false;
+const SCH_DS = Object.keys(SCHD.d).map(Number);
+const schDsOf = st => SCH_DS.filter(d => D.get(d).st === st).sort((a, b) => D.get(a).name.localeCompare(D.get(b).name));
+function schOnly(keys) { // show only the schools of these states ('s:ID') and districts ('d:ID')
+  checkpoint(); const keep = d => keys.some(k => k === 'd:' + d || k === 's:' + D.get(d).st);
+  S.schOff = SCH_DS.filter(d => !keep(d)); S.lay = {...S.lay, sch: 1}; update();
+}
+function schSet(ds, on) { checkpoint(); S.schOff = on ? S.schOff.filter(d => !ds.includes(d)) : [...new Set([...S.schOff, ...ds])]; S.lay = {...S.lay, sch: 1}; update(); }
+function schWhere() { // a short name for where schools are being shown
+  const on = SCH_DS.filter(schOn); if (on.length === SCH_DS.length) return `all ${SCHD.states.length} states`; if (!on.length) return 'no districts';
+  const sts = [...new Set(on.map(d => D.get(d).st))];
+  const parts = sts.map(st => { const dd = schDsOf(st), x = dd.filter(schOn); return x.length === dd.length ? ST.get(st).name : x.length === 1 ? `${D.get(x[0]).name} (${ST.get(st).name})` : `${x.length} districts of ${ST.get(st).name}`; });
+  return parts.length <= 3 ? andList(parts) : `${on.length} districts in ${sts.length} states`;
+}
+function schWhereHTML() {
+  const sts = [...SCHD.states].sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)), all = SCH_DS.every(schOn);
+  return `<details class="where"${schWhereOpen ? ' open' : ''}><summary>Showing schools in: <b>${esc(schWhere())}</b></summary><div class="wl">${sts.map(st => { const dd = schDsOf(st), n = dd.filter(schOn).length, ex = schExp === st;
+    return `<div class="ws"><label><input type="checkbox" data-wst="${st}"${n === dd.length ? ' checked' : ''}${n && n < dd.length ? ' data-mixed' : ''}> ${esc(ST.get(st).name)}</label><button class="lk" data-wonly="s:${st}" title="Show only ${esc(ST.get(st).name)}">only</button><button class="lk" data-wexp="${st}" aria-expanded="${ex}" title="${ex ? 'Hide' : 'Choose'} its districts">${n} of ${dd.length} ${ex ? '▴' : '▾'}</button></div>${ex ? `<div class="wd">${dd.map(d => `<div class="ws"><label><input type="checkbox" data-wd="${d}"${schOn(d) ? ' checked' : ''}> ${esc(D.get(d).name)}</label><button class="lk" data-wonly="d:${d}" title="Show only ${esc(D.get(d).name)}">only</button></div>`).join('')}</div>` : ''}`; }).join('')}</div>
+    ${all ? '' : '<button class="sm" data-wall style="margin-top:4px;min-height:26px">Show all states</button>'}</details>`;
+}
 function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
   const cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl'); el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px'; el.style.top = cl.hidden ? '10px' : (ct.offsetTop + ct.offsetHeight + 8) + 'px';
@@ -760,9 +784,10 @@ function renderSchKey() {
   const fst = S.focus != null && SCH_ST.has(S.focus) ? S.focus : null, all = Object.keys(SCHD.d).map(Number).filter(d => fst == null || D.get(d).st === fst);
   const ds = inSch ? [sel] : all.filter(schOn), c = schCount(ds), nd = d3.sum(ds, d => SCH_ND.get(d) || 0);
   const where = inSch ? D.get(sel).name : (fst != null ? ST.get(fst).name : `Northeast, ${SCHD.states.length} states`) + (ds.length < all.length ? `, ${ds.length} of ${all.length} districts` : '');
-  el.innerHTML = `<div class="sh"><b>Government schools</b><button class="sm" id="schX" style="min-height:24px">Hide</button></div><small>${esc(where)}. Click a level to show or hide it.</small>
+  el.innerHTML = `<div class="sh"><b>Government schools</b><button class="sm" id="schX" style="min-height:24px">Hide</button></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
     <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
     <small>UDISE+, located by NCOG (BISAG-N); Tripura from NIC School GIS, June 2021, without enrolment. Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
+  el.querySelectorAll('[data-mixed]').forEach(x => { x.indeterminate = true; });
 }
 function schoolsHTML(id) {
   const v = SCHD.d[id]; if (!v) return '';
@@ -771,7 +796,7 @@ function schoolsHTML(id) {
     <dl class="kv">${SCH_LV.map((l, i) => `<dt>${schGlyph(i, l.c)} ${l.n} <small>(${l.d})</small></dt><dd>${fmtN(v[i])}</dd>`).join('')}<dt><b>All government schools</b></dt><dd><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></dd></dl>
     <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes run inside primary schools.${o ? ` Not counted here: ${andList([o[0] && `${fmtN(o[0])} government-aided`, o[1] && `${fmtN(o[1])} private`, o[2] && `${fmtN(o[2])} unrecognised`].filter(Boolean))} schools.` : ''}${SCH_ND.get(id) ? ` ${fmtN(SCH_ND.get(id))} have a mapped location outside the district, so they are not drawn.` : ''}</p>
     ${SCHD.noenr.includes(D.get(id).st) ? `<p class="note" style="margin:4px 0 0">Tripura's schools come from NIC School GIS as copied by DataMeet in June 2021, older than the other states' data, and have no enrolment or teacher figures.</p>` : ''}
-    <div class="row" style="margin-top:6px"><button class="sm tg" data-act="schd" data-d="${id}" aria-pressed="${on}">${on ? 'Showing on the map: click to hide' : 'Show on the map'}</button></div></div>`;
+    <div class="row" style="margin-top:6px"><button class="sm tg" data-act="schd" data-d="${id}" aria-pressed="${on}">${on ? 'Showing on the map: click to hide' : 'Show on the map'}</button><button class="sm" data-act="schonly" data-k="d:${id}">Show only this district</button>${SCH_DS.every(schOn) ? '' : '<button class="sm" data-act="schall">Show all</button>'}</div></div>`;
 }
 function schoolsStateHTML(st) {
   if (SCHD.missing.includes(st)) return `<div class="schrow"><p class="lbl" style="margin-top:12px">Government schools <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p><p class="note" style="margin:0">No school data for ${esc(ST.get(st).name)}: the UDISE+ school map this app uses has no schools here.</p></div>`;
@@ -782,6 +807,7 @@ function schoolsStateHTML(st) {
     <table class="schtab"><thead><tr><th>District</th><th title="Primary, classes I–V">Prim.<br><small>I–V</small></th><th title="Upper primary, up to class VIII">Upper<br><small>to VIII</small></th><th title="Secondary, up to class X">Sec.<br><small>to X</small></th><th title="Higher secondary, up to class XII">Higher<br><small>to XII</small></th><th>All</th><th><span class="vh">On the map</span></th></tr></thead>
     <tbody>${ds.map(id => { const v = SCHD.d[id], on = S.lay.sch && schOn(id); return `<tr><td><button class="lnk" data-act="dist" data-d="${id}">${esc(D.get(id).name)}</button></td><td>${fmtN(v[0])}</td><td>${fmtN(v[1])}</td><td>${fmtN(v[2])}</td><td>${fmtN(v[3])}</td><td><b>${fmtN(v[0] + v[1] + v[2] + v[3])}</b></td><td><button class="tg" data-act="schd" data-d="${id}" aria-pressed="${on}" aria-label="${on ? 'Hide' : 'Show'} ${esc(D.get(id).name)} schools on the map">${on ? 'On' : 'Off'}</button></td></tr>`; }).join('')}</tbody>
     <tfoot><tr><td>${esc(ST.get(st).name)}</td><td>${fmtN(t[0])}</td><td>${fmtN(t[1])}</td><td>${fmtN(t[2])}</td><td>${fmtN(t[3])}</td><td>${fmtN(t[0] + t[1] + t[2] + t[3])}</td><td></td></tr></tfoot></table>
+    <div class="row" style="margin-top:6px"><button class="sm" data-act="schonly" data-k="s:${st}">Show only ${esc(ST.get(st).name)}'s schools</button>${ds.every(schOn) ? '' : `<button class="sm" data-act="schst" data-st="${st}">All ${esc(ST.get(st).name)} districts on</button>`}${SCH_DS.every(schOn) ? '' : '<button class="sm" data-act="schall">Show all states</button>'}</div>
     ${SCHD.noenr.includes(st) ? `<p class="note" style="margin:4px 0 0">Tripura's schools come from NIC School GIS as copied by DataMeet in June 2021, older than the other states' data, and have no enrolment or teacher figures.</p>` : ''}
     <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes (nursery, LKG, UKG) run inside primary schools, so they have no separate count.${nw.length ? ` UDISE+ does not use the newer district${nw.length > 1 ? 's' : ''} ${andList(nw.map(esc))} yet: ${nw.length > 1 ? 'their' : 'its'} schools are counted in the district${nw.length > 1 ? 's' : ''} they came from.` : ''}</p></div>`;
 }
@@ -791,6 +817,13 @@ const hav = (a, b) => { const r = Math.PI / 180, dl = (b.lat - a.lat) * r, dn = 
 const fmtDist = km => { const v = S.unit === 'mi' ? km / 1.609344 : km; return (v < 10 ? v.toFixed(1) : Math.round(v).toLocaleString('en-IN')) + (S.unit === 'mi' ? ' mi' : ' km'); };
 const netSchools = n => n.codes.map(c => SCH_BY.get(c)).filter(Boolean);
 const activeNet = () => S.nets.find(n => n.id === S.activeNet && !n.off) || null;
+const NET_SHAPES = [['tree', 'Shortest lines'], ['path', 'In list order'], ['loop', 'Closed loop']];
+function netLinks(n, ps) { // [i, j, km] for the lines drawn between a network's schools
+  if (n.shape !== 'path' && n.shape !== 'loop') return mst(ps);
+  const out = []; for (let i = 1; i < ps.length; i++) out.push([i - 1, i, hav(ps[i - 1], ps[i])]);
+  if (n.shape === 'loop' && ps.length > 2) out.push([ps.length - 1, 0, hav(ps[ps.length - 1], ps[0])]);
+  return out;
+}
 function mst(ps) { // shortest set of straight lines joining every school (Prim)
   const n = ps.length, inT = new Array(n).fill(false), best = new Array(n).fill(Infinity), par = new Array(n).fill(-1), out = []; if (n < 2) return out; best[0] = 0;
   for (let it = 0; it < n; it++) { let u = -1; for (let i = 0; i < n; i++) if (!inT[i] && (u < 0 || best[i] < best[u])) u = i; inT[u] = true; if (par[u] >= 0) out.push([par[u], u, best[u]]);
@@ -801,23 +834,39 @@ function newNet() { const n = {id: uid(), name: 'Network ' + (S.nets.length + 1)
 function toggleSchool(p) {
   checkpoint(); let n = activeNet(); if (!n) n = S.nets.find(x => !x.off) || newNet(); if (n.off) n.off = false; S.activeNet = n.id;
   const i = n.codes.indexOf(p.code); if (i >= 0) n.codes.splice(i, 1); else n.codes.push(p.code);
+  if (i < 0 && S.netNames == null) $('#nmAsk').hidden = false;
   note(`${i >= 0 ? 'Removed' : 'Added'} ${p.name} ${i >= 0 ? 'from' : 'to'} ${n.name} (${n.codes.length} school${n.codes.length === 1 ? '' : 's'}).`); update();
 }
 function drawNets() {
   const k = T.k;
   for (const n of S.nets) {
     if (n.off) continue; const ps = netSchools(n); if (!ps.length) continue;
-    const sc = ps.map(p => toScr(p.x, p.y)), links = mst(ps);
+    const sc = ps.map(p => toScr(p.x, p.y)), links = netLinks(n, ps), rr = k < 4 ? 4.5 : 6;
     ctx.globalAlpha = 1; ctx.lineCap = 'round';
     ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.beginPath(); for (const [a, b] of links) { ctx.moveTo(...sc[a]); ctx.lineTo(...sc[b]); } ctx.stroke();
     ctx.strokeStyle = n.color; ctx.lineWidth = 2.2; ctx.beginPath(); for (const [a, b] of links) { ctx.moveTo(...sc[a]); ctx.lineTo(...sc[b]); } ctx.stroke();
-    for (const [x, y] of sc) { ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = n.color; ctx.stroke(); }
-    ps.forEach((p, i) => { ctx.fillStyle = SCH_LV[p.lv].c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; schMark(sc[i][0], sc[i][1], p.lv, 2.6); });
+    for (const [x, y] of sc) { ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = n.color; ctx.stroke(); }
+    ps.forEach((p, i) => { ctx.fillStyle = SCH_LV[p.lv].c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; schMark(sc[i][0], sc[i][1], p.lv, rr < 6 ? 2 : 2.6); });
     ctx.font = fontOf(12, 600, false); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
     for (const [a, b, d] of links) { const [x1, y1] = sc[a], [x2, y2] = sc[b]; if (Math.hypot(x2 - x1, y2 - y1) < 70) continue; const t = fmtDist(d), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, mx, my - 8); ctx.fillStyle = n.color; ctx.fillText(t, mx, my - 8); }
   }
+  if (S.netNames) drawNetNames();
   ctx.globalAlpha = 1; ctx.textAlign = 'center';
+}
+function drawNetNames() { // each network school's name beside it, placed where it overlaps no other name
+  const placed = [], fit = (x0, y0, w, h) => x0 >= 2 && y0 >= 2 && x0 + w <= vw - 2 && y0 + h <= vh - 2 && !placed.some(b => x0 < b[2] && x0 + w > b[0] && y0 < b[3] && y0 + h > b[1]);
+  ctx.font = fontOf(12, 600, false); ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+  for (const n of S.nets) {
+    if (n.off) continue;
+    for (const p of netSchools(n)) {
+      const [x, y] = toScr(p.x, p.y); if (x < -40 || y < -20 || x > vw + 40 || y > vh + 20) continue;
+      const t = p.name.length > 34 ? p.name.slice(0, 33) + '…' : p.name, w = ctx.measureText(t).width, h = 15;
+      const spots = [[x + 10, y - h / 2, 'left'], [x - 10 - w, y - h / 2, 'left'], [x - w / 2, y - 10 - h, 'left'], [x - w / 2, y + 10, 'left']];
+      const sp = spots.find(([a, b]) => fit(a, b, w, h)) || spots[0]; placed.push([sp[0], sp[1], sp[0] + w, sp[1] + h]);
+      ctx.textAlign = 'left'; ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, sp[0], sp[1] + h / 2); ctx.fillStyle = '#16233B'; ctx.fillText(t, sp[0], sp[1] + h / 2);
+    }
+  }
 }
 function netCard(n) {
   const ps = netSchools(n), on = !n.off, act = on && n.id === S.activeNet;
@@ -827,7 +876,7 @@ function netCard(n) {
   const by = SCH_LV.map((l, i) => { const xs = ps.filter(p => p.lv === i); return [l, xs.length, d3.sum(xs, p => p.b), d3.sum(xs, p => p.g), d3.sum(xs, p => p.t), xs.every(p => p.b == null)]; });
   const nk = ps.filter(p => p.b == null).length, none = nk === ps.length, F = v => none ? '–' : fmtN(v);
   const nkNote = !nk ? '' : `<p class="note" style="margin:2px 0 0">${none ? 'No enrolment or teacher figures: the source for Tripura has none.' : `${nk} of the ${ps.length} schools ${nk === 1 ? 'is' : 'are'} in Tripura, whose source has no enrolment or teacher figures; the totals leave ${nk === 1 ? 'it' : 'them'} out.`}</p>`;
-  const B = d3.sum(ps, p => p.b), G = d3.sum(ps, p => p.g), Tt = d3.sum(ps, p => p.t), links = mst(ps), tot = d3.sum(links, l => l[2]);
+  const B = d3.sum(ps, p => p.b), G = d3.sum(ps, p => p.g), Tt = d3.sum(ps, p => p.t), links = netLinks(n, ps), tot = d3.sum(links, l => l[2]), shp = n.shape === 'path' || n.shape === 'loop' ? n.shape : 'tree';
   let far = null; for (let i = 0; i < ps.length; i++) for (let j = i + 1; j < ps.length; j++) { const d = hav(ps[i], ps[j]); if (!far || d > far[2]) far = [i, j, d]; }
   const nn = ps.map((p, i) => { let m = null; ps.forEach((q, j) => { if (j !== i) { const d = hav(p, q); if (!m || d < m[1]) m = [j, d]; } }); return m; });
   const short = t => t.length > 26 ? t.slice(0, 25) + '…' : t;
@@ -838,16 +887,18 @@ function netCard(n) {
     <tbody>${by.filter(r => r[1]).map(([l, c, b, g, , rn]) => `<tr><td>${schGlyph(SCH_LV.indexOf(l), l.c)} ${l.n}</td><td>${c}</td><td>${rn ? '–' : fmtN(b)}</td><td>${rn ? '–' : fmtN(g)}</td><td>${rn ? '–' : fmtN(b + g)}</td><td>${b ? Math.round(g / b * 100) : '–'}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td>All</td><td>${ps.length}</td><td>${F(B)}</td><td>${F(G)}</td><td>${F(B + G)}</td><td>${B ? Math.round(G / B * 100) : '–'}</td></tr></tfoot></table>
     ${ps.length > 1 ? `<h4>Distances (straight line)</h4>
-    <p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long; it is drawn on the map.</p>
+    <p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. ${shp === 'tree' ? `The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long` : shp === 'loop' && ps.length > 2 ? `The closed loop through all ${ps.length} schools in list order, back to the first, is <b>${fmtDist(tot)}</b> long` : `The route through the schools in list order is <b>${fmtDist(tot)}</b> long`}; it is drawn on the map.</p>
+    <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span></div>
     ${ps.length <= 8 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(hav(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}.</p>` : ''}` : ''}
     <h4>Schools</h4>
-    <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span><button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
+    <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span>${i ? `<button data-nup="${i}" aria-label="Move ${esc(p.name)} up" title="Move up">↑</button>` : ''}<button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
     <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button><button class="sm fit">Show on the map</button></div></div>`;
 }
 function renderNets() {
   const box = $('#nets'); if (!box) return;
   box.innerHTML = S.nets.map(netCard).join('') || '<p class="note" style="margin:0 0 6px">No networks yet. Click a school on the map to start one.</p>';
   $('#uKm').setAttribute('aria-pressed', S.unit !== 'mi'); $('#uMi').setAttribute('aria-pressed', S.unit === 'mi');
+  $('#nmOn').setAttribute('aria-pressed', !!S.netNames); $('#nmOff').setAttribute('aria-pressed', !S.netNames);
 }
 function drawLabels() {
   if (!S.names && !anyPlaces()) return;
@@ -1091,7 +1142,7 @@ ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
 <p class="note">The 2026 figure is an official projection, not a count.${open ? (Y26() ? ' Click a district for its estimated 2026 population.' : ' Click a district for its population.') : ''}</p>`, {extra: CAP.get(st) ? 'Capital: ' + CAP.get(st).map(t => esc(t.name)).join(' and ') : ''})}
       ${fold('sch', 'Government schools', schoolsStateHTML(st), {i: 'schools', extra: SCH_ST.has(st) ? fmtN(d3.sum(schCount((distsOf.get(st) || []).filter(id => SCHD.d[id])))) + ' schools' : ''})}
       ${fold('fb', 'Football', fbStateHTML(st), {i: 'fbdata'})}
-      ${fold('nb', 'Neighbours', nbHTML(st), {extra: andList((NEIGH.get(st) || []).map(x => esc(ST.get(x).name)))})}
+      ${fold('nb', 'Neighbours', nbHTML(st), {extra: (xs => xs.length > 3 ? xs.length + ' states' : andList(xs))((NEIGH.get(st) || []).map(x => esc(ST.get(x).name)))})}
       ${fold('age', 'Children by age, ' + (Y26() ? '2026 estimate' : '2011'), ageHTML(ageSt(st), (STATE_AGE_NOTE[st] || '') + ageMethod(st)), {extra: (v => v ? compactN(v.reduce((x, y) => x + y, 0)) + ' under 18' : '')(ageSt(st))})}`;
   } else {
     const iy = Y26() ? META.india_2026 : META.india_2011;
@@ -1228,6 +1279,9 @@ document.addEventListener('click', e => {
   if (a === 'open') openState(+b.dataset.st);
   if (a === 'grp') { if (toggleItem(b.dataset.k)) update(); }
   if (a === 'dist') selectDistrict(+b.dataset.d, true);
+  if (a === 'schonly') schOnly([b.dataset.k]);
+  if (a === 'schall') { checkpoint(); S.schOff = []; S.lay = {...S.lay, sch: 1}; update(); }
+  if (a === 'schst') schSet(schDsOf(+b.dataset.st), true);
   if (a === 'schd') { // see or unsee one district's schools; showing one turns the layer on
     const d = +b.dataset.d, on = S.lay.sch && schOn(d);
     if (on) S.schOff = [...S.schOff, d]; else { S.schOff = S.schOff.filter(x => x !== d); S.lay = {...S.lay, sch: 1}; }
@@ -1265,8 +1319,14 @@ document.querySelectorAll('.chip[data-lay]').forEach(b => b.onclick = () => {
   update();
 });
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
+$('#schkey').addEventListener('toggle', e => { if (e.target.matches('details.where')) { schWhereOpen = e.target.open; if (schWhereOpen && schExp == null && SCH_ST.has(S.focus)) { schExp = S.focus; renderSchKey(); } } }, true);
+$('#schkey').addEventListener('change', e => {
+  const t = e.target; if (t.dataset.wst) { const dd = schDsOf(+t.dataset.wst); schSet(dd, !dd.every(schOn)); } else if (t.dataset.wd) schSet([+t.dataset.wd], !schOn(+t.dataset.wd));
+});
 $('#schkey').addEventListener('click', e => {
   if (e.target.closest('#schX')) { S.lay = {...S.lay, sch: 0}; update(); return; }
+  const w = e.target.closest('[data-wonly],[data-wexp],[data-wall]');
+  if (w) { if (w.dataset.wonly) schOnly([w.dataset.wonly]); else if (w.dataset.wexp) { schExp = schExp === +w.dataset.wexp ? null : +w.dataset.wexp; renderSchKey(); } else { checkpoint(); S.schOff = []; update(); } return; }
   const b = e.target.closest('[data-schl]'); if (!b) return; const i = +b.dataset.schl; S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
 });
 function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); $('#fbMap').setAttribute('aria-pressed', String(!!(S.cmap && S.cmap.fb))); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
@@ -1351,7 +1411,10 @@ ovEl.addEventListener('click', e => e.stopPropagation());
 // pinch and ctrl+wheel over the map area zoom the map, never the page
 {
   const wrap = $('#mapwrap'); let g0 = 1, touching = 0;
-  wrap.addEventListener('wheel', e => { if (e.ctrlKey && e.target !== cv) e.preventDefault(); }, {passive: false});
+  // d3 stops cancelling the pinch once the map is at its nearest or farthest zoom, and the browser
+  // then zooms the whole page; cancel every pinch on the page here, so only the map ever zooms
+  document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, {passive: false});
+  for (const t of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(t, e => e.preventDefault(), {passive: false});
   wrap.addEventListener('touchstart', e => { touching = e.touches.length; }, {passive: true});
   wrap.addEventListener('touchend', e => { touching = e.touches.length; }, {passive: true});
   // Safari on a Mac sends trackpad pinches as gesture events instead of ctrl+wheel
@@ -1372,7 +1435,7 @@ $('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
-const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
+const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
 let PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
 try { const c = JSON.parse(localStorage.getItem(PJ_CUR) || 'null'); if (c) PJ = {...PJ, ...c}; } catch (e) {}
 const pjList = () => { try { const l = JSON.parse(localStorage.getItem(PJ_LIST) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
@@ -1459,10 +1522,14 @@ $('#projB').onclick = openProjects;
 $('#info').addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.fold')) { S.folds = {...S.folds, [d.dataset.fold]: d.open}; persist(); } }, true);
 $('#info').addEventListener('click', e => { if (e.target.closest('details.fold > summary .ib')) e.preventDefault(); }, true);
 $('#addNet').onclick = () => { checkpoint(); newNet(); update(); };
+$('#nmAsk').onclick = e => { const b = e.target.closest('[data-nm]'); if (!b) return; S.netNames = b.dataset.nm === '1'; $('#nmAsk').hidden = true; update(); note(S.netNames ? 'School names are shown on the map. Hide them under School networks.' : 'School names are hidden. Show them under School networks.'); };
+$('#nmOn').onclick = () => { S.netNames = true; $('#nmAsk').hidden = true; update(); }; $('#nmOff').onclick = () => { S.netNames = false; $('#nmAsk').hidden = true; update(); };
 $('#uKm').onclick = () => { S.unit = 'km'; update(); }; $('#uMi').onclick = () => { S.unit = 'mi'; update(); };
 $('#nets').addEventListener('click', e => {
   const el = e.target.closest('.net'); if (!el) return; const n = S.nets.find(x => x.id === el.dataset.nid); if (!n) return;
   if (e.target.matches('input')) return;
+  const sh = e.target.closest('[data-shape]'); if (sh) { checkpoint(); n.shape = sh.dataset.shape; update(); return; }
+  const up = e.target.closest('[data-nup]'); if (up) { checkpoint(); const i = +up.dataset.nup, ps = netSchools(n).map(p => p.code); [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]]; n.codes = ps; update(); return; }
   const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
   if (e.target.closest('.del')) { checkpoint(); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }
   if (e.target.closest('.csv')) { const ps = netSchools(n), rows = [['UDISE code', 'School', 'Stage', 'District', 'State', 'Boys', 'Girls', 'Children', 'Teachers', 'Latitude', 'Longitude', 'Nearest in network (' + S.unit + ')']];
