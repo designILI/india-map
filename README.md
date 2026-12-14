@@ -117,7 +117,9 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **Craft fixes (Impeccable's guidance):** headings in sentence case, no small label above a heading, and no coloured bar down one side of a box: notes and highlighted rows use a full thin border or a soft fill instead.
 - The PDF plan is set in Source Sans 3 too. `prep/build_pdf_fonts.py` cuts the Regular and Bold fonts down to the Windows-1252 characters the PDF uses (about 28 KB each) and, because the SIL Open Font License reserves the name "Source" for unmodified copies, renames the cut-down copy "Pitchmap Sans". It is stored in `vendor/pdf-fonts.js`; the licence is `vendor/source-sans.LICENSE`.
 
-## Government schools (north-eastern states)
+## Gvt School: government schools (north-eastern states)
+
+The app labels this layer **Gvt School** everywhere (keys, panels, exports, info box); "Gvt schools" in running text.
 
 - **Source:** UDISE+ (Ministry of Education), with each school's location as mapped by NCOG (BISAG-N). Compiled by DataMeet ([ramSeraph/indian_facilities](https://github.com/ramSeraph/indian_facilities), CC0 1.0) and served by bharatlas as `education/udise-schools/NCOG_UDISE_Schools.parquet`. `prep/build_schools.py` checks the file's sha256 and writes `data/schools.json` (columnar, coordinates delta-coded, about 3.2 MB; 0.8 MB gzipped). The register does not say which school year it reflects; the compiled file is from March 2026.
 - **States:** Sikkim, Arunachal Pradesh, Nagaland, Manipur, Mizoram, Meghalaya, Assam and Tripura.

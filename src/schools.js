@@ -31,7 +31,7 @@ function xsAvail() {
   const a = [];
   for (const g of S.groups) {
     const ds = gDists(g), nets = S.nets.filter(n => n.parent === 'g:' + g.id);
-    if (ds.length) a.push({k: 'g:' + g.id, kind: 'g', name: g.name, sub: 'all government schools in its places', col: g.color, depth: 0});
+    if (ds.length) a.push({k: 'g:' + g.id, kind: 'g', name: g.name, sub: 'all Gvt schools in its places', col: g.color, depth: 0});
     if (nets.length) a.push({k: 'gn:' + g.id, kind: 'gn', name: g.name + ': its networks', sub: `the schools in its ${nets.length === 1 ? 'network' : nets.length + ' networks'}`, col: g.color, depth: 1});
   }
   for (const [n, d] of netTree()) a.push({k: 'n:' + n.id, kind: 'n', name: n.name, sub: netPathName(n), col: n.color, depth: d});
@@ -132,7 +132,7 @@ function renderSchools() {
 }
 
 function xsBarHTML(sets) {
-  const av = xsAvail(), on = new Set(sets.map(s => s.k)), lab2 = {g: 'Your groups (all government schools in their places)', n: 'Your school networks', d: 'Single districts', r: 'Region and states'};
+  const av = xsAvail(), on = new Set(sets.map(s => s.k)), lab2 = {g: 'Your groups (all Gvt schools in their places)', n: 'Your school networks', d: 'Single districts', r: 'Region and states'};
   const sec = (title, list) => list.length ? `<p class="note" style="margin:6px 0 2px"><b>${esc(title)}</b></p>${list.map(s => `<label class="ck" style="padding-left:${s.depth * 14}px"><input type="checkbox" data-xs="${esc(s.k)}"${on.has(s.k) ? ' checked' : ''}><span class="sw" style="background:${esc(s.col)}"></span>${esc(s.name)}</label>`).join('')}` : '';
   $('#xsSetsP').innerHTML = `<span class="note" style="margin:0">Tick up to 8 to compare</span>${sec(lab2.g, av.filter(s => s.kind === 'g' || s.kind === 'gn'))}${sec(lab2.n, av.filter(s => s.kind === 'n'))}${sec(lab2.d, av.filter(s => s.kind === 'd'))}<label class="ck" style="display:grid;gap:2px"><span class="note" style="margin:0">Add a single district to compare</span><select id="xsAddD"><option value="">Choose a district…</option>${[...SCHD.states].sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)).map(st => `<optgroup label="${esc(ST.get(st).name)}">${schDsOf(st).filter(d => SCH_BY_D.has(d) && !(X.sxd || []).includes(d)).map(d => `<option value="${d}">${esc(D.get(d).name)}</option>`).join('')}</optgroup>`).join('')}</select></label>${(X.sxd || []).length ? '<button type="button" class="lnk" id="xsClrD">Remove the single districts</button>' : ''}${sec(lab2.r, av.filter(s => s.kind === 'ne' || s.kind === 's'))}
     ${!S.nets.length && !S.groups.some(g => g.items.length) ? '<p class="note">Make groups of states or districts, or school networks, on the map to compare them here.</p>' : ''}`;

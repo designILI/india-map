@@ -55,7 +55,7 @@ const saveTour = o => localStorage.setItem(TOUR_KEY, JSON.stringify({...tourStat
 const neOpen = () => { if (S.focus == null || !SCH_ST.has(S.focus)) { setView('map'); openState(11); } };
 const LEVELS = [
   {n: 'Find your way', badge: ico('compass'), done: 'You can move around India and open any state.'},
-  {n: 'See the schools', badge: ico('school'), done: 'You can show government schools and read their figures.'},
+  {n: 'See the schools', badge: ico('school'), done: 'You can show Gvt schools and read their figures.'},
   {n: 'Build a school network', badge: ico('net'), done: 'You can pick schools and join them up.'},
   {n: 'Group places', badge: ico('groups'), done: 'You can make groups of states and districts.'},
   {n: 'Explore the data', badge: ico('chart'), done: 'You can compare your groups and networks in charts.'},
@@ -63,7 +63,7 @@ const LEVELS = [
 ];
 let tk0 = 1;
 const STEPS = [
-  {l: 0, t: 'Welcome to Pitchmap', b: '<p>A map of India for planning: people, government schools and football, state by state.</p><p>This short guide shows you one thing at a time, in <b>6 levels</b>. Try each step yourself; the guide moves on when you have done it. It takes about 5 minutes.</p>', before: () => { setView('map'); }},
+  {l: 0, t: 'Welcome to Pitchmap', b: '<p>A map of India for planning: people, Gvt schools and football, state by state.</p><p>This short guide shows you one thing at a time, in <b>6 levels</b>. Try each step yourself; the guide moves on when you have done it. It takes about 5 minutes.</p>', before: () => { setView('map'); }},
   {l: 0, el: '#mapwrap', t: 'This is the map', b: '<p><b>Scroll</b> (or pinch on a phone) to zoom in and out. <b>Drag</b> to move around.</p><p class="try">Try it: zoom in a little.</p>', before: () => { tk0 = T.k; }, done: () => T.k > tk0 * 1.4 || T.k < tk0 / 1.4},
   {l: 0, el: '.stpick', t: 'Go to a state', b: '<p>Pick a state from this list, or click a state on the map. The arrows step to the next state.</p><p class="try">Try it: choose any state.</p>', done: () => S.focus != null},
   {l: 0, el: '#info', t: 'Everything about this place', b: '<p>This panel shows the place you are looking at: its people, schools, football and children by age.</p><p>Click a heading to open it, and again to close it. Click a district on the map to see the same for the district.</p>'},
