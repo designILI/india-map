@@ -83,6 +83,12 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - A small counter thanks you for every friend you invite, with confetti for the first.
 - The QR codes are made in the page by qrcode-generator (Kazuhiko Arase, MIT licence, `vendor/qrcode.js`).
 
+## On a phone
+
+- The top bar is compact: the logo (which takes you back to all of India) sits next to the state picker, and the buttons are smaller. "Show" and the sources icon are dropped from the map bar to save room.
+- The map is nearly as tall as the screen, with a strip of page above and below it so you can still scroll past it (on the map itself, a finger moves the map).
+- The **schools key** starts folded on phones, as a small "Schools" button with the number of schools shown. Tap it to open the full key; **Fold** puts it away again. The choice is remembered. On a computer it starts open, as before.
+
 ## Sound and music
 
 - The **speaker** button at the top opens the sound panel: **Sound effects** (on or off), **Play music / Pause music**, a **volume** slider and **Mute everything**. The choice is remembered on this computer. When everything is off, the speaker shows a cross.

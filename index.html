@@ -233,6 +233,20 @@ details.dd{position:relative;display:inline-block}
 #schkey{color-scheme:light;position:absolute;left:10px;top:10px;z-index:2;background:rgba(255,255,255,.96);color:#1A1F3D;border:1px solid #CDCBDA;border-radius:6px;padding:8px 10px 6px;font-size:13px;max-width:280px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
 #schkey{max-height:calc(100% - 190px);overflow:auto}#schkey[hidden]{display:none}
 #nmAsk{color-scheme:light;position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3;background:#fff;color:#1A1F3D;border:1px solid #CDCBDA;border-radius:8px;padding:8px 10px;display:flex;gap:8px;align-items:center;font-size:13.5px;box-shadow:0 4px 14px rgba(26,31,61,.16)}#nmAsk[hidden]{display:none}#nmAsk button{background:#fff;color:#1A1F3D;border-color:#CDCBDA}#nmAsk button[data-nm="1"]{background:#E8792B;border-color:#E8792B;font-weight:600}
+#schkey.fold{padding:0;border-radius:999px;max-width:none}#schkey .skopen{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:#1A1F3D;font-size:13.5px}#schkey .skopen span{color:#5B6170;font-variant-numeric:tabular-nums}#schkey .skopen .ic{width:16px;height:16px;color:#2E3F9E}
+@media(max-width:700px){
+ header{padding:6px 10px;gap:6px}
+ .brand span,.brand small,#cIndia,#crumbs>.sep:first-of-type{display:none}
+ #crumbs{flex:1 1 220px;min-width:0;font-size:14px}.stpick{flex:1;min-width:0}.stpick select{max-width:none;flex:1;min-width:0}
+ header .bar button,header .bar button.icb,#helpBar button.icb,.vseg button,#repT{min-height:34px}
+ header .bar button.icb,#helpBar button.icb{width:34px}
+ #projB{max-width:200px;overflow:hidden}
+ #stage{padding:6px}
+ #mapbar{gap:6px;font-size:13px}#mapbar .fld select{font-size:14px;padding:5px 6px;min-height:34px}#mapbar .fld>.ic{display:none}
+ #mapbar .chl{display:none}#mapbar .chip{min-height:32px;font-size:13px;padding:2px 10px}
+ #mapwrap{height:calc(100svh - 110px)!important;min-height:380px}
+ #schkey{max-width:calc(100% - 76px);max-height:calc(100% - 130px)}
+}
 #schkey .sh{display:flex;align-items:center;gap:6px;justify-content:space-between}#schkey .sh b{font-size:13.5px}
 #schkey .lv{display:flex;flex-direction:column;gap:3px;margin:6px 0 4px}
 #schkey .lv button,.schrow button.tg{min-height:28px;display:flex;align-items:center;gap:7px;padding:0 8px;border-radius:6px;font-size:13px;text-align:left}
@@ -451,6 +465,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
 <symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 17 17 3l4 4L7 21z"/><path d="m7 13 2 2M10 10l2 2M13 7l2 2"/></symbol>
 <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
 <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8.5" width="17" height="4" rx="1"/><path d="M5 12.5v7.5h14v-7.5M12 8.5V20M12 8.5C10.5 5 7 4.5 7 6.8 7 8.3 9 8.5 12 8.5zM12 8.5c1.5-3.5 5-4 5-1.7 0 1.5-2 1.7-5 1.7z"/></symbol>
 <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6.5L20.5 7"/></symbol>
 <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4.1l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4-.1l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
@@ -3502,6 +3517,8 @@ const SCH_IX = (() => { const a = new Array(SCHP.length); for (const p of SCHP) 
 const SCH_BY = new Map(SCHP.map(p => [p.code, p]));
 const SCH_ND = d3.rollup(SCHP.filter(p => !p.ok), v => v.length, p => p.d);
 const schOn = d => !S.schOff.includes(d);
+const SCHF_KEY = 'pitchmap.schfold';
+const schFolded = () => { const v = localStorage.getItem(SCHF_KEY); return v == null ? matchMedia('(max-width:700px)').matches : v === '1'; };
 const schShown = p => p.ok && S.schL[p.lv] && schOn(p.d);
 const HQ = new Map(Object.entries(PLACES.hq).map(([d, i]) => [+d, PL[i]]));
 const CAP = new Map(Object.entries(PLACES.cap).map(([s, v]) => [+s, v.map(i => PL[i])]));
@@ -6032,12 +6049,15 @@ function schWhereHTML() {
 }
 function renderSchKey() {
   const el = $('#schkey'); el.hidden = !S.lay.sch || S.view !== 'map'; if (el.hidden) return;
+  const fold = schFolded(); el.classList.toggle('fold', fold);
   const cl = $('#cmleg'), ct = document.querySelector('#mapwrap .ctl'); el.style.left = cl.hidden ? '10px' : 'auto'; el.style.right = cl.hidden ? 'auto' : '10px'; el.style.top = cl.hidden ? '10px' : (ct.offsetTop + ct.offsetHeight + 8) + 'px';
   const sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null, inSch = sel != null && SCHD.d[sel];
   const fst = S.focus != null && SCH_ST.has(S.focus) ? S.focus : null, all = Object.keys(SCHD.d).map(Number).filter(d => fst == null || D.get(d).st === fst);
   const ds = inSch ? [sel] : all.filter(schOn), c = schCount(ds), nd = d3.sum(ds, d => SCH_ND.get(d) || 0);
   const where = inSch ? D.get(sel).name : (fst != null ? ST.get(fst).name : `Northeast, ${SCHD.states.length} states`) + (ds.length < all.length ? `, ${ds.length} of ${all.length} districts` : '');
-  el.innerHTML = `<div class="sh"><b>Government schools</b><span>${S.schL.every(Boolean) && !S.schOff.length ? '' : '<button class="sm" id="schR" style="min-height:24px" title="Show every stage in every state again">Reset</button> '}<button class="sm" id="schX" style="min-height:24px">Hide</button></span></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
+  if (fold) { const ds0 = (S.sel && S.sel.startsWith('d:') && SCHD.d[+S.sel.slice(2)]) ? [+S.sel.slice(2)] : Object.keys(SCHD.d).map(Number).filter(d => (S.focus == null || !SCH_ST.has(S.focus) || D.get(d).st === S.focus) && schOn(d)), c0 = schCount(ds0);
+    el.innerHTML = `<button type="button" class="skopen" id="schOpen" aria-expanded="false" title="Show the schools key: stages, where, and source">${ico('school')}<b>Schools</b><span>${fmtN(d3.sum(c0.filter((v, i) => S.schL[i])))}</span>${ico('chev')}</button>`; return; }
+  el.innerHTML = `<div class="sh"><b>Government schools</b><span><button class="sm" id="schFold" style="min-height:24px" aria-expanded="true" title="Fold the key away to see more of the map">Fold</button> ${S.schL.every(Boolean) && !S.schOff.length ? '' : '<button class="sm" id="schR" style="min-height:24px" title="Show every stage in every state again">Reset</button> '}<button class="sm" id="schX" style="min-height:24px">Hide</button></span></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
     <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
     <small>UDISE+, located by NCOG (BISAG-N); Tripura from NIC School GIS, June 2021, without enrolment. Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
   el.querySelectorAll('[data-mixed]').forEach(x => { x.indeterminate = true; });
@@ -6749,6 +6769,7 @@ $('#schkey').addEventListener('change', e => {
   const t = e.target; if (t.dataset.wst) { const dd = schDsOf(+t.dataset.wst); schSet(dd, !dd.every(schOn)); } else if (t.dataset.wd) schSet([+t.dataset.wd], !schOn(+t.dataset.wd));
 });
 $('#schkey').addEventListener('click', e => {
+  if (e.target.closest('#schOpen, #schFold')) { localStorage.setItem(SCHF_KEY, e.target.closest('#schOpen') ? '0' : '1'); renderSchKey(); return; }
   if (e.target.closest('#schX')) { S.lay = {...S.lay, sch: 0}; update(); return; }
   if (e.target.closest('#schR')) { checkpoint(); S.schL = [1, 1, 1, 1]; S.schOff = []; update(); note('Schools reset: every stage, in every state.'); return; }
   const w = e.target.closest('[data-wonly],[data-wexp],[data-wall]');
