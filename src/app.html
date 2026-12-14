@@ -80,6 +80,20 @@ body.xview #explore{display:block}
 .xsel{font-size:14px;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 body.xsch #explore>:not(.xmode):not(#xs){display:none!important}
 .xmode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}.xmode .seg button{border:0;border-radius:0;padding:6px 14px;font-weight:600}
+#xsWhat .wq{font-weight:700;margin:16px 0 6px;font-size:15px}#xsWhat .wq b{font-weight:600}
+#xsWhat .goals{gap:6px}#xsWhat .goals .chip{font-size:14px;min-height:36px;padding:4px 12px}#xsWhat .goals .chip .g{width:auto;font-size:16px;opacity:1}#xsWhat .goals .chip[aria-pressed="false"]{border:1px solid var(--line);color:var(--ink);background:var(--panel)}#xsWhat .goals .chip[aria-pressed="false"]:hover{border-color:var(--accent)}
+.wrk{display:flex;align-items:center;gap:8px;margin:0 0 8px}.wrank{list-style:none;margin:0;padding:0;display:grid;gap:6px}.wrank{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}.wrank li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.wn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700}
+.wb small{display:block;color:var(--muted);font-size:12.5px}.wbar{display:flex;align-items:center;gap:8px;margin:4px 0 2px}.wbar i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--accent)}.wbar em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+.wact{display:flex;gap:4px}.pin{min-height:30px;width:32px;padding:0;border:1px dashed var(--line);border-radius:8px;background:var(--panel);filter:grayscale(1);opacity:.7;cursor:pointer;vertical-align:middle}.pin:hover{opacity:1;filter:none;border-style:solid}.pin.on{filter:none;opacity:1;border:1px solid var(--accent);background:var(--soft)}
+.widea{background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0 0}
+.wcxs{display:grid;gap:6px}.wcx{border:1px solid var(--line);border-radius:8px;padding:0 10px}.wcx>summary{display:grid;grid-template-columns:30px auto 1fr;gap:10px;align-items:center;cursor:pointer;min-height:44px;list-style:none}.wcx>summary::-webkit-details-marker{display:none}
+.wic{font-size:20px;text-align:center}.wsim{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wcx[open] .wsim{visibility:hidden}
+.wcx dl{margin:0 0 10px 40px;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.wcx dt{font-weight:700;font-size:13px;color:var(--muted)}.wcx dd{margin:0}
+.wplan{border:2px dashed var(--accent);border-radius:10px;padding:8px 12px}.wplan h4{margin:0;font-size:15px}.wcnt{font-size:12px;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:1px 8px}
+.wplan ol{margin:8px 0;padding-left:22px;display:grid;gap:4px}.wplan li span{margin-right:6px}.wplan .nx{border:0;background:none;color:var(--muted);min-height:24px;cursor:pointer;font-size:16px}
+.wadd{display:flex;gap:6px;margin-top:6px}.wadd input{flex:1}
+@media(max-width:700px){.wrank li{grid-template-columns:28px 1fr}.wact{grid-column:2}.wcx>summary{grid-template-columns:30px 1fr}.wsim{display:none}.wcx dl{grid-template-columns:1fr;margin-left:0}}
 #xs .card{margin-top:12px}#xs .xgrid .card{margin-top:0}#xs .xgrid{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
 #xs input[type=number]{width:70px;padding:5px 6px;font-size:14px}#xs input[type=search]{width:220px;padding:5px 8px;font-size:14px}
 #xs .seg button{border:0;border-radius:0;padding:5px 10px}
@@ -507,8 +521,9 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <div id="xs" hidden>
   <div class="xbar">
    <span class="xf"><label>Compare</label><details class="dd" id="xsSets"><summary id="xsSetsS"></summary><div class="ddp" id="xsSetsP"></div></details><button class="ib" data-i="ssets" aria-label="About the sets">i</button></span>
-   <span class="xf"><label>Stages</label><details class="dd" id="xsStg"><summary id="xsStgS"></summary><div class="ddp" id="xsStgP"></div></details></span>
-   <span class="xf"><label for="xsMin">Children per school</label><input id="xsMin" type="number" min="0" placeholder="0" inputmode="numeric"><span class="note" style="margin:0">to</span><input id="xsMax" type="number" min="0" placeholder="any" inputmode="numeric" aria-label="Most children per school"></span>
+   <span class="xf"><label>Who</label><span class="seg" id="xsWho" title="Count all children, or only girls or only boys, when sizing schools"><button data-who="all">All children</button><button data-who="g">Girls</button><button data-who="b">Boys</button></span></span>
+   <span class="xf"><label>Stages and ages</label><details class="dd" id="xsStg"><summary id="xsStgS"></summary><div class="ddp" id="xsStgP"></div></details></span>
+   <span class="xf"><label for="xsMin" id="xsMinL">Children per school</label><input id="xsMin" type="number" min="0" placeholder="0" inputmode="numeric"><span class="note" style="margin:0">to</span><input id="xsMax" type="number" min="0" placeholder="any" inputmode="numeric" aria-label="Most children per school"></span>
    <span class="xf"><label>Distance</label><span class="seg"><button id="xsLine">Straight line</button><button id="xsRoad">By road</button></span><span id="xsRdN" class="note" style="margin:0"></span></span>
    <span class="grow"></span>
    <button class="sm" id="xsCsv" title="Download the schools listed below as a spreadsheet file">Download schools (CSV)</button>
@@ -519,11 +534,12 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div class="xgrid">
    <div class="card"><div class="ch"><h3>Girls per 100 boys, by stage of school</h3><button class="ib" data-i="sgen" aria-label="About this chart">i</button></div><div id="xsGen" class="cv"></div></div>
    <div class="card"><div class="ch"><h3>Boys and girls by stage of school</h3></div><div id="xsStage" class="cv"></div></div>
-   <div class="card"><div class="ch"><h3>How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3 id="xsSizeH">How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
    <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other government school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
   </div>
   <div class="card wide"><div class="ch"><h3>Break it down</h3><button class="ib" data-i="sbd" aria-label="About break it down">i</button><span class="sp"></span><label class="note" style="margin:0">By <select id="xsDim"></select></label><label class="note" style="margin:0">Show <select id="xsM"></select></label></div><p class="note" id="xsBdN"></p><div id="xsBd" class="cv"></div><details class="xsbdt"><summary>Every measure, as a table</summary><div class="tscroll"><table id="xsBdT" class="xt"></table></div></details></div>
   <div class="card wide" id="xsTabC"><div class="ch"><h3>The schools</h3><span class="sp"></span><input id="xsQ" type="search" placeholder="Find a school or district" aria-label="Find a school or district"></div><p class="note" id="xsTabN"></p><div class="tscroll"><table id="xsTab" class="xt"></table></div></div>
+  <div class="card wide" id="xsWhat"></div>
  </div>
  <div class="xbar">
   <span class="xf"><label for="xArea">Area</label><select id="xArea"></select><button class="ib" data-i="area" aria-label="About the area">i</button></span>

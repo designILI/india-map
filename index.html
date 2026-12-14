@@ -80,6 +80,20 @@ body.xview #explore{display:block}
 .xsel{font-size:14px;margin:6px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 body.xsch #explore>:not(.xmode):not(#xs){display:none!important}
 .xmode{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 10px}.xmode .seg button{border:0;border-radius:0;padding:6px 14px;font-weight:600}
+#xsWhat .wq{font-weight:700;margin:16px 0 6px;font-size:15px}#xsWhat .wq b{font-weight:600}
+#xsWhat .goals{gap:6px}#xsWhat .goals .chip{font-size:14px;min-height:36px;padding:4px 12px}#xsWhat .goals .chip .g{width:auto;font-size:16px;opacity:1}#xsWhat .goals .chip[aria-pressed="false"]{border:1px solid var(--line);color:var(--ink);background:var(--panel)}#xsWhat .goals .chip[aria-pressed="false"]:hover{border-color:var(--accent)}
+.wrk{display:flex;align-items:center;gap:8px;margin:0 0 8px}.wrank{list-style:none;margin:0;padding:0;display:grid;gap:6px}.wrank{grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr))}.wrank li{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.wn{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-weight:700}
+.wb small{display:block;color:var(--muted);font-size:12.5px}.wbar{display:flex;align-items:center;gap:8px;margin:4px 0 2px}.wbar i{display:block;height:10px;border-radius:0 4px 4px 0;background:var(--accent)}.wbar em{font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+.wact{display:flex;gap:4px}.pin{min-height:30px;width:32px;padding:0;border:1px dashed var(--line);border-radius:8px;background:var(--panel);filter:grayscale(1);opacity:.7;cursor:pointer;vertical-align:middle}.pin:hover{opacity:1;filter:none;border-style:solid}.pin.on{filter:none;opacity:1;border:1px solid var(--accent);background:var(--soft)}
+.widea{background:var(--soft);border-radius:8px;padding:8px 12px;margin:8px 0 0}
+.wcxs{display:grid;gap:6px}.wcx{border:1px solid var(--line);border-radius:8px;padding:0 10px}.wcx>summary{display:grid;grid-template-columns:30px auto 1fr;gap:10px;align-items:center;cursor:pointer;min-height:44px;list-style:none}.wcx>summary::-webkit-details-marker{display:none}
+.wic{font-size:20px;text-align:center}.wsim{color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wcx[open] .wsim{visibility:hidden}
+.wcx dl{margin:0 0 10px 40px;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px}.wcx dt{font-weight:700;font-size:13px;color:var(--muted)}.wcx dd{margin:0}
+.wplan{border:2px dashed var(--accent);border-radius:10px;padding:8px 12px}.wplan h4{margin:0;font-size:15px}.wcnt{font-size:12px;font-weight:700;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:1px 8px}
+.wplan ol{margin:8px 0;padding-left:22px;display:grid;gap:4px}.wplan li span{margin-right:6px}.wplan .nx{border:0;background:none;color:var(--muted);min-height:24px;cursor:pointer;font-size:16px}
+.wadd{display:flex;gap:6px;margin-top:6px}.wadd input{flex:1}
+@media(max-width:700px){.wrank li{grid-template-columns:28px 1fr}.wact{grid-column:2}.wcx>summary{grid-template-columns:30px 1fr}.wsim{display:none}.wcx dl{grid-template-columns:1fr;margin-left:0}}
 #xs .card{margin-top:12px}#xs .xgrid .card{margin-top:0}#xs .xgrid{margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr))}
 #xs input[type=number]{width:70px;padding:5px 6px;font-size:14px}#xs input[type=search]{width:220px;padding:5px 8px;font-size:14px}
 #xs .seg button{border:0;border-radius:0;padding:5px 10px}
@@ -507,8 +521,9 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <div id="xs" hidden>
   <div class="xbar">
    <span class="xf"><label>Compare</label><details class="dd" id="xsSets"><summary id="xsSetsS"></summary><div class="ddp" id="xsSetsP"></div></details><button class="ib" data-i="ssets" aria-label="About the sets">i</button></span>
-   <span class="xf"><label>Stages</label><details class="dd" id="xsStg"><summary id="xsStgS"></summary><div class="ddp" id="xsStgP"></div></details></span>
-   <span class="xf"><label for="xsMin">Children per school</label><input id="xsMin" type="number" min="0" placeholder="0" inputmode="numeric"><span class="note" style="margin:0">to</span><input id="xsMax" type="number" min="0" placeholder="any" inputmode="numeric" aria-label="Most children per school"></span>
+   <span class="xf"><label>Who</label><span class="seg" id="xsWho" title="Count all children, or only girls or only boys, when sizing schools"><button data-who="all">All children</button><button data-who="g">Girls</button><button data-who="b">Boys</button></span></span>
+   <span class="xf"><label>Stages and ages</label><details class="dd" id="xsStg"><summary id="xsStgS"></summary><div class="ddp" id="xsStgP"></div></details></span>
+   <span class="xf"><label for="xsMin" id="xsMinL">Children per school</label><input id="xsMin" type="number" min="0" placeholder="0" inputmode="numeric"><span class="note" style="margin:0">to</span><input id="xsMax" type="number" min="0" placeholder="any" inputmode="numeric" aria-label="Most children per school"></span>
    <span class="xf"><label>Distance</label><span class="seg"><button id="xsLine">Straight line</button><button id="xsRoad">By road</button></span><span id="xsRdN" class="note" style="margin:0"></span></span>
    <span class="grow"></span>
    <button class="sm" id="xsCsv" title="Download the schools listed below as a spreadsheet file">Download schools (CSV)</button>
@@ -519,11 +534,12 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div class="xgrid">
    <div class="card"><div class="ch"><h3>Girls per 100 boys, by stage of school</h3><button class="ib" data-i="sgen" aria-label="About this chart">i</button></div><div id="xsGen" class="cv"></div></div>
    <div class="card"><div class="ch"><h3>Boys and girls by stage of school</h3></div><div id="xsStage" class="cv"></div></div>
-   <div class="card"><div class="ch"><h3>How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
+   <div class="card"><div class="ch"><h3 id="xsSizeH">How big the schools are</h3></div><div id="xsSize" class="cv"></div></div>
    <div class="card"><div class="ch"><h3 id="xsDistH">How far to the nearest other government school</h3><button class="ib" data-i="snear" aria-label="About this chart">i</button></div><div id="xsDist" class="cv"></div></div>
   </div>
   <div class="card wide"><div class="ch"><h3>Break it down</h3><button class="ib" data-i="sbd" aria-label="About break it down">i</button><span class="sp"></span><label class="note" style="margin:0">By <select id="xsDim"></select></label><label class="note" style="margin:0">Show <select id="xsM"></select></label></div><p class="note" id="xsBdN"></p><div id="xsBd" class="cv"></div><details class="xsbdt"><summary>Every measure, as a table</summary><div class="tscroll"><table id="xsBdT" class="xt"></table></div></details></div>
   <div class="card wide" id="xsTabC"><div class="ch"><h3>The schools</h3><span class="sp"></span><input id="xsQ" type="search" placeholder="Find a school or district" aria-label="Find a school or district"></div><p class="note" id="xsTabN"></p><div class="tscroll"><table id="xsTab" class="xt"></table></div></div>
+  <div class="card wide" id="xsWhat"></div>
  </div>
  <div class="xbar">
   <span class="xf"><label for="xArea">Area</label><select id="xArea"></select><button class="ib" data-i="area" aria-label="About the area">i</button></span>
@@ -2377,7 +2393,7 @@ document.addEventListener('mousemove', e => { const g = e.target.closest && e.ta
 document.addEventListener('mouseout', e => { if (e.target.closest && e.target.closest('svg.vz') && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('svg.vz'))) xTip(e, null); });
 
 /* ---------- Explore data: Schools. Compare the schools in groups, networks and states ---------- */
-const XS_DEF = {mode: 'places', ss: null, sst: [1, 1, 1, 1], smin: '', smax: '', sdim: 'set', sm: 'gpb', ssort: ['c', -1], bsort: ['v', -1], sf: null, swho: 'all'};
+const XS_DEF = {mode: 'places', ss: null, sst: [1, 1, 1, 1], smin: '', smax: '', sdim: 'set', sm: 'gpb', ssort: ['c', -1], bsort: ['v', -1], sf: null, swho: 'all', sxd: [], goal: 'girls', plan: [], wrk: 'n'};
 Object.assign(X_DEF, XS_DEF);
 for (const [k, v] of Object.entries(XS_DEF)) if (X[k] === undefined) X[k] = JSON.parse(JSON.stringify(v));
 const ST_COL = ['#2E6F95', '#5B8C3A', '#B5467B', '#C9A227', '#6C5BA8', '#2A9D8F', '#8C5A3C', '#D1495B'];
@@ -2386,6 +2402,12 @@ const pctS = (a, b) => b ? Math.round(100 * a / b) + '%' : '–';
 const plural = (n, w, ws) => `${fmtN(n)} ${n === 1 ? w : ws || w + 's'}`;
 const med = a => { if (!a.length) return null; const s = Float64Array.from(a).sort(); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
 const kids = p => p.b == null || p.g == null ? null : p.b + p.g;
+/* "Who": all children, girls only or boys only. It changes how school size is counted */
+const WHO = () => ['g', 'b'].includes(X.swho) ? X.swho : 'all';
+const WW = () => ({all: 'children', g: 'girls', b: 'boys'})[WHO()];
+const kidsW = p => { const w = WHO(); return w === 'g' ? (p.g ?? null) : w === 'b' ? (p.b ?? null) : kids(p); };
+const XS_AGE = ['ages about 6 to 10', 'ages about 11 to 13', 'ages about 14 to 15', 'ages about 16 to 17'];
+const XD_COL = ['#3B6FB6', '#C0504D', '#4E9A6B', '#B8860B', '#7B5EA7', '#D2691E', '#2F8F9D', '#A0522D'];
 const gDists = g => [...new Set(g.items.flatMap(k => { const [t, v] = k.split(':'); return t === 's' ? distsOf.get(+v) || [] : [+v]; }))];
 const SCH_BY_D = d3.group(SCHP, p => p.d);
 const schOfDs = ds => ds.flatMap(d => SCH_BY_D.get(d) || []);
@@ -2407,6 +2429,7 @@ function xsAvail() {
     if (nets.length) a.push({k: 'gn:' + g.id, kind: 'gn', name: g.name + ': its networks', sub: `the schools in its ${nets.length === 1 ? 'network' : nets.length + ' networks'}`, col: g.color, depth: 1});
   }
   for (const [n, d] of netTree()) a.push({k: 'n:' + n.id, kind: 'n', name: n.name, sub: netPathName(n), col: n.color, depth: d});
+  (X.sxd || []).filter(d => D.has(d) && SCH_BY_D.has(d)).forEach((d, i) => a.push({k: 'd:' + d, kind: 'd', name: D.get(d).name, sub: ST.get(D.get(d).st).name, col: XD_COL[i % XD_COL.length], depth: 0}));
   a.push({k: 'ne', kind: 'ne', name: 'Northeast, all 8 states', sub: 'every government school in the data', col: NE_COL, depth: 0});
   SCHD.states.forEach((st, i) => a.push({k: 's:' + st, kind: 's', name: ST.get(st).name, sub: 'whole state', col: ST_COL[i % ST_COL.length], depth: 0}));
   return a;
@@ -2424,6 +2447,7 @@ function xsChosen() {
 function xsRaw(s) {
   if (s.kind === 'ne') return SCHP;
   if (s.kind === 's') return schOfDs(schDsOf(+s.k.slice(2)));
+  if (s.kind === 'd') return SCH_BY_D.get(+s.k.slice(2)) || [];
   if (s.kind === 'g') return schOfDs(gDists(S.groups.find(g => g.id === s.k.slice(2))));
   if (s.kind === 'gn') { const m = new Map(); for (const n of S.nets.filter(n => n.parent === 'g:' + s.k.slice(3))) for (const p of netAllSchools(n)) m.set(p.code, p); return [...m.values()]; }
   return netAllSchools(netById(s.k.slice(2)));
@@ -2432,7 +2456,7 @@ const xsLim = () => { const a = X.smin === '' ? null : +X.smin, b = X.smax === '
 function xsKeep(p) {
   if (!X.sst[p.lv]) return false;
   const [a, b] = xsLim(); if (a == null && b == null) return true;
-  const k = kids(p); if (k == null) return false; return (a == null || k >= a) && (b == null || k <= b);
+  const k = kidsW(p); if (k == null) return false; return (a == null || k >= a) && (b == null || k <= b);
 }
 const xsFiltered = () => !X.sst.every(Boolean) || xsLim().some(v => v != null);
 
@@ -2442,7 +2466,7 @@ function xsStats(ps) {
   for (const p of ps) {
     o.lv[p.lv]++; o.ds.add(p.d); o.sts.add(D.get(p.d).st); if (!p.ok) o.nodraw++;
     const k = kids(p);
-    if (k == null) o.noenr++; else { o.enr++; o.b += p.b; o.g += p.g; o.lb[p.lv] += p.b; o.lg[p.lv] += p.g; o.sizes.push(k); if (k < 20) o.small++; if (k === 0) o.zero++;
+    if (k == null) o.noenr++; else { const kw = kidsW(p); o.enr++; o.b += p.b; o.g += p.g; o.lb[p.lv] += p.b; o.lg[p.lv] += p.g; o.sizes.push(kw); if (kw < 20) o.small++; if (kw === 0) o.zero++;
       if (p.t != null) { o.t += p.t; o.kt += k; if (p.t === 1) o.t1++; if (p.t === 0) o.t0++; if (p.t > 0 && k / p.t > 30) o.over30++; } }
     const l = nearL(p); if (isFinite(l)) o.nearL.push(l); const r = nearR(p); if (r != null) o.nearRd.push(r);
   }
@@ -2454,7 +2478,7 @@ function xsStats(ps) {
   return o;
 }
 let xsNeMemo = null;
-const xsNE = () => { const k = X.sst.join('') + xsLim().join('|') + roadOn(); if (!xsNeMemo || xsNeMemo.k !== k) xsNeMemo = {k, o: xsStats(SCHP.filter(xsKeep))}; return xsNeMemo.o; };
+const xsNE = () => { const k = X.sst.join('') + xsLim().join('|') + roadOn() + WHO(); if (!xsNeMemo || xsNeMemo.k !== k) xsNeMemo = {k, o: xsStats(SCHP.filter(xsKeep))}; return xsNeMemo.o; };
 
 /* lines of a network and its sub-groups */
 function xsLines(s) {
@@ -2474,7 +2498,16 @@ function xsBuild() {
 }
 
 /* ---------- render ---------- */
+function xsRelabel() { const w = WW();
+  const set = (arr, i, from, to) => { const r = arr.find(r => r[i].startsWith(from)); if (r) r[i] = to; };
+  set(XS_ROWS, 0, 'Children in the middle', w === 'children' ? 'Children in the middle-sized school' : `${w[0].toUpperCase() + w.slice(1)} in the middle-sized school`);
+  set(XS_ROWS, 0, 'Schools with fewer than 20', `Schools with fewer than 20 ${w}`);
+  set(XS_MS, 1, 'Children in the middle', w === 'children' ? 'Children in the middle-sized school' : `${w[0].toUpperCase() + w.slice(1)} in the middle-sized school`);
+  set(XS_MS, 1, 'Schools with fewer than 20', `Schools with fewer than 20 ${w}`);
+  $('#xsSizeH').textContent = w === 'children' ? 'How big the schools are' : `How many ${w} each school has`;
+}
 function renderSchools() {
+  xsRelabel();
   const sets = xsBuild(), ne = xsNE();
   if (isRoad() && RD.st !== 'ready' && RD.st !== 'error') loadRoads();
   for (const s of sets) if (s.lines && isRoad() && RD.st === 'ready') rdPrefetch(s.lines.nets.flatMap(netSchools).slice(0, 60));
@@ -2489,16 +2522,19 @@ function renderSchools() {
   $('#xsDistH').textContent = `How far to the nearest other government school, ${DWORD()}`;
   xsBreak(sets);
   xsTable(sets);
+  xsWhat(sets, ne);
 }
 
 function xsBarHTML(sets) {
-  const av = xsAvail(), on = new Set(sets.map(s => s.k)), lab2 = {g: 'Your groups (all government schools in their places)', n: 'Your school networks', r: 'Region and states'};
+  const av = xsAvail(), on = new Set(sets.map(s => s.k)), lab2 = {g: 'Your groups (all government schools in their places)', n: 'Your school networks', d: 'Single districts', r: 'Region and states'};
   const sec = (title, list) => list.length ? `<p class="note" style="margin:6px 0 2px"><b>${esc(title)}</b></p>${list.map(s => `<label class="ck" style="padding-left:${s.depth * 14}px"><input type="checkbox" data-xs="${esc(s.k)}"${on.has(s.k) ? ' checked' : ''}><span class="sw" style="background:${esc(s.col)}"></span>${esc(s.name)}</label>`).join('')}` : '';
-  $('#xsSetsP').innerHTML = `<span class="note" style="margin:0">Tick up to 8 to compare</span>${sec(lab2.g, av.filter(s => s.kind === 'g' || s.kind === 'gn'))}${sec(lab2.n, av.filter(s => s.kind === 'n'))}${sec(lab2.r, av.filter(s => s.kind === 'ne' || s.kind === 's'))}
+  $('#xsSetsP').innerHTML = `<span class="note" style="margin:0">Tick up to 8 to compare</span>${sec(lab2.g, av.filter(s => s.kind === 'g' || s.kind === 'gn'))}${sec(lab2.n, av.filter(s => s.kind === 'n'))}${sec(lab2.d, av.filter(s => s.kind === 'd'))}<label class="ck" style="display:grid;gap:2px"><span class="note" style="margin:0">Add a single district to compare</span><select id="xsAddD"><option value="">Choose a district…</option>${[...SCHD.states].sort((a, b) => ST.get(a).name.localeCompare(ST.get(b).name)).map(st => `<optgroup label="${esc(ST.get(st).name)}">${schDsOf(st).filter(d => SCH_BY_D.has(d) && !(X.sxd || []).includes(d)).map(d => `<option value="${d}">${esc(D.get(d).name)}</option>`).join('')}</optgroup>`).join('')}</select></label>${(X.sxd || []).length ? '<button type="button" class="lnk" id="xsClrD">Remove the single districts</button>' : ''}${sec(lab2.r, av.filter(s => s.kind === 'ne' || s.kind === 's'))}
     ${!S.nets.length && !S.groups.some(g => g.items.length) ? '<p class="note">Make groups of states or districts, or school networks, on the map to compare them here.</p>' : ''}`;
   $('#xsSetsS').textContent = sets.length === 1 ? sets[0].name : `${sets.length} sets: ${sets.map(s => s.name).join(', ')}`.slice(0, 80);
-  $('#xsStgP').innerHTML = SCH_LV.map((l, i) => `<label class="ck"><input type="checkbox" data-xst="${i}"${X.sst[i] ? ' checked' : ''}>${schGlyph(i, l.c)} ${esc(l.n)} <small class="note">${esc(l.d)}</small></label>`).join('') + '<p class="note">A school counts by the highest class it teaches.</p>';
+  $('#xsStgP').innerHTML = SCH_LV.map((l, i) => `<label class="ck"><input type="checkbox" data-xst="${i}"${X.sst[i] ? ' checked' : ''}>${schGlyph(i, l.c)} ${esc(l.n)} <small class="note">${esc(l.d)}, ${XS_AGE[i]}</small></label>`).join('') + '<p class="note">A school counts by the highest class it teaches, so a higher secondary school has younger children too. Ages are the usual ages for those classes.</p>';
   $('#xsStgS').textContent = X.sst.every(Boolean) ? 'All stages' : SCH_LV.filter((_, i) => X.sst[i]).map(l => l.n).join(', ') || 'None';
+  document.querySelectorAll('#xsWho button').forEach(b => { const on = b.dataset.who === WHO(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('#xsMinL').textContent = WW()[0].toUpperCase() + WW().slice(1) + ' per school';
   $('#xsMin').value = X.smin; $('#xsMax').value = X.smax;
   $('#xsLine').classList.toggle('on', !isRoad()); $('#xsRoad').classList.toggle('on', isRoad());
   $('#xsRdN').textContent = isRoad() ? (RD.st === 'loading' ? 'Loading the road network…' : RD.st === 'error' ? 'Road network failed to load: straight lines shown.' : '') : '';
@@ -2508,7 +2544,7 @@ function xsBarHTML(sets) {
 function xsTrailHTML(sets) {
   const lvTxt = lv => andList(SCH_LV.map((l, i) => lv[i] ? `${fmtN(lv[i])} ${l.n.toLowerCase()}` : '').filter(Boolean));
   const filt = s => { const out = []; if (!X.sst.every(Boolean)) out.push(`only ${andList(SCH_LV.filter((_, i) => X.sst[i]).map(l => l.n.toLowerCase()))} schools`);
-    const [a, b] = xsLim(); if (a != null || b != null) out.push(`only schools with ${a != null && b != null ? `${fmtN(a)} to ${fmtN(b)}` : a != null ? `at least ${fmtN(a)}` : `at most ${fmtN(b)}`} children${s.raw.some(p => kids(p) == null) ? ' (schools with no figure for children drop out)' : ''}`);
+    const [a, b] = xsLim(); if (a != null || b != null) out.push(`only schools with ${a != null && b != null ? `${fmtN(a)} to ${fmtN(b)}` : a != null ? `at least ${fmtN(a)}` : `at most ${fmtN(b)}`} ${WW()}${s.raw.some(p => kids(p) == null) ? ' (schools with no figure for children drop out)' : ''}`);
     return out.length ? `<li>Filters on this page: ${out.join('; ')}. <b>${plural(s.ps.length, 'school')}</b> left of ${fmtN(s.raw.length)}.</li>` : ''; };
   const common = (s, r) => { const nd = r.filter(p => !p.ok).length, ne = r.filter(p => kids(p) == null).length;
     return `${nd ? `<li>${plural(nd, 'school')} ${nd === 1 ? 'is' : 'are'} not drawn on the map: ${nd === 1 ? 'its' : 'their'} mapped location is outside ${nd === 1 ? 'its' : 'their'} own district. ${nd === 1 ? 'It is' : 'They are'} still counted here.</li>` : ''}${ne ? `<li>${plural(ne, 'school')} ${ne === 1 ? 'has' : 'have'} no figures for children or teachers (Tripura's schools come from NIC School GIS, which has none), so ${ne === 1 ? 'it is' : 'they are'} left out of those figures.</li>` : ''}${filt(s)}`; };
@@ -2527,7 +2563,8 @@ function xsTrailHTML(sets) {
       if (kids2.length) { const ownC = new Set(own.map(p => p.code)); h += `<li>Its sub-group${kids2.length === 1 ? '' : 's'} add${kids2.length === 1 ? 's' : ''}: ${andList(kids2.map(k => { const a = netSchools(k), nw = a.filter(p => !ownC.has(p.code)).length; return `${esc(k.name)} (${plural(a.length, 'school')}${nw ? `, ${fmtN(nw)} not in ${esc(n.name)} itself` : ''})`; }))}.</li><li>Together, counting each school once: <b>${plural(r.length, 'school')}</b>.</li>`; }
       h += `<li>${plural(r.length, 'school')} in ${plural(st.ds.size, 'district')} of ${andList([...st.sts].map(x => esc(ST.get(x).name)))}: ${lvTxt(st.lv) || 'none yet'}.</li>`;
       if (L) h += `<li>Lines: ${esc((NET_SHAPES.find(x => x[0] === netShape(n)) || [, ''])[1])}${kids2.length ? ' (and each sub-group\'s own)' : ''}. ${L.cnt ? `${plural(L.cnt, 'line')}, ${fmtDist(L.len)} in all ${DWORD()}${L.pend ? ' (some still being worked out)' : ''}; ${plural(L.cl, 'separate cluster')}.` : 'No lines drawn.'}</li>`;
-    } else if (s.kind === 's') h += `<li>Every government school UDISE+ lists in <b>${esc(s.name)}</b>: <b>${fmtN(r.length)}</b> in ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`;
+    } else if (s.kind === 'd') h += `<li>Every government school UDISE+ lists in <b>${esc(s.name)}</b> district, ${esc(s.sub)}: <b>${fmtN(r.length)}</b>: ${lvTxt(st.lv)}.</li>`;
+    else if (s.kind === 's') h += `<li>Every government school UDISE+ lists in <b>${esc(s.name)}</b>: <b>${fmtN(r.length)}</b> in ${plural(st.ds.size, 'district')}: ${lvTxt(st.lv)}.</li>`;
     else h += `<li>Every government school in the data, in the eight states of the Northeast: <b>${fmtN(r.length)}</b>: ${lvTxt(st.lv)}.</li>`;
     return `<details class="trail"${sets.length <= 3 ? ' open' : ''}><summary><span class="sw" style="background:${esc(s.col)}"></span><b>${esc(s.name)}</b> <span class="note">${plural(s.ps.length, 'school')}${s.ps.length !== r.length ? ` of ${fmtN(r.length)}` : ''}</span></summary><ol>${h}${common(s, r)}</ol></details>`;
   };
@@ -2642,7 +2679,7 @@ function xsStage(el, sets) {
   el.replaceChildren(svg.node(), ft);
 }
 const XS_BINS = {
-  size: {e: [0, 20, 50, 100, 200, 500, Infinity], l: ['Under 20', '20–49', '50–99', '100–199', '200–499', '500 or more'], f: p => kids(p), what: 'children per school'},
+  size: {e: [0, 20, 50, 100, 200, 500, Infinity], l: ['Under 20', '20–49', '50–99', '100–199', '200–499', '500 or more'], f: p => kidsW(p), what: 'children per school'},
   near: {e: [0, 0.5, 1, 2, 3, 5, Infinity], l: null, f: p => nearK(p), what: 'km to the nearest other school'},
 };
 const nearLabels = () => { const u = S.unit === 'mi' ? ' mi' : ' km', e = [0, 0.5, 1, 2, 3, 5]; return ['Under ' + fmtDist(0.5), ...e.slice(1, -1).map((a, i) => `${fmtDist(a).replace(u, '')}–${fmtDist(e[i + 2])}`), fmtDist(5) + ' or more']; };
@@ -2662,7 +2699,7 @@ function xsHist(el, sets, ne, kind) {
     g.append('text').attr('x', lw - 8).attr('y', y0 + (gh - 10) / 2).attr('dy', '0.35em').attr('text-anchor', 'end').attr('class', 'lbl').text(l);
     data.forEach((d, k) => { const v = d.c[i] / d.n, y = y0 + k * (bh + gap), w = Math.max(v ? 1 : 0, x(v) - lw), r = Math.min(bh / 2, 4, w / 2);
       g.append('path').attr('d', `M${lw},${y}h${w - r}a${r},${r} 0 0 1 ${r},${r}v${bh - 2 * r}a${r},${r} 0 0 1 ${-r},${r}h${-(w - r)}z`).attr('fill', d.s.col)
-        .on('mousemove', e => xTip(e, `<b>${esc(d.s.name)}</b><br>${esc(l)} ${kind === 'size' ? 'children' : DWORD()}: ${plural(d.c[i], 'school')} (${Math.round(100 * v)}%)<br>Northeast: ${Math.round(100 * neD.c[i] / neD.n)}%`)).on('mouseleave', e => xTip(e, null));
+        .on('mousemove', e => xTip(e, `<b>${esc(d.s.name)}</b><br>${esc(l)} ${kind === 'size' ? WW() : DWORD()}: ${plural(d.c[i], 'school')} (${Math.round(100 * v)}%)<br>Northeast: ${Math.round(100 * neD.c[i] / neD.n)}%`)).on('mouseleave', e => xTip(e, null));
       if (data.length <= 3 && v) g.append('text').attr('x', lw + w + 4).attr('y', y + bh / 2).attr('dy', '0.35em').attr('class', 'val').style('font-size', '11px').text(Math.round(100 * v) + '%'); });
     const nv = neD.c[i] / neD.n; g.append('path').attr('d', `M${x(nv)},${y0 - 2}v${data.length * (bh + gap) + 2}`).attr('stroke', NE_COL).attr('stroke-width', 2.5).attr('stroke-linecap', 'round');
   });
@@ -2686,7 +2723,7 @@ const XS_MS = [
 function xsRowsOf(sets, dim) { // [key, label, schools, colour]
   if (dim === 'set') return sets.map(s => [s.k, s.name, s.ps, s.col]);
   const m = new Map(); for (const s of sets) for (const p of s.ps) m.set(p.code, p); const all = [...m.values()];
-  const key = {st: p => D.get(p.d).st, d: p => p.d, lv: p => p.lv, size: p => { const k = kids(p); return k == null ? 'x' : xsBinOf('size', k); }, near: p => { const v = nearK(p); return v == null ? 'x' : xsBinOf('near', v); }}[dim];
+  const key = {st: p => D.get(p.d).st, d: p => p.d, lv: p => p.lv, size: p => { const k = kidsW(p); return k == null ? 'x' : xsBinOf('size', k); }, near: p => { const v = nearK(p); return v == null ? 'x' : xsBinOf('near', v); }}[dim];
   const name = {st: k => ST.get(k).name, d: k => `${D.get(k).name}, ${ST.get(D.get(k).st).name}`, lv: k => SCH_LV[k].n, size: k => k === 'x' ? 'No figure' : XS_BINS.size.l[k], near: k => k === 'x' ? 'No figure' : nearLabels()[k]}[dim];
   const g = d3.group(all, key); let rows = [...g].map(([k, ps]) => [String(k), name(k), ps, BAR]);
   if (dim === 'lv' || dim === 'size' || dim === 'near') rows.sort((a, b) => (a[0] === 'x') - (b[0] === 'x') || +a[0] - +b[0]);
@@ -2763,6 +2800,12 @@ $('#xsLine').onclick = () => { S.dist = 'line'; update(); }; $('#xsRoad').onclic
 $('#xsDim').onchange = e => { X.sdim = e.target.value; X.bsort = ['v', -1]; renderSchools(); persist(); };
 $('#xsM').onchange = e => { X.sm = e.target.value; X.bsort = ['v', -1]; renderSchools(); persist(); };
 $('#xsCsv').onclick = xsCsv;
+$('#xsWho').addEventListener('click', e => { const b = e.target.closest('[data-who]'); if (!b) return; X.swho = b.dataset.who; X.sf = null; renderSchools(); persist(); });
+$('#xsSetsP').addEventListener('change', e => { if (e.target.id !== 'xsAddD' || !e.target.value) return; const d = +e.target.value;
+  X.sxd = [...(X.sxd || []).filter(x => x !== d), d]; const cur = xsChosen().map(s => s.k);
+  if (cur.length >= 8) note(`${D.get(d).name} is added to the list. Untick a set to compare it: up to 8 at a time.`); else X.ss = [...cur, 'd:' + d];
+  X.sf = null; renderSchools(); persist(); });
+$('#xsSetsP').addEventListener('click', e => { if (e.target.id !== 'xsClrD') return; X.sxd = []; X.ss = (X.ss || []).filter(k => !k.startsWith('d:')); renderSchools(); persist(); });
 $('#xsQ').addEventListener('input', e => { xsQ = e.target.value.trim(); xsAll = false; xsTable(xsBuild()); });
 $('#xs').addEventListener('click', e => {
   const th = e.target.closest('th[data-ss]'); if (th) { const k = th.dataset.ss; X.ssort = X.ssort[0] === k ? [k, -X.ssort[1]] : [k, ['name', 'set', 'd'].includes(k) ? 1 : -1]; xsTable(xsBuild()); persist(); return; }
@@ -2782,6 +2825,105 @@ Object.assign(INFO, {
   snear: ['Distance to the nearest school', '<p>For each school, how far it is to the nearest other government school of any stage, whether or not that school is in the set. A school far from any other is the only one its children can reach.</p><p>In a straight line, or by road once you choose <b>By road</b>. Road figures follow the mapped roads and paths from OpenStreetMap; where a school is far from any mapped road, they are rough.</p>'],
   sbd: ['Break it down', '<p>Split the schools of all the ticked sets by set, state, district, stage, size or distance, and show any measure for each part. Click a bar or a row to list just those schools in the table below.</p>'],
 });
+
+/* ---------- What it means for us: goals, plain-language takeaways, my plan ---------- */
+const XS_GOALS = [
+  {k: 'girls', sh: o => o.enr ? o.gn / o.enr : null, shv: 'of schools have 15 or more girls', ic: '👧', n: "Girls' football", q: 'Where are there enough girls in each school to start girls\' teams?',
+    sc: o => o.gs, val: o => `${fmtN(o.gs)} girls`, why: o => `${fmtN(o.gs)} girls in ${plural(o.gn, 'school')} that each have 15 or more girls; ${o.b ? Math.round(100 * o.g / o.b) : '–'} girls for every 100 boys`,
+    idea: "Start girls' teams where many schools each have enough girls for a squad of their own (15 or more), so girls play with girls from their own school."},
+  {k: 'reach', sh: o => o.nn ? o.closeN / o.nn : null, shv: 'of schools have another within 1 km', ic: '🤝', n: 'Reach the most children', q: 'Where can one coach reach the most children, because schools sit close together?',
+    sc: o => o.close, val: o => `${fmtN(o.close)} ${WW()}`, why: o => `${fmtN(o.close)} ${WW()} in ${plural(o.closeN, 'school')} that have another government school within 1 km ${DWORD()}`,
+    idea: 'Set up hubs where schools sit close together: one coach can walk between several schools, and children from nearby schools can meet at one ground.'},
+  {k: 'remote', sh: o => o.nn ? o.far / o.nn : null, shv: 'of schools are more than 3 km from the next', ic: '🧭', n: 'Hard-to-reach schools', q: 'Where are schools far from any other school, so children have no nearby alternative?',
+    sc: o => o.far, val: o => plural(o.far, 'school'), why: o => `${plural(o.far, 'school')} more than 3 km ${DWORD()} from any other government school, out of ${fmtN(o.nn)}`,
+    idea: 'Children in far-off schools have no other school nearby to play against. Plan visits by a travelling coach, or holiday camps that bring them together.'},
+  {k: 'small', sh: o => o.enr ? o.small / o.enr : null, shv: 'of schools are this small', ic: '🧩', n: 'Small schools team up', q: 'Where are schools too small to make a team on their own?',
+    sc: o => o.small, val: o => plural(o.small, 'school'), why: o => `${plural(o.small, 'school')} with fewer than 20 ${WW()}, out of ${fmtN(o.enr)} with figures`,
+    idea: 'Join each small school with its nearest neighbours to make one team. Make a school network on the map to see which schools could play together and how far apart they are.'},
+  {k: 'teach', sh: o => o.enr ? o.thin / o.enr : null, shv: 'of schools', ic: '🧑‍🏫', n: 'Stretched teachers', q: 'Where do teachers have the least time to spare for sport?',
+    sc: o => o.thin, val: o => plural(o.thin, 'school'), why: o => `${plural(o.thin, 'school')} with a single teacher or more than 30 children per teacher, out of ${fmtN(o.enr)} with figures`,
+    idea: 'Where teachers are stretched, sport needs other hands: young people from the community trained as coaches, or a coach shared by nearby schools.'},
+];
+function xsByDistrict(ps) {
+  const m = new Map();
+  for (const p of ps) {
+    let o = m.get(p.d); if (!o) m.set(p.d, o = {d: p.d, n: 0, enr: 0, b: 0, g: 0, gs: 0, gn: 0, close: 0, closeN: 0, far: 0, nn: 0, small: 0, thin: 0});
+    o.n++; const k = kids(p), kw = kidsW(p), nk = nearK(p);
+    if (nk != null) { o.nn++; if (nk > 3) o.far++; if (nk <= 1 && kw != null) { o.close += kw; o.closeN++; } }
+    if (k == null) continue;
+    o.enr++; o.b += p.b; o.g += p.g; if (p.g >= 15) { o.gs += p.g; o.gn++; } if (kw < 20) o.small++;
+    if (p.t === 1 || (p.t > 0 && k / p.t > 30)) o.thin++;
+  }
+  return [...m.values()];
+}
+const xsPct = (a, b) => b ? Math.round(100 * a / b) : 0;
+function xsWhat(sets, ne) {
+  const el = $('#xsWhat'); if (!el) return;
+  const all = new Map(); for (const s of sets) for (const p of s.ps) all.set(p.code, p);
+  const ps = [...all.values()], u = xsStats(ps), G = XS_GOALS.find(g => g.k === X.goal) || XS_GOALS[0], hasE = sets.filter(s => s.st.enr), W = WW();
+  const pins = []; const pin = t => { pins.push(t); const on = (X.plan || []).some(x => x.t === t); return `<button type="button" class="pin${on ? ' on' : ''}" data-wpin="${pins.length - 1}" title="${on ? 'In your plan' : 'Add to my plan'}" aria-label="${on ? 'In your plan' : 'Add to my plan'}">📌</button>`; };
+  if (!ps.length) { el.innerHTML = '<div class="ch"><h3>🎯 What it means for us</h3></div><p class="note">No schools in what you are comparing. Change the sets or filters above.</p>'; return; }
+  // 1. goal and where to start
+  const SH = X.wrk === 's', sc = o => SH ? G.sh(o) : G.sc(o), val = o => SH ? `${Math.round(100 * G.sh(o))}% ${G.shv}` : G.val(o);
+  const rows = xsByDistrict(ps).filter(o => (!SH || o.enr >= 20) && sc(o) > 0).sort((a, b) => sc(b) - sc(a)).slice(0, 8), mx = rows.length ? sc(rows[0]) : 1;
+  const rank = rows.length ? `<ol class="wrank">${rows.map((o, i) => { const nm = `${D.get(o.d).name}, ${ST.get(D.get(o.d).st).name}`, t = `${G.n}: start with ${nm}: ${SH ? val(o) + '; ' : ''}${G.why(o)}.`;
+    return `<li><span class="wn">${i + 1}</span><div class="wb"><b>${esc(D.get(o.d).name)}</b> <span class="note">${esc(ST.get(D.get(o.d).st).name)}</span><span class="wbar"><i style="width:${Math.max(2, 100 * sc(o) / mx).toFixed(1)}%"></i><em>${esc(val(o))}</em></span><small>${esc(G.why(o))}</small></div><span class="wact"><button type="button" class="sm" data-wshow="${o.d}" title="List these schools in the table above">🔍<span class="vh"> List the schools in ${esc(D.get(o.d).name)}</span></button>${pin(t)}</span></li>`; }).join('')}</ol>`
+    : '<p class="note">No district in what you are comparing fits this goal. Try another goal, or tick more sets above.</p>';
+  // 2. what each chart tells you, in simple words
+  const by = f => [...hasE].filter(s => f(s.st) != null && isFinite(f(s.st))).sort((a, b) => f(b.st) - f(a.st));
+  const most = (f, fm, word) => { const a = by(f); if (!a.length) return ''; if (a.length === 1) return `${a[0].name}: ${fm(f(a[0].st))} ${word}.`; return `${a[0].name} has the most ${word} (${fm(f(a[0].st))}); ${a[a.length - 1].name} the fewest (${fm(f(a[a.length - 1].st))}).`; };
+  const lo = u.lb[0] ? 100 * u.lg[0] / u.lb[0] : null, hiI = u.lb[3] ? 3 : 2, hi = u.lb[hiI] ? 100 * u.lg[hiI] / u.lb[hiI] : null;
+  const prim = u.c ? xsPct(u.lb[0] + u.lg[0] + u.lb[1] + u.lg[1], u.c) : 0;
+  const sz = hasE.map(s => `${s.name}: half the schools have fewer than ${fmtN(Math.round(s.st.medSize))} ${W}`).slice(0, 4).join('. ');
+  const nr = sets.filter(s => s.st.medNear != null).map(s => `${s.name}: typically ${fmtDist(s.st.medNear)}, and ${xsPct(s.st.far3, s.st.near.length)}% are more than 3 km away`).slice(0, 4).join('. ');
+  const mm = XS_MS.find(m => m[0] === X.sm) || XS_MS[2], bdr = (xsBreak.rows || []).filter(r => mm[2](r.o) != null && isFinite(mm[2](r.o))).sort((a, b) => mm[2](b.o) - mm[2](a.o));
+  const C = [
+    ['📋', 'Side by side', 'Every measure for each set, in its own column, with the whole Northeast at the end to compare against.',
+      [most(o => o.enr ? o.c : null, fmtN, 'children'), most(o => o.ppt, v => v.toFixed(1), 'children per teacher')].filter(Boolean).join(' '),
+      'Read down one column to get to know a place before a visit; read across a row to see which place stands out.'],
+    ['👧', 'Girls per 100 boys', 'For each stage of school, how many girls there are for every 100 boys. 100 means as many girls as boys.',
+      [most(o => o.gpb, v => Math.round(v), 'girls for every 100 boys'), lo != null && hi != null ? `Across everything you are comparing, there are ${Math.round(lo)} girls per 100 boys in primary schools and ${Math.round(hi)} in ${hiI === 3 ? 'higher secondary' : 'secondary'} schools: girls ${hi >= lo + 3 ? 'stay in school as they grow older' : hi <= lo - 3 ? 'drop out more than boys as they grow older' : 'and boys keep about the same balance as they grow older'}.` : ''].filter(Boolean).join(' '),
+      hi != null && lo != null && hi <= lo - 3 ? 'Girls leave school earlier than boys here: keeping teenage girls playing matters most, for example with girls-only sessions and women coaches.' : 'Girls are at least as many as boys: girls\' football can start from the same schools as boys\'.'],
+    ['🎒', 'Boys and girls by stage', 'How each set\'s children split between primary, upper primary, secondary and higher secondary schools, and the share of boys and girls in each.',
+      u.c ? `${prim}% of the children are in schools that stop at class V or class VIII (ages about 6 to 13).` : '',
+      prim >= 50 ? 'Most children are young: start with football for under-11s and under-13s, in primary and upper primary schools.' : 'Many children are in secondary schools: teams for under-15s and under-17s can be built inside schools.'],
+    ['🏫', W === 'children' ? 'How big the schools are' : `How many ${W} each school has`, `How many schools fall into each size band, counting ${W}.`, sz ? sz + '.' : '',
+      'Big schools can run their own teams. Small schools need to join their neighbours: make a network on the map to group them.'],
+    ['📍', 'How far to the nearest school', `How far each school is from the nearest other government school, ${DWORD()}.`, nr ? nr + '.' : '',
+      'Where schools are close, one coach can serve several. Where they are far apart, plan visits and camps rather than weekly sessions.'],
+    ['📊', 'Break it down', 'Any measure, split by set, state, district, stage, size or distance.',
+      bdr.length > 1 ? `By ${XS_DIMS.find(d => d[0] === (xsBreak.dim || 'set'))[1].toLowerCase()}, ${mm[1].toLowerCase()} is highest in ${bdr[0].l} (${mm[3](mm[2](bdr[0].o))}) and lowest in ${bdr[bdr.length - 1].l} (${mm[3](mm[2](bdr[bdr.length - 1].o))}).` : '',
+      'Try "By District" with "Schools with one teacher", or "By Stage of school" with "Girls per 100 boys", to find where help is needed most.'],
+  ];
+  const expl = C.filter(c => c[3]).map(([ic, h, what, simple, idea], i) => `<details class="wcx"${i === 0 && !xsWhat.seen ? ' open' : ''}><summary><span class="wic">${ic}</span><b>${esc(h)}</b><span class="wsim">${esc(simple)}</span></summary>
+    <dl><dt>What it shows</dt><dd>${esc(what)}</dd><dt>In simple words</dt><dd>${esc(simple)} ${pin(`${h}: ${simple}`)}</dd><dt>What we could do</dt><dd>${esc(idea)} ${pin(`Idea (${h}): ${idea}`)}</dd></dl></details>`).join('');
+  xsWhat.seen = true;
+  // 3. my plan
+  const plan = X.plan || [];
+  const planH = `<div class="wplan"><div class="ch"><h4>📌 My plan</h4><span class="wcnt">${plan.length ? plural(plan.length, 'idea') : 'empty'}</span><span class="sp"></span>${plan.length ? '<button type="button" class="sm" id="wCopy">Copy</button><button type="button" class="sm" id="wDl">Download</button><button type="button" class="sm" id="wClr">Clear</button>' : ''}</div>
+    ${plan.length ? `<ol>${plan.map((x, i) => `<li><span>${esc(x.t)}</span><button type="button" class="nx" data-wdel="${i}" aria-label="Remove from my plan" title="Remove">×</button></li>`).join('')}</ol>` : '<p class="note">Press 📌 next to any finding or idea to collect it here. Your plan is saved with your project.</p>'}
+    <form id="wAddF" class="wadd"><input id="wAdd" type="text" placeholder="Add your own note or next step" aria-label="Add your own note or next step"><button class="sm pri">Add</button></form></div>`;
+  el.innerHTML = `<div class="ch"><h3>🎯 What it means for us</h3><span class="sp"></span><span class="note" style="margin:0">Ideas to discuss, worked out from the ${plural(ps.length, 'school')} you are comparing above</span></div>
+    <p class="wq">1. Pick a goal</p><div class="chips goals">${XS_GOALS.map(g => `<button type="button" class="chip" data-goal="${g.k}" aria-pressed="${g.k === G.k}"><span class="g">${g.ic}</span>${esc(g.n)}</button>`).join('')}</div>
+    <p class="wq">2. Where to start: <b>${esc(G.q)}</b></p><p class="wrk"><span class="note" style="margin:0">Rank districts by</span><span class="seg"><button type="button" data-wrk="n" class="${SH ? '' : 'on'}" aria-pressed="${!SH}" title="Biggest numbers first: where the most children or schools are">Number</button><button type="button" data-wrk="s" class="${SH ? 'on' : ''}" aria-pressed="${SH}" title="Highest share first: where it is most common, whatever the district's size (districts with at least 20 schools)">Share</button></span></p>${rank}<p class="widea">💡 ${esc(G.idea)} ${pin(`Idea (${G.n}): ${G.idea}`)}</p>
+    <p class="wq">3. What each chart tells you</p><div class="wcxs">${expl}</div>
+    <p class="wq">4. Build your plan</p>${planH}`;
+  xsWhat.pins = pins;
+}
+function xsPlanText() { return `Pitchmap: my plan (${new Date().toLocaleDateString()})\n\n` + (X.plan || []).map((x, i) => `${i + 1}. ${x.t}`).join('\n') + '\n\nFrom government school data: UDISE+, located by NCOG (BISAG-N). Ideas to discuss, not decisions.\n'; }
+$('#xsWhat').addEventListener('click', e => {
+  const t = e.target.closest('button'); if (!t) return;
+  if (t.dataset.wrk) { X.wrk = t.dataset.wrk; xsWhat(xsBuild(), xsNE()); persist(); return; }
+  if (t.dataset.goal) { X.goal = t.dataset.goal; xsWhat(xsBuild(), xsNE()); persist(); return; }
+  if (t.dataset.wshow) { const d = +t.dataset.wshow; X.sdim = 'd'; X.bsort = ['v', -1]; X.sf = {dim: 'd', k: String(d), l: `${D.get(d).name}, ${ST.get(D.get(d).st).name}`}; renderSchools(); persist(); $('#xsTabC').scrollIntoView({behavior: REDUCE ? 'auto' : 'smooth', block: 'start'}); return; }
+  if (t.dataset.wpin != null) { const txt = (xsWhat.pins || [])[+t.dataset.wpin]; if (!txt) return; const p = X.plan || []; const i = p.findIndex(x => x.t === txt);
+    X.plan = i >= 0 ? p.filter((_, j) => j !== i) : [...p, {t: txt}].slice(-60); if (i < 0) note('Added to your plan. 📌'); xsWhat(xsBuild(), xsNE()); persist(); return; }
+  if (t.dataset.wdel != null) { X.plan = (X.plan || []).filter((_, j) => j !== +t.dataset.wdel); xsWhat(xsBuild(), xsNE()); persist(); return; }
+  if (t.id === 'wClr') { if (confirm('Remove every idea from your plan?')) { X.plan = []; xsWhat(xsBuild(), xsNE()); persist(); } return; }
+  if (t.id === 'wCopy') { navigator.clipboard.writeText(xsPlanText()).then(() => note('Your plan is copied. Paste it into an email or a document.'), () => note('Copying was blocked by the browser: use Download instead.')); return; }
+  if (t.id === 'wDl') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([xsPlanText()], {type: 'text/plain'})); a.download = 'pitchmap-plan.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
+});
+$('#xsWhat').addEventListener('submit', e => { if (e.target.id !== 'wAddF') return; e.preventDefault(); const v = $('#wAdd').value.trim(); if (!v) return; X.plan = [...(X.plan || []), {t: v}].slice(-60); xsWhat(xsBuild(), xsNE()); persist(); $('#wAdd').focus(); });
 
 /* ---------- Sign-in, guided tour and feedback ----------
    Settings in one place. users: one account for now; add more entries later.
