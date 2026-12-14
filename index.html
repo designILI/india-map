@@ -3413,9 +3413,9 @@ function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? 
 let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, spot, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
-const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff, gndOff: S.gndOff, gndK: S.gndK, gndS: S.gndS});
+const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff, gndOff: S.gndOff, gndK: S.gndK, gndS: S.gndS, schL: S.schL});
 function checkpoint(t) { undoS.push(t || snap()); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
-function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; if (o.gndOff) S.gndOff = o.gndOff; if (o.gndK) S.gndK = o.gndK; if (o.gndS) S.gndS = o.gndS; }
+function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; if (o.gndOff) S.gndOff = o.gndOff; if (o.gndK) S.gndK = o.gndK; if (o.gndS) S.gndS = o.gndS; if (o.schL) S.schL = o.schL; }
 function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.pop()); update(); }
 function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
 
@@ -7016,7 +7016,7 @@ $('#schkey').addEventListener('click', e => {
   if (e.target.closest('#schR')) { checkpoint(); S.schL = [1, 1, 1, 1]; S.schOff = []; update(); note('Schools reset: every stage, in every state.'); return; }
   const w = e.target.closest('[data-wonly],[data-wexp],[data-wall]');
   if (w) { if (w.dataset.wonly) schOnly([w.dataset.wonly]); else if (w.dataset.wexp) { schExp = schExp === +w.dataset.wexp ? null : +w.dataset.wexp; renderSchKey(); } else { checkpoint(); S.schOff = []; update(); } return; }
-  const b = e.target.closest('[data-schl]'); if (!b) return; const i = +b.dataset.schl; S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
+  const b = e.target.closest('[data-schl]'); if (!b) return; const i = +b.dataset.schl; checkpoint(); S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
 });
 function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); $('#fbMap').setAttribute('aria-pressed', String(!!(S.cmap && S.cmap.fb))); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = undo; $('#redo').onclick = redo;
