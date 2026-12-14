@@ -6409,14 +6409,15 @@ function toggleSchool(p) {
 function drawNetAreas() { // a soft shade in the network's colour over the area its schools and grounds cover
   for (const n of S.nets) {
     if (n.off || n.area === false) continue; const ps = netMembers(n); if (ps.length < 2) continue;
-    const pad = T.k < 4 ? 14 : 20, ring = [];
+    // zoomed out (a whole state), the schools sit close together: a wider margin and a stronger shade keep the area easy to see
+    const far = T.k < 4, pad = far ? 28 : 20, ring = [];
     for (const p of ps) { const [x, y] = toScr(p.x, p.y); for (let j = 0; j < 16; j++) { const a = j * Math.PI / 8; ring.push([x + pad * Math.cos(a), y + pad * Math.sin(a)]); } }
     const h = d3.polygonHull(ring); if (!h) continue;
     const path = new Path2D(); h.forEach(([x, y], i) => i ? path.lineTo(x, y) : path.moveTo(x, y)); path.closePath();
     ctx.save(); ctx.lineJoin = 'round';
-    ctx.globalAlpha = 0.2; ctx.fillStyle = n.color; ctx.fill(path);
-    ctx.globalAlpha = 0.95; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 4.5; ctx.stroke(path);
-    ctx.globalAlpha = 1; ctx.strokeStyle = n.color; ctx.lineWidth = 2; ctx.setLineDash([9, 5]); ctx.stroke(path);
+    ctx.globalAlpha = far ? 0.3 : 0.2; ctx.fillStyle = n.color; ctx.fill(path);
+    ctx.globalAlpha = 0.95; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = far ? 5.5 : 4.5; ctx.stroke(path);
+    ctx.globalAlpha = 1; ctx.strokeStyle = n.color; ctx.lineWidth = far ? 2.6 : 2; ctx.setLineDash(far ? [8, 4] : [9, 5]); ctx.stroke(path);
     ctx.restore();
   }
 }
