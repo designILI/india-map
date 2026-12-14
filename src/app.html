@@ -202,6 +202,7 @@ button{background:var(--panel);border:1px solid var(--line);border-radius:6px;pa
 button:hover{border-color:var(--accent)}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,#list tr:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 button.sm{min-height:32px;padding:0 9px;font-size:13px}
+a.rd{display:inline-flex;align-items:center;min-height:32px;padding:0 9px;font-size:13px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:inherit;text-decoration:none}a.rd:hover{border-color:var(--accent)}
 button.primary{background:var(--accent);border-color:var(--accent);color:#16233B;font-weight:700}
 button:disabled{opacity:.45;cursor:default}
 input[type=search],input[type=text],textarea,select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:16px;width:100%}
@@ -374,7 +375,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div class="row" style="align-items:center;margin-bottom:6px"><span class="note">School names on the map</span><span class="seg" role="group" aria-label="School names on the map"><button id="nmOn" class="sm">Show</button><button id="nmOff" class="sm">Hide</button></span></div>
   <div id="netHits"></div>
   <div id="nets"></div>
-  <div class="row"><button id="addNet" class="sm">Add network</button></div>
+  <div class="row"><button id="addNet" class="sm">Add network</button><button id="clrNets" class="sm">Remove all networks</button></div>
  </section>
  <section class="box" id="listbox">
   <div class="tabs" role="tablist"><button id="tabS" role="tab">States and UTs</button><button id="tabD" role="tab">Districts</button></div>
@@ -640,7 +641,7 @@ const ovRect = mk('rect', {fill: 'rgba(22,35,59,.12)', stroke: C.navy, 'stroke-w
 
 /* ---------- camera ---------- */
 let T = d3.zoomIdentity, fit = {s: 1, x: 0, y: 0}, vw = 1, vh = 1, dpr = 1, ctx = cv.getContext('2d');
-const zoom = d3.zoom().scaleExtent([0.8, 120]).clickDistance(6).on('zoom', e => { T = e.transform; scheduleFrame(); if (e.sourceEvent) { hideHint(); tip.style.display = 'none'; } }).on('end', onZoomEnd);
+const zoom = d3.zoom().scaleExtent([0.8, 1500]).clickDistance(6).on('zoom', e => { T = e.transform; scheduleFrame(); if (e.sourceEvent) { hideHint(); tip.style.display = 'none'; } }).on('end', onZoomEnd);
 const svg = d3.select(cv).call(zoom).on('dblclick.zoom', null);
 function layout() {
   const r = $('#mapwrap').getBoundingClientRect(); vw = Math.max(1, r.width); vh = Math.max(1, r.height);
@@ -784,7 +785,7 @@ function renderSchKey() {
   const fst = S.focus != null && SCH_ST.has(S.focus) ? S.focus : null, all = Object.keys(SCHD.d).map(Number).filter(d => fst == null || D.get(d).st === fst);
   const ds = inSch ? [sel] : all.filter(schOn), c = schCount(ds), nd = d3.sum(ds, d => SCH_ND.get(d) || 0);
   const where = inSch ? D.get(sel).name : (fst != null ? ST.get(fst).name : `Northeast, ${SCHD.states.length} states`) + (ds.length < all.length ? `, ${ds.length} of ${all.length} districts` : '');
-  el.innerHTML = `<div class="sh"><b>Government schools</b><button class="sm" id="schX" style="min-height:24px">Hide</button></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
+  el.innerHTML = `<div class="sh"><b>Government schools</b><span>${S.schL.every(Boolean) && !S.schOff.length ? '' : '<button class="sm" id="schR" style="min-height:24px" title="Show every stage in every state again">Reset</button> '}<button class="sm" id="schX" style="min-height:24px">Hide</button></span></div>${schWhereHTML()}<small>${esc(where)}. Click a level to show or hide it.</small>
     <div class="lv">${SCH_LV.map((l, i) => `<button data-schl="${i}" aria-pressed="${!!S.schL[i]}">${schGlyph(i, l.c)}${l.n} <small style="display:inline">${l.d}</small><span class="n">${fmtN(c[i])}</span></button>`).join('')}</div>
     <small>UDISE+, located by NCOG (BISAG-N); Tripura from NIC School GIS, June 2021, without enrolment. Northeast only so far${SCHD.missing.length ? `; ${SCHD.missing.map(x => ST.get(x).name).join(', ')} is not in the source` : ''}.${nd ? ` ${fmtN(nd)} schools whose mapped location is outside their own district are counted but not drawn.` : ''}</small>`;
   el.querySelectorAll('[data-mixed]').forEach(x => { x.indeterminate = true; });
@@ -848,7 +849,7 @@ function drawNets() {
     for (const [x, y] of sc) { ctx.beginPath(); ctx.arc(x, y, rr, 0, 7); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.lineWidth = 2.5; ctx.strokeStyle = n.color; ctx.stroke(); }
     ps.forEach((p, i) => { ctx.fillStyle = SCH_LV[p.lv].c; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 0.8; schMark(sc[i][0], sc[i][1], p.lv, rr < 6 ? 2 : 2.6); });
     ctx.font = fontOf(12, 600, false); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-    for (const [a, b, d] of links) { const [x1, y1] = sc[a], [x2, y2] = sc[b]; if (Math.hypot(x2 - x1, y2 - y1) < 70) continue; const t = fmtDist(d), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    for (const [a, b, d] of links) { const [x1, y1] = sc[a], [x2, y2] = sc[b]; if (Math.hypot(x2 - x1, y2 - y1) < 30) continue; const t = fmtDist(d), mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, mx, my - 8); ctx.fillStyle = n.color; ctx.fillText(t, mx, my - 8); }
   }
   if (S.netNames) drawNetNames();
@@ -867,6 +868,10 @@ function drawNetNames() { // each network school's name beside it, placed where 
       ctx.textAlign = 'left'; ctx.lineWidth = 3.5; ctx.strokeStyle = '#FFFFFF'; ctx.strokeText(t, sp[0], sp[1] + h / 2); ctx.fillStyle = '#16233B'; ctx.fillText(t, sp[0], sp[1] + h / 2);
     }
   }
+}
+function roadURL(n, ps) { // Google Maps directions through the schools in list order (it takes up to 10 stops)
+  const st = ps.slice(0, 10).map(p => p.lat.toFixed(5) + ',' + p.lon.toFixed(5)); if (n.shape === 'loop' && ps.length > 2 && ps.length <= 9) st.push(st[0]);
+  return 'https://www.google.com/maps/dir/' + st.join('/');
 }
 function netCard(n) {
   const ps = netSchools(n), on = !n.off, act = on && n.id === S.activeNet;
@@ -887,12 +892,13 @@ function netCard(n) {
     <tbody>${by.filter(r => r[1]).map(([l, c, b, g, , rn]) => `<tr><td>${schGlyph(SCH_LV.indexOf(l), l.c)} ${l.n}</td><td>${c}</td><td>${rn ? '–' : fmtN(b)}</td><td>${rn ? '–' : fmtN(g)}</td><td>${rn ? '–' : fmtN(b + g)}</td><td>${b ? Math.round(g / b * 100) : '–'}</td></tr>`).join('')}</tbody>
     <tfoot><tr><td>All</td><td>${ps.length}</td><td>${F(B)}</td><td>${F(G)}</td><td>${F(B + G)}</td><td>${B ? Math.round(G / B * 100) : '–'}</td></tr></tfoot></table>
     ${ps.length > 1 ? `<h4>Distances (straight line)</h4>
+    <p class="note" style="margin:0 0 2px">Measured in a straight line over the ground between the schools' map points, as the crow flies. Roads are longer, often much longer in the hills; <b>Road route in Google Maps</b> below shows the road distance.</p>
     <p class="note" style="margin:0">Farthest apart: ${esc(short(ps[far[0]].name))} and ${esc(short(ps[far[1]].name))}, <b>${fmtDist(far[2])}</b>. ${shp === 'tree' ? `The shortest set of lines joining all ${ps.length} schools is <b>${fmtDist(tot)}</b> long` : shp === 'loop' && ps.length > 2 ? `The closed loop through all ${ps.length} schools in list order, back to the first, is <b>${fmtDist(tot)}</b> long` : `The route through the schools in list order is <b>${fmtDist(tot)}</b> long`}; it is drawn on the map.</p>
     <div class="row shp" role="group" aria-label="How to join the schools" style="margin:4px 0 0;align-items:center"><span class="note">Join:</span><span class="seg">${NET_SHAPES.map(([k, l]) => `<button class="sm" data-shape="${k}" aria-pressed="${shp === k}">${l}</button>`).join('')}</span></div>
     ${ps.length <= 8 ? `<div class="mx"><table><thead><tr><th></th>${ps.map((p, i) => `<th title="${esc(p.name)}">${i + 1}</th>`).join('')}</tr></thead><tbody>${ps.map((p, i) => `<tr><td title="${esc(p.name)}">${i + 1}. ${esc(short(p.name))}</td>${ps.map((q, j) => `<td>${i === j ? '·' : fmtDist(hav(p, q)).replace(/ (km|mi)$/, '')}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note" style="margin:0">Figures in ${S.unit === 'mi' ? 'miles' : 'km'}.</p>` : ''}` : ''}
     <h4>Schools</h4>
     <div class="sl">${ps.map((p, i) => `<div>${schGlyph(p.lv, SCH_LV[p.lv].c)}<span class="nm"><b>${i + 1}.</b> ${esc(p.name)} <small class="note">${esc(D.get(p.d).name)} · ${p.b == null ? 'no enrolment figures' : fmtN(p.b + p.g) + ' children'}${ps.length > 1 ? ` · nearest: ${nn[i][0] + 1}, ${fmtDist(nn[i][1])}` : ''}</small></span>${i ? `<button data-nup="${i}" aria-label="Move ${esc(p.name)} up" title="Move up">↑</button>` : ''}<button data-nrm="${esc(p.code)}" aria-label="Remove ${esc(p.name)}">×</button></div>`).join('')}</div>
-    <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button><button class="sm fit">Show on the map</button></div></div>`;
+    <div class="row" style="margin-top:4px"><button class="sm csv">Download as CSV</button><button class="sm fit">Show on the map</button>${ps.length > 1 ? `<a class="rd" target="_blank" rel="noopener" href="${roadURL(n, ps)}" title="Opens Google Maps with these schools as stops, in list order">Road route in Google Maps ↗</a>` : ''}<button class="sm clr">Clear schools</button></div></div>`;
 }
 function renderNets() {
   const box = $('#nets'); if (!box) return;
@@ -1325,6 +1331,7 @@ $('#schkey').addEventListener('change', e => {
 });
 $('#schkey').addEventListener('click', e => {
   if (e.target.closest('#schX')) { S.lay = {...S.lay, sch: 0}; update(); return; }
+  if (e.target.closest('#schR')) { checkpoint(); S.schL = [1, 1, 1, 1]; S.schOff = []; update(); note('Schools reset: every stage, in every state.'); return; }
   const w = e.target.closest('[data-wonly],[data-wexp],[data-wall]');
   if (w) { if (w.dataset.wonly) schOnly([w.dataset.wonly]); else if (w.dataset.wexp) { schExp = schExp === +w.dataset.wexp ? null : +w.dataset.wexp; renderSchKey(); } else { checkpoint(); S.schOff = []; update(); } return; }
   const b = e.target.closest('[data-schl]'); if (!b) return; const i = +b.dataset.schl; S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
@@ -1523,6 +1530,7 @@ $('#info').addEventListener('toggle', e => { const d = e.target; if (d.matches &
 $('#info').addEventListener('click', e => { if (e.target.closest('details.fold > summary .ib')) e.preventDefault(); }, true);
 $('#addNet').onclick = () => { checkpoint(); newNet(); update(); };
 $('#nmAsk').onclick = e => { const b = e.target.closest('[data-nm]'); if (!b) return; S.netNames = b.dataset.nm === '1'; $('#nmAsk').hidden = true; update(); note(S.netNames ? 'School names are shown on the map. Hide them under School networks.' : 'School names are hidden. Show them under School networks.'); };
+$('#clrNets').onclick = () => { if (!S.nets.length) return; checkpoint(); S.nets = []; S.activeNet = null; update(); note('Removed all school networks. Undo brings them back.'); };
 $('#nmOn').onclick = () => { S.netNames = true; $('#nmAsk').hidden = true; update(); }; $('#nmOff').onclick = () => { S.netNames = false; $('#nmAsk').hidden = true; update(); };
 $('#uKm').onclick = () => { S.unit = 'km'; update(); }; $('#uMi').onclick = () => { S.unit = 'mi'; update(); };
 $('#nets').addEventListener('click', e => {
@@ -1530,6 +1538,8 @@ $('#nets').addEventListener('click', e => {
   if (e.target.matches('input')) return;
   const sh = e.target.closest('[data-shape]'); if (sh) { checkpoint(); n.shape = sh.dataset.shape; update(); return; }
   const up = e.target.closest('[data-nup]'); if (up) { checkpoint(); const i = +up.dataset.nup, ps = netSchools(n).map(p => p.code); [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]]; n.codes = ps; update(); return; }
+  if (e.target.closest('a')) return;
+  if (e.target.closest('.clr')) { checkpoint(); n.codes = []; update(); note(`Cleared ${n.name}. Undo brings its schools back.`); return; }
   const rm = e.target.closest('[data-nrm]'); if (rm) { checkpoint(); n.codes = n.codes.filter(c => c !== rm.dataset.nrm); update(); return; }
   if (e.target.closest('.del')) { checkpoint(); S.nets = S.nets.filter(x => x !== n); if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; update(); note(`Deleted ${n.name}. Undo brings it back.`); return; }
   if (e.target.closest('.csv')) { const ps = netSchools(n), rows = [['UDISE code', 'School', 'Stage', 'District', 'State', 'Boys', 'Girls', 'Children', 'Teachers', 'Latitude', 'Longitude', 'Nearest in network (' + S.unit + ')']];
