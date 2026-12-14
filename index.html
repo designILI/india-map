@@ -3413,9 +3413,9 @@ function validItem(k) { const [t, v] = String(k).split(':'); return t === 's' ? 
 let saveT; function persist() { clearTimeout(saveT); saveT = setTimeout(() => { try { const {focus, sel, listTab, spot, ...rest} = S; localStorage.setItem(KEY, JSON.stringify(rest)); } catch (e) {} }, 200); }
 
 const undoS = [], redoS = [];
-const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff, gndOff: S.gndOff});
+const snap = () => JSON.stringify({groups: S.groups, active: S.active, nets: S.nets, activeNet: S.activeNet, schOff: S.schOff, gndOff: S.gndOff, gndK: S.gndK, gndS: S.gndS});
 function checkpoint(t) { undoS.push(t || snap()); if (undoS.length > 300) undoS.shift(); redoS.length = 0; }
-function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; if (o.gndOff) S.gndOff = o.gndOff; }
+function restore(t) { const o = JSON.parse(t); S.groups = o.groups; S.active = o.active; if (o.nets) { S.nets = o.nets; S.activeNet = o.activeNet; } if (o.schOff) S.schOff = o.schOff; if (o.gndOff) S.gndOff = o.gndOff; if (o.gndK) S.gndK = o.gndK; if (o.gndS) S.gndS = o.gndS; }
 function undo() { if (!undoS.length) return; redoS.push(snap()); restore(undoS.pop()); update(); }
 function redo() { if (!redoS.length) return; undoS.push(snap()); restore(redoS.pop()); update(); }
 
@@ -7005,6 +7005,7 @@ $('#gndkey').addEventListener('click', e => {
   const wo = e.target.closest('[data-gwonly]'); if (wo) { gndOnly([+wo.dataset.gwonly]); return; }
   if (e.target.closest('[data-gwall]')) { checkpoint(); S.gndOff = []; update(); return; }
   const k = e.target.closest('[data-gk]'), r = e.target.closest('[data-gs2]'); if (!k && !r) return;
+  checkpoint();
   if (k) S.gndK = S.gndK.includes(k.dataset.gk) ? S.gndK.filter(x => x !== k.dataset.gk) : [...S.gndK, k.dataset.gk];
   else S.gndS = S.gndS.includes(r.dataset.gs2) ? S.gndS.filter(x => x !== r.dataset.gs2) : [...S.gndS, r.dataset.gs2];
   update();
