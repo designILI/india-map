@@ -361,7 +361,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .grp{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}
 .grp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}
 .net{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}.net.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.net.off{border-style:dashed;opacity:.6}.net.off:hover{opacity:.9}
-.net .top{display:flex;gap:6px;align-items:center}.net .vis{border-radius:999px;min-width:44px}.net .vis[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}.net .vis[aria-pressed="false"]{border-style:dashed;opacity:.7}.net input[type=color]{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}.net input.name{flex:1;font-weight:700;padding:5px 8px;min-width:0}
+.net .top{display:flex;gap:6px;align-items:center}.net .vis{flex:none;font-size:12.5px;white-space:nowrap;min-height:30px;gap:5px}.net .nonly{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;min-height:28px;padding:0 3px;flex:none}.nvl{margin:0 0 6px}.nvl .lk{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0 3px;min-height:24px}.net input[type=color]{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}.net input.name{flex:1;font-weight:700;padding:5px 8px;min-width:0}
 .net table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.net th,.net td{padding:2px 3px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.net th:first-child,.net td:first-child{text-align:left}.net th{color:var(--muted);font-weight:600;font-size:12px}.net tfoot td{font-weight:700;border-bottom:0}
 .net h4{font-size:13.5px;margin:8px 0 2px}.net ol,.net ul{margin:4px 0;padding-left:18px;font-size:13px}.net li{margin:1px 0}.net .sl{display:flex;flex-direction:column;gap:2px;margin:4px 0;font-size:13px}.net .sl div{display:flex;gap:6px;align-items:center}.net .sl span.nm{flex:1;min-width:0}.net .sl button{min-height:22px;padding:0 6px;border:0;background:none;font-size:14px}
 .net .mx{overflow:auto}.net .mx td,.net .mx th{white-space:nowrap}
@@ -1523,7 +1523,7 @@ function netCard(n, depth = 0) {
   const ps = netMembers(n), sc = ps.filter(p => !p.gnd), on = !n.off, act = on && n.id === S.activeNet;
   const crumb = netParent(n) || netGroup(n) ? `<div class="note" style="margin:0 0 4px">${esc(netPathName(n))}</div>` : '';
   const kids = netDesc(n), kidNote = kids.length ? `<p class="note" style="margin:4px 0 0">With its ${kids.length} sub-group${kids.length === 1 ? '' : 's'}: ${netAllSchools(n).length} schools in all.</p>` : '';
-  const head = `<div class="top"><input type="color" value="${esc(n.color)}" aria-label="Colour of ${esc(n.name)}"><input type="text" class="name" value="${esc(n.name)}" aria-label="Network name"><button class="sm vis" aria-pressed="${!n.off}" title="${n.off ? 'Show this network on the map' : 'Hide this network from the map'}">${n.off ? 'Off' : 'On'}</button><button class="sm del" aria-label="Delete ${esc(n.name)}">×</button></div>`;
+  const head = `<div class="top"><input type="color" value="${esc(n.color)}" aria-label="Colour of ${esc(n.name)}"><input type="text" class="name" value="${esc(n.name)}" aria-label="Network name"><label class="vis dck" title="Ticked: ${esc(n.name)} is on the map"><input type="checkbox" class="visck"${n.off ? '' : ' checked'} aria-label="Show ${esc(n.name)} on the map">On map</label>${S.nets.length > 1 ? `<button class="lk nonly" title="Show only ${esc(n.name)} on the map">only</button>` : ''}<button class="sm del" aria-label="Delete ${esc(n.name)}">×</button></div>`;
   if (!on) return `<div class="net off" style="margin-left:${depth * 16}px" data-nid="${n.id}" title="Hidden. Click to show this network">${crumb}${head}${netPlaceHTML(n)}${kidNote}<div class="note" style="margin-top:4px">Hidden from the map · ${memCount(n)}. Click to show.</div></div>`;
   if (!ps.length) return `<div class="net${act ? ' on' : ''}" style="margin-left:${depth * 16}px;${depth ? `border-left:4px solid ${esc((netParent(n) || n).color)}` : ''}" data-nid="${n.id}" title="Click to choose this network for adding schools">${crumb}${head}${netPlaceHTML(n)}${kidNote}<p class="note" style="margin:6px 0 0">No schools or grounds yet. Click schools on the map${act ? '' : ' after choosing this network'}, or find a school or ground by name above.</p></div>`;
   const by = SCH_LV.map((l, i) => { const xs = sc.filter(p => p.lv === i); return [l, xs.length, d3.sum(xs, p => p.b), d3.sum(xs, p => p.g), d3.sum(xs, p => p.t), xs.every(p => p.b == null)]; });
@@ -1554,7 +1554,8 @@ function netCard(n, depth = 0) {
 }
 function renderNets() {
   const box = $('#nets'); if (!box) return;
-  box.innerHTML = netTree().map(([n, d]) => netCard(n, d)).join('') || '<p class="note" style="margin:0 0 6px">No networks yet. Click a school on the map to start one.</p>';
+  const nOn = S.nets.filter(n => !n.off).length;
+  box.innerHTML = (S.nets.length > 1 && nOn < S.nets.length ? `<p class="note nvl">Showing <b>${nOn} of ${S.nets.length}</b> networks on the map. <button class="lk" data-nall="1">Show all</button></p>` : '') + netTree().map(([n, d]) => netCard(n, d)).join('') || '<p class="note" style="margin:0 0 6px">No networks yet. Click a school on the map to start one.</p>';
   $('#uKm').setAttribute('aria-pressed', S.unit !== 'mi'); $('#uMi').setAttribute('aria-pressed', S.unit === 'mi');
   $('#dLine').setAttribute('aria-pressed', !isRoad()); $('#dRoad').setAttribute('aria-pressed', isRoad());
   $('#dSt').textContent = !isRoad() ? '' : RD.st === 'loading' ? 'Loading roads…' : RD.st === 'error' ? 'Could not load roads' : RD.busy || RD.queue.length ? 'Working…' : '';
@@ -2309,8 +2310,10 @@ $('#clrNets').onclick = () => { if (!S.nets.length) return; checkpoint(); S.nets
 $('#nmOn').onclick = () => { S.netNames = true; $('#nmAsk').hidden = true; update(); }; $('#nmOff').onclick = () => { S.netNames = false; $('#nmAsk').hidden = true; update(); };
 $('#uKm').onclick = () => { S.unit = 'km'; update(); }; $('#uMi').onclick = () => { S.unit = 'mi'; update(); };
 $('#nets').addEventListener('click', e => {
+  if (e.target.closest('[data-nall]')) { checkpoint(); S.nets.forEach(x => { x.off = false; }); if (!activeNet()) S.activeNet = S.nets[0]?.id || null; update(); return; }
   const el = e.target.closest('.net'); if (!el) return; const n = S.nets.find(x => x.id === el.dataset.nid); if (!n) return;
-  if (e.target.matches('input, select, option')) return;
+  if (e.target.matches('input, select, option') || e.target.closest('label.vis')) return;
+  if (e.target.closest('.nonly')) { checkpoint(); S.nets.forEach(x => { x.off = x.id !== n.id; }); S.activeNet = n.id; update(); note(`Only ${n.name} is on the map. "Show all" above the networks brings the others back.`); return; }
   if (e.target.closest('.lstop')) { linkEnd(); note('Finished. Click any school to start another chain or loop.'); update(); return; }
   if (e.target.closest('.lclose')) { if (LINK.from && LINK.start) { checkpoint(); const L = n.links || (n.links = []), a = LINK.from, b = LINK.start; if (!L.some(([x, y]) => x === a && y === b || x === b && y === a)) L.push([a, b]); const k = LINK.n + 1; linkEnd(); note(`Closed the loop: ${k} schools. Click any school to start another loop.`); } update(); return; }
   const lr = e.target.closest('[data-lrm]'); if (lr) { checkpoint(); const [a, b] = lr.dataset.lrm.split('|'); n.links = (n.links || []).filter(([x, y]) => !(x === a && y === b || x === b && y === a)); update(); return; }
@@ -2350,7 +2353,9 @@ $('#nets').addEventListener('click', e => {
 let netPend = null;
 $('#nets').addEventListener('focusin', e => { if (e.target.matches('input')) { netPend = snap(); const el = e.target.closest('.net'); if (el && S.activeNet !== el.dataset.nid) { S.activeNet = el.dataset.nid; persist(); } } });
 $('#nets').addEventListener('input', e => { const el = e.target.closest('.net'); const n = el && S.nets.find(x => x.id === el.dataset.nid); if (!n) return; if (e.target.matches('.name')) n.name = e.target.value; if (e.target.matches('[type=color]')) { n.color = e.target.value; scheduleFrame(); } persist(); });
-$('#nets').addEventListener('change', e => { if (e.target.matches('.la, .lb, .npar')) return; if (netPend && netPend !== snap()) checkpoint(netPend); netPend = null; update(); });
+$('#nets').addEventListener('change', e => { if (!e.target.matches('.visck')) return; const n = netById(e.target.closest('.net').dataset.nid); if (!n) return;
+  netPend = null; checkpoint(); n.off = !e.target.checked; if (n.off) { if (S.activeNet === n.id) S.activeNet = S.nets.find(x => !x.off)?.id || null; } else S.activeNet = n.id; update(); });
+$('#nets').addEventListener('change', e => { if (e.target.matches('.la, .lb, .npar, .visck')) return; if (netPend && netPend !== snap()) checkpoint(netPend); netPend = null; update(); });
 $('#netFind').addEventListener('input', e => {
   const q = norm(e.target.value), box = $('#netHits'); if (q.length < 3) { box.innerHTML = ''; return; }
   const fs = S.focus, hits = [];
