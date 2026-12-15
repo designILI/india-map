@@ -86,6 +86,13 @@ def wiki_for(name):
     if not f.exists(): print(name, 'NO WIKIPEDIA FILE: run prep/fetch_wiki_grounds.py for it'); return []
     return json.loads(f.read_text(encoding='utf-8'))
 
+# two Wikipedia articles for one venue: the first is kept on the map as a second article of the second
+# (user's decision, December 2026: both pairs are 190-230 m apart and are one ground)
+WIKI_SAME = {
+    'Jorhat District Sports Association Ground': 'Jorhat Stadium',
+    'Polytechnic Institute Ground': 'Narsinghgarh International Cricket Stadium',
+}
+
 out = []
 for st, name in STATES.items():
     sd = [d for d in DIST if d[1] == st]; border = unary_union([d[3] for d in sd])
@@ -145,6 +152,7 @@ for st, name in STATES.items():
     def near_km(o, p): return ((o['x'] - p.x) * 99.0) ** 2 + ((o['y'] - p.y) * 111.2) ** 2
     todo = []
     for w in WIKI:
+        if w['title'] in WIKI_SAME: continue   # merged below into the article it duplicates
         p = Point(w['lon'], w['lat'])
         if border.buffer(0.01).contains(p): todo.append((w, p))
     # within 800 m and the same state: first a ground with the same name (Jorhat Stadium -> Jorhat Stadium), then one with all the
@@ -169,6 +177,10 @@ for st, name in STATES.items():
         wk = kind_place(w['title'], 'stadium_arena' if 'stadium' in w['title'].lower() else '')
         out.append({'id': gid('wiki:' + w['title']), 'k': wk, 'n': w['title'], 'x': round(p.x, 5), 'y': round(p.y, 5), 's': 'wiki', 'w': w['title'], 'd': where(p)}); wadd += 1
         print('  wiki', w['title'], '-> added (On Wikipedia only)', wk)
+    for w in WIKI:
+        if w['title'] not in WIKI_SAME: continue
+        o = next((o for o in out if o.get('w') == WIKI_SAME[w['title']]), None)
+        if o: o['w2'] = w['title']; print('  wiki', w['title'], '-> same as', o['n'], '(merged)')
     print(name, 'Wikipedia venues', len(WIKI), '| added', wadd)
     print(name, 'OpenStreetMap grounds', len(keep), '| places added', places)
 

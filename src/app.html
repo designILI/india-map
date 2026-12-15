@@ -1080,7 +1080,7 @@ function gndHTML(g) {
   const nr = gndNear(g), sp = gndSport(g.sp);
   return `<b>${g.n ? esc(g.n) : 'Ground with no name on the map'}</b><br>${GND.kinds[g.k]}${sp && g.k !== 'football' ? ` (${esc(sp)})` : ''}${g.d != null && D.has(g.d) ? ` · ${esc(D.get(g.d).name)} district` : ''}`
     + (g.a ? `<br>${gndSize(g.a, g.k)}` : '')
-    + (g.w ? `<br>Wikipedia has an article: ${esc(g.w)}` : '')
+    + (g.w ? `<br>Wikipedia has an article: ${esc(g.w)}${g.w2 ? `; also listed as ${esc(g.w2)}` : ''}` : '')
     + `<br>Gvt School: ${nr.n1} within 1 km, ${nr.n2} within 2 km${nr.best ? `; nearest: ${esc(nr.best.name)}, ${fmtDist(nr.bd)}` : ''}`
     + `<br><i>${g.s === 'osm' ? 'Mapped as an area on OpenStreetMap' : `A named place on Overture Maps${g.via ? ` (from ${esc(g.via === 'meta' ? 'Meta' : g.via)})` : ''}, not mapped as an area${g.c != null && g.c < 0.5 ? '; low confidence' : ''}`}. Check it on the ground before planning.</i>`;
 }
@@ -1904,7 +1904,7 @@ let GCARD = null; // the ground whose card is open
 function gcardHTML(g) {
   const code = 'g:' + g.id, n = activeNet() || S.nets.find(x => !x.off), inN = n && n.codes.includes(code), others = S.nets.filter(x => x !== n && x.codes.includes(code));
   return `<button class="gc-x" data-act="gcls" aria-label="Close">×</button>${gndHTML(g)}${others.length ? `<br>Also in ${andList(others.map(x => esc(x.name)))}.` : ''}
-    <div class="gc-row"><button class="gc-b" data-act="gadd" data-code="${code}">${inN ? 'Remove from ' + esc(n.name) : 'Add to ' + (n ? esc(n.name) : 'a new network')}</button>${g.w ? `<a class="gc-l" href="https://en.wikipedia.org/wiki/${encodeURIComponent(g.w.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}</div>`;
+    <div class="gc-row"><button class="gc-b" data-act="gadd" data-code="${code}">${inN ? 'Remove from ' + esc(n.name) : 'Add to ' + (n ? esc(n.name) : 'a new network')}</button>${g.w ? `<a class="gc-l" href="https://en.wikipedia.org/wiki/${encodeURIComponent(g.w.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia ↗</a>` : ''}${g.w2 ? `<a class="gc-l" href="https://en.wikipedia.org/wiki/${encodeURIComponent(g.w2.replace(/ /g, '_'))}" target="_blank" rel="noopener" title="Also on Wikipedia as ${esc(g.w2)}">Also: ${esc(g.w2)} ↗</a>` : ''}</div>`;
 }
 function gndPin(g, e) { /* a tap (phones) or click opens the ground's card, from which it can join a network */
   if (typeof sfx === 'function') sfx('pick'); tip.style.display = 'none'; GCARD = g; const c = $('#gcard'); c.innerHTML = gcardHTML(g); c.hidden = false;
@@ -2311,7 +2311,7 @@ $('#netFind').addEventListener('input', e => {
   for (const p of SCHP) { if (!p.ok) continue; if (p.code.startsWith(e.target.value.trim()) || norm(p.name).includes(q)) { hits.push(p); if (hits.length > 400) break; } }
   hits.sort((a, b) => (D.get(b.d).st === fs) - (D.get(a.d).st === fs));
   const n = activeNet() || S.nets.find(x => !x.off);
-  const gh = GNDP.filter(g => g.n && (norm(g.n).includes(q) || (g.w && norm(g.w).includes(q)))).slice(0, 5);
+  const gh = GNDP.filter(g => g.n && (norm(g.n).includes(q) || (g.w && norm(g.w).includes(q)) || (g.w2 && norm(g.w2).includes(q)))).slice(0, 5);
   box.innerHTML = gh.map(g => `<div class="gh"><button class="sm" data-add="g:${g.id}">${gndGlyph(g)}<span>${esc(g.n)} <small>${g.d != null && D.has(g.d) ? esc(D.get(g.d).name) + ', ' + esc(D.get(g.d).state) + ' · ' : ''}${GND.kinds[g.k].toLowerCase()}${n && n.codes.includes('g:' + g.id) ? ' · in ' + esc(n.name) : ''}</small></span></button><button class="sm gloc" data-act="gnd" data-g="${g.i}" title="Show it on the map">Locate</button></div>`).join('') + hits.slice(0, gh.length ? 6 : 8).map(p => `<button class="sm" data-add="${esc(p.code)}">${schGlyph(p.lv, SCH_LV[p.lv].c)}<span>${esc(p.name)} <small>${esc(D.get(p.d).name)}, ${esc(D.get(p.d).state)} · ${SCH_LV[p.lv].n.toLowerCase()}${n && n.codes.includes(p.code) ? ' · in ' + esc(n.name) : ''}</small></span></button>`).join('') || (gh.length ? '' : '<p class="note" style="margin:0">No school or ground found. Schools: the north-eastern states, as drawn on the map. Grounds: Sikkim so far.</p>');
 });
 $('#netHits').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const p = memBy(b.dataset.add); if (p) toggleSchool(p); $('#netFind').dispatchEvent(new Event('input')); });
