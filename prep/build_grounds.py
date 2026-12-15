@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build data/grounds.json: public grounds and stadiums for the states in STATES (Sikkim to start), from
+"""Build data/grounds.json: public grounds and stadiums for the states in STATES (the eight north-eastern states), from
 data/raw/overture/grounds_<name>_{landuse,places}.parquet (made by fetch_grounds.py, Overture Maps 2026-11-18.0).
 
 Two sources, kept apart so every ground says where it came from:
@@ -20,7 +20,7 @@ from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
 ROOT = Path(__file__).resolve().parent.parent
-STATES = {11: 'sikkim'}   # LGD state code -> file name used by fetch_grounds.py
+STATES = {11: 'sikkim', 12: 'arunachal', 13: 'nagaland', 14: 'manipur', 15: 'mizoram', 16: 'tripura', 17: 'meghalaya', 18: 'assam'}   # LGD state code -> file name used by fetch_grounds.py
 
 # ---- districts from the map's own topojson
 T = json.loads((ROOT / 'data' / 'india.topo.json').read_text())
@@ -39,6 +39,7 @@ def ring(ix):
 def geom(g):
     if g['type'] == 'Polygon': return Polygon(ring(g['arcs'][0]), [ring(r) for r in g['arcs'][1:]])
     return MultiPolygon([Polygon(ring(p[0]), [ring(r) for r in p[1:]]) for p in g['arcs']])
+D_ST = {g['properties']['id']: g['properties']['st'] for g in T['objects']['districts']['geometries']}
 DIST = [(g['properties']['id'], g['properties']['st'], g['properties']['n'], geom(g).buffer(0)) for g in T['objects']['districts']['geometries'] if g['properties']['st'] in STATES]
 
 def area_m2(poly, lat):  # equirectangular, fine for a ground
@@ -47,7 +48,13 @@ def tags(st): return dict(st) if st and not isinstance(st, dict) else (st or {})
 
 SKIP_SPORT = {'basketball', 'tennis', 'free_flying', 'table_tennis', 'badminton', 'volleyball', 'shooting', 'archery', 'skateboard', 'climbing'}
 NAME_OK = re.compile(r'\b(ground|grounds|stadium|maidan|football|futsal|soccer|playground|play ground|sports? complex)\b', re.I)
-NAME_NO = re.compile(r'burial|cemetery|graveyard|cremation|camp|camping|picnic|parking|reservoir|view ?point|restaurant|hotel|resort|homestay|store|shop|dance|gym|fitness|karate|taekwondo|kickbox|billiard|rafting|trek|paraglid|transport|taxi|bus|indoor', re.I)
+NAME_NO = re.compile(r'burial|cemetery|graveyard|cremation|camp|camping|picnic|parking|reservoir|view ?point|restaurant|hotel|resort|homestay|store|shop|dance|gym|fitness|karate|taekwondo|kickbox|billiard|rafting|trek|paraglid|transport|taxi|bus|indoor'
+                     r'|aquatic|swimming|pool\b|tennis|badminton|squash|library|\bstage\b|prayer|\beid\b|idgah|temple|mandir|church|mosque|masjid|namghar|office|association|federation|council'
+                     r'|townhouse|\boyo\b|\binn\b|lodge|guest ?house|formerly|kolkata|delhi|mumbai|bengaluru|bangalore|chennai|hyderabad', re.I)  # hotels, and famous grounds elsewhere misplaced on the map
+# a place listed only as a stadium, sports complex or club, whose name says nothing of a field, is usually a club
+# house or an office: it must at least be called a field, turf, arena, park or polo ground
+FIELDISH = re.compile(r'\b(field|turf|arena|park|polo|court yard|khel)\b', re.I)
+CAT_LOOSE = {'stadium_arena', 'sports_complex', 'football_club'}
 CAT_OK = {'stadium_arena', 'sport_field', 'playground', 'sports_complex', 'soccer_field', 'football_club', 'athletics_track'}
 
 def kind_osm(cls, t):
@@ -64,17 +71,20 @@ def kind_place(name, cat):
     n = name.lower()
     if 'futsal' in n: return 'futsal'
     if 'stadium' in n: return 'stadium'
-    if 'football' in n or 'soccer' in n: return 'football'
+    if 'football' in n or 'soccer' in n or 'turf' in n: return 'football'
     if 'cricket' in n: return 'cricket'
-    if cat == 'stadium_arena': return 'stadium'
-    return 'open'
+    if cat == 'stadium_arena' and re.search(r'\barena\b', n): return 'stadium'
+    return 'open'   # a place category alone does not make a stadium: the name must say so
 
 def gid(oid):  # a short, stable id from the Overture id, so saved networks keep their grounds after a rebuild
     return hashlib.sha1(oid.encode()).hexdigest()[:8]
 
-# Wikipedia's articles on Sikkim's sports venues (prep/fetch_wiki_grounds.py): a ground they describe is
+# Wikipedia's articles on each state's sports venues (prep/fetch_wiki_grounds.py): a ground they describe is
 # marked with the article; a venue with an article and coordinates but missing from both maps is added
-WIKI = json.loads((ROOT / 'data' / 'raw' / 'wiki' / 'grounds_sikkim.json').read_text(encoding='utf-8')) if (ROOT / 'data' / 'raw' / 'wiki' / 'grounds_sikkim.json').exists() else []
+def wiki_for(name):
+    f = ROOT / 'data' / 'raw' / 'wiki' / f'grounds_{name}.json'
+    if not f.exists(): print(name, 'NO WIKIPEDIA FILE: run prep/fetch_wiki_grounds.py for it'); return []
+    return json.loads(f.read_text(encoding='utf-8'))
 
 out = []
 for st, name in STATES.items():
@@ -107,6 +117,7 @@ for st, name in STATES.items():
         nm = ((r['names'] or {}).get('primary') or '').strip(); cat = r['basic_category'] or ''
         if r.get('operating_status') in ('permanently_closed',): continue
         if not (cat in CAT_OK or NAME_OK.search(nm)) or NAME_NO.search(nm) or not nm: continue
+        if not NAME_OK.search(nm) and cat in CAT_LOOSE and not FIELDISH.search(nm): continue
         if cat in ('sporting_goods_store', 'gym', 'restaurant'): continue
         p = wkb.loads(r['geometry'])
         if not border.contains(p): continue
@@ -127,12 +138,12 @@ for st, name in STATES.items():
         out.append({'id': gid(r['id']), 'k': kind_place(nm, cat), 'n': nm, 'x': round(p.x, 5), 'y': round(p.y, 5), 'a': None, 's': 'pl', 'c': round(r['confidence'], 2), 'via': ', '.join(ds), 'd': where(p)}); places += 1
     for o in keep:
         o.pop('g'); o.pop('also', None); out.append(o)
-    wadd = 0
+    wadd = 0; WIKI = wiki_for(name)
     for w in WIKI:
         p = Point(w['lon'], w['lat'])
         if not border.buffer(0.01).contains(p): continue
         def near_km(o): return ((o['x'] - p.x) * 99.0) ** 2 + ((o['y'] - p.y) * 111.2) ** 2
-        cand = sorted((o for o in out if o['d'] is not None or True), key=near_km)
+        cand = sorted((o for o in out if o['d'] is not None and D_ST.get(o['d']) == st), key=near_km)
         wk = kind_place(w['title'], 'stadium_arena' if 'stadium' in w['title'].lower() else '')
         hit = next((o for o in cand[:5] if near_km(o) < 0.8 ** 2 and (o['k'] in ('stadium', 'cricket', 'football', 'multi') or w['title'].split()[0].lower() in o['n'].lower())), None)
         if hit:

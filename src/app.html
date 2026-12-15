@@ -536,7 +536,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
    <button class="chip" data-lay="cap" aria-pressed="true" title="State and union territory capitals"><i class="g g-cap">★</i>State capitals</button>
    <button class="chip" data-lay="big" aria-pressed="true" title="Cities of 1 lakh people or more, and the three largest towns of every state"><i class="g g-big"></i>Major cities</button>
    <button class="chip" data-lay="sch" aria-pressed="false" title="Gvt schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Northeast states so far"><i class="g g-sch"></i>Schools</button>
-   <button class="chip" data-lay="gnd" aria-pressed="false" title="Public grounds and stadiums, from OpenStreetMap and Overture Maps. Sikkim so far"><i class="g g-gnd"></i>Grounds</button>
+   <button class="chip" data-lay="gnd" aria-pressed="false" title="Public grounds and stadiums, from OpenStreetMap and Overture Maps, for the eight north-eastern states"><i class="g g-gnd"></i>Grounds</button>
    <button class="chip" id="fbMap" aria-pressed="false" title="Colour districts by football talent, from the two football reports. Click again to go back to group colours"><i class="g g-fb"></i>Football talent</button>
    <details class="dd" id="layers"><summary title="More things to show, and settings"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>More</span></summary><div class="ddp">
    <button class="chip" data-lay="hq" aria-pressed="false" title="The headquarters town of every district"><i class="g g-hq"></i>District HQs</button>
@@ -836,7 +836,7 @@ const anyPlaces = () => S.lay.cap || S.lay.big || S.lay.hq || S.lay.town;
 // government schools (UDISE+, located by NCOG), by the highest stage taught; ok = location lies in its own district
 if (!Array.isArray(S.schL) || S.schL.length !== 4) S.schL = [1, 1, 1, 1];
 const SCHD = JSON.parse($('#sch').textContent), SCH_ST = new Set(SCHD.states);
-/* public grounds and stadiums (prep/build_grounds.py): Sikkim so far */
+/* public grounds and stadiums (prep/build_grounds.py): the eight north-eastern states */
 const GND = JSON.parse($('#gnd').textContent), GND_ST = new Set(GND.states);
 const GNDP = GND.g.map((g, i) => { const [x, y] = proj([g.x, g.y]); return {...g, i, lon: g.x, lat: g.y, x, y}; });
 const GND_C = {stadium: '#17653A', football: '#2A8A4E', multi: '#2A8A4E', cricket: '#5E8A2E', open: '#4E9E6A', futsal: '#2A8A4E'};
@@ -1102,9 +1102,11 @@ const GND_DS = st => (distsOf.get(st) || []).filter(d => D.has(d)).sort((a, b) =
 const GND_ALLD = () => GND.states.flatMap(GND_DS);
 function gndWhere() { // a short name for the districts whose grounds are shown
   const all = GND_ALLD(), on = all.filter(gndOnD);
-  if (on.length === all.length) return andList(GND.states.map(st => ST.get(st).name)) + ', every district';
+  if (on.length === all.length) return GND.states.length > 2 ? `all ${GND.states.length} states` : andList(GND.states.map(st => ST.get(st).name)) + ', every district';
   if (!on.length) return 'no districts';
-  return on.length <= 3 ? andList(on.map(d => D.get(d).name)) : `${on.length} of ${all.length} districts`;
+  const full = GND.states.filter(st => GND_DS(st).every(gndOnD)), part = GND.states.filter(st => !full.includes(st) && GND_DS(st).some(gndOnD));
+  if (!part.length && full.length <= 3) return andList(full.map(st => ST.get(st).name));
+  return on.length <= 3 ? andList(on.map(d => D.get(d).name)) : `${on.length} districts in ${plural(full.length + part.length, 'state')}`;
 }
 function gndOnly(ds) { checkpoint(); const k = new Set(ds); S.gndOff = GND_ALLD().filter(d => !k.has(d)); S.lay = {...S.lay, gnd: 1}; update(); }
 function gndSetD(ds, on) { checkpoint(); S.gndOff = on ? S.gndOff.filter(d => !ds.includes(d)) : [...new Set([...S.gndOff, ...ds])]; S.lay = {...S.lay, gnd: 1}; update(); }
@@ -1171,7 +1173,7 @@ function renderGndKey() {
   gndPlace();
   const fst = GND_ST.has(S.focus) ? S.focus : null, sel = S.sel && S.sel.startsWith('d:') ? +S.sel.slice(2) : null;
   const base = GNDP.filter(g => sel != null && GND_ST.has(D.get(sel).st) ? g.d === sel : fst == null || (g.d != null && D.get(g.d).st === fst));
-  const where = sel != null && GND_ST.has(D.get(sel).st) ? D.get(sel).name : fst != null ? ST.get(fst).name : andList(GND.states.map(st => ST.get(st).name));
+  const where = sel != null && GND_ST.has(D.get(sel).st) ? D.get(sel).name : fst != null ? ST.get(fst).name : GND.states.length > 2 ? 'The Northeast' : andList(GND.states.map(st => ST.get(st).name));
   const shown = base.filter(gndShown).length, fold = gndFolded(); el.classList.toggle('fold', fold);
   if (fold) { el.innerHTML = `<button type="button" class="skopen" id="gndOpen" aria-expanded="false" title="Show the grounds key: kinds and sources">${gndGlyph({k: 'football', s: 'osm'})}<b>Grounds</b><span>${shown}</span>${ico('chev')}</button>`; return; }
   const bD = base.filter(g => gndOnD(g.d)), kc = d3.rollup(bD.filter(g => !S.gndS.includes(g.s)), v => v.length, g => g.k), sc = d3.rollup(bD.filter(g => !S.gndK.includes(g.k)), v => v.length, g => g.s);
@@ -1478,7 +1480,7 @@ function netGroundsHTML(n, ps, ms = []) { // ps: every school in the network and
       return `<li><span class="rk">${k + 1}</span><div><button class="gndb" data-act="gnd" data-g="${o.g.i}" title="Show it on the map">${gndGlyph(o.g)}<span><b>${o.g.n ? esc(o.g.n) : 'No name on the map'}</b><small>${GND.kinds[o.g.k]}${o.g.a ? ` · ${gndFit(o.g.a)}` : ''}${o.g.s === 'pl' ? ' · named place only' : o.g.s === 'wiki' ? ' · Wikipedia only' : ''}${own.has('g:' + o.g.id) ? ' · in this network' : ''}</small></span></button>
         <div class="gd">Average ${road}${R.road ? '' : '<b>'}${fmtDist(o.line)}${R.road ? '' : '</b>'} straight line${fs ? `<br>Farthest: ${esc(fs.length > 26 ? fs.slice(0, 25) + '…' : fs)}, ${D2(fv)}` : ''}</div>${own.has('g:' + o.g.id) ? '' : `<button class="lnk gjoin" data-code="g:${o.g.id}">Add to ${esc(n.name)}</button>`}</div></li>`; }).join('')}</ol>
     <div class="row" style="margin-top:4px"><button class="sm gcsv" title="Each ground with its distance to every school in this network">Grounds (CSV)</button></div>
-    <p class="note" style="margin:2px 0 0">Grounds from OpenStreetMap, Overture Maps and Wikipedia, ${andList(GND.states.map(st => esc(ST.get(st).name)))} so far: check that a ground is open to the schools before planning.${R.road ? ' A road trip includes the stretch from the school and the ground to the nearest mapped road.' : ''}</p>`;
+    <p class="note" style="margin:2px 0 0">Grounds from OpenStreetMap, Overture Maps and Wikipedia, for the north-eastern states: check that a ground is open to the schools before planning.${R.road ? ' A road trip includes the stretch from the school and the ground to the nearest mapped road.' : ''}</p>`;
 }
 function netCard(n, depth = 0) {
   const ps = netMembers(n), sc = ps.filter(p => !p.gnd), on = !n.off, act = on && n.id === S.activeNet;
@@ -1996,7 +1998,7 @@ document.querySelectorAll('.chip[data-lay]').forEach(b => b.onclick = () => {
   if (k === 'names') S.names = !S.names; else if (k === 'dist') S.distLines = !S.distLines; else S.lay = {...S.lay, [k]: S.lay[k] ? 0 : 1};
   if (k === 'sch' && S.lay.sch) secOpen('nets');
   if (k === 'gnd' && S.lay.gnd) S.folds = {...S.folds, gnd: true};
-  if (k === 'gnd' && S.lay.gnd && !GND_ST.has(S.focus) && !(S.sel && S.sel.startsWith('d:') && GND_ST.has(D.get(+S.sel.slice(2)).st))) { if (S.focus == null) { openState(GND.states[0]); return; } note('Grounds and stadiums are mapped for Sikkim so far.'); noteLater(5000); }
+  if (k === 'gnd' && S.lay.gnd && !GND_ST.has(S.focus) && !(S.sel && S.sel.startsWith('d:') && GND_ST.has(D.get(+S.sel.slice(2)).st))) { if (S.focus != null) { note('Grounds and stadiums are mapped for the eight north-eastern states so far.'); noteLater(5000); } }
   update();
 });
 $('#numfmt').onchange = e => { S.numfmt = e.target.value; update(); };
@@ -2143,7 +2145,7 @@ new ResizeObserver(() => {
 }).observe($('#mapwrap'));
 
 $('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020).<span id="tkey"> Map key: <b>★</b> state capital, <b>●</b> major city, <b>◉</b> district headquarters, <b>•</b> other town (more appear as you zoom in). Towns: Census 2011; headquarters and capitals: Wikipedia.</span> Football: two reports by ${esc(FB.sources.by)}, “${esc(FB.sources.A.title)}” and “${esc(FB.sources.B.title)}”.<span id="skey" hidden> Schools: UDISE+, located by NCOG (BISAG-N); DataMeet (CC0) via bharatlas; Tripura: NIC School GIS, June 2021, via DataMeet. Road distances: © OpenStreetMap contributors, via Overture Maps (ODbL).</span> ${esc(GND.credit)}.`;
-$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). <b>Grounds and stadiums</b> (Sikkim so far): ${esc(GND.credit)}; OpenStreetMap stadiums, pitches and recreation grounds (courts left out), and Overture places that are stadiums, sports fields or playgrounds or are named as grounds. Not an official list. ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
+$('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). <b>Grounds and stadiums</b> (the eight north-eastern states): ${esc(GND.credit)}; OpenStreetMap stadiums, pitches and recreation grounds (courts left out), and Overture places that are stadiums, sports fields or playgrounds or are named as grounds. Not an official list. ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
 const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'dist', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'gndK', 'gndS', 'gndOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
