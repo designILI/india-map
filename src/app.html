@@ -1254,7 +1254,8 @@ function schoolsHTML(id) {
     <p class="note" style="margin:0">Each school is counted once, by the highest class it teaches. Pre-primary classes run inside primary schools.${o ? ` Not counted here: ${andList([o[0] && `${fmtN(o[0])} government-aided`, o[1] && `${fmtN(o[1])} private`, o[2] && `${fmtN(o[2])} unrecognised`].filter(Boolean))} schools.` : ''}${SCH_ND.get(id) ? ` ${fmtN(SCH_ND.get(id))} have a mapped location outside the district, so they are not drawn.` : ''}</p>
     ${nearStatHTML([id])}
     ${SCHD.noenr.includes(D.get(id).st) ? `<p class="note" style="margin:4px 0 0">Tripura's schools come from NIC School GIS as copied by DataMeet in June 2021, older than the other states' data, and have no enrolment or teacher figures.</p>` : ''}
-    <div class="row" style="margin-top:6px"><button class="sm tg" data-act="schd" data-d="${id}" aria-pressed="${on}">${on ? 'Showing on the map: click to hide' : 'Show on the map'}</button><button class="sm" data-act="schonly" data-k="d:${id}">Show only this district</button>${SCH_DS.every(schOn) ? '' : '<button class="sm" data-act="schall">Show all</button>'}</div></div>`;
+    <label class="dck" style="margin-top:6px"><input type="checkbox" data-act="schd" data-d="${id}"${on ? ' checked' : ''}>Show this district's schools on the map</label>
+    <div class="row" style="margin-top:4px"><button class="sm" data-act="schonly" data-k="d:${id}">Show only this district</button>${SCH_DS.every(schOn) ? '' : '<button class="sm" data-act="schall">Show all</button>'}</div></div>`;
 }
 function schoolsStateHTML(st) {
   if (SCHD.missing.includes(st)) return `<div class="schrow"><p class="lbl" style="margin-top:12px">Gvt School <button class="ib" data-i="schools" aria-label="About the schools data">i</button></p><p class="note" style="margin:0">No school data for ${esc(ST.get(st).name)}: the UDISE+ school map this app uses has no schools here.</p></div>`;
