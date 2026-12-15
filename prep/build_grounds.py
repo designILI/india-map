@@ -102,6 +102,7 @@ for st, name in STATES.items():
         nm = ((r['names'] or {}).get('primary') or t.get('name') or '').strip()
         a = round(area_m2(g, c.y)) if g.geom_type in ('Polygon', 'MultiPolygon') else None
         if a is not None and a < 300 and not nm: continue   # a court or a strip, not a ground
+        if re.search(r'\bindoor\b', nm, re.I): continue   # an indoor stadium is a hall, not a ground
         osm.append({'id': gid(r['id']), 'k': k, 'n': nm, 'x': round(c.x, 5), 'y': round(c.y, 5), 'a': a, 's': 'osm', 'sp': t.get('sport') or '', 'g': g, 'd': where(c)})
     # a stadium area usually holds its own pitch: keep one, the stadium, with the pitch's sport and the larger name
     osm.sort(key=lambda o: o['k'] != 'stadium')
@@ -139,19 +140,35 @@ for st, name in STATES.items():
     for o in keep:
         o.pop('g'); o.pop('also', None); out.append(o)
     wadd = 0; WIKI = wiki_for(name)
+    GENERIC = {'stadium', 'ground', 'grounds', 'cricket', 'football', 'association', 'district', 'sports', 'international', 'field', 'complex', 'club', 'main', 'the', 'and'}
+    def words(t): return {w for w in re.findall(r'[a-z]{3,}', re.sub(r'\(.*?\)', '', t.lower())) if w not in GENERIC}
+    def near_km(o, p): return ((o['x'] - p.x) * 99.0) ** 2 + ((o['y'] - p.y) * 111.2) ** 2
+    todo = []
     for w in WIKI:
         p = Point(w['lon'], w['lat'])
-        if not border.buffer(0.01).contains(p): continue
-        def near_km(o): return ((o['x'] - p.x) * 99.0) ** 2 + ((o['y'] - p.y) * 111.2) ** 2
-        cand = sorted((o for o in out if o['d'] is not None and D_ST.get(o['d']) == st), key=near_km)
-        wk = kind_place(w['title'], 'stadium_arena' if 'stadium' in w['title'].lower() else '')
-        hit = next((o for o in cand[:5] if near_km(o) < 0.8 ** 2 and (o['k'] in ('stadium', 'cricket', 'football', 'multi') or w['title'].split()[0].lower() in o['n'].lower())), None)
-        if hit:
-            hit['w'] = w['title']
+        if border.buffer(0.01).contains(p): todo.append((w, p))
+    # within 800 m and the same state: first a ground with the same name (Jorhat Stadium -> Jorhat Stadium), then one with all the
+    # article's distinctive words, then one sharing some of them, then the nearest unmatched sports ground within 800 m; otherwise the venue is added as "On Wikipedia only"
+    def norm(t): return ' '.join(re.findall(r'[a-z0-9]+', re.sub(r'\(.*?\)', '', t.lower())))
+    for pas in ('same', 'all', 'any', 'near'):   # the same name first, then every distinctive word shared, then some, then distance alone
+        rest = []
+        for w, p in todo:
+            cand = sorted((o for o in out if not o.get('w') and o['d'] is not None and D_ST.get(o['d']) == st and near_km(o, p) < 0.8 ** 2), key=lambda o: near_km(o, p))
+            ww = words(w['title'])
+            if pas == 'same': hit = next((o for o in cand if norm(w['title']) == norm(o['n'] or '')), None)
+            elif pas == 'all': hit = next((o for o in cand if ww and ww <= words(o['n'] or '')), None)
+            elif pas == 'any': hit = next((o for o in cand if ww & words(o['n'] or '')), None)
+            else: hit = next((o for o in cand[:5] if o['k'] in ('stadium', 'cricket', 'football', 'multi')), None)
+            if not hit: rest.append((w, p)); continue
+            hit['w'] = w['title']; print('  wiki', w['title'], '->', hit['n'] or '(unnamed)', round(near_km(hit, p) ** 0.5 * 1000), 'm')
+            wk = kind_place(w['title'], 'stadium_arena' if 'stadium' in w['title'].lower() else '')
             if hit['k'] == 'open' and wk != 'open': hit['k'] = wk
             if not hit['n']: hit['n'] = w['title']
-        else:
-            out.append({'id': gid('wiki:' + w['title']), 'k': wk if wk != 'open' else 'stadium', 'n': w['title'], 'x': round(p.x, 5), 'y': round(p.y, 5), 's': 'wiki', 'w': w['title'], 'd': where(p)}); wadd += 1
+        todo = rest
+    for w, p in todo:
+        wk = kind_place(w['title'], 'stadium_arena' if 'stadium' in w['title'].lower() else '')
+        out.append({'id': gid('wiki:' + w['title']), 'k': wk, 'n': w['title'], 'x': round(p.x, 5), 'y': round(p.y, 5), 's': 'wiki', 'w': w['title'], 'd': where(p)}); wadd += 1
+        print('  wiki', w['title'], '-> added (On Wikipedia only)', wk)
     print(name, 'Wikipedia venues', len(WIKI), '| added', wadd)
     print(name, 'OpenStreetMap grounds', len(keep), '| places added', places)
 
