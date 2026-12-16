@@ -562,6 +562,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <div id="mapbar">
   <label class="fld" title="Which figures: Census 2011 or the 2026 projection"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span class="vh">Figures</span><select id="yr"><option value="2011">Census 2011</option><option value="2026">Projected 2026</option></select></label><button class="ib" data-i="yr" aria-label="About the figures">i</button>
   <label class="fld" title="What a click on the map does"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg><span class="vh">Clicking the map</span><select id="mode"><option value="open">Click opens a place</option><option value="add">Click adds to a group</option></select></label><button class="ib" data-i="mode" aria-label="About clicking the map">i</button>
+  <label class="fld" title="One state at a time, or every state side by side"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span class="vh">Map view</span><select id="viewSel"><option value="one">One state at a time</option><option value="multi">All states side by side</option><option value="groups">My groups, across states</option></select></label><button class="ib" data-i="mview" aria-label="About the map view">i</button>
   <span class="chips" role="group" aria-label="Show on the map"><span class="chl" title="Ticked: on the map. Click to switch.">Show</span>
    <button class="chip" data-lay="cap" aria-pressed="true" title="State and union territory capitals"><i class="g g-cap">★</i>State capitals</button>
    <button class="chip" data-lay="big" aria-pressed="true" title="Cities of 1 lakh people or more, and the three largest towns of every state"><i class="g g-big"></i>Major cities</button>
@@ -741,7 +742,7 @@ const S0 = JSON.parse(JSON.stringify(S)); /* the defaults, for short share links
 const KEY = 'india-map.v1';
 try { const o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && Array.isArray(o.groups)) {
   if (o.towns === false && !o.lay) o.lay = {cap: 0, big: 0, hq: 0, town: 0};
-  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit', 'folds', 'netNames', 'dist', 'gndK', 'gndS', 'gndOff']) if (k in o) S[k] = o[k];
+  for (const k of ['view', 'x', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'distLines', 'numfmt', 'multi', 'sortI', 'sortS', 'active', 'nets', 'activeNet', 'unit', 'folds', 'netNames', 'dist', 'gndK', 'gndS', 'gndOff']) if (k in o) S[k] = o[k];
   S.groups = o.groups.filter(g => g && typeof g.name === 'string').map(g => ({id: g.id || uid(), name: g.name, color: /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : PAL[0], items: (g.items || []).filter(validItem), ...(g.off ? {off: true} : {})}));
 } } catch (e) {}
 if (!S.groups.find(g => g.id === S.active)) S.active = S.groups[0]?.id || null;
@@ -787,6 +788,9 @@ const sPop = s => Y26() ? s.p26 : s.p11;
 const YLBL = () => Y26() ? 'Projected 2026' : 'Census 2011';
 const pct = r => (r >= 1 ? '+' : '−') + Math.abs((r - 1) * 100).toFixed(1) + '%';
 
+/* with All states side by side, a zoomed-in map treats every state like the open one: full colour, districts named, clickable */
+const multiOn = () => !!S.multi && (S.focus != null || T.k >= 2);
+const distLvl = st => S.focus === st || multiOn();
 /* ---------- groups ---------- */
 const groupsOf = k => S.groups.filter(g => g.items.includes(k));
 const groupOf = k => groupsOf(k)[0] || null;
@@ -983,11 +987,13 @@ function camFor(b, pad = 0.08) {
 }
 function fly(t, instant) {
   svg.interrupt('cam');
-  if (instant || REDUCE) { svg.call(zoom.transform, t); return; }
+  FLY = null; if (instant || REDUCE) { svg.call(zoom.transform, t); return; }
   const c0 = T.invert([vw / 2, vh / 2]), c1 = t.invert([vw / 2, vh / 2]);
   const dur = Math.max(450, Math.min(1400, d3.interpolateZoom([c0[0], c0[1], vw / T.k], [c1[0], c1[1], vw / t.k]).duration * 0.75));
-  svg.transition('cam').duration(dur).ease(d3.easeCubicInOut).call(zoom.transform, t);
+  FLY = {t, end: performance.now() + dur};
+  svg.transition('cam').duration(dur).ease(d3.easeCubicInOut).call(zoom.transform, t).on('end interrupt', () => { if (FLY && FLY.t === t) FLY = null; });
 }
+let FLY = null; // the camera move under way, so a resize mid-move (the toolbar wrapping, say) lands where it was going instead of stopping
 const camState = st => camFor(SB.get(st), 0.06);
 function camDistrict(id, st) {
   // keep the whole state in view unless the district would be too small to see
@@ -1031,7 +1037,7 @@ function draw(now) {
   const [vx0, vy0] = fromScr(0, 0), [vx1, vy1] = fromScr(vw, vh);
   const vis = b => b[1][0] >= vx0 && b[0][0] <= vx1 && b[1][1] >= vy0 && b[0][1] <= vy1;
   const dt = lastT ? Math.min(100, now - lastT) : 16; lastT = now; let again = false;
-  for (const st of ORDER) { const t = S.focus != null && st !== S.focus ? 1 : 0; let v = dim.get(st); if (v !== t) { v += Math.sign(t - v) * Math.min(Math.abs(t - v), REDUCE ? 1 : dt / 380); dim.set(st, v); if (v !== t) again = true; } }
+  for (const st of ORDER) { const t = S.focus != null && st !== S.focus && !S.multi ? 1 : 0; let v = dim.get(st); if (v !== t) { v += Math.sign(t - v) * Math.min(Math.abs(t - v), REDUCE ? 1 : dt / 380); dim.set(st, v); if (v !== t) again = true; } }
   const visS = ORDER.filter(st => vis(SB.get(st)));
   const sg = spotGroups();
   for (const st of visS) {
@@ -1591,14 +1597,14 @@ function drawLabels() {
   if (S.names) for (const st of ORDER) {
     if (st === S.focus) continue; const a = SA.get(st); if (!a) continue;
     const [x, y] = toScr(a.x, a.y); if (!inView(x, y) || a.d * s < 4) continue;
-    const sgl = spotGroups(), ghost = S.focus != null || (sgl && !(distsOf.get(st) || []).some(id => inSpot(id, sgl)));
+    const sgl = spotGroups(), ghost = (S.focus != null && !S.multi) || (sgl && !(distsOf.get(st) || []).some(id => inSpot(id, sgl)));
     c.push({x, y, text: ST.get(st).name, size: ghost ? 12 : 12.5, weight: ghost ? 400 : 600, ghost, fill: ghost ? null : stateFill(st), pri: 2e9 + a.A * s * s});
   }
-  const sts = S.focus != null ? [S.focus] : [];
+  const sts = S.focus != null ? [S.focus] : [], mo = multiOn();
   const sgs = spotGroups();
-  if (k >= 3 || sgs) for (const st of ORDER) if (st !== S.focus && (k >= 3 || (distsOf.get(st) || []).some(id => inSpot(id, sgs)))) { const [[x0, y0], [x1, y1]] = SB.get(st); const [a, b] = toScr(x0, y0), [cc, d] = toScr(x1, y1); if (cc > 0 && d > 0 && a < vw && b < vh) sts.push(st); }
+  if (k >= 3 || sgs || mo) for (const st of ORDER) if (st !== S.focus && (k >= 3 || mo || (distsOf.get(st) || []).some(id => inSpot(id, sgs)))) { const [[x0, y0], [x1, y1]] = SB.get(st); const [a, b] = toScr(x0, y0), [cc, d] = toScr(x1, y1); if (cc > 0 && d > 0 && a < vw && b < vh) sts.push(st); }
   if (S.names) for (const st of sts) {
-    const inF = st === S.focus; if (inF) anchorState(st);
+    const inF = st === S.focus || mo; if (inF) anchorState(st);
     for (const id of distsOf.get(st) || []) {
       const a = DA.get(id); if (!a) continue;
       const [x, y] = toScr(a.x, a.y); if (!inView(x, y)) continue;
@@ -1618,7 +1624,7 @@ function drawLabels() {
       const need = as === 0 ? (t.pop >= 5e4 ? 4 : t.pop >= 2e4 ? 8 : 12) : as === 1 ? (S.focus != null ? 0 : 1.6) : as === 3 ? (BIG1.has(t.i) || t.x2 || S.focus != null ? 0 : 2) : 0;
       if (k < need) continue;
       const dd = D.get(t.d);
-      if (S.focus != null && as !== 2 && dd && dd.st !== S.focus) continue;
+      if (S.focus != null && as !== 2 && dd && dd.st !== S.focus && !(S.multi && (k >= 8 || dGroups(t.d).length))) continue;
       if (sg && !(dd && inSpot(t.d, sg))) continue;
       const [x, y] = toScr(t.x, t.y); if (!inView(x, y)) continue;
       const m = {x, y, kind: as};
@@ -2010,7 +2016,9 @@ addEventListener('popstate', () => fromHash(false));
 function clickKey(id, shift) {
   const st = D.get(id).st;
   // with a state open, a click adds the district clicked, also in a neighbouring state; at India level it adds the state
-  if (S.mode === 'add' || shift) { if (toggleItem(S.focus != null ? 'd:' + id : 's:' + st)) update(); return; }
+  if (S.mode === 'add' || shift) { if (toggleItem(S.focus != null || multiOn() ? 'd:' + id : 's:' + st)) update(); return; }
+  // side by side: a district in another state opens there without moving the map
+  if (multiOn() && S.focus !== st) { S.focus = st; S.sel = 'd:' + id; S.listTab = null; anchorState(st); idle(() => warm(st, [3, 4])); route(true); update(); return; }
   if (S.focus === st) { if (S.sel === 'd:' + id) { S.sel = null; route(true); update(); } else selectDistrict(id, false); }
   else openState(st);
 }
@@ -2045,7 +2053,7 @@ cv.addEventListener('pointermove', e => {
   const id = hitId(e);
   if (id == null) { tip.style.display = 'none'; cv.classList.remove('hot'); if (hovKey) { hovKey = null; lastHit = null; scheduleFrame(); } return; }
   cv.classList.add('hot');
-  const d = D.get(id), addD = S.focus != null && S.mode === 'add', inF = S.focus === d.st || addD, key = inF ? 'd:' + id : 's:' + d.st;
+  const d = D.get(id), addD = S.focus != null && S.mode === 'add', inF = distLvl(d.st) || addD, key = inF ? 'd:' + id : 's:' + d.st;
   if (key !== hovKey || lastHit !== S.mode) {
     hovKey = key; lastHit = S.mode; scheduleFrame();
     let h;
@@ -2111,6 +2119,12 @@ $('#list').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.
 $('#xYr').onchange = e => setData(e.target.value);
 function setData(v) { if (S.data === v) return; S.data = v; if (S.sortI[0] === 'p11' || S.sortI[0] === 'p26') S.sortI[0] = v === '2026' ? 'p26' : 'p11'; syncBar(); update(); }
 $('#yr').onchange = e => setData(e.target.value);
+$('#viewSel').onchange = e => { const v = e.target.value; checkpoint();
+  S.multi = v !== 'one';
+  if (v === 'groups') { if (!S.groups.some(g => g.items.length)) { e.target.value = 'multi'; note('Your groups are empty. Showing all states side by side; add places to a group, then choose My groups.'); update(); return; } setSpot('all'); note('Showing every group across states. Other places are muted; choose All states side by side to see everything.'); return; }
+  if (S.spot === 'all') S.spot = null;
+  note(S.multi ? 'All states side by side: zoom in and every state keeps its colour, district names and groups. Click any district to see it.' : 'One state at a time: the open state is in front, the others fade.');
+  update(); };
 $('#mode').onchange = e => { S.mode = e.target.value; if (S.mode === 'add') secOpen('groups'); syncBar(); persist(); };
 document.querySelectorAll('.chip[data-lay]').forEach(b => b.onclick = () => {
   const k = b.dataset.lay;
@@ -2157,7 +2171,7 @@ $('#schkey').addEventListener('click', e => {
   if (e.target.closest('[data-schlall]')) { checkpoint(); S.schL = [1, 1, 1, 1]; update(); return; }
   const b = e.target.closest('input[data-schl]'); if (!b) return; const i = +b.dataset.schl; checkpoint(); S.schL = S.schL.map((v, j) => j === i ? (v ? 0 : 1) : v); update();
 });
-function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); $('#fbMap').setAttribute('aria-pressed', String(!!(S.cmap && S.cmap.fb))); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
+function syncBar() { $('#yr').value = S.data; $('#xYr').value = S.data; $('#mode').value = S.mode; $('#viewSel').value = S.multi ? (S.spot === 'all' ? 'groups' : 'multi') : 'one'; document.querySelectorAll('.chip[data-lay]').forEach(b => { const k = b.dataset.lay; b.setAttribute('aria-pressed', String(!!(k === 'names' ? S.names : k === 'dist' ? S.distLines : S.lay[k]))); }); $('#fbMap').setAttribute('aria-pressed', String(!!(S.cmap && S.cmap.fb))); if ($('#tkey')) $('#tkey').hidden = !anyPlaces(); if ($('#skey')) $('#skey').hidden = !S.lay.sch; $('#numfmt').value = S.numfmt; }
 $('#undo').onclick = $('#mundo').onclick = undo; $('#redo').onclick = $('#mredo').onclick = redo;
 let hintT = setTimeout(hideHint, 9000);
 function hideHint() { clearTimeout(hintT); $('#hint').classList.add('off'); }
@@ -2270,6 +2284,7 @@ ovEl.addEventListener('click', e => e.stopPropagation());
   wrap.addEventListener('gestureend', e => { e.preventDefault(); if (!touching) onZoomEnd({sourceEvent: true}); });
 }
 new ResizeObserver(() => {
+  if (FLY && performance.now() < FLY.end) { const t = FLY.t; FLY = null; svg.interrupt('cam'); layout(); svg.call(zoom.transform, t); return; }
   const c = fromScr(vw / 2, vh / 2), k = T.k; layout();
   const px = fit.x + fit.s * c[0], py = fit.y + fit.s * c[1];
   svg.interrupt('cam'); svg.call(zoom.transform, d3.zoomIdentity.translate(vw / 2 - k * px, vh / 2 - k * py).scale(k));
@@ -2279,7 +2294,7 @@ $('#credit').innerHTML = `${esc(META.credit)}. Population: Census of India 2011;
 $('#sources').innerHTML = `<b>Sources.</b> ${esc(META.credit)} (release ${esc(META.release)}). <b>Grounds and stadiums</b> (the eight north-eastern states): ${esc(GND.credit)}; OpenStreetMap stadiums, pitches and recreation grounds (courts left out), and Overture places that are stadiums, sports fields or playgrounds or are named as grounds. Not an official list. ${esc(META.pop_credit)}. A district created after 2011 has no separate 2011 count; the panel names the 2011 district(s) its area came from. Districts are as LGD has them today; a district that has since lost area shows the count for its 2011 extent. <b>Projected 2026</b>: state and India totals are the official projection (Table 8). There is no official projection for districts or for these age groups: with Projected 2026 chosen, a district's figure is its 2011 count times its state's projected change, and children by age are the 2011 counts scaled by the state's projected change for each sex and 5-year age group (Table 18). Both are marked as estimates, not official. <b>Towns</b>: Census 2011 towns of 10,000 people or more, placed on their Swachh Bharat Mission urban local body boundary (via bharatlas) or, failing that, on the GeoNames place of the same name in that district (CC BY 4.0). <b>District headquarters and state capitals</b>: Wikipedia, ${esc(String(PLACES.sources.hq.url))} and ${esc(String(PLACES.sources.capitals.url))}; not an official list.`;
 /* ---------- projects: save your work under a name, open it again later, or start afresh ---------- */
 const PJ_LIST = 'pitchmap.projects.v1', PJ_CUR = 'pitchmap.current.v1';
-const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'dist', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'gndK', 'gndS', 'gndOff', 'distLines', 'numfmt', 'sortI', 'sortS'];
+const PJ_FIELDS = ['groups', 'active', 'nets', 'activeNet', 'unit', 'netNames', 'dist', 'view', 'cmap', 'combo', 'data', 'mode', 'names', 'lay', 'schL', 'schOff', 'gndK', 'gndS', 'gndOff', 'distLines', 'numfmt', 'multi', 'sortI', 'sortS'];
 let PJ = {id: null, name: 'Untitled project', notes: '', saved: null, snap: null};
 try { const c = JSON.parse(localStorage.getItem(PJ_CUR) || 'null'); if (c) PJ = {...PJ, ...c}; } catch (e) {}
 const pjList = () => { try { const l = JSON.parse(localStorage.getItem(PJ_LIST) || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } };
