@@ -111,14 +111,13 @@ const COMPS = {
 
 /* ---------- areas made of whole states and parts of states: the Northeast, one group, or several groups combined ---------- */
 const NE = [12, 18, 14, 17, 15, 13, 11, 16]; // Arunachal Pradesh, Assam, Manipur, Meghalaya, Mizoram, Nagaland, Sikkim, Tripura
-const effGroup = id => groupOf('d:' + id) || groupOf('s:' + D.get(id).st);
 const liveGroups = () => S.groups.filter(g => g.items.length);
 function comboIds() { const live = liveGroups().map(g => g.id); const c = (S.combo || live).filter(id => live.includes(id)); return c.length ? c : live; }
 // which states are wholly covered, and which only in part, by the districts the groups colour on the map
 function cover(gids) {
   const want = new Set(gids), full = [], part = [];
   for (const st of ORDER) {
-    const ds = distsOf.get(st) || [], inn = ds.filter(id => { const g = effGroup(id); return g && want.has(g.id); });
+    const ds = distsOf.get(st) || [], inn = ds.filter(id => dGroups(id).some(g => want.has(g.id)));
     if (inn.length && inn.length === ds.length) full.push(st); else if (inn.length) part.push([st, inn]);
   }
   return {full, part};
@@ -172,7 +171,7 @@ function indiaUnit() {
   return {key: 'agg', kind: 'agg', name: 'All India', p11: META.india_2011, p26: META.india_2026, ind: IND.india, a11: AGES.india, a26: AGES.p26.india,
     area: POP.states.reduce((a, s) => a + areaOf('s:' + s.id), 0), towns: PL.filter(t => t.pop).length, n: 0, miss: 0};
 }
-const colOf = u => { const g = u.kind === 's' ? groupOf('s:' + u.id) : u.kind === 'sp' ? null : groupOf('d:' + u.id) || groupOf('s:' + u.st); return g ? g.color : u.kind === 'sp' ? '#9DB3CF' : null; };
+const colOf = u => { const g = u.kind === 's' ? groupOf('s:' + u.id) : u.kind === 'sp' ? null : dGroups(u.id)[0]; return g ? g.color : u.kind === 'sp' ? '#9DB3CF' : null; };
 const anyGroups = () => S.groups.some(g => g.items.length);
 const BAR = '#2370cd';
 

@@ -413,6 +413,12 @@ details#layers .ddp{min-width:260px}details#layers .ddp .chip{justify-content:fl
 section.box.sec{padding-top:4px;padding-bottom:4px}
 details.secd>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;margin:0 -4px;padding:0 4px;border-radius:8px}
 details.secd>summary::-webkit-details-marker{display:none}
+.grip{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;min-height:32px;padding:0;border:0;background:none;color:var(--muted);cursor:grab;border-radius:6px}.grip:hover,.grip:focus-visible{background:var(--soft);color:var(--ink)}.grip svg{width:10px;height:16px;fill:currentColor}
+section.mov[data-mov="place"]{position:relative}section.mov[data-mov="place"]>.grip{position:absolute;top:8px;right:8px;z-index:1}
+section.mov.dragging{opacity:.45}section.mov.dropb{box-shadow:inset 0 3px 0 var(--accent)}section.mov.dropa{box-shadow:inset 0 -3px 0 var(--accent)}
+#arrL{list-style:none;margin:8px 0;padding:0}#arrL li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:4px 0;background:var(--panel)}#arrL li span{flex:1}#arrL li.fix{background:var(--soft);color:var(--muted)}
+#projSide .pjr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}#projSide .pjr div{flex:1;min-width:0}#projSide .pjr b{font-weight:600}
+.grp .gsum{font-size:13px;color:var(--muted);margin-top:2px}.ghd{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
 details.secd>summary:hover{background:var(--soft)}
 details.secd>summary>.ic{width:22px;height:22px;color:var(--accent);padding:6px;box-sizing:content-box;background:var(--soft);border-radius:50%}
 details.secd>summary h2{margin:0;font-size:17px;flex:1}
@@ -592,12 +598,12 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <p id="pwr" class="pwr"></p>
 </section>
 <aside>
- <section class="box" id="info"></section>
- <section class="box sec"><details class="secd" data-sec="find" open><summary><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h2>Find a state or district</h2></summary>
+ <section class="box mov" data-mov="place" data-t="Selected place"><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button><div id="info"></div></section>
+ <section class="box sec mov" data-mov="find" data-t="Find a state or district"><details class="secd" data-sec="find" open><summary><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><h2>Find a state or district</h2><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary>
   <input type="search" id="q" placeholder="Type a name" autocomplete="off" aria-label="Search states and districts">
   <div id="results"></div>
  </details></section>
- <section class="box sec"><details class="secd" data-sec="groups" open><summary><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg><h2>Groups</h2><span class="secn" id="secnG"></span><button class="ib" data-i="groups" aria-label="About groups">i</button></summary>
+ <section class="box sec mov" data-mov="groups" data-t="Groups"><details class="secd" data-sec="groups" open><summary><svg class="ic" aria-hidden="true"><use href="#i-groups"/></svg><h2>Groups</h2><span class="secn" id="secnG"></span><button class="ib" data-i="groups" aria-label="About groups">i</button><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary>
   <p class="note" style="margin:0 0 8px">States or districts you work in, each in its own colour. Set <svg class="ic sm" aria-hidden="true"><use href="#i-pointer"/></svg> to <b>Click adds to a group</b>, then click places.</p>
   <div id="groups"></div>
   <div class="row"><button id="addGroup" class="sm">Add group</button><button id="spotAll" class="sm" title="Mute everything that is not in a group">Show only groups</button>
@@ -605,7 +611,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
     <button id="addNE" class="sm">Add the Northeast as a group</button><button id="copyGroups" class="sm">Copy groups</button><button id="loadGroups" class="sm">Load groups…</button></div></details></div>
   <div id="combo"></div>
  </details></section>
- <section class="box sec" id="netbox"><details class="secd" data-sec="nets"><summary><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><h2>School networks</h2><span class="secn" id="secnN"></span><button class="ib" data-i="nets" aria-label="About school networks">i</button></summary>
+ <section class="box sec mov" id="netbox" data-mov="nets" data-t="School networks"><details class="secd" data-sec="nets"><summary><svg class="ic" aria-hidden="true"><use href="#i-net"/></svg><h2>School networks</h2><span class="secn" id="secnN"></span><button class="ib" data-i="nets" aria-label="About school networks">i</button><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary>
   <p class="note" style="margin:0 0 8px">Schools you pick, joined up and measured. Turn on <b>Schools</b>, then click schools on the map or find one here.</p>
   <div class="row" style="align-items:center;margin-bottom:6px"><label for="netFind" class="vh">Find a school or ground</label><input id="netFind" type="search" placeholder="Find a school or ground by name or UDISE code" autocomplete="off" style="flex:1;min-width:0"><span class="seg" role="group" aria-label="Distance unit"><button id="uKm" class="sm">km</button><button id="uMi" class="sm">miles</button></span></div>
   <div class="row" style="align-items:center;margin-bottom:6px"><span class="note">Distances</span><span class="seg" role="group" aria-label="How distances are measured"><button id="dLine" class="sm" title="As the crow flies">Straight line</button><button id="dRoad" class="sm" title="Along the roads (loads the road network, about 6 MB)">By road</button></span><span class="note" id="dSt"></span></div>
@@ -614,11 +620,12 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div id="nets"></div>
   <div class="row"><button id="addNet" class="sm">Add network</button><button id="clrNets" class="sm">Remove all networks</button></div>
  </details></section>
- <section class="box sec" id="listbox"><details class="secd" data-sec="list"><summary><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><h2>All states and districts</h2></summary>
+ <section class="box sec mov" id="listbox" data-mov="list" data-t="All states and districts"><details class="secd" data-sec="list"><summary><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><h2>All states and districts</h2><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary>
   <div class="tabs" role="tablist"><button id="tabS" role="tab">States and UTs</button><button id="tabD" role="tab">Districts</button></div>
   <div class="scroll"><table id="list"></table></div>
  </details></section>
- <section class="box sec"><details class="secd" data-sec="src"><summary><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h2>Sources</h2></summary><p class="note" id="sources" style="margin:0"></p></details></section>
+ <section class="box sec mov" data-mov="proj" data-t="Projects"><details class="secd" data-sec="proj" open><summary><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><h2>Projects</h2><span class="secn" id="secnP"></span><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary><div id="projSide"></div></details></section>
+ <section class="box sec" id="srcbox"><details class="secd" data-sec="src"><summary><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h2>Sources</h2></summary><p class="note" id="sources" style="margin:0"></p></details></section>
 </aside>
 <section id="explore" aria-label="Explore the data">
  <div class="xmode"><div class="seg" role="group" aria-label="What to explore"><button id="xmP" class="on" aria-pressed="true">Places and people</button><button id="xmS" aria-pressed="false">Schools</button></div><span class="note">Schools: compare the Gvt schools in your groups, networks and states.</span></div>
@@ -781,30 +788,24 @@ const YLBL = () => Y26() ? 'Projected 2026' : 'Census 2011';
 const pct = r => (r >= 1 ? '+' : '−') + Math.abs((r - 1) * 100).toFixed(1) + '%';
 
 /* ---------- groups ---------- */
-const groupOf = k => S.groups.find(g => g.items.includes(k)) || null;
+const groupsOf = k => S.groups.filter(g => g.items.includes(k));
+const groupOf = k => groupsOf(k)[0] || null;
+// every group a district is in: on its own, or with its whole state
+const dGroups = id => { const s = 's:' + D.get(id).st, d = 'd:' + id; return S.groups.filter(g => g.items.includes(d) || g.items.includes(s)); };
 const activeGroup = () => S.groups.find(g => g.id === S.active) || null;
 function itemName(k) { const [t, v] = k.split(':'); return t === 's' ? ST.get(+v).name : `${D.get(+v).name} (${D.get(+v).state})`; }
+// a place can be in several groups; a click adds it to the active group, or takes it out if it is already there
 function toggleItem(k) {
   const g = activeGroup(); if (!g) { note('Add a group first.'); return false; }
   const [t, v] = k.split(':');
-  if (t === 'd') { const sg = groupOf('s:' + D.get(+v).st); if (sg === g) { note(`${D.get(+v).state} is already in ${g.name}, which includes all its districts.`); return false; } }
   checkpoint();
-  const cur = groupOf(k);
-  if (cur === g) { g.items = g.items.filter(x => x !== k); return true; }
-  // a place is in one group at a time: adding it here moves it from the group it was in, and says so
-  if (cur) { cur.items = cur.items.filter(x => x !== k); note(`Moved ${itemName(k)} from ${cur.name} to ${g.name}.`); }
-  if (t === 'd') { // its whole state is in another group: split the state there, keeping its other districts in that group
-    const st = D.get(+v).st, sg = groupOf('s:' + st);
-    if (sg && sg !== g) { sg.items = sg.items.filter(x => x !== 's:' + st).concat((distsOf.get(st) || []).filter(id => id !== +v).map(id => 'd:' + id)); note(`Moved ${D.get(+v).name} from ${sg.name} to ${g.name}; the rest of ${ST.get(st).name} stays in ${sg.name}.`); }
-  }
-  if (t === 's') {
-    const ds = new Set((distsOf.get(+v) || []).map(id => 'd:' + id));
-    const n0 = g.items.length; g.items = g.items.filter(x => !ds.has(x));
-    if (g.items.length < n0) note(`Removed ${n0 - g.items.length} district(s) of ${ST.get(+v).name} from ${g.name}: the whole state is in it now.`);
-    const moved = []; for (const o of S.groups) if (o !== g) { const b = o.items.length; o.items = o.items.filter(x => !ds.has(x)); if (o.items.length < b) moved.push(o.name); }
-    if (moved.length) note(`Added the whole of ${ST.get(+v).name} to ${g.name}, moving its districts out of ${andList(moved)}.`);
-  }
+  if (g.items.includes(k)) { g.items = g.items.filter(x => x !== k); return true; }
+  if (t === 'd') { const st = D.get(+v).st; // its whole state is in this group: take this district out, keep the rest
+    if (g.items.includes('s:' + st)) { g.items = g.items.filter(x => x !== 's:' + st).concat((distsOf.get(st) || []).filter(id => id !== +v).map(id => 'd:' + id)); note(`Took ${D.get(+v).name} out of ${g.name}; the rest of ${ST.get(st).name} stays in it.`); return true; } }
+  if (t === 's') { const ds = new Set((distsOf.get(+v) || []).map(id => 'd:' + id)); g.items = g.items.filter(x => !ds.has(x)); }
+  const also = t === 'd' ? dGroups(+v).filter(o => o !== g) : S.groups.filter(o => o !== g && o.items.some(x => x === k || (x[0] === 'd' && D.get(+x.slice(2)).st === +v)));
   g.items.push(k);
+  if (also.length) note(`${itemName(k)} is now in ${g.name} as well as ${andList(also.map(o => o.name))}. A place can be in several groups; it shows striped on the map.`);
   return true;
 }
 // totals for the figures chosen; est = how many district figures in it are estimates
@@ -824,12 +825,19 @@ function groupLine(g, html) {
     out.push(`Under 18 in ${Y26() ? '2026' : '2011'}: ${b(fmtN(tb + tg))}${sm(`(${fmtN(tb)} boys, ${fmtN(tg)} girls${Y26() ? '; estimate, not official' : ''})`)}`); }
   return out;
 }
-const shownOf = k => S.groups.find(g => !g.off && g.items.includes(k)) || null;
-function stateFill(st) { if (CM) return CM.lvl === 's' ? CM.s.get(st) || C.mute : C.mute; const g = shownOf('s:' + st); return g ? g.color : null; }
-function distColor(id) { const g = shownOf('d:' + id) || shownOf('s:' + D.get(id).st); return g ? g.color : null; }
+function stateFill(st) { if (CM) return CM.lvl === 's' ? CM.s.get(st) || C.mute : C.mute; const g = groupsOf('s:' + st).find(g => !g.off); return g ? g.color : null; }
+function distColor(id) { const g = dGroups(id).find(g => !g.off); return g ? g.color : null; }
+// in two or more groups on the map: their colours as stripes
+function distFill(id) { const gs = dGroups(id).filter(g => !g.off); return gs.length > 1 ? gs.map(g => g.color) : gs.length ? gs[0].color : null; }
+const STRIPES = new Map();
+function stripes(cols, scale) { const k = cols.join('|'); let p = STRIPES.get(k);
+  if (!p) { const w = Math.round(6 * dpr), c = document.createElement('canvas'); c.width = w * cols.length; c.height = 1; const x = c.getContext('2d'); cols.forEach((col, i) => { x.fillStyle = col; x.fillRect(i * w, 0, w, 1); }); p = ctx.createPattern(c, 'repeat'); STRIPES.set(k, p); }
+  try { p.setTransform(new DOMMatrix().scale(1 / scale).rotate(45)); } catch (e) {}
+  return p; }
+const fillOf = (c, scale) => Array.isArray(c) ? stripes(c, scale) : c;
 // spotlight: show only the chosen group(s); everything else is muted
 const spotGroups = () => S.spot == null ? null : new Set(S.spot === 'all' ? S.groups.map(g => g.id) : [S.spot]);
-function inSpot(id, sg) { const g = groupOf('d:' + id) || groupOf('s:' + D.get(id).st); return !!g && sg.has(g.id); }
+function inSpot(id, sg) { return dGroups(id).some(g => sg.has(g.id)); }
 function spotBounds() {
   const sg = spotGroups(); if (!sg) return null; let b = null;
   for (const d of POP.districts) if (inSpot(d.id, sg)) { const x = DB.get(d.id); if (!x) continue; b = b ? [[Math.min(b[0][0], x[0][0]), Math.min(b[0][1], x[0][1])], [Math.max(b[1][0], x[1][0]), Math.max(b[1][1], x[1][1])]] : [[...x[0]], [...x[1]]]; }
@@ -959,7 +967,7 @@ const zoom = d3.zoom().scaleExtent([0.8, 1500]).clickDistance(6).on('zoom', e =>
 const svg = d3.select(cv).call(zoom).on('dblclick.zoom', null);
 function layout() {
   const r = $('#mapwrap').getBoundingClientRect(); vw = Math.max(1, r.width); vh = Math.max(1, r.height);
-  dpr = Math.min(2, window.devicePixelRatio || 1); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
+  dpr = Math.min(2, window.devicePixelRatio || 1); STRIPES.clear(); cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr);
   const s = Math.min(vw / W, vh / H) * 0.97; fit = {s, x: (vw - W * s) / 2, y: (vh - H * s) / 2};
   zoom.extent([[0, 0], [vw, vh]]).translateExtent([[fit.x - vw * 0.4, fit.y - vh * 0.4], [fit.x + W * s + vw * 0.4, fit.y + H * s + vh * 0.4]]);
 }
@@ -1011,7 +1019,7 @@ const clamp01 = v => Math.max(0, Math.min(1, v));
 function paint() {
   NET_PLACED = [];
   buildCM(); if (!CM) $('#cmleg').hidden = true;
-  COL = new Map(POP.districts.map(d => [d.id, CM ? (CM.lvl === 'd' ? CM.d.get(d.id) : CM.s.get(d.st)) || C.mute : distColor(d.id) || C.land]));
+  COL = new Map(POP.districts.map(d => [d.id, CM ? (CM.lvl === 'd' ? CM.d.get(d.id) : CM.s.get(d.st)) || C.mute : distFill(d.id) || C.land]));
   ovFoc.setAttribute('d', S.focus != null ? (d3.geoPath(thinProj).digits(0)(sFeat.get(S.focus)) || '') : '');
   scheduleFrame();
 }
@@ -1028,9 +1036,9 @@ function draw(now) {
   const sg = spotGroups();
   for (const st of visS) {
     ctx.globalAlpha = sg ? 1 : 1 - 0.58 * dim.get(st);
-    const sf = stateFill(st), stOn = !sg || (sf && sg.has(groupOf('s:' + st).id));
+    const sf = stateFill(st), stOn = !sg || (sf && groupsOf('s:' + st).some(g => sg.has(g.id)));
     ctx.fillStyle = stOn ? sf || C.land : C.mute; ctx.fill(sPath(L, st)); // underlay hides seams between districts
-    for (const id of distsOf.get(st) || []) { if (!vis(DB.get(id))) continue; ctx.fillStyle = !sg || inSpot(id, sg) ? COL.get(id) : C.mute; ctx.fill(dPath(L, id)); }
+    for (const id of distsOf.get(st) || []) { if (!vis(DB.get(id))) continue; ctx.fillStyle = !sg || inSpot(id, sg) ? fillOf(COL.get(id), dpr * sc) : C.mute; ctx.fill(dPath(L, id)); }
   }
   ctx.lineJoin = 'round'; ctx.lineCap = 'round';
   const ma = S.distLines ? 1 : clamp01((k - 1.7) / 1.3);
@@ -1771,7 +1779,8 @@ function townsHTML(id) {
   return `<p class="lbl" style="margin-top:10px">Largest towns, Census 2011</p><dl class="kv">${ts.map(t => `<dt>${esc(t.name)}${t.kind === 2 ? ' <small>(capital)</small>' : t.kind ? ' <small>(HQ)</small>' : ''}</dt><dd>${fmtN(t.pop)}</dd>`).join('')}</dl>`;
 }
 const popRows = rows => `<dl class="kv">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
-const gTag = g => g ? `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}` : '–';
+const gNames = gs => gs.length ? '<br>' + gs.map(g => `<span class="sw" style="background:${esc(g.color)}"></span>${esc(g.name)}`).join(' ') : '';
+const gTag = g => (g = [].concat(g || [])).length ? g.map(x => `<span class="sw" style="background:${esc(x.color)}"></span>${esc(x.name)}`).join(', ') : '–';
 const nbHTML = st => { const n = NEIGH.get(st) || []; return n.length ? `<p class="lbl">Neighbours: click to go there</p><div class="nb">${n.map(x => `<button data-act="open" data-st="${x}">${esc(ST.get(x).name)}</button>`).join('')}</div>` : ''; };
 let lastInfo = '';
 // a section of the place panel that opens and closes; which ones are open is remembered
@@ -1782,7 +1791,7 @@ function fold(key, title, html, o = {}) {
 function renderInfo() {
   const box = $('#info'), sel = S.sel; let h;
   if (sel && sel.startsWith('d:')) {
-    const d = D.get(+sel.slice(2)), g = groupOf(sel) || groupOf('s:' + d.st);
+    const d = D.get(+sel.slice(2)), g = dGroups(d.id);
     let body;
     if (d.p11 != null && Y26()) {
       const e = dEst(d), s = ST.get(d.st);
@@ -1800,7 +1809,7 @@ function renderInfo() {
       body = `<p class="big" style="font-size:22px">No separate 2011 count</p><p class="note">This district was created after the 2011 census.${d.from && d.from.length ? ` In 2011 its area was part of ${d.from.map(x => `${esc(x.n11)} (${fmtN(x.p11)} people)`).join(' and ')}.` : ''}${Y26() ? ' So there is no 2026 estimate for it either.' : ''}</p>`;
     }
     h = `<p class="sub">District of <button class="sm" data-act="state" style="min-height:26px">${esc(d.state)}</button></p><h2 class="title">${esc(d.name)}</h2>${body}
-      <div class="row"><button class="sm" data-act="state">Back to ${esc(d.state)}</button><button class="sm" data-act="grp" data-k="${sel}">${groupOf(sel) && groupOf(sel) === activeGroup() ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
+      <div class="row"><button class="sm" data-act="state">Back to ${esc(d.state)}</button><button class="sm" data-act="grp" data-k="${sel}">${activeGroup() && dGroups(d.id).includes(activeGroup()) ? 'Remove from' : 'Add to'} ${esc(activeGroup()?.name || 'group')}</button></div>
       ${fold('dpop', 'District details', popRows([['Headquarters', HQ.get(d.id) ? esc(HQ.get(d.id).name) : '–'], ['LGD district code', d.lgd ?? '–'], ['Group', gTag(g)]]), {extra: HQ.get(d.id) ? 'HQ: ' + esc(HQ.get(d.id).name) : ''})}
       ${fold('towns', 'Largest towns', townsHTML(d.id))}
       ${fold('sch', 'Gvt School', schoolsHTML(d.id), {i: 'schools', extra: SCHD.d[d.id] ? fmtN(d3.sum(SCHD.d[d.id])) + ' schools' : ''})}
@@ -1808,7 +1817,7 @@ function renderInfo() {
       ${fold('fb', 'Football', fbDistHTML(d.id), {i: 'fbdata', extra: ROLE[fbRole(d.id)] ? ROLE[fbRole(d.id)][0] : ''})}
       ${fold('age', 'Children by age', districtAges(d))}`;
   } else if (S.focus != null || (sel && sel.startsWith('s:'))) {
-    const open = S.focus != null, st = open ? S.focus : +sel.slice(2), s = ST.get(st), g = groupOf('s:' + st);
+    const open = S.focus != null, st = open ? S.focus : +sel.slice(2), s = ST.get(st), g = groupsOf('s:' + st);
     const ds = (distsOf.get(st) || []).map(id => D.get(id)), nNew = ds.filter(d => d.p11 == null).length;
     h = `<p class="sub">${UT.has(st) ? 'Union territory' : 'State'}</p><h2 class="title">${esc(s.name)}</h2>
       ${Y26() ? `<p class="sub">Projected population, 1 March 2026</p><p class="big">${fmtN(s.p26)}</p><p class="sub">${short(s.p26)} people</p>`
@@ -1844,12 +1853,12 @@ function renderList() {
   const cmp = sort => (a, b) => { const x = a[sort[0]], y = b[sort[0]]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sort[1]; };
   if (tab === 's' || S.focus == null) {
     const rows = [...POP.states].sort(cmp(S.sortI));
-    t.innerHTML = head([['name', 'State / UT'], ['p11', '2011', 1, !Y26()], ['p26', '2026 proj.', 1, Y26()]], S.sortI) + `<tbody>${rows.map(s => { const g = groupOf('s:' + s.id);
-      return `<tr tabindex="0" data-k="s:${s.id}" class="${S.sel === 's:' + s.id || S.focus === s.id ? 'sel' : ''}"><td>${g ? `<span class="sw" style="background:${esc(g.color)}"></span>` : ''}${esc(s.name)}</td><td class="n">${fmtN(s.p11)}</td><td class="n">${fmtN(s.p26)}</td></tr>`; }).join('')}</tbody>`;
+    t.innerHTML = head([['name', 'State / UT'], ['p11', '2011', 1, !Y26()], ['p26', '2026 proj.', 1, Y26()]], S.sortI) + `<tbody>${rows.map(s => { const g = groupsOf('s:' + s.id);
+      return `<tr tabindex="0" data-k="s:${s.id}" class="${S.sel === 's:' + s.id || S.focus === s.id ? 'sel' : ''}"><td>${g.map(x => `<span class="sw" style="background:${esc(x.color)}"></span>`).join('')}${esc(s.name)}</td><td class="n">${fmtN(s.p11)}</td><td class="n">${fmtN(s.p26)}</td></tr>`; }).join('')}</tbody>`;
   } else {
     const rows = (distsOf.get(S.focus) || []).map(id => D.get(id)).sort(cmp(S.sortS));
-    t.innerHTML = head([['name', 'District'], ['p11', Y26() ? '2026 estimate' : 'Census 2011', 1]], S.sortS) + `<tbody>${rows.map(d => { const c = distColor(d.id);
-      return `<tr tabindex="0" data-k="d:${d.id}" class="${S.sel === 'd:' + d.id ? 'sel' : ''}"><td>${c ? `<span class="sw" style="background:${esc(c)}"></span>` : ''}${esc(d.name)}</td><td class="n">${d.p11 != null ? fmtN(dPop(d)) : `<small style="color:var(--muted)">${d.noncensus ? 'not counted' : 'new since 2011'}</small>`}</td></tr>`; }).join('')}</tbody>`;
+    t.innerHTML = head([['name', 'District'], ['p11', Y26() ? '2026 estimate' : 'Census 2011', 1]], S.sortS) + `<tbody>${rows.map(d => { const c = dGroups(d.id).map(g => g.color);
+      return `<tr tabindex="0" data-k="d:${d.id}" class="${S.sel === 'd:' + d.id ? 'sel' : ''}"><td>${c.map(x => `<span class="sw" style="background:${esc(x)}"></span>`).join('')}${esc(d.name)}</td><td class="n">${d.p11 != null ? fmtN(dPop(d)) : `<small style="color:var(--muted)">${d.noncensus ? 'not counted' : 'new since 2011'}</small>`}</td></tr>`; }).join('')}</tbody>`;
   }
   const row = t.querySelector('tr.sel'), box = t.closest('.scroll');
   if (row) { const top = row.offsetTop - 34; if (top < box.scrollTop || row.offsetTop + row.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = Math.max(0, top); }
@@ -1865,16 +1874,30 @@ function groupTreeHTML(g) { // the group as a tree: states, then districts, then
   const rest = sets.filter(n => !sts.has(where(n)));
   return `<div class="gtree"><div class="note" style="margin:6px 0 2px">In this group</div><ul>${li.join('')}${rest.map(netLi).join('')}</ul><button class="sm gnew" style="margin-top:4px">New school network in this group</button></div>`;
 }
+// what a group covers: states and districts, Gvt schools, grounds and stadiums found
+function groupSum(g) {
+  const ids = POP.districts.filter(d => g.items.includes('d:' + d.id) || g.items.includes('s:' + d.st)).map(d => d.id), sts = new Set(ids.map(id => D.get(id).st));
+  const out = [plural(sts.size, 'state'), plural(ids.length, 'district')];
+  const sd = ids.filter(id => SCHD.d[id]); if (sd.length) out.push(fmtN(schN(sd)) + ' Gvt schools');
+  const gd = ids.filter(id => GND_ST.has(D.get(id).st)); if (gd.length) out.push(plural(gndOf(gd).length, 'ground'));
+  const sh = S.groups.filter(o => o !== g && ids.some(id => o.items.includes('d:' + id) || o.items.includes('s:' + D.get(id).st)));
+  return out.join(' · ') + (sh.length ? `<br>Shares places with ${esc(andList(sh.map(o => o.name)))}` : '');
+}
 function renderGroups() {
   const box = $('#groups'); box.textContent = '';
   const gOn = S.groups.filter(g => !g.off).length;
   if (S.groups.length > 1 && gOn < S.groups.length) box.insertAdjacentHTML('beforeend', `<p class="note nvl">Showing <b>${gOn} of ${S.groups.length}</b> groups on the map. <button class="lk" data-gall="1">Show all</button></p>`);
-  S.groups.forEach((g, i) => {
+  // the selected group comes first, with everything about the area it covers; the others follow, in short
+  const act = activeGroup(), many = S.groups.length > 1, order = act ? [act, ...S.groups.filter(x => x !== act)] : S.groups;
+  order.forEach(g => {
+    const i = S.groups.indexOf(g), full = !many || g === act;
+    if (many && act && g === order[0]) box.insertAdjacentHTML('beforeend', '<div class="ghd">Selected group</div>');
+    if (many && act && g === order[1]) box.insertAdjacentHTML('beforeend', '<div class="ghd">Other groups</div>');
     const el = document.createElement('div'); el.className = 'grp' + (g.id === S.active && !g.off ? ' on' : '') + (g.off ? ' off' : ''); el.dataset.gid = g.id; el.title = g.off ? 'Hidden from the map. Click to show it again' : 'Click to choose this group for adding places';
     el.innerHTML = `<div class="top"><input type="color" value="${esc(g.color)}" aria-label="Colour of ${esc(g.name)}"><input type="text" class="name" value="${esc(g.name)}" aria-label="Group name">
-      <label class="vis dck" title="Ticked: ${esc(g.name)} is on the map"><input type="checkbox" class="gvisck"${g.off ? '' : ' checked'} aria-label="Show ${esc(g.name)} on the map">On map</label><button class="lk spot${S.spot === g.id ? ' on' : ''}" title="${S.spot === g.id ? 'Showing only this group: click to show everything again' : 'Show only this group on the map'}" aria-pressed="${S.spot === g.id}">only</button><button class="sm up" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="sm del" aria-label="Delete group">×</button></div>
-      ${g.off ? `<div class="tot note">Hidden from the map · ${g.items.length} place${g.items.length === 1 ? '' : 's'}. Click to show.</div>` : `<div class="tot">${g.items.length ? groupLine(g, true).join('<br>') : '<span class="note">Empty</span>'}</div>
-      <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>${groupTreeHTML(g)}`}`;
+      <label class="vis dck" title="Ticked: ${esc(g.name)} is on the map"><input type="checkbox" class="gvisck"${g.off ? '' : ' checked'} aria-label="Show ${esc(g.name)} on the map">On map</label><button class="lk spot${S.spot === g.id ? ' on' : ''}" title="${S.spot === g.id ? 'Showing only this group: click to show everything again' : 'Show only this group on the map'}" aria-pressed="${S.spot === g.id}">only</button><button class="sm del" aria-label="Delete group">×</button></div>
+      ${g.off ? `<div class="tot note">Hidden from the map · ${g.items.length} place${g.items.length === 1 ? '' : 's'}. Click to show.</div>` : `<div class="tot">${g.items.length ? (full ? groupLine(g, true).join('<br>') : groupLine(g, true)[0]) : '<span class="note">Empty</span>'}</div>${g.items.length ? `<div class="gsum">${groupSum(g)}</div>` : ''}
+      ${full ? '' : `<div class="note" style="font-size:12.5px;margin-top:2px">Click to select it and see everything in it.</div>`}${full ? `<div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>${groupTreeHTML(g)}` : ''}`}`;
     box.append(el);
   });
   $('#undo').disabled = $('#mundo').disabled = !undoS.length; $('#redo').disabled = $('#mredo').disabled = !redoS.length;
@@ -1903,6 +1926,46 @@ function secLoad() { let o = {}; try { o = JSON.parse(localStorage.getItem(SEC_K
   document.querySelectorAll('details.secd>summary .ib').forEach(b => b.addEventListener('click', e => e.preventDefault()));
 }
 function secOpen(k) { const d = document.querySelector(`details.secd[data-sec="${k}"]`); if (d && !d.open) d.open = true; }
+/* the sidebar's sections can be put in any order (drag the dots, or Arrange); Sources stays last. Remembered on this device */
+const ORD_KEY = 'pitchmap.order', ORD_STD = ['groups', 'place', 'find', 'list', 'nets', 'proj'];
+const movs = () => [...document.querySelectorAll('aside > section.mov')];
+function ordGet() { let o = null; try { o = JSON.parse(localStorage.getItem(ORD_KEY)); } catch (e) {} return Array.isArray(o) ? o.filter(k => ORD_STD.includes(k)).concat(ORD_STD.filter(k => !o.includes(k))) : ORD_STD.slice(); }
+function ordApply(o) { const a = $('#srcbox').parentNode; for (const k of o) { const el = a.querySelector(`:scope > section[data-mov="${k}"]`); if (el) a.insertBefore(el, $('#srcbox')); } }
+function ordSet(o, msg) { try { localStorage.setItem(ORD_KEY, JSON.stringify(o)); } catch (e) {} ordApply(o); if (msg) note(msg); }
+const ordNow = () => movs().map(x => x.dataset.mov);
+function openArrange() {
+  const o = ordNow(), t = k => esc(document.querySelector(`section[data-mov="${k}"]`).dataset.t);
+  $('#mbody').innerHTML = `<div class="pj"><h2>Arrange the sidebar</h2><p class="note">Put the sections in the order that suits you. You can also drag the dots <span aria-hidden="true">⋮⋮</span> beside a section's title. This order is kept on this device.</p>
+    <ol id="arrL">${o.map((k, i) => `<li><span>${t(k)}</span><button class="sm" data-arr="${k}" data-d="-1" aria-label="Move ${t(k)} up" ${i ? '' : 'disabled'}>↑</button><button class="sm" data-arr="${k}" data-d="1" aria-label="Move ${t(k)} down" ${i < o.length - 1 ? '' : 'disabled'}>↓</button></li>`).join('')}<li class="fix"><span>Sources <small>(always last)</small></span></li></ol>
+    <div class="row"><button class="sm" id="arrStd"${o.join() === ORD_STD.join() ? ' disabled' : ''}>Back to the standard order</button></div></div>`;
+  $('#modal').hidden = false;
+  $('#mbody').querySelectorAll('[data-arr]').forEach(b => b.onclick = () => { const o = ordNow(), i = o.indexOf(b.dataset.arr), j = i + +b.dataset.d; [o[i], o[j]] = [o[j], o[i]]; ordSet(o); openArrange(); const f = $('#mbody').querySelector(`[data-arr="${b.dataset.arr}"][data-d="${b.dataset.d}"]`); (f && !f.disabled ? f : $('#mbody').querySelector(`[data-arr="${b.dataset.arr}"]:not([disabled])`))?.focus(); });
+  $('#arrStd').onclick = () => { ordSet(ORD_STD.slice(), 'The sidebar is back in the standard order.'); openArrange(); };
+}
+function ordInit() {
+  ordApply(ordGet()); const a = $('#srcbox').parentNode; let drag = null, mark = null;
+  const clear = () => { if (mark) mark.classList.remove('dropb', 'dropa'); mark = null; };
+  a.addEventListener('click', e => { const g = e.target.closest('.grip'); if (!g) return; e.preventDefault(); e.stopPropagation(); openArrange(); });
+  a.addEventListener('dragstart', e => { const g = e.target.closest && e.target.closest('.grip'); if (!g) return; drag = g.closest('section.mov'); drag.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', drag.dataset.mov); e.dataTransfer.setDragImage(drag, 20, 20); } catch (x) {} });
+  a.addEventListener('dragover', e => { if (!drag) return; const t = e.target.closest('aside > section'); if (!t) return; e.preventDefault(); clear(); if (t === drag) return;
+    const before = t.id === 'srcbox' || e.clientY < t.getBoundingClientRect().top + t.offsetHeight / 2; mark = t; t.classList.add(before ? 'dropb' : 'dropa'); });
+  a.addEventListener('drop', e => { if (!drag || !mark) return; e.preventDefault(); const before = mark.classList.contains('dropb'); a.insertBefore(drag, before ? mark : mark.nextSibling); if ($('#srcbox').compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING) a.insertBefore(drag, $('#srcbox')); clear(); ordSet(ordNow(), `Moved ${drag.dataset.t}. Change the order any time with the dots beside a section's title.`); });
+  a.addEventListener('dragend', () => { if (drag) drag.classList.remove('dragging'); drag = null; clear(); });
+}
+/* Projects in the sidebar: the one open now, Save, and the saved ones */
+function renderProjSide() {
+  const b = $('#projSide'); if (!b) return; const d = pjDirty(), l = pjList(), others = l.filter(p => p.id !== PJ.id);
+  b.innerHTML = `<p class="note" style="margin:0 0 6px">Open now: <b style="color:var(--ink)">${esc(PJ.name)}</b> · ${d ? 'changes not saved' : PJ.saved ? 'saved ' + esc(fmtWhen(PJ.saved)) : 'nothing to save yet'}</p>
+    <div class="row" style="margin-bottom:6px"><button class="sm${d ? ' primary' : ''}" data-pjs="save">${PJ.id ? 'Save' : 'Save project'}</button><button class="sm" data-pjs="all">Name, notes and files…</button></div>
+    ${others.length ? `<div class="note" style="margin:6px 0 2px">Saved projects</div>${others.slice(0, 6).map(p => `<div class="pjr"><div><b>${esc(p.name)}</b><br><small class="note">${esc(fmtWhen(p.saved))} · ${plural((p.state?.groups || []).filter(g => g.items && g.items.length).length, 'group')}</small></div><button class="sm" data-pjs="open" data-id="${esc(p.id)}">Open</button></div>`).join('')}${others.length > 6 ? `<button class="lk" data-pjs="all">All ${others.length} saved projects…</button>` : ''}` : '<p class="note" style="margin:0">No other saved projects yet. Saved projects are kept in this browser.</p>'}`;
+  const n = $('#secnP'); if (n) n.textContent = l.length || '';
+}
+document.addEventListener('click', e => { const b = e.target.closest('#projSide [data-pjs]'); if (!b) return;
+  const k = b.dataset.pjs;
+  if (k === 'all') openProjects();
+  if (k === 'save' && pjSave(false)) { renderProjSide(); note(`Saved “${PJ.name}”. It is under Projects in the sidebar.`); }
+  if (k === 'open') { const p = pjList().find(x => x.id === b.dataset.id); if (!p || !pjOk(`Open “${p.name}”`)) return; pjOpen(p); renderProjSide(); note(`Opened “${p.name}”.`); }
+});
 function secCounts() { const g = $('#secnG'), n = $('#secnN');
   if (g) g.textContent = S.groups && S.groups.length ? S.groups.length : '';
   if (n) n.textContent = S.nets && S.nets.length ? S.nets.length : ''; }
@@ -1982,12 +2045,12 @@ cv.addEventListener('pointermove', e => {
   const id = hitId(e);
   if (id == null) { tip.style.display = 'none'; cv.classList.remove('hot'); if (hovKey) { hovKey = null; lastHit = null; scheduleFrame(); } return; }
   cv.classList.add('hot');
-  const d = D.get(id), inF = S.focus === d.st, key = inF ? 'd:' + id : 's:' + d.st;
+  const d = D.get(id), addD = S.focus != null && S.mode === 'add', inF = S.focus === d.st || addD, key = inF ? 'd:' + id : 's:' + d.st;
   if (key !== hovKey || lastHit !== S.mode) {
     hovKey = key; lastHit = S.mode; scheduleFrame();
     let h;
-    if (!inF) { const s = ST.get(d.st), g = groupOf('s:' + d.st); h = `<b>${esc(s.name)}</b><br>${Y26() ? `Projected 2026: ${fmtN(s.p26)}<br>Census 2011: ${fmtN(s.p11)}` : `Census 2011: ${fmtN(s.p11)}<br>Projected 2026: ${fmtN(s.p26)}`}${g ? `<br>${esc(g.name)}` : ''}<br><i>${S.mode === 'add' ? 'Click to add to or remove from the group' : 'Click to open'}</i>`; }
-    else { const g = groupOf('d:' + id) || groupOf('s:' + d.st); h = `<b>${esc(d.name)}</b><br>${d.p11 != null ? (Y26() ? `2026: ${fmtN(dEst(d))} <i>(estimate, not official)</i><br>Census 2011: ${fmtN(d.p11)}` : `Census 2011: ${fmtN(d.p11)}`) : d.noncensus ? 'Not counted in Census 2011' : 'Created after 2011: no separate count'}${g ? `<br>${esc(g.name)}` : ''}`; }
+    if (!inF) { const s = ST.get(d.st), g = gNames(groupsOf('s:' + d.st)); h = `<b>${esc(s.name)}</b><br>${Y26() ? `Projected 2026: ${fmtN(s.p26)}<br>Census 2011: ${fmtN(s.p11)}` : `Census 2011: ${fmtN(s.p11)}<br>Projected 2026: ${fmtN(s.p26)}`}${g}<br><i>${S.mode === 'add' ? 'Click to add to or remove from the group' : 'Click to open'}</i>`; }
+    else { const g = gNames(dGroups(id)), ag = activeGroup(); h = `<b>${esc(d.name)}</b>${S.focus !== d.st ? ` <small>(${esc(d.state)})</small>` : ''}<br>${d.p11 != null ? (Y26() ? `2026: ${fmtN(dEst(d))} <i>(estimate, not official)</i><br>Census 2011: ${fmtN(d.p11)}` : `Census 2011: ${fmtN(d.p11)}`) : d.noncensus ? 'Not counted in Census 2011' : 'Created after 2011: no separate count'}${g}${S.mode === 'add' && ag ? `<br><i>Click to ${dGroups(id).includes(ag) ? 'take it out of' : 'add it to'} ${esc(ag.name)}</i>` : ''}`; }
     tip.innerHTML = CM ? h.replace(/(<br><i>[^<]*<\/i>)?$/, x => cmValue(key) + x) : h;
   }
   tip.style.display = 'block';
@@ -2126,7 +2189,6 @@ $('#groups').addEventListener('click', e => {
   if (e.target.closest('.gnew')) { checkpoint(); const n = newNet('g:' + g.id); n.color = g.color; update(); note(`Made ${n.name} in ${g.name}. Turn on Schools and click schools on the map to add them.`); setTimeout(() => document.querySelector(`#nets [data-nid="${n.id}"]`)?.scrollIntoView({block: 'nearest', behavior: 'smooth'}), 50); return; }
   if (e.target.closest('.gtree')) return;
   if (e.target.closest('.spot')) { setSpot(S.spot === g.id ? null : g.id); return; }
-  if (e.target.closest('.up') && i > 0) { checkpoint(); [S.groups[i - 1], S.groups[i]] = [S.groups[i], S.groups[i - 1]]; update(); return; }
   if (e.target.closest('.del')) { checkpoint(); if (S.spot === g.id) S.spot = null; S.groups.splice(i, 1); if (S.active === g.id) S.active = S.groups[0]?.id || null; update(); note(`Deleted ${g.name}. Undo brings it back.`); return; }
   if (e.target.matches('input') || e.target.closest('label.vis')) return;
   // click a group to choose it for adding places; a hidden group comes back on (the tick box hides it)
@@ -2287,6 +2349,7 @@ function renderProjB() {
   const b = $('#projB'); if (!b) return; const d = pjDirty();
   b.innerHTML = `Projects <span class="pn">· ${esc(PJ.name)}</span>${d ? ' <span class="dot" title="Changes not saved">•</span>' : ''}`;
   b.title = `${PJ.name}${d ? ': changes not saved' : PJ.saved ? ': saved' : ''}. Save your work as a project, open a saved one, or start a new one.`;
+  renderProjSide();
 }
 const fmtWhen = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString(undefined, {day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'}); };
 function openProjects() {
@@ -2392,7 +2455,7 @@ if (PJ.snap == null && PJ.id == null) PJ.snap = pjSig();
 syncBar(); layout(); renderProjB();
 svg.call(zoom.transform, d3.zoomIdentity);
 fromHash(true);
-secLoad();
+secLoad(); ordInit();
 update();
 if (document.fonts) document.fonts.ready.then(() => { twCache.clear(); scheduleFrame(); });
 }
