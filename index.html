@@ -361,7 +361,7 @@ td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .grp{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}
 .grp.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--soft)}
 .net{border:1px solid var(--line);border-radius:8px;padding:8px;margin-bottom:6px;cursor:pointer}.net.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.net.off{border-style:dashed;opacity:.6}.net.off:hover{opacity:.9}
-.net .top{display:flex;gap:6px;align-items:center}.net .vis{flex:none;font-size:12.5px;white-space:nowrap;min-height:30px;gap:5px}.net .nonly{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;min-height:28px;padding:0 3px;flex:none}.nvl{margin:0 0 6px}.nvl .lk{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0 3px;min-height:24px}.net input[type=color]{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}.net input.name{flex:1;font-weight:700;padding:5px 8px;min-width:0}
+.net .top{display:flex;gap:6px;align-items:center}.net .vis,.grp .vis{flex:none;font-size:12.5px;white-space:nowrap;min-height:30px;gap:5px}.net .nonly,.grp .spot{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;min-height:28px;padding:0 3px;flex:none}.nvl{margin:0 0 6px}.grp .spot.on{font-weight:700;text-decoration-thickness:2px}.nvl .lk{background:none;border:0;color:#3446A6;text-decoration:underline;cursor:pointer;font-size:12.5px;padding:0 3px;min-height:24px}.net input[type=color]{width:32px;height:32px;border:1px solid var(--line);border-radius:6px;padding:2px;background:none;flex:none;cursor:pointer}.net input.name{flex:1;font-weight:700;padding:5px 8px;min-width:0}
 .net table{width:100%;border-collapse:collapse;font-size:13px;margin:6px 0}.net th,.net td{padding:2px 3px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.net th:first-child,.net td:first-child{text-align:left}.net th{color:var(--muted);font-weight:600;font-size:12px}.net tfoot td{font-weight:700;border-bottom:0}
 .net h4{font-size:13.5px;margin:8px 0 2px}.net ol,.net ul{margin:4px 0;padding-left:18px;font-size:13px}.net li{margin:1px 0}.net .sl{display:flex;flex-direction:column;gap:2px;margin:4px 0;font-size:13px}.net .sl div{display:flex;gap:6px;align-items:center}.net .sl span.nm{flex:1;min-width:0}.net .sl button{min-height:22px;padding:0 6px;border:0;background:none;font-size:14px}
 .net .mx{overflow:auto}.net .mx td,.net .mx th{white-space:nowrap}
@@ -445,7 +445,7 @@ button.danger:disabled{background:#E5E7EB;color:#6B7280;border-color:#D1D5DB;cur
 #spotbar{position:absolute;top:10px;left:10px;z-index:2;background:#1A1F3D;color:#F8F6F1;border-radius:8px;padding:6px 6px 6px 12px;display:flex;gap:10px;align-items:center;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.2);max-width:calc(100% - 80px)}
 #spotbar[hidden]{display:none}
 #spotbar button{min-height:30px;background:#F8F6F1;color:#1A1F3D;border:0;font-size:13px}
-.grp .spot.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+
 .ages{margin-top:12px}
 .ages .cap{font-size:13px;color:var(--muted);margin:0 0 6px}
 .ages table{font-size:13px;font-variant-numeric:tabular-nums}
@@ -6903,10 +6903,12 @@ function groupTreeHTML(g) { // the group as a tree: states, then districts, then
 }
 function renderGroups() {
   const box = $('#groups'); box.textContent = '';
+  const gOn = S.groups.filter(g => !g.off).length;
+  if (S.groups.length > 1 && gOn < S.groups.length) box.insertAdjacentHTML('beforeend', `<p class="note nvl">Showing <b>${gOn} of ${S.groups.length}</b> groups on the map. <button class="lk" data-gall="1">Show all</button></p>`);
   S.groups.forEach((g, i) => {
-    const el = document.createElement('div'); el.className = 'grp' + (g.id === S.active && !g.off ? ' on' : '') + (g.off ? ' off' : ''); el.dataset.gid = g.id; el.title = g.off ? 'Hidden. Click to show this group on the map' : 'Click to hide this group from the map';
+    const el = document.createElement('div'); el.className = 'grp' + (g.id === S.active && !g.off ? ' on' : '') + (g.off ? ' off' : ''); el.dataset.gid = g.id; el.title = g.off ? 'Hidden from the map. Click to show it again' : 'Click to choose this group for adding places';
     el.innerHTML = `<div class="top"><input type="color" value="${esc(g.color)}" aria-label="Colour of ${esc(g.name)}"><input type="text" class="name" value="${esc(g.name)}" aria-label="Group name">
-      <button class="sm spot${S.spot === g.id ? ' on' : ''}" title="Show only this group" aria-pressed="${S.spot === g.id}">Show only</button><button class="sm up" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="sm del" aria-label="Delete group">×</button></div>
+      <label class="vis dck" title="Ticked: ${esc(g.name)} is on the map"><input type="checkbox" class="gvisck"${g.off ? '' : ' checked'} aria-label="Show ${esc(g.name)} on the map">On map</label><button class="lk spot${S.spot === g.id ? ' on' : ''}" title="${S.spot === g.id ? 'Showing only this group: click to show everything again' : 'Show only this group on the map'}" aria-pressed="${S.spot === g.id}">only</button><button class="sm up" aria-label="Move up" ${i ? '' : 'disabled'}>↑</button><button class="sm del" aria-label="Delete group">×</button></div>
       ${g.off ? `<div class="tot note">Hidden from the map · ${g.items.length} place${g.items.length === 1 ? '' : 's'}. Click to show.</div>` : `<div class="tot">${g.items.length ? groupLine(g, true).join('<br>') : '<span class="note">Empty</span>'}</div>
       <div class="chips">${g.items.map(k => `<span class="chip">${esc(itemName(k))}<button data-rm="${k}" aria-label="Remove ${esc(itemName(k))}">×</button></span>`).join('')}</div>${groupTreeHTML(g)}`}`;
     box.append(el);
@@ -7150,6 +7152,7 @@ document.addEventListener('keydown', e => {
 // groups panel
 let pend = null;
 $('#groups').addEventListener('click', e => {
+  if (e.target.closest('[data-gall]')) { checkpoint(); S.groups.forEach(x => { x.off = false; }); update(); return; }
   const el = e.target.closest('.grp'); if (!el) return;
   const i = S.groups.findIndex(g => g.id === el.dataset.gid), g = S.groups[i];
   const rm = e.target.closest('[data-rm]');
@@ -7160,19 +7163,23 @@ $('#groups').addEventListener('click', e => {
   if (e.target.closest('.spot')) { setSpot(S.spot === g.id ? null : g.id); return; }
   if (e.target.closest('.up') && i > 0) { checkpoint(); [S.groups[i - 1], S.groups[i]] = [S.groups[i], S.groups[i - 1]]; update(); return; }
   if (e.target.closest('.del')) { checkpoint(); if (S.spot === g.id) S.spot = null; S.groups.splice(i, 1); if (S.active === g.id) S.active = S.groups[0]?.id || null; update(); note(`Deleted ${g.name}. Undo brings it back.`); return; }
-  if (e.target.matches('input')) return;
-  // click a group to show it (and choose it for adding); click again to hide it from the map
-  checkpoint(); g.off = !g.off;
-  if (g.off) { if (S.active === g.id) S.active = null; if (S.spot === g.id) S.spot = null; } else S.active = g.id;
-  update();
+  if (e.target.matches('input') || e.target.closest('label.vis')) return;
+  // click a group to choose it for adding places; a hidden group comes back on (the tick box hides it)
+  if (!g.off) { if (S.active !== g.id) { S.active = g.id; update(); } return; }
+  checkpoint(); g.off = false; S.active = g.id; update();
 });
+$('#groups').addEventListener('change', e => { if (!e.target.matches('.gvisck')) return; const g = S.groups.find(x => x.id === e.target.closest('.grp').dataset.gid); if (!g) return;
+  pend = null; checkpoint(); g.off = !e.target.checked;
+  if (g.off) { if (S.active === g.id) S.active = S.groups.find(x => !x.off)?.id || null; if (S.spot === g.id) S.spot = null; } else S.active = g.id;
+  update(); }, true);
 $('#groups').addEventListener('focusin', e => { if (e.target.matches('input')) { pend = snap(); const el = e.target.closest('.grp'); if (S.active !== el.dataset.gid) { S.active = el.dataset.gid; persist(); } } });
 $('#groups').addEventListener('input', e => {
+  if (!e.target.matches('.name, [type=color]')) return;
   const g = S.groups.find(x => x.id === e.target.closest('.grp').dataset.gid);
   if (e.target.type === 'color') g.color = e.target.value; else g.name = e.target.value;
   cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderList(); renderInfo(); }); persist();
 });
-$('#groups').addEventListener('change', () => { if (pend && pend !== snap()) checkpoint(pend); pend = snap(); update(); });
+$('#groups').addEventListener('change', e => { if (e.target.matches('.gvisck')) return; if (pend && pend !== snap()) checkpoint(pend); pend = snap(); update(); });
 $('#addGroup').onclick = () => { checkpoint(); const used = new Set(S.groups.map(g => g.color.toUpperCase())); const g = {id: uid(), name: `Group ${S.groups.length + 1}`, color: PAL.find(c => !used.has(c)) || PAL[S.groups.length % PAL.length], items: []}; S.groups.push(g); S.active = g.id; update(); };
 function groupsJSON() {
   return JSON.stringify({format: 'india-map/groups@1', groups: S.groups.map(g => ({name: g.name, color: g.color, members: g.items.map(k => { const [t, v] = k.split(':');

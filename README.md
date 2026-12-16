@@ -23,7 +23,7 @@ Pitchmap is a single-file map of India. Open `index.html` in any browser; it nee
   - Groups are saved in this browser and can be copied out and loaded back as JSON (`india-map/groups@1`). **More → Add the Northeast as a group** makes a group of the 8 northeastern states in one click.
 - **Combine groups.** With two or more groups, the Groups box shows **Combine groups**: tick the groups to add together and see their combined people and children under 18, two key findings, and a link to the full findings. A place belongs to one group only, so groups never overlap and the combined total is the sum of the groups. Where a whole state is in, its official state figures are used; where only some districts are, their figures are added up.
 - **"i" buttons** next to controls, measures and charts open a short plain-language note on what it is, what it means and, where it helps, what it could mean for football.
-- **Show only groups.** Each group has a **Show only** button, and **Show only groups** shows them all. Everything outside the chosen group(s) is muted and the map zooms to them. **Show everything** or **Esc** brings the rest back.
+- **Show only groups.** Each group has an **only** link beside its **On map** tick box, and **Show only groups** shows them all. Everything outside the chosen group(s) is muted and the map zooms to them. **Show everything** or **Esc** brings the rest back.
 - **Census 2011 / Projected 2026** (the people menu above the map). It sets which figures the panel, tooltips, district list, group totals, children by age and saved pictures use. The choice is remembered. In Projected 2026, every district and age figure is an estimate and is marked "estimate, not official" (see below).
 - **Save picture** (the camera button on the map) downloads a PNG of what is on screen, with a legend of the groups shown (their population and children under 18, for the figures chosen) and the boundary credit.
 - **Children by age and sex.** India, every state and every district show boys and girls in the age bands under 5, 5 to 7, 8 to 9, 10 to 11, 12 to 13, 14 to 15 and 16 to 17 (completed years), from Census 2011. Groups show their children under 18.
@@ -205,7 +205,7 @@ Every change can be undone: layers, filters, keys' choices, the open state or di
 
 ## Groups on and off
 
-Click a group to show it on the map (and choose it for adding places); click it again to hide its colour from the map and fold its figures away. Hidden groups stay in the project.
+Each group has an **On map** tick box: untick it to hide the group's colour from the map and fold its figures away, tick it to bring it back. Clicking a group chooses it for adding places (or brings a hidden group back). When some groups are hidden, **Show all** above the list brings them back. Hidden groups stay in the project.
 
 ## Projects
 
