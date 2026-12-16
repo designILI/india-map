@@ -223,6 +223,13 @@ details.dd{position:relative;display:inline-block}
 .chip[aria-pressed="true"]{opacity:1;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font-weight:600}
 .chip[aria-pressed="true"]::after{content:'\2713'}
 .chip[aria-pressed="true"] .g{opacity:1;color:var(--on-accent)}
+#mapbar .chip[aria-pressed]{opacity:1;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-weight:400;padding:4px 10px 4px 7px;gap:6px}
+#mapbar .chip[aria-pressed]:hover{border-color:var(--accent);border-style:solid}
+#mapbar .chip[aria-pressed]::after{content:none}
+#mapbar .chip[aria-pressed]::before{content:'';flex:none;display:inline-grid;place-items:center;width:16px;height:16px;box-sizing:border-box;border:1.5px solid #8A8F9C;border-radius:3px;background:var(--panel);font-size:12px;font-weight:700;line-height:1}
+#mapbar .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--soft);font-weight:600}
+#mapbar .chip[aria-pressed="true"]::before{content:'\2713';border-color:light-dark(#1F2657,#9BA8F0);background:light-dark(#1F2657,#9BA8F0);color:light-dark(#FFFFFF,#181C38)}
+#mapbar .chip[aria-pressed] .g{opacity:1;color:inherit}
 .chip .g{font-style:normal;display:inline-grid;place-items:center;width:14px;height:14px;font-size:12px;font-weight:700;line-height:1}
 .chip .g-cap{font-size:13px}.chip .g-big::before{content:'';width:9px;height:9px;border-radius:50%;background:currentColor}
 .chip .g-hq::before{content:'';width:6px;height:6px;border-radius:50%;border:2.5px solid currentColor}
@@ -549,7 +556,7 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
  <div id="mapbar">
   <label class="fld" title="Which figures: Census 2011 or the 2026 projection"><svg class="ic" aria-hidden="true"><use href="#i-people"/></svg><span class="vh">Figures</span><select id="yr"><option value="2011">Census 2011</option><option value="2026">Projected 2026</option></select></label><button class="ib" data-i="yr" aria-label="About the figures">i</button>
   <label class="fld" title="What a click on the map does"><svg class="ic" aria-hidden="true"><use href="#i-pointer"/></svg><span class="vh">Clicking the map</span><select id="mode"><option value="open">Click opens a place</option><option value="add">Click adds to a group</option></select></label><button class="ib" data-i="mode" aria-label="About clicking the map">i</button>
-  <span class="chips" role="group" aria-label="Show on the map"><span class="chl" title="Filled with a tick: on. Faded: off. Click to switch.">Show</span>
+  <span class="chips" role="group" aria-label="Show on the map"><span class="chl" title="Ticked: on the map. Click to switch.">Show</span>
    <button class="chip" data-lay="cap" aria-pressed="true" title="State and union territory capitals"><i class="g g-cap">★</i>State capitals</button>
    <button class="chip" data-lay="big" aria-pressed="true" title="Cities of 1 lakh people or more, and the three largest towns of every state"><i class="g g-big"></i>Major cities</button>
    <button class="chip" data-lay="sch" aria-pressed="false" title="Gvt schools from UDISE+, by stage: primary, upper primary, secondary, higher secondary. Northeast states so far"><i class="g g-sch"></i>Schools</button>

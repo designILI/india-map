@@ -28,7 +28,7 @@ Pitchmap is a single-file map of India. Open `index.html` in any browser; it nee
 - **Save picture** (the camera button on the map) downloads a PNG of what is on screen, with a legend of the groups shown (their population and children under 18, for the figures chosen) and the boundary credit.
 - **Children by age and sex.** India, every state and every district show boys and girls in the age bands under 5, 5 to 7, 8 to 9, 10 to 11, 12 to 13, 14 to 15 and 16 to 17 (completed years), from Census 2011. Groups show their children under 18.
 - **Show buttons above the map**: click to show, click again to hide. Turn them all off for a plain map of the states.
-  - Always in view: **★ State capitals**, **● Major cities**, **Schools** and **Football talent**. Capitals and major cities are on at first.
+  - Always in view: **★ State capitals**, **● Major cities**, **Schools** and **Football talent**. Capitals and major cities are on at first. Each one has a tick box: ticked means it is on the map; click anywhere on it to switch.
   - Under **More** (the layers button): **◉ District HQs**, **• Other towns** (more appear as you zoom in), **Names**, **District borders** and how numbers are written (Indian lakh and crore, or international).
   - **Major cities** are every city of 1 lakh people or more in Census 2011 (the Census's "Class I" cities) plus the three largest towns of every state, so smaller states show their main towns too (Guwahati in Assam; Gangtok, Namchi and Rangpo in Sikkim). Places of under 10,000 people, such as Melli, are not in the town list.
   - **More** holds "Colour by football talent" and the number format. A district's panel names its headquarters and lists its largest towns with their 2011 population; a state's panel names its capital.
