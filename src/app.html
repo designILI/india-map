@@ -791,11 +791,18 @@ function toggleItem(k) {
   checkpoint();
   const cur = groupOf(k);
   if (cur === g) { g.items = g.items.filter(x => x !== k); return true; }
-  if (cur) cur.items = cur.items.filter(x => x !== k);
+  // a place is in one group at a time: adding it here moves it from the group it was in, and says so
+  if (cur) { cur.items = cur.items.filter(x => x !== k); note(`Moved ${itemName(k)} from ${cur.name} to ${g.name}.`); }
+  if (t === 'd') { // its whole state is in another group: split the state there, keeping its other districts in that group
+    const st = D.get(+v).st, sg = groupOf('s:' + st);
+    if (sg && sg !== g) { sg.items = sg.items.filter(x => x !== 's:' + st).concat((distsOf.get(st) || []).filter(id => id !== +v).map(id => 'd:' + id)); note(`Moved ${D.get(+v).name} from ${sg.name} to ${g.name}; the rest of ${ST.get(st).name} stays in ${sg.name}.`); }
+  }
   if (t === 's') {
     const ds = new Set((distsOf.get(+v) || []).map(id => 'd:' + id));
     const n0 = g.items.length; g.items = g.items.filter(x => !ds.has(x));
     if (g.items.length < n0) note(`Removed ${n0 - g.items.length} district(s) of ${ST.get(+v).name} from ${g.name}: the whole state is in it now.`);
+    const moved = []; for (const o of S.groups) if (o !== g) { const b = o.items.length; o.items = o.items.filter(x => !ds.has(x)); if (o.items.length < b) moved.push(o.name); }
+    if (moved.length) note(`Added the whole of ${ST.get(+v).name} to ${g.name}, moving its districts out of ${andList(moved)}.`);
   }
   g.items.push(k);
   return true;
@@ -1939,7 +1946,8 @@ function fromHash(instant) {
 addEventListener('popstate', () => fromHash(false));
 function clickKey(id, shift) {
   const st = D.get(id).st;
-  if (S.mode === 'add' || shift) { if (toggleItem(S.focus === st ? 'd:' + id : 's:' + st)) update(); return; }
+  // with a state open, a click adds the district clicked, also in a neighbouring state; at India level it adds the state
+  if (S.mode === 'add' || shift) { if (toggleItem(S.focus != null ? 'd:' + id : 's:' + st)) update(); return; }
   if (S.focus === st) { if (S.sel === 'd:' + id) { S.sel = null; route(true); update(); } else selectDistrict(id, false); }
   else openState(st);
 }
