@@ -3691,7 +3691,7 @@ const MS = [
     {k: 'lit', l: 'Literacy rate (%), 2011', f: u => rt(I(u, 'lit'), I(u, 'p') - I(u, 'p06')), t: 'p1'},
     {k: 'mlit', l: 'Male literacy (%), 2011', f: u => rt(I(u, 'mlit'), I(u, 'm') - I(u, 'm06')), t: 'p1'},
     {k: 'flit', l: 'Female literacy (%), 2011', f: u => rt(I(u, 'flit'), I(u, 'f') - I(u, 'f06')), t: 'p1'},
-    {k: 'gap', l: 'Gap, male minus female literacy (points), 2011', f: u => { const a = rt(I(u, 'mlit'), I(u, 'm') - I(u, 'm06')), b = rt(I(u, 'flit'), I(u, 'f') - I(u, 'f06')); return a == null || b == null ? null : a - b; }, t: 'p1'},
+    {k: 'gap', l: 'Gap, male minus female literacy (points), 2011', f: u => { const a = rt(I(u, 'mlit'), I(u, 'm') - I(u, 'm06')), b = rt(I(u, 'flit'), I(u, 'f') - I(u, 'f06')); return a == null || b == null ? null : a - b; }, t: 'pt'},
   ]],
   ['Social groups', [
     {k: 'sc', l: 'Scheduled Castes (% of people), 2011', f: u => rt(I(u, 'sc'), I(u, 'p')), t: 'p1'},
@@ -3719,7 +3719,7 @@ const lab = m => typeof m.l === 'function' ? m.l() : m.l;
 const isEst = (m, lvl) => (m.est && m.est()) && (lvl === 'd' || lvl === 'sp' || m.k !== 'pop' && m.k !== 'p26');
 function fmtV(v, t) {
   if (v == null || !isFinite(v)) return '–';
-  return t === 'p1' ? v.toFixed(1) + '%' : t === 'd2' ? v.toFixed(2) : fmtN(Math.round(v));
+  return t === 'p1' ? v.toFixed(1) + '%' : t === 'pt' ? v.toFixed(1) + ' points' : t === 'd2' ? v.toFixed(2) : fmtN(Math.round(v));
 }
 const COMPS = {
   work: {l: 'Workers by type, 2011', parts: [['Cultivators', u => I(u, 'cl')], ['Agricultural labourers', u => I(u, 'al')], ['Household industry', u => I(u, 'hhi')], ['Other work', u => I(u, 'ot')]], col: ['#257de0', '#f47230', '#00b894', '#f2a600']},
@@ -3913,7 +3913,7 @@ function scatter(el, units, m, c, sc, lvl) {
   const y = d3.scaleLinear().domain(d3.extent(us, m.f)).nice().range([H - mb, mt]);
   const r = d3.scaleSqrt().domain([0, d3.max(us, popM) || 1]).range([2.5, lvl === 's' ? 18 : 11]);
   const svg = d3.create('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', `${lab(m)} against ${lab(c)}`);
-  const tf = t => v => t === 'p1' ? v + '%' : compactN(v);
+  const tf = t => v => t === 'p1' ? v + '%' : t === 'pt' ? v + ' pts' : compactN(v);
   svg.append('g').attr('class', 'grid').selectAll('line').data(y.ticks(5)).join('line').attr('x1', ml).attr('x2', W - mr).attr('y1', d => y(d)).attr('y2', d => y(d));
   svg.append('g').attr('class', 'ax').attr('transform', `translate(0,${H - mb})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 110))).tickFormat(tf(c.t)).tickSizeOuter(0));
   svg.append('g').attr('class', 'ax').attr('transform', `translate(${ml},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(tf(m.t)).tickSizeOuter(0));
@@ -4006,7 +4006,7 @@ function csv() {
   const sc = scope(), lvl = sc.lvl, ms = [...MM.values()].filter(m => (!m.only || m.only === lvl) && m.k !== 'pop');
   const q = v => /[",\n]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : String(v);
   const head = ['name', ...(lvl === 'd' ? ['state', 'lgd_code'] : ['state_lgd']), ...ms.map(m => lab(m) + (isEst(m, lvl) ? ' [estimate, not official]' : ''))];
-  const lines = [head.map(q).join(','), ...tabRows.map(u => [u.name, ...(lvl === 'd' ? [u.sub, D.get(u.id).lgd ?? ''] : [u.id]), ...ms.map(m => { const v = m.f(u); return v == null || !isFinite(v) ? '' : m.t === 'p1' || m.t === 'd2' ? v.toFixed(2) : Math.round(v); })].map(q).join(','))];
+  const lines = [head.map(q).join(','), ...tabRows.map(u => [u.name, ...(lvl === 'd' ? [u.sub, D.get(u.id).lgd ?? ''] : [u.id]), ...ms.map(m => { const v = m.f(u); return v == null || !isFinite(v) ? '' : m.t === 'p1' || m.t === 'pt' || m.t === 'd2' ? v.toFixed(2) : Math.round(v); })].map(q).join(','))];
   lines.push('', q(`Sources: ${META.credit}. ${META.pop_credit}. Census 2011 Primary Census Abstract and table C-13. Estimates are not official.`));
   const b = new Blob(['﻿' + lines.join('\n')], {type: 'text/csv'}), a = document.createElement('a');
   a.href = URL.createObjectURL(b); a.download = `india-${slug(sc.name)}-${lvl === 's' ? 'states' : 'districts'}-${yr()}.csv`; document.body.append(a); a.click(); a.remove();
