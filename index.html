@@ -13,13 +13,15 @@
 :root{color-scheme:light dark;
  /* Indigo and marigold. Every colour has one job:
     Night indigo #1F2657: the top bar. Ink #1A1F3D: text. Indigo #3446A6: everything you can press or have chosen.
-    Marigold #F2A922: small highlights on dark (guide, open project, spotlight ring), never text on a light background. Cotton #F8F6F1: the page. */
+    Marigold #F2A922: small highlights on dark (guide, open project, spotlight ring), never text on a light background. Cotton #F8F6F1: the page.
+    Sidebar section titles and icons wear marigold, indigo's complement, so they stand apart from the content: deep marigold #8A5300 on light (6.3:1), marigold #F2B544 on dark (9.1:1). */
  --bg:light-dark(#F8F6F1,#0F1226);--panel:light-dark(#FFFFFF,#181C38);--ink:light-dark(#1A1F3D,#EEF0F8);
  --muted:light-dark(#5B5F73,#B4B8CC);--line:light-dark(#E1DFEA,#2E3358);--stage:light-dark(#EFEDE6,#0A0C1C);
  --navy:#1F2657;--brand:#1F2657;--cream:#F8F6F1;
  --accent:light-dark(#3446A6,#9BA8F0);--on-accent:light-dark(#FFFFFF,#1A1F3D);--rose:light-dark(#F2A922,#F2B544);
  --ok:light-dark(#2F7D32,#7BC47F);--bad:light-dark(#B42318,#F08A80);
- --boy:light-dark(#257de0,#338ced);--girl:light-dark(#f47230,#e76624);--soft:light-dark(#E9ECF8,#232A55)}
+ --boy:light-dark(#257de0,#338ced);--girl:light-dark(#f47230,#e76624);--soft:light-dark(#E9ECF8,#232A55);
+ --sec:light-dark(#8A5300,#F2B544);--sec-bg:light-dark(#FCEFD6,#3A3122)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;font-variant-numeric:lining-nums tabular-nums;background:var(--bg);color:var(--ink);font:15px/1.45 'Source Sans 3','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
@@ -420,8 +422,8 @@ section.mov.dragging{opacity:.45}section.mov.dropb{box-shadow:inset 0 3px 0 var(
 #projSide .pjr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}#projSide .pjr div{flex:1;min-width:0}#projSide .pjr b{font-weight:600}
 .grp .gsum{font-size:13px;color:var(--muted);margin-top:2px}.ghd{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
 details.secd>summary:hover{background:var(--soft)}
-details.secd>summary>.ic{width:22px;height:22px;color:var(--accent);padding:6px;box-sizing:content-box;background:var(--soft);border-radius:50%}
-details.secd>summary h2{margin:0;font-size:17px;flex:1}
+details.secd>summary>.ic{width:22px;height:22px;color:var(--sec);padding:6px;box-sizing:content-box;background:var(--sec-bg);border-radius:50%}
+details.secd>summary h2{margin:0;font-size:17px;flex:1;color:var(--sec)}
 details.secd>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translate(-2px,-2px);transition:transform .2s;margin-right:6px}
 details.secd[open]>summary::after{transform:rotate(-135deg) translate(-2px,-2px)}
 details.secd[open]>summary{margin-bottom:8px}
