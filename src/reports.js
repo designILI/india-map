@@ -95,7 +95,10 @@ function rankGrid(sts, o = {}) {
 const rankKey = () => `<div class="rkey">Rank in India: ${[['1st', SEQ[0]], ['2nd–3rd', SEQ[1]], ['4th–5th', SEQ[2]], ['6th–10th', SEQ[3]], ['lower', SEQ[4]]].map(([t, c]) => `<span><i style="background:${c}"></i>${t}</span>`).join('')}<span><i style="background:${VC.track}"></i>not listed</span></div>`;
 
 const tiles = ts => `<div class="tiles">${ts.map(([v, l, n]) => `<div class="tile"><b>${v}</b><span>${l}</span>${n ? `<small>${n}</small>` : ''}</div>`).join('')}</div>`;
-const viz = (title, svg, note) => `<figure class="viz"><figcaption>${title}</figcaption>${svg}${note ? `<p class="vnote">${note}</p>` : ''}</figure>`;
+// each chart title carries a small section icon, chosen from what the chart is about
+const VIZ_IC = [[/where .*(come from|grew up)/i, 'pin'], [/rank|national teams/i, 'trophy'], [/which league|minutes are in/i, 'ball'], [/clubs?/i, 'groups'], [/by age|children|playing now/i, 'people'], [/games|matches/i, 'ball'], [/district/i, 'pin'], [/share of people|states/i, 'map']];
+const vizIc = t => (VIZ_IC.find(([re]) => re.test(t)) || [, 'chart'])[1];
+const viz = (title, svg, note, ic) => `<figure class="viz"><figcaption>${ico(ic || vizIc(title), 'hic')}${title}</figcaption>${svg}${note ? `<p class="vnote">${note}</p>` : ''}</figure>`;
 
 // state names as printed in the reports -> state ids
 const stByName = n => { if (n === 'Greater Mumbai') return 27; const k = norm(n); for (const [id, s] of ST) if (norm(s.name) === k || norm(s.name).replace(/ and /g, ' ') === k.replace(/ and /g, ' ')) return id; return null; };
@@ -114,7 +117,7 @@ function repScope() {
 function clusterCard(name, f) {
   const k = FB.clusters[name]; if (!k) return '';
   const inArea = new Set(f ? f.es.map(e => e.n.toLowerCase()) : []);
-  let h = `<div class="ccard"><h4>${esc(name)} <small>cluster · report A p.${k.page}</small></h4>`;
+  let h = `<div class="ccard"><h4>${ico('pin', 'hic')}${esc(name)} <small>cluster · report A p.${k.page}</small></h4>`;
   h += tiles([
     [k.pop_m != null ? `${k.pop_m} m` : '–', 'people', k.pop_pct != null ? `${k.pop_pct}% of India` : 'not usable as printed'],
     [`${k.reserve[0]}%`, 'of reserve-team minutes in the development league', `rank ${k.reserve[1]}`],
@@ -163,7 +166,7 @@ function repHTML(rs) {
   // district card
   if (rs.kind === 'district') {
     const e = FB_BY_D.get(rs.id), r = fbRole(rs.id);
-    h += `<div class="ccard"><h4>${esc(D.get(rs.id).name)} <span class="role r-${r}">${ROLE[r][0]}</span></h4><p class="note">${ROLE[r][1]}</p>`;
+    h += `<div class="ccard"><h4>${ico('target', 'hic')}${esc(D.get(rs.id).name)} <span class="role r-${r}">${ROLE[r][0]}</span></h4><p class="note">${ROLE[r][1]}</p>`;
     if (e && (e.pro != null || e.rfdl != null)) h += tiles([[p1(e.pro), 'of pro minutes', e.pro != null ? `${ordn(FB_ORD.get(e))} of India's districts` : 'not in the top 35'], [p1(e.rfdl), 'of development-league minutes', e.rfdl != null ? `${ordn(FB_ORD_R.get(e))}` : 'not in the top 35'], [e.pl || '–', 'professional players counted', e.ds.length > 1 ? `the report counts ${esc(e.n)} as one place` : '']]);
     h += '</div>';
   }
@@ -195,7 +198,7 @@ function renderRep() {
   const rs = repScope(), key = S.view + '|' + rs.kind + '|' + rs.name + '|' + rs.dIds.length;
   if (el.dataset.key === key) return;
   el.dataset.key = key;
-  $('#repH').textContent = rs.name;
+  $('#repH').innerHTML = ico('ball', 'hic') + esc(rs.name);
   $('#repB').innerHTML = repHTML(rs);
 }
 function openRep(on = true) { const el = $('#rep'); el.hidden = !on; el.dataset.key = ''; document.body.classList.toggle('repon', on); const t = $('#repT'); if (t) t.setAttribute('aria-pressed', String(on)); el.style.top = document.querySelector('header').offsetHeight + 'px'; if (on) { renderRep(); el.focus(); } }
