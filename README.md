@@ -222,7 +222,7 @@ Every change can be undone: layers, filters, keys' choices, the open state or di
 
 ## Ask Pitchmap: questions and answers
 
-**Ask Pitchmap** (the light-bulb button at the top, and its own section in the sidebar) answers questions from Pitchmap's own data and help. The answers are worked out in the browser: nothing anyone types is sent anywhere, and no AI service is used. A question is matched to the kinds of question Pitchmap knows. Anything else gets "Pitchmap can't answer that yet" and some questions it can answer.
+**Ask Pitchmap** (the light-bulb button at the top, and its own section in the sidebar) answers questions from Pitchmap's own data and help. The answers are worked out in the browser: nothing anyone types is sent anywhere, and no AI service is used. A question is matched to the kinds of question Pitchmap knows. Anything else gets "Pitchmap can't answer that yet" and some questions it can answer. School and ground counts for India, or for a group reaching beyond the north-east, say that the data covers only the north-eastern states so far.
 
 - **What it answers.**
   - For a state, district, group or all of India: population and the other census measures (children, literacy, female literacy, sex ratio, Scheduled Tribes, workers and more), with the figure for the state and India beside it and the place's rank.
@@ -231,10 +231,10 @@ Every change can be undone: layers, filters, keys' choices, the open state or di
   - **Help:** how to make a group, share, undo, save a picture and so on.
   - **About the data:** sources, the 2026 figures, which states have school and ground data, and why there are 48 talent districts on today's map.
 - **Which place.** A question that names no place is about what you are looking at: the selected district, the open state, the selected group, or India. The line under the question box says which. "My groups" means all your groups together.
-- **The question library.** The full window lists ready questions for the place you are looking at, under About {place}, Compare and rank, My groups, Using Pitchmap and About the data. Click one to get the answer. The question box also suggests library questions as you type, and remembers the last six questions asked (localStorage key `pitchmap.ask`).
+- **The question library** (about 75 questions). The full window lists ready questions for the place you are looking at, under About {place} (population, children, girls per 1,000 boys, literacy, female literacy, literacy gap, sex ratio, child sex ratio, households, density, growth, towns, Scheduled Tribes, working women), Schools, grounds and football, Compare and rank, My groups, five Using Pitchmap topics (groups, the map, schools and grounds, saving and sharing, settings and help) and About the data (sources, boundaries, schools and grounds sources, which figures can be asked about, what sex ratio means, the 2026 figures, coverage, talent districts). Click one to get the answer. The question box also suggests library questions as you type, and remembers the last six questions asked (localStorage key `pitchmap.ask`).
 - **In the sidebar** the section shows the question box, the answer and four suggestions, with **All questions…** for the full library. Like the other sections, it can be moved or hidden (see Customise the sidebar).
 - **Places in answers are links:** click one to open it on the map.
-- The questions and answers are in `src/ask.js`. To add a help answer, add an entry to `FAQ` (or `FAQ_DATA` for questions about the data). To teach it a new word for a measure, add it to `ASK_M`.
+- The questions and answers are in `src/ask.js`. To add a help answer, add an entry to `FAQ` and give it a topic in `FAQ_CAT` (or add it to `FAQ_DATA` for questions about the data). To teach it a new word for a measure, add it to `ASK_M`.
 
 ## Groups on and off
 

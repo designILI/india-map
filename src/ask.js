@@ -41,22 +41,23 @@ function askPlaces(q) {
   if (/\b(my|our|all) groups\b|\bgroups (together|combined)\b/.test(q)) out.push({c: {kind: 'combo', name: 'your groups together'}, at: q.search(/groups/)});
   else if (/\b(my|this|the|selected|our) group\b/.test(q) && activeGroup()) out.push({c: {kind: 'g', id: activeGroup().id, name: activeGroup().name}, at: q.search(/group/)});
   if (/\b(india|country|nation|all india|whole country)\b/.test(q)) out.push({c: INDIA_C, at: q.search(/india|country|nation/)});
+  t = t.replace(/\b(all india|whole country|india|country|nation)\b/g, ' ');
   return {places: out.sort((a, b) => a.at - b.at).map(x => x.c), rest: t};
 }
 // measures, by the words people use for them; the longest match wins (female literacy before literacy)
 const ASK_M = [
   ['pop', 'population|populous|most people|people|how many people|inhabitants|live in|lives in|residents'], ['chg', 'growth|grow|change in population|growing'],
   ['dens', 'density|crowded|people per km|per square|densely'], ['hh', 'households|families|number of households'], ['hhs', 'household size|people per household|size of households'],
-  ['sexr', 'sex ratio|women per 1000 men|women per men|gender ratio'], ['urb', 'urban|live in towns|urbanisation|urbanization|in cities|town dwellers'],
+  ['sexr', 'sex ratio|for every 1000 men|for every 1 000 men|women per 1000 men|women per men|gender ratio'], ['urb', 'urban|live in towns|urbanisation|urbanization|in cities|town dwellers'],
   ['u18', 'children|kids|under 18|under eighteen|minors|young people|youth|boys and girls'], ['u18p', 'share of children|percent children|proportion of children|children as a share|children percent'],
-  ['g18', 'girls per 1000 boys|girls per boys|girls to boys'], ['csr', 'child sex ratio|girls aged 0 to 6'], ['c06', 'aged 0 to 6|under 7|under seven|young children'],
+  ['g18', 'girls per 1000 boys|for every 1000 boys|for every 1 000 boys|girls for every 1000 boys|girls for every 1 000 boys|girls per boys|girls to boys'], ['csr', 'child sex ratio|girls aged 0 to 6'], ['c06', 'aged 0 to 6|under 7|under seven|young children'],
   ['lit', 'literacy|literate|read and write|education level'], ['flit', 'female literacy|women literacy|literacy of women|girls literacy|women literate'], ['mlit', 'male literacy|men literacy|literacy of men'],
   ['gap', 'literacy gap|gender gap|gap in literacy'], ['sc', 'scheduled caste|scheduled castes|dalit'], ['stp', 'scheduled tribe|scheduled tribes|tribal|tribes|adivasi'],
-  ['wpr', 'working|workers|employment|work rate|jobs'], ['fwpr', 'women working|female workers|women in work|working women'], ['cl', 'cultivators|farmers|farming'], ['al', 'agricultural labourers|farm labourers|farm workers'],
+  ['wpr', 'working|workers|employment|work rate|jobs'], ['fwpr', 'women working|women work|women who work|share of women work|female workers|women in work|working women'], ['cl', 'cultivators|farmers|farming'], ['al', 'agricultural labourers|farm labourers|farm workers'],
   ['towns', 'how many towns|number of towns'],
 ].map(([k, s]) => [k, s.split('|').map(norm)]);
 // "population" is a weak word: "tribal population" means Scheduled Tribes, so any other measure beats it
-function askMeasure(t) { let best = null, bl = 0, pop = false; for (const [k, ws] of ASK_M) for (const w of ws) if ((' ' + t + ' ').includes(' ' + w + ' ')) { if (k === 'pop') { pop = true; continue; } if (w.length > bl) { best = k; bl = w.length; } } return best || (pop ? 'pop' : null); }
+function askMeasure(t) { let best = null, bl = 0, pop = false; for (const [k, ws] of ASK_M) for (const w of ws) if ((' ' + t + ' ').includes(' ' + w + ' ')) { if (k === 'pop') { pop = true; continue; } if (w.length > bl) { best = k; bl = w.length; } } if (best === 'u18' && /\b(share|percent|percentage|proportion|what part)\b/.test(t)) best = 'u18p'; return best || (pop ? 'pop' : null); }
 const has = (t, re) => re.test(' ' + t + ' ');
 const RANK_RE = /\b(which|what|where)\b.*\b(most|highest|largest|biggest|top|lowest|least|smallest|fewest|best|worst|more|less)\b|\b(rank|ranking|top \d+|top ten|top five|list)\b|\b(most|highest|largest|biggest|lowest|least|smallest|fewest|top|bottom)\b.*\b(districts|states)\b|\b(districts|states)\b.*\b(most|highest|largest|biggest|lowest|least|smallest|fewest)\b/;
 const ASK_STOP = new Set('what is the a an of in for and about tell me show give info information on whats how big are vs versus compare with to district districts state states details facts figures data numbers'.split(' '));
@@ -74,7 +75,7 @@ function ansMeasure(k, c, c2) {
   if (c2) { // two places side by side
     const a = m.f(askUnit(c)), b = m.f(askUnit(c2));
     const diff = a != null && b != null ? (a === b ? 'the same' : `${placeBtn(a > b ? c : c2)} is higher`) : '';
-    return {q: `${l}: ${askName(c)} and ${askName(c2)}`, html: `<dl class="kv"><dt>${placeBtn(c)}</dt><dd><b>${fmtM(m, a)}</b></dd><dt>${placeBtn(c2)}</dt><dd><b>${fmtM(m, b)}</b></dd><dt>India</dt><dd>${fmtM(m, m.f(indiaUnit()))}</dd></dl>${diff ? `<p>${diff}.</p>` : ''}${askEst(m, c) || askEst(m, c2) ? '<p class="note">District figures for 2026 are estimates, not official.</p>' : ''}`, src: SRC_PCA};
+    return {q: `${l}: ${askName(c)} and ${askName(c2)}`, html: `<dl class="kv"><dt>${placeBtn(c)}</dt><dd><b>${fmtM(m, a)}</b></dd><dt>${placeBtn(c2)}</dt><dd><b>${fmtM(m, b)}</b></dd>${c.kind === 'india' || c2.kind === 'india' ? '' : `<dt>India</dt><dd>${fmtM(m, m.f(indiaUnit()))}</dd>`}</dl>${diff ? `<p>${diff}.</p>` : ''}${askEst(m, c) || askEst(m, c2) ? '<p class="note">District figures for 2026 are estimates, not official.</p>' : ''}`, src: SRC_PCA};
   }
   const v = m.f(askUnit(c));
   if (v == null) return {q: `${l} in ${askName(c)}`, html: `<p>Pitchmap has no figure for this${c.kind === 'd' && D.get(c.id).p11 == null ? `: ${esc(c.name)} was ${D.get(c.id).noncensus ? 'not counted in Census 2011' : 'created after 2011, so the census has no separate count for it'}` : ''}.</p>`, src: SRC_PCA};
@@ -111,13 +112,13 @@ function ansSchools(c) {
   const ids = askDists(c).filter(id => SCHD.d[id]);
   if (!ids.length) return {q: `Gvt schools in ${askName(c)}`, html: `<p>Pitchmap has Gvt school data for ${andList([...SCH_ST].map(s => esc(ST.get(s).name)))} so far, not for ${esc(askName(c))}.</p>`, src: 'UDISE+ (Ministry of Education).'};
   const stg = [0, 1, 2, 3].map(i => d3.sum(ids, id => SCHD.d[id][i] || 0)), L = ['Primary', 'Upper primary', 'Secondary', 'Higher secondary'];
-  return {q: `Gvt schools in ${askName(c)}`, html: `<p class="big2">${fmtN(schN(ids))}</p><dl class="kv">${L.map((l, i) => `<dt>${l}</dt><dd>${fmtN(stg[i])}</dd>`).join('')}</dl><p class="note">Each school is counted at its highest stage. Turn on <b>Schools</b> above the map to see them.</p>`, acts: goBtn(c), src: 'UDISE+ (Ministry of Education), located by NCOG (BISAG-N).'};
+  return {q: `Gvt schools in ${askName(c)}`, html: `<p class="big2">${fmtN(schN(ids))}</p><dl class="kv">${L.map((l, i) => `<dt>${l}</dt><dd>${fmtN(stg[i])}</dd>`).join('')}</dl>${askDists(c).some(id => !SCH_ST.has(D.get(id).st)) ? `<p class="note"><b>Only ${andList([...SCH_ST].map(s => esc(ST.get(s).name)))} so far</b>: Pitchmap has no Gvt school data for other states yet.</p>` : ''}<p class="note">Each school is counted at its highest stage. Turn on <b>Schools</b> above the map to see them.</p>`, acts: goBtn(c), src: 'UDISE+ (Ministry of Education), located by NCOG (BISAG-N).'};
 }
 function ansGrounds(c) {
   const ids = new Set(askDists(c)), gs = GNDP.filter(g => ids.has(g.d));
   if (![...ids].some(id => GND_ST.has(D.get(id).st))) return {q: `Grounds and stadiums in ${askName(c)}`, html: `<p>Pitchmap has grounds data for the eight north-eastern states so far, not for ${esc(askName(c))}.</p>`, src: GND.credit};
   const by = d3.rollup(gs, v => v.length, g => g.k), named = gs.filter(g => g.k === 'stadium' && g.n).slice(0, 8);
-  return {q: `Grounds and stadiums in ${askName(c)}`, html: `<p class="big2">${fmtN(gs.length)}</p><dl class="kv">${Object.entries(GND.kinds).filter(([k]) => by.get(k)).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${fmtN(by.get(k))}</dd>`).join('')}</dl>${named.length ? `<p>Stadiums: ${named.map(g => esc(g.n)).join(', ')}${gs.filter(g => g.k === 'stadium' && g.n).length > 8 ? '…' : ''}.</p>` : ''}<p class="note">Turn on <b>Grounds</b> above the map to see them.</p>`, acts: goBtn(c), src: GND.credit};
+  return {q: `Grounds and stadiums in ${askName(c)}`, html: `<p class="big2">${fmtN(gs.length)}</p>${[...ids].some(id => !GND_ST.has(D.get(id).st)) ? `<p class="note"><b>Only the eight north-eastern states so far</b>: Pitchmap has no grounds data for other states yet.</p>` : ''}<dl class="kv">${Object.entries(GND.kinds).filter(([k]) => by.get(k)).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${fmtN(by.get(k))}</dd>`).join('')}</dl>${named.length ? `<p>Stadiums: ${named.map(g => esc(g.n)).join(', ')}${gs.filter(g => g.k === 'stadium' && g.n).length > 8 ? '…' : ''}.</p>` : ''}<p class="note">Turn on <b>Grounds</b> above the map to see them.</p>`, acts: goBtn(c), src: GND.credit};
 }
 function ansFootball(c) {
   if (c.kind === 'd') { const e = FB_BY_D.get(c.id), r = fbRole(c.id);
@@ -148,6 +149,23 @@ function ansGroup(c) {
 
 /* ---------- help: questions about using Pitchmap ---------- */
 const FAQ = [
+  ['find', 'How do I find a state or district?', 'find search look up go to state district where', '<p>Pick a state from the list at the top, or type a name in <b>Find a state or district</b> in the sidebar. You can also ask here, for example "literacy in Namchi", and press the place\'s name in the answer to open it. <b>←</b> and <b>→</b> move to the previous or next state.</p>'],
+  ['rename', 'How do I rename a group or change its colour?', 'rename name colour color change group delete remove', '<p>In <b>Groups</b>, click a group\'s name and type a new one; the colour box beside it changes its colour. <b>×</b> deletes the group, and <b>Undo</b> brings it back. The × on a place\'s chip takes just that place out.</p>'],
+  ['only', 'How do I show only one group on the map?', 'only one group hide show focus spotlight', '<p>Press <b>only</b> beside the group in <b>Groups</b>; press it again to show everything. Untick <b>On map</b> to hide a group for a while without deleting it.</p>'],
+  ['ready', 'What are ready-made groups?', 'ready made ready-made groups zones preset quick', '<p>The <b>Ready-made groups</b> section in the sidebar makes a group in one click: zones of India, football talent and rising districts, places by size, and the states with school or ground data. It can also copy or split the selected group, or make a group of its neighbours.</p>'],
+  ['schools map', 'How do I see Gvt schools on the map?', 'see show schools map gvt government udise stage primary secondary', '<p>Turn on <b>Schools</b> above the map. The schools key lets you choose stages (primary, upper primary, secondary, higher secondary), states and districts. Find one school by name or UDISE code in the school search. Gvt schools are in the north-eastern states so far.</p>'],
+  ['grounds map', 'How do I see grounds and stadiums on the map?', 'see show grounds stadiums map fields kinds key', '<p>Turn on <b>Grounds</b> above the map. The grounds key lets you choose kinds (stadium, football ground, cricket ground, open ground, futsal arena), sources and districts. Click a ground for its details.</p>'],
+  ['colour by', 'How do I colour the map by a measure, like literacy?', 'colour color shade map measure literacy heat choropleth', '<p>Open <b>Explore data</b>, choose a measure, and press <b>Colour the map by this</b>.</p>'],
+  ['fb colour', 'How do I colour districts by football talent?', 'colour color football talent map districts', '<p>Press <b>Football talent</b> above the map. Press it again to go back to group colours.</p>'],
+  ['year', 'How do I switch between 2011 and 2026 figures?', 'switch 2011 2026 year census projected figures change', '<p>Use the figures menu above the map: <b>Census 2011</b> or <b>Projected 2026</b>. Census measures other than population stay at 2011.</p>'],
+  ['layers', 'How do I show capitals, headquarters and towns?', 'show capitals headquarters towns cities names borders layers labels', '<p>The <b>Map layers</b> section in the sidebar turns on state capitals, district headquarters, major cities, other towns, place names and district borders everywhere.</p>'],
+  ['distance', 'How do I see distances between schools?', 'distance distances road crow far km between schools route directions', '<p>In a school network, the distance table gives every pair of schools as the crow flies and along the roads, and the distance from each ground to every school. <b>Google Maps</b> opens the schools as stops for directions.</p>'],
+  ['keys', 'What keyboard shortcuts are there?', 'keyboard shortcuts keys shortcut', '<p><b>←</b> / <b>→</b> previous or next state · <b>+</b> / <b>−</b> zoom · <b>0</b> whole of India · <b>Ctrl+Z</b> undo · <b>Ctrl+Shift+Z</b> redo · <b>Esc</b> closes a window or goes back a step.</p>'],
+  ['sound', 'How do I turn sound or music on or off?', 'sound music mute volume audio effects quiet', '<p>The <b>speaker</b> button at the top opens sound effects, music, volume and <b>Mute everything</b>. The choice is remembered.</p>'],
+  ['guide', 'How do I start the guide again?', 'guide tour tutorial start again help learn', '<p>The <b>compass</b> button at the top starts the guide, picking up where you left off.</p>'],
+  ['feedback', 'How do I give feedback?', 'feedback suggest report problem bug comment', '<p>The <b>speech-bubble</b> button at the top: rate it, write a comment, record a voice note and add pictures, then save it as one file to send us.</p>'],
+  ['phone', 'Does Pitchmap work on a phone?', 'phone mobile tablet ipad iphone android', '<p>Yes. Pinch to zoom and drag the map with a finger; the schools key starts folded to leave room for the map.</p>'],
+  ['private', 'Is my work private?', 'private privacy kept stored where data safe', '<p>Your groups, projects and notes are kept in this browser. They leave it only when you share a link with your work in it, download a file, or send feedback. Questions you ask here stay in the browser.</p>'],
   ['make a group', 'How do I make a group?', 'group add make create click', '<p>Set the pointer menu above the map to <b>Click adds to a group</b> (or hold Shift), then click places. At India level a click adds a whole state; with a state open it adds the district you click, also in a neighbouring state. Click a place again to take it out. <b>Add group</b> under Groups starts another group. For a quick start, <b>Ready-made groups</b> in the sidebar makes regions, football districts and more in one click.</p>'],
   ['several groups', 'Can a place be in more than one group?', 'several more than one two groups overlap stripes striped', '<p>Yes. A place in two or more groups shows <b>striped</b> in their colours on the map, and the tooltip and place panel name every group. Each group counts the place in its own totals; <b>Combine groups</b> counts it once.</p>'],
   ['states at once', 'How do I see several states at once?', 'several states multiple states faded fade side by side view', '<p>Use the <b>Map view</b> menu above the map (layers icon): <b>All states side by side</b> keeps every state in full colour with its districts and groups; <b>My groups, across states</b> fits the map to your groups.</p>'],
@@ -162,6 +180,11 @@ const FAQ = [
   ['explore', 'How do I compare places or see charts?', 'compare chart charts graph rank table explore data', '<p><b>Explore data</b> (top) shows rankings, charts, a table and key findings for India, a state, a group or your groups combined, for about 30 measures. You can also ask here: "literacy in Sikkim and Mizoram" or "which districts of Assam have the most children".</p>'],
 ];
 const FAQ_DATA = [
+  ['boundaries', 'Where do the boundaries come from?', 'boundaries borders map lines districts source lgd', '<p>Boundaries: LGD / NIC Bharatmaps via bharatlas. Districts are as they are today, so a few are newer than the 2011 census.</p>'],
+  ['schools src', 'Where do the Gvt schools come from?', 'schools source udise where from located', '<p>UDISE+ (Ministry of Education), located by NCOG (BISAG-N). Each school is counted at its highest stage.</p>'],
+  ['grounds src', 'Where do the grounds come from?', 'grounds stadiums source where from openstreetmap overture', '<p>OpenStreetMap and Overture Maps, for the eight north-eastern states. Stadium names were checked against Wikipedia.</p>'],
+  ['measures', 'Which figures can I ask about?', 'measures figures which list what can ask census', () => `<p>${MS.map(([h, ms]) => `<b>${esc(h)}</b>: ${esc([...new Set(ms.map(m => lab(m).replace(/, (2011|2026.*|Census 2011)$/, '').replace(/,? \d{4}.*$/, '')))].join(', '))}`).join('<br>')}</p><p>Also Gvt schools, grounds and stadiums, football talent, neighbours, capitals and towns.</p>`],
+  ['sexratio', 'What do sex ratio and child sex ratio mean?', 'sex ratio child mean meaning definition girls boys women men', '<p><b>Sex ratio</b>: women for every 1,000 men. <b>Child sex ratio</b>: girls aged 0 to 6 for every 1,000 boys of that age. Both from the 2011 census.</p>'],
   ['sources', 'Where do the numbers come from?', 'source sources data where from numbers figures', () => `<p>${esc(META.credit)}. Population: Census of India 2011; 2026 projection: Technical Group on Population Projections (2020). Schools: UDISE+, located by NCOG (BISAG-N). ${esc(GND.credit)}. Football: two reports, listed under Sources in the sidebar.</p>`],
   ['2026', 'Is the 2026 figure official?', '2026 official projection estimate projected', () => '<p>For India and the states, yes: it is the government\'s official projection for 1 March 2026. For districts there is no official 2026 figure, so Pitchmap estimates one: the district\'s 2011 count times its state\'s projected change. These are marked as estimates.</p>'],
   ['coverage', 'Which states have school and grounds data?', 'which states school data grounds data coverage cover', () => `<p>Gvt schools: ${andList([...SCH_ST].map(s => esc(ST.get(s).name)))}. Grounds and stadiums: ${andList([...GND_ST].map(s => esc(ST.get(s).name)))}. Population, children and the census measures cover all of India.</p>`],
@@ -172,7 +195,7 @@ const STOP = new Set(norm('a an the is are do does i we my our of in on at to fo
 const toks = s => norm(s).split(' ').filter(w => w && !STOP.has(w));
 function faqMatch(t) {
   const ws = toks(t); if (!ws.length) return [];
-  return [...FAQ.map(f => ({id: f[0], q: f[1], kw: f[1] + ' ' + f[2], a: () => f[3]})), ...FAQ_DATA.map(f => ({id: f[0], q: f[1], kw: f[1] + ' ' + f[2], a: f[3]}))]
+  return [...FAQ.map(f => ({id: f[0], q: f[1], kw: f[1] + ' ' + f[2], a: () => f[3]})), ...FAQ_DATA.map(f => ({id: f[0], q: f[1], kw: f[1] + ' ' + f[2], a: typeof f[3] === 'function' ? f[3] : () => f[3]}))]
     .map(f => { const k = new Set(toks(f.kw)); return {f, s: ws.filter(w => k.has(w) || [...k].some(x => x.length > 4 && (x.startsWith(w) || w.startsWith(x)))).length}; })
     .filter(x => x.s > 0).sort((a, b) => b.s - a.s);
 }
@@ -192,7 +215,7 @@ function askAnswer(raw) {
   const k = askMeasure(t) || (isRank && !topic && has(t, /\b(largest|biggest|smallest|populous)\b/) ? 'pop' : null); // "smallest states": by people
   const faq = faqMatch(q);
   // a help question wins when it clearly is one ("how do I…", "why…", "what is a…") and names no measure or place
-  if (faq.length && (has(q, /\b(how do|how can|how to|can i|why|what is a|what does|where do|where is|is the)\b/) || !k && !topic && !places.length) && faq[0].s >= (k || topic ? 2 : 1)) return faqAns(faq[0].f);
+  if (faq.length && (k || topic ? has(q, /\b(how do|how can|how to|can i|why|mean|means|meaning|what does|where do)\b/) : has(q, /\b(how do|how can|how to|can i|why|what is a|what does|where do|where is|is the|is my|does)\b/) || !places.length) && faq[0].s >= (k || topic ? 2 : 1)) return faqAns(faq[0].f);
   if (topic === 'nb') return ansNeighbours(c) || {q: 'Neighbours', html: '<p>Ask about one state or district, for example "neighbours of Assam".</p>'};
   if (topic === 'cap') return ansCapital(c) || {q: 'Capital', html: '<p>Ask about one state or district, for example "capital of Mizoram".</p>'};
   if (isRank && (topic === 'sch' || topic === 'gnd' || topic === 'fb')) return ansRank(topic, c, q);
@@ -211,16 +234,25 @@ function askAnswer(raw) {
 }
 
 /* ---------- the question library, filled in for what you are looking at ---------- */
+const FAQ_CAT = {'make a group': 'Groups', 'several groups': 'Groups', 'rename': 'Groups', 'only': 'Groups', 'ready': 'Groups', 'states at once': 'The map', 'faded': 'The map', 'find': 'The map', 'colours': 'The map', 'colour by': 'The map', 'fb colour': 'The map', 'year': 'The map', 'layers': 'The map', 'keys': 'The map', 'network': 'Schools and grounds', 'schools map': 'Schools and grounds', 'grounds map': 'Schools and grounds', 'distance': 'Schools and grounds', 'save': 'Saving and sharing', 'share': 'Saving and sharing', 'undo': 'Saving and sharing', 'picture': 'Saving and sharing', 'private': 'Saving and sharing', 'sidebar': 'Settings and help', 'explore': 'The map', 'sound': 'Settings and help', 'guide': 'Settings and help', 'feedback': 'Settings and help', 'phone': 'Settings and help'};
+const FAQ_HEADS = ['Groups', 'The map', 'Schools and grounds', 'Saving and sharing', 'Settings and help'];
 function askLibrary() {
   const c = askCtx(), p = c.kind === 'india' ? 'India' : c.kind === 'combo' ? 'my groups' : c.name, st = c.kind === 'd' ? D.get(c.id).state : c.kind === 's' ? c.name : 'Assam';
-  const g = liveGroups();
+  const pl = c.kind === 'd' || c.kind === 's', other = st === 'Sikkim' ? 'Mizoram' : 'Sikkim', g = liveGroups();
+  const ag = activeGroup() && activeGroup().items.length ? activeGroup() : g[0];
   return [
-    [`About ${p}`, [`How many people live in ${p}?`, `How many children under 18 are in ${p}?`, `What is the literacy rate in ${p}?`, `What is the sex ratio in ${p}?`, `How many Gvt schools are in ${p}?`, `How many grounds and stadiums are in ${p}?`, `Is ${p} a football talent area?`,
-      ...(c.kind === 'd' || c.kind === 's' ? [`What are the neighbours of ${p}?`, c.kind === 's' ? `What is the capital of ${p}?` : `What is the headquarters of ${p}?`] : []), `What are the largest towns in ${p}?`]],
-    ['Compare and rank', [`Which districts of ${st} have the most children?`, `Which districts of ${st} have the lowest female literacy?`, `Which districts of ${st} have the most Gvt schools?`, 'Which states have the highest literacy?', 'Which are the 10 largest districts of India by population?', 'Which districts of India gave the most football minutes?',
-      c.kind === 's' || c.kind === 'd' ? `Compare literacy in ${c.kind === 'd' ? c.name : st} and India` : 'Compare children in Sikkim and Mizoram']],
-    ...(g.length ? [['My groups', [`What is in ${(activeGroup() && activeGroup().items.length ? activeGroup() : g[0]).name}?`, 'How many children are in my groups together?', 'Which districts in my groups have the most children?', 'What is the literacy rate in my groups?']]] : []),
-    ['Using Pitchmap', FAQ.map(f => f[1])],
+    [`About ${p}`, [`How many people live in ${p}?`, `How many children under 18 are in ${p}?`, `What share of people in ${p} are children?`, `How many girls are there for every 1,000 boys in ${p}?`,
+      `What is the literacy rate in ${p}?`, `What is the female literacy rate in ${p}?`, `How big is the literacy gap between men and women in ${p}?`, `What is the sex ratio in ${p}?`, `What is the child sex ratio in ${p}?`,
+      `How many households are in ${p}?`, `How crowded is ${p}?`, `How fast is ${p} growing?`, `What share of people in ${p} live in towns?`, `What share of people in ${p} are Scheduled Tribes?`, `What share of women in ${p} work?`]],
+    [`Schools, grounds and football in ${p}`, [`How many Gvt schools are in ${p}?`, `How many grounds and stadiums are in ${p}?`, `Is ${p} a football talent area?`,
+      ...(pl ? [`What are the neighbours of ${p}?`, c.kind === 's' ? `What is the capital of ${p}?` : `What is the headquarters of ${p}?`] : []), `What are the largest towns in ${p}?`, `How many towns are in ${p}?`]],
+    ['Compare and rank', [`Which districts of ${st} have the most children?`, `Which districts of ${st} have the lowest female literacy?`, `Which districts of ${st} have the most Gvt schools?`, `Which districts of ${st} have the most grounds?`,
+      `Which districts of ${st} are the most crowded?`, `Which districts of ${st} have the lowest child sex ratio?`,
+      'Which states have the highest literacy?', 'Which states have the lowest female literacy?', 'Which states have the most children?', 'Which states have the highest share of Scheduled Tribes?', 'Which are the smallest states by population?',
+      'Which are the 10 largest districts of India by population?', 'Which districts of India are the most crowded?', 'Which districts of India gave the most football minutes?',
+      pl ? `Compare literacy in ${c.kind === 'd' ? c.name : st} and India` : 'Compare literacy in Kerala and Bihar', `Compare children in ${st} and ${other}`, `Compare female literacy in ${st} and ${other}`]],
+    ...(g.length ? [['My groups', [`What is in ${ag.name}?`, `How many people live in ${ag.name}?`, 'How many children are in my groups together?', 'Which districts in my groups have the most children?', 'What is the literacy rate in my groups?', 'What is the female literacy rate in my groups?']]] : []),
+    ...FAQ_HEADS.map(h => [`Using Pitchmap: ${h.toLowerCase()}`, FAQ.filter(f => (FAQ_CAT[f[0]] || 'Settings and help') === h).map(f => f[1])]),
     ['About the data', FAQ_DATA.map(f => f[1])],
   ];
 }
@@ -243,7 +275,7 @@ function askBody(compact) {
   if (compact) return box + `<ul class="askq">${lib[0][1].slice(0, 4).map(s => `<li><button class="lk" data-askq="${esc(s)}">${esc(s)}</button></li>`).join('')}</ul><button class="sm" data-askall>All questions…</button>`;
   return `<div class="pj askW"><h2>Ask Pitchmap</h2><p class="note">Answers come from Pitchmap's own data and help, worked out in your browser. Nothing you type is sent anywhere.</p>${box}
     ${rec.length ? `<h3 class="arrh">You asked</h3><ul class="askq">${rec.map(s => `<li><button class="lk" data-askq="${esc(s)}">${esc(s)}</button></li>`).join('')}</ul>` : ''}
-    ${lib.map(([h, qs], i) => `<details class="askG"${i < 2 ? ' open' : ''}><summary>${esc(h)} <small class="note">${qs.length}</small></summary><ul class="askq">${qs.map(s => `<li><button class="lk" data-askq="${esc(s)}">${esc(s)}</button></li>`).join('')}</ul></details>`).join('')}</div>`;
+    ${lib.map(([h, qs], i) => `<details class="askG"${i < 1 ? ' open' : ''}><summary>${esc(h)} <small class="note">${qs.length}</small></summary><ul class="askq">${qs.map(s => `<li><button class="lk" data-askq="${esc(s)}">${esc(s)}</button></li>`).join('')}</ul></details>`).join('')}</div>`;
 }
 function askRun(root, raw) {
   const out = root.querySelector('.askOut'), inp = root.querySelector('.askI'); if (!out) return;
