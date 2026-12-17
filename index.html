@@ -416,7 +416,7 @@ details.secd>summary::-webkit-details-marker{display:none}
 .grip{flex:none;display:inline-flex;align-items:center;justify-content:center;width:28px;min-height:32px;padding:0;border:0;background:none;color:var(--muted);cursor:grab;border-radius:6px}.grip:hover,.grip:focus-visible{background:var(--soft);color:var(--ink)}.grip svg{width:10px;height:16px;fill:currentColor}
 section.mov[data-mov="place"]{position:relative}section.mov[data-mov="place"]>.grip{position:absolute;top:8px;right:8px;z-index:1}
 section.mov.dragging{opacity:.45}section.mov.dropb{box-shadow:inset 0 3px 0 var(--accent)}section.mov.dropa{box-shadow:inset 0 -3px 0 var(--accent)}
-#arrL{list-style:none;margin:8px 0;padding:0}#arrL li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:4px 0;background:var(--panel)}#arrL li span{flex:1}#arrL li.fix{background:var(--soft);color:var(--muted)}
+#arrL,#arrF{list-style:none;margin:8px 0;padding:0}#arrF li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:4px 0;background:var(--panel)}#arrF li span{flex:1}#arrL li.offr span,#arrF li.offr span{color:var(--muted);text-decoration:line-through}.arrh{margin:12px 0 0;font-size:15px}#sideEnd{border-bottom:0;padding:12px 16px 18px}#sideEnd #sideNone{margin:0 0 8px}.rdy .note{margin:8px 0 4px}.rdy .row{margin:0}#layersSide .gkr{display:flex;gap:8px;align-items:center;min-height:32px}#layersSide input{width:17px;height:17px;flex:none;accent-color:#1F2657}#arrL li{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin:4px 0;background:var(--panel)}#arrL li span{flex:1}#arrL li.fix{background:var(--soft);color:var(--muted)}
 #projSide .pjr{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line)}#projSide .pjr div{flex:1;min-width:0}#projSide .pjr b{font-weight:600}
 .grp .gsum{font-size:13px;color:var(--muted);margin-top:2px}.ghd{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:10px 0 4px}
 details.secd>summary:hover{background:var(--soft)}
@@ -626,7 +626,10 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-r
   <div class="scroll"><table id="list"></table></div>
  </details></section>
  <section class="box sec mov" data-mov="proj" data-t="Projects"><details class="secd" data-sec="proj" open><summary><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><h2>Projects</h2><span class="secn" id="secnP"></span><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary><div id="projSide"></div></details></section>
- <section class="box sec" id="srcbox"><details class="secd" data-sec="src"><summary><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h2>Sources</h2></summary><p class="note" id="sources" style="margin:0"></p></details></section>
+ <section class="box sec mov" data-mov="ready" data-t="Ready-made groups" data-d="regions, football, size"><details class="secd" data-sec="ready"><summary><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><h2>Ready-made groups</h2><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary><p class="note" style="margin:0 0 6px">One click makes a new group. Places can be in several groups.</p><div id="readySide"></div></details></section>
+ <section class="box sec mov" data-mov="layers" data-t="Map layers" data-d="everything the map can show"><details class="secd" data-sec="layers"><summary><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><h2>Map layers</h2><button class="grip" draggable="true" aria-label="Move this section" title="Drag to move this section, or click to arrange the sidebar"><svg viewBox="0 0 10 16" aria-hidden="true"><circle cx="2.5" cy="3" r="1.5"/><circle cx="7.5" cy="3" r="1.5"/><circle cx="2.5" cy="8" r="1.5"/><circle cx="7.5" cy="8" r="1.5"/><circle cx="2.5" cy="13" r="1.5"/><circle cx="7.5" cy="13" r="1.5"/></svg></button></summary><div id="layersSide"></div></details></section>
+ <section class="box sec mov" id="srcbox" data-mov="src" data-t="Sources"><details class="secd" data-sec="src"><summary><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><h2>Sources</h2></summary><p class="note" id="sources" style="margin:0"></p></details></section>
+ <div id="sideEnd" class="box"><p id="sideNone" class="note" hidden>Everything in the sidebar is hidden.</p><button id="sideCust" class="sm"><svg class="ic sm" aria-hidden="true"><use href="#i-list"/></svg> Customise the sidebar</button></div>
 </aside>
 <section id="explore" aria-label="Explore the data">
  <div class="xmode"><div class="seg" role="group" aria-label="What to explore"><button id="xmP" class="on" aria-pressed="true">Places and people</button><button id="xmS" aria-pressed="false">Schools</button></div><span class="note">Schools: compare the Gvt schools in your groups, networks and states.</span></div>
@@ -4207,6 +4210,7 @@ const MI = {
 const MI_BAND = ['Children in this age band.', 'The bands follow age-group football (under-10 up to under-18): use them to size teams for each age group.'];
 const INFO = {
   yr: ['Census 2011 or Projected 2026', '<p><b>Census 2011</b> is the last count of every person in India.</p><p><b>Projected 2026</b> is the government\'s official estimate for 1 March 2026, for India and each state. There is no official figure for districts or for children by age, so for those the map works out an estimate from the state\'s projected change. These are marked <span class="est">estimate</span>.</p>'],
+  zones: ['Regions of India', '<p>The regions follow the five zonal councils set up under the States Reorganisation Act, 1956, plus the North Eastern Council: <b>North</b> (Jammu and Kashmir, Ladakh, Himachal Pradesh, Punjab, Chandigarh, Haryana, Delhi, Rajasthan), <b>Central</b> (Uttar Pradesh, Uttarakhand, Madhya Pradesh, Chhattisgarh), <b>East</b> (Bihar, Jharkhand, Odisha, West Bengal), <b>West</b> (Goa, Gujarat, Maharashtra, Dadra and Nagar Haveli and Daman and Diu), <b>South</b> (Andhra Pradesh, Karnataka, Kerala, Tamil Nadu, Telangana, Puducherry) and <b>Northeast</b> (the eight north-eastern states, Sikkim included). Andaman and Nicobar and Lakshadweep are under <b>Islands</b>.</p><p>Source: Ministry of Home Affairs, Inter-State Council Secretariat.</p>'],
   mview: ['Map view', '<p><b>One state at a time</b>: open a state and it comes to the front; the other states fade.</p><p><b>All states side by side</b>: nothing fades. Zoom in and every state shows its districts, names, towns and your group colours, so you can move across state borders freely. Click a district in any state to see its figures; with <b>Click adds to a group</b>, click districts in any state to group them.</p><p><b>My groups, across states</b>: fits the map to all your groups, wherever they are, and mutes everything else.</p>'],
   mode: ['Clicking the map', '<p><b>Opens the place</b>: click a state to zoom into it and see its districts; click a district to see its figures.</p><p><b>Adds it to a group</b>: click states or districts to add them to the group you have chosen in the Groups box. Click again to take them out. Holding Shift does the same at any time.</p>'],
   reports: ['Football reports', '<p>Opens a panel of charts from the two football reports for whatever you are looking at: all of India, a state, a district, a group or the area chosen in Explore. It follows you as you move around.</p><p>It shows which districts produce professional players and the next generation, each state\'s rank in every category, the talent clusters (where their players come from, national-team minutes, season trends, the clubs that signed them, ages), and where the Northeast clubs\' players grew up.</p><p class="fb">Figures are copied from the reports as printed; both say they are not formal documents.</p>'],
@@ -5969,8 +5973,11 @@ const geomS = new Map(topo.objects.states.geometries.map(g => [g.properties.st, 
 const PC = new Map();
 const toPath = geo => { const p = new Path2D(); d3.geoPath(proj, p)(geo); return p; };
 const cached = (key, make) => { let p = PC.get(key); if (!p) { p = make(); PC.set(key, p); } return p; };
-const dPath = (L, id) => cached(L + 'd' + id, () => toPath(topojson.feature(topoAt(L), geomD.get(id))));
-const sPath = (L, st) => cached(L + 's' + st, () => toPath(topojson.feature(topoAt(L), geomS.get(st))));
+// thinning can turn a very small shape inside out (Lakshadweep's islands at one zoom level); on a globe that covers
+// almost everything, and its fill hid the states drawn before it. Such a shape uses the next finer level instead
+const featAt = (L, g) => { let f = topojson.feature(topoAt(L), g); while (L < TOLS.length - 1 && d3.geoArea(f) > 1) f = topojson.feature(topoAt(++L), g); return f; };
+const dPath = (L, id) => cached(L + 'd' + id, () => toPath(featAt(L, geomD.get(id))));
+const sPath = (L, st) => cached(L + 's' + st, () => toPath(featAt(L, geomS.get(st))));
 const mPath = (L, st) => cached(L + 'm' + st, () => toPath(topojson.mesh(topoAt(L), topo.objects.districts, (a, b) => a !== b && a.properties.st === st && b.properties.st === st)));
 function levelFor(sc) { const target = 0.5 / sc; for (let L = 0; L < TOLS.length; L++) if (TOLS[L] <= target) return L; return TOLS.length - 1; }
 function warm(st, levels) { for (const L of levels) { sPath(L, st); mPath(L, st); for (const id of distsOf.get(st) || []) dPath(L, id); } }
@@ -6902,7 +6909,7 @@ ${s.note11 ? `<p class="note">${esc(s.note11)}</p>` : ''}
   }
   const key = (S.sel || '') + '|' + S.focus;
   if (key !== lastInfo) { box.style.animation = 'none'; void box.offsetWidth; box.style.animation = ''; if (lastInfo) box.closest('aside').scrollTop = 0; lastInfo = key; }
-  box.innerHTML = h;
+  box.innerHTML = h; if (SIDE) foldsApply(box);
 }
 function renderList() {
   const t = $('#list'), tab = S.listTab || (S.focus != null ? 'd' : 's');
@@ -6987,32 +6994,104 @@ function secLoad() { let o = {}; try { o = JSON.parse(localStorage.getItem(SEC_K
   document.querySelectorAll('details.secd>summary .ib').forEach(b => b.addEventListener('click', e => e.preventDefault()));
 }
 function secOpen(k) { const d = document.querySelector(`details.secd[data-sec="${k}"]`); if (d && !d.open) d.open = true; }
-/* the sidebar's sections can be put in any order (drag the dots, or Arrange); Sources stays last. Remembered on this device */
-const ORD_KEY = 'pitchmap.order', ORD_STD = ['groups', 'place', 'find', 'list', 'nets', 'proj'];
-const movs = () => [...document.querySelectorAll('aside > section.mov')];
-function ordGet() { let o = null; try { o = JSON.parse(localStorage.getItem(ORD_KEY)); } catch (e) {} return Array.isArray(o) ? o.filter(k => ORD_STD.includes(k)).concat(ORD_STD.filter(k => !o.includes(k))) : ORD_STD.slice(); }
-function ordApply(o) { const a = $('#srcbox').parentNode; for (const k of o) { const el = a.querySelector(`:scope > section[data-mov="${k}"]`); if (el) a.insertBefore(el, $('#srcbox')); } }
-function ordSet(o, msg) { try { localStorage.setItem(ORD_KEY, JSON.stringify(o)); } catch (e) {} ordApply(o); if (msg) note(msg); }
-const ordNow = () => movs().map(x => x.dataset.mov);
+/* the sidebar is yours: show or hide each section and each part of the place panel, in any order. Kept on this device */
+const SIDE_KEY = 'pitchmap.side', ORD_STD = ['groups', 'place', 'find', 'list', 'nets', 'ready', 'layers', 'proj', 'src'];
+const FOLDS = [['pop', 'Details: population, capital or headquarters'], ['towns', 'Largest towns'], ['sch', 'Gvt School'], ['gnd', 'Grounds and stadiums'], ['fb', 'Football'], ['nb', 'Neighbours'], ['age', 'Children by age']];
+const FOLD_STD = FOLDS.map(f => f[0]);
+const fixList = (o, std) => Array.isArray(o) ? o.filter(k => std.includes(k)).concat(std.filter(k => !o.includes(k))) : std.slice();
+function sideGet() { let o = null; try { o = JSON.parse(localStorage.getItem(SIDE_KEY)); } catch (e) {}
+  if (!o) { let old = null; try { old = JSON.parse(localStorage.getItem('pitchmap.order')); } catch (e) {} o = {order: old}; }
+  const order = fixList(o.order, ORD_STD); order.splice(order.indexOf('src'), 1); order.push('src'); // Sources stays last
+  return {order, off: (o.off || []).filter(k => ORD_STD.includes(k)), folds: fixList(o.folds, FOLD_STD), foff: (o.foff || []).filter(k => FOLD_STD.includes(k))}; }
+let SIDE = null;
+function sideApply() { const a = $('#srcbox').parentNode;
+  for (const k of SIDE.order) { const el = a.querySelector(`:scope > section[data-mov="${k}"]`); if (el) { a.insertBefore(el, $('#sideEnd')); el.hidden = SIDE.off.includes(k); } }
+  $('#sideNone').hidden = SIDE.order.some(k => !SIDE.off.includes(k)); }
+function sideSet(o, msg) { SIDE = o; try { localStorage.setItem(SIDE_KEY, JSON.stringify(o)); } catch (e) {} sideApply(); renderInfo(); if (msg) note(msg); }
+const sideClone = () => JSON.parse(JSON.stringify(SIDE));
+const sideStd = () => ({order: ORD_STD.slice(), off: [], folds: FOLD_STD.slice(), foff: []});
+// the place panel's parts, in the chosen order, without the hidden ones
+function foldsApply(box) {
+  const fs = [...box.querySelectorAll(':scope > details.fold')]; if (!fs.length) return;
+  const key = el => el.dataset.fold === 'dpop' ? 'pop' : el.dataset.fold, at = fs[fs.length - 1].nextSibling, par = fs[0].parentNode;
+  fs.sort((x, y) => SIDE.folds.indexOf(key(x)) - SIDE.folds.indexOf(key(y)));
+  for (const el of fs) { if (SIDE.foff.includes(key(el))) el.remove(); else par.insertBefore(el, at); }
+}
+const ordNow = () => SIDE.order;
 function openArrange() {
-  const o = ordNow(), t = k => esc(document.querySelector(`section[data-mov="${k}"]`).dataset.t);
-  $('#mbody').innerHTML = `<div class="pj"><h2>Arrange the sidebar</h2><p class="note">Put the sections in the order that suits you. You can also drag the dots <span aria-hidden="true">⋮⋮</span> beside a section's title. This order is kept on this device.</p>
-    <ol id="arrL">${o.map((k, i) => `<li><span>${t(k)}</span><button class="sm" data-arr="${k}" data-d="-1" aria-label="Move ${t(k)} up" ${i ? '' : 'disabled'}>↑</button><button class="sm" data-arr="${k}" data-d="1" aria-label="Move ${t(k)} down" ${i < o.length - 1 ? '' : 'disabled'}>↓</button></li>`).join('')}<li class="fix"><span>Sources <small>(always last)</small></span></li></ol>
-    <div class="row"><button class="sm" id="arrStd"${o.join() === ORD_STD.join() ? ' disabled' : ''}>Back to the standard order</button></div></div>`;
+  const t = k => esc(document.querySelector(`section[data-mov="${k}"]`).dataset.t), o = SIDE.order, f = SIDE.folds, std = JSON.stringify(SIDE) === JSON.stringify(sideStd());
+  const row = (kind, k, name, i, n, on, sub) => `<li class="${on ? '' : 'offr'}"><label class="dck"><input type="checkbox" data-sh="${kind}" data-k="${k}"${on ? ' checked' : ''} aria-label="Show ${name}"></label><span>${name}${sub ? ` <small class="note">${sub}</small>` : ''}</span><button class="sm" data-mv="${kind}" data-k="${k}" data-d="-1" aria-label="Move ${name} up" ${i ? '' : 'disabled'}>↑</button><button class="sm" data-mv="${kind}" data-k="${k}" data-d="1" aria-label="Move ${name} down" ${i < n - 1 ? '' : 'disabled'}>↓</button></li>`;
+  $('#mbody').innerHTML = `<div class="pj"><h2>Customise the sidebar</h2><p class="note">Tick what you want to see, untick what you don't, and move things up or down. You can also drag the dots <span aria-hidden="true">⋮⋮</span> beside a section's title. Kept on this device.</p>
+    <h3 class="arrh">Sections</h3><ol id="arrL">${o.map((k, i) => k === 'src' ? row('s', k, t(k), 0, 0, !SIDE.off.includes(k), 'always last').replace(/<button[^]*<\/li>$/, '</li>') : row('s', k, t(k), i, o.length - 1, !SIDE.off.includes(k), document.querySelector(`section[data-mov="${k}"]`).dataset.d || '')).join('')}</ol>
+    <h3 class="arrh">When you click a place, show</h3><ol id="arrF">${f.map((k, i) => row('f', k, esc(FOLDS.find(x => x[0] === k)[1]), i, f.length, !SIDE.foff.includes(k))).join('')}</ol>
+    <div class="row"><button class="sm" id="arrAll">Show everything</button><button class="sm" id="arrMin">Just groups and the place</button><button class="sm" id="arrStd"${std ? ' disabled' : ''}>Back to the standard</button></div></div>`;
   $('#modal').hidden = false;
-  $('#mbody').querySelectorAll('[data-arr]').forEach(b => b.onclick = () => { const o = ordNow(), i = o.indexOf(b.dataset.arr), j = i + +b.dataset.d; [o[i], o[j]] = [o[j], o[i]]; ordSet(o); openArrange(); const f = $('#mbody').querySelector(`[data-arr="${b.dataset.arr}"][data-d="${b.dataset.d}"]`); (f && !f.disabled ? f : $('#mbody').querySelector(`[data-arr="${b.dataset.arr}"]:not([disabled])`))?.focus(); });
-  $('#arrStd').onclick = () => { ordSet(ORD_STD.slice(), 'The sidebar is back in the standard order.'); openArrange(); };
+  const m = $('#mbody'), refocus = sel => { const b = m.querySelector(sel); (b && !b.disabled ? b : m.querySelector('#arrL input'))?.focus(); };
+  m.querySelectorAll('[data-sh]').forEach(c => c.onchange = () => { const o = sideClone(), L = c.dataset.sh === 's' ? o.off : o.foff, k = c.dataset.k;
+    if (c.checked) L.splice(L.indexOf(k), 1); else L.push(k); sideSet(o); openArrange(); refocus(`[data-sh="${c.dataset.sh}"][data-k="${k}"]`); });
+  m.querySelectorAll('[data-mv]').forEach(b => b.onclick = () => { const o = sideClone(), L = b.dataset.mv === 's' ? o.order : o.folds, i = L.indexOf(b.dataset.k), j = i + +b.dataset.d;
+    if (L[j] === 'src') return; [L[i], L[j]] = [L[j], L[i]]; sideSet(o); openArrange(); refocus(`[data-mv="${b.dataset.mv}"][data-k="${b.dataset.k}"][data-d="${b.dataset.d}"]`); });
+  $('#arrAll').onclick = () => { const o = sideClone(); o.off = []; o.foff = []; sideSet(o, 'Every section and every part of the place panel is shown.'); openArrange(); };
+  $('#arrMin').onclick = () => { const o = sideClone(); o.off = ORD_STD.filter(k => !['groups', 'place'].includes(k)); sideSet(o, 'Showing only Groups and the place you click. Customise the sidebar brings the rest back.'); openArrange(); };
+  $('#arrStd').onclick = () => { sideSet(sideStd(), 'The sidebar is back to the standard.'); openArrange(); };
 }
 function ordInit() {
-  ordApply(ordGet()); const a = $('#srcbox').parentNode; let drag = null, mark = null;
+  SIDE = sideGet(); sideApply(); const a = $('#srcbox').parentNode; let drag = null, mark = null;
   const clear = () => { if (mark) mark.classList.remove('dropb', 'dropa'); mark = null; };
-  a.addEventListener('click', e => { const g = e.target.closest('.grip'); if (!g) return; e.preventDefault(); e.stopPropagation(); openArrange(); });
+  a.addEventListener('click', e => { const g = e.target.closest('.grip, #sideCust, #sideNone button'); if (!g) return; e.preventDefault(); e.stopPropagation(); openArrange(); });
   a.addEventListener('dragstart', e => { const g = e.target.closest && e.target.closest('.grip'); if (!g) return; drag = g.closest('section.mov'); drag.classList.add('dragging'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', drag.dataset.mov); e.dataTransfer.setDragImage(drag, 20, 20); } catch (x) {} });
-  a.addEventListener('dragover', e => { if (!drag) return; const t = e.target.closest('aside > section'); if (!t) return; e.preventDefault(); clear(); if (t === drag) return;
+  a.addEventListener('dragover', e => { if (!drag) return; const t = e.target.closest('aside > section.mov'); if (!t) return; e.preventDefault(); clear(); if (t === drag) return;
     const before = t.id === 'srcbox' || e.clientY < t.getBoundingClientRect().top + t.offsetHeight / 2; mark = t; t.classList.add(before ? 'dropb' : 'dropa'); });
-  a.addEventListener('drop', e => { if (!drag || !mark) return; e.preventDefault(); const before = mark.classList.contains('dropb'); a.insertBefore(drag, before ? mark : mark.nextSibling); if ($('#srcbox').compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING) a.insertBefore(drag, $('#srcbox')); clear(); ordSet(ordNow(), `Moved ${drag.dataset.t}. Change the order any time with the dots beside a section's title.`); });
+  a.addEventListener('drop', e => { if (!drag || !mark) return; e.preventDefault(); const before = mark.classList.contains('dropb'); a.insertBefore(drag, before ? mark : mark.nextSibling); if ($('#srcbox').compareDocumentPosition(drag) & Node.DOCUMENT_POSITION_FOLLOWING) a.insertBefore(drag, $('#srcbox'));
+    clear(); const o = sideClone(); o.order = [...a.querySelectorAll(':scope > section.mov')].map(x => x.dataset.mov); sideSet(o, `Moved ${drag.dataset.t}. Customise the sidebar (at its foot) shows, hides and moves everything.`); });
   a.addEventListener('dragend', () => { if (drag) drag.classList.remove('dragging'); drag = null; clear(); });
 }
+/* Map layers: everything the map can show, as one list of tick boxes */
+const LAYERS = [['cap', 'State capitals'], ['big', 'Major cities'], ['hq', 'District headquarters'], ['town', 'Other towns'], ['sch', 'Gvt schools', 'Northeast states so far'], ['gnd', 'Grounds and stadiums', 'the eight north-eastern states'], ['fb', 'Football talent', 'colours districts by the football reports'], ['names', 'Names of states and districts'], ['dist', 'District borders everywhere']];
+function renderLayers() {
+  const b = $('#layersSide'); if (!b || b.closest('section').hidden) return;
+  const on = k => { const c = k === 'fb' ? $('#fbMap') : document.querySelector(`.chip[data-lay="${k}"]`); return c && c.getAttribute('aria-pressed') === 'true'; };
+  b.innerHTML = `<div class="gkg">${LAYERS.map(([k, l, sub]) => `<label class="gkr"><input type="checkbox" data-lyr="${k}"${on(k) ? ' checked' : ''}><span>${esc(l)}${sub ? ` <small class="note">${esc(sub)}</small>` : ''}</span></label>`).join('')}</div>
+    <p class="note" style="margin:8px 0 0">The same switches as the row above the map. Figures, what a click does and the map view are in the menus there.</p>`;
+}
+document.addEventListener('change', e => { const c = e.target.closest('#layersSide [data-lyr]'); if (!c) return; const k = c.dataset.lyr, el = k === 'fb' ? $('#fbMap') : document.querySelector(`.chip[data-lay="${k}"]`); if (el) el.click(); });
+/* Ready-made groups: one click makes a group */
+const ZONES = [['North', [1, 37, 2, 3, 4, 6, 7, 8]], ['Central', [9, 5, 23, 22]], ['East', [10, 20, 21, 19]], ['West', [30, 24, 27, 38]], ['South', [28, 29, 32, 33, 36, 34]], ['Northeast', [12, 18, 14, 17, 15, 13, 11, 16]], ['Islands', [35, 31]]];
+function mkGroup(name, items, why) {
+  if (!items.length) { note(`No places for ${name}.`); return; }
+  checkpoint(); const used = new Set(S.groups.map(g => g.color.toUpperCase()));
+  const g = {id: uid(), name, color: PAL.find(c => !used.has(c)) || PAL[S.groups.length % PAL.length], items};
+  if (S.groups.length === 1 && !S.groups[0].items.length) S.groups = []; // replace the empty first group
+  S.groups.push(g); S.active = g.id; secOpen('groups'); update();
+  note(`Made ${name}: ${plural(items.length, items[0][0] === 's' ? 'state' : 'district')}${why ? ' ' + why : ''}. It is selected in Groups; rename or change it there, and Undo takes it away.`);
+}
+function readyHTML() {
+  const ag = activeGroup(), nIn = ag ? ag.items.length : 0;
+  const top = (n, f) => POP.districts.filter(d => d.p11 != null).sort((a, b) => f(b) - f(a)).slice(0, n);
+  return `<div class="rdy"><div class="note">Regions of India <button class="ib" data-i="zones" aria-label="About the regions">i</button></div><div class="row">${ZONES.map(([n]) => `<button class="sm" data-rdy="z:${n}">${n}</button>`).join('')}</div>
+    <div class="note">Football, from the reports</div><div class="row"><button class="sm" data-rdy="fb:core">Talent districts</button><button class="sm" data-rdy="fb:rising">Rising districts</button><button class="sm" data-rdy="fb:next">Next to a talent district</button></div>
+    <div class="note">By size, Census 2011</div><div class="row"><button class="sm" data-rdy="big:s">10 largest states</button><button class="sm" data-rdy="big:d">25 largest districts</button></div>
+    <div class="note">Where Pitchmap has more data</div><div class="row"><button class="sm" data-rdy="data:sch">States with Gvt school data</button><button class="sm" data-rdy="data:gnd">States with grounds data</button></div>
+    <div class="note">From the selected group${ag ? ` (${esc(ag.name)})` : ''}</div><div class="row"><button class="sm" data-rdy="dup"${nIn ? '' : ' disabled'}>Copy it</button><button class="sm" data-rdy="split"${nIn > 1 ? '' : ' disabled'}>Split it, one group per state</button><button class="sm" data-rdy="nb"${nIn ? '' : ' disabled'}>Its neighbouring districts</button></div></div>`;
+}
+function renderReady() { const b = $('#readySide'); if (b && !b.closest('section').hidden) b.innerHTML = readyHTML(); }
+document.addEventListener('click', e => { const b = e.target.closest('#readySide [data-rdy]'); if (!b) return; const [k, v] = b.dataset.rdy.split(':'), ag = activeGroup();
+  if (k === 'z') { const z = ZONES.find(x => x[0] === v); mkGroup(v === 'Islands' ? 'Island territories' : v + ' India', z[1].filter(id => ST.has(id)).map(id => 's:' + id), v === 'Islands' ? '' : '(by the zonal councils)'); }
+  if (k === 'fb') mkGroup({core: 'Talent districts', rising: 'Rising districts', next: 'Next to a talent district'}[v], POP.districts.filter(d => fbRole(d.id) === v).map(d => 'd:' + d.id));
+  if (k === 'big' && v === 's') mkGroup('10 largest states', [...POP.states].sort((a, b) => b.p11 - a.p11).slice(0, 10).map(s => 's:' + s.id), 'by Census 2011 population');
+  if (k === 'big' && v === 'd') mkGroup('25 largest districts', POP.districts.filter(d => d.p11 != null).sort((a, b) => b.p11 - a.p11).slice(0, 25).map(d => 'd:' + d.id), 'by Census 2011 population');
+  if (k === 'data') mkGroup(v === 'sch' ? 'States with Gvt school data' : 'States with grounds data', [...(v === 'sch' ? SCH_ST : GND_ST)].filter(id => ST.has(id)).map(id => 's:' + id));
+  if (!ag) return;
+  if (k === 'dup') mkGroup(ag.name + ' (copy)', ag.items.slice());
+  if (k === 'split') { const by = new Map(); for (const it of ag.items) { const [t, x] = it.split(':'), st = t === 's' ? +x : D.get(+x).st; by.set(st, (by.get(st) || []).concat(it)); }
+    if (by.size < 2) { note(`${ag.name} is all in one state.`); return; }
+    checkpoint(); const used = new Set(S.groups.map(g => g.color.toUpperCase())); let last = null;
+    for (const [st, its] of by) { const c = PAL.find(x => !used.has(x)) || PAL[S.groups.length % PAL.length]; used.add(c); last = {id: uid(), name: `${ag.name}: ${ST.get(st).name}`, color: c, items: its}; S.groups.push(last); }
+    S.active = last.id; update(); note(`Split ${ag.name} into ${by.size} groups, one per state. ${ag.name} itself is kept; Undo takes the new ones away.`); }
+  if (k === 'nb') { const ids = new Set(POP.districts.filter(d => ag.items.includes('d:' + d.id) || ag.items.includes('s:' + d.st)).map(d => d.id)), nb = new Set();
+    for (const id of ids) for (const n of DNEIGH.get(id) || []) if (!ids.has(n)) nb.add(n);
+    mkGroup(`Next to ${ag.name}`, [...nb].map(id => 'd:' + id), 'that share a border with it'); }
+});
 /* Projects in the sidebar: the one open now, Save, and the saved ones */
 function renderProjSide() {
   const b = $('#projSide'); if (!b) return; const d = pjDirty(), l = pjList(), others = l.filter(p => p.id !== PJ.id);
@@ -7031,7 +7110,7 @@ function secCounts() { const g = $('#secnG'), n = $('#secnN');
   if (g) g.textContent = S.groups && S.groups.length ? S.groups.length : '';
   if (n) n.textContent = S.nets && S.nets.length ? S.nets.length : ''; }
 let raf = 0;
-function update() { autoCheckpoint(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); renderGndKey(); renderNets(); syncBar(); renderProjB(); secCounts(); }); persist(); }
+function update() { autoCheckpoint(); cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { paint(); renderInfo(); renderList(); renderGroups(); renderCombo(); renderCrumbs(); renderExplore(); renderRep(); renderSchKey(); renderGndKey(); renderNets(); syncBar(); renderProjB(); secCounts(); renderLayers(); renderReady(); }); persist(); }
 
 /* ---------- navigation, with browser back/forward ---------- */
 function hashFor() {
