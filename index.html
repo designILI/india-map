@@ -7349,7 +7349,7 @@ document.addEventListener('click', e => { const b = e.target.closest('#readySide
   if (k === 'z') { const z = ZONES.find(x => x[0] === v); mkGroup(v === 'Islands' ? 'Island territories' : v + ' India', z[1].filter(id => ST.has(id)).map(id => 's:' + id), v === 'Islands' ? '' : '(by the zonal councils)'); }
   if (k === 'fb') { // the reports count Delhi (13 districts today) and Mumbai (2) as one district each: say so, so 35 and the map's count agree
     const es = v === 'next' ? [] : FB.d.filter(e => v === 'core' ? e.pro != null : e.pro == null && e.rfdl != null), multi = es.filter(e => e.ds.length > 1);
-    mkGroup({core: 'Talent districts (35 in the reports)', rising: 'Rising districts', next: 'Next to a talent district'}[v], POP.districts.filter(d => fbRole(d.id) === v).map(d => 'd:' + d.id),
+    mkGroup({core: 'Talent districts (35 in the reports)', rising: 'Rising districts (11 in the reports)', next: 'Next to a talent district'}[v], POP.districts.filter(d => fbRole(d.id) === v).map(d => 'd:' + d.id),
       multi.length ? `on today's map: the reports' ${es.length} ${v === 'core' ? 'talent' : 'rising'} districts, where ${andList(multi.map(e => `${e.n} counts as one but is ${e.ds.length} districts today`))}` : ''); }
   if (k === 'big' && v === 's') mkGroup('10 largest states', [...POP.states].sort((a, b) => b.p11 - a.p11).slice(0, 10).map(s => 's:' + s.id), 'by Census 2011 population');
   if (k === 'big' && v === 'd') mkGroup('25 largest districts', POP.districts.filter(d => d.p11 != null).sort((a, b) => b.p11 - a.p11).slice(0, 25).map(d => 'd:' + d.id), 'by Census 2011 population');
