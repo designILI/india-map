@@ -26,6 +26,8 @@
 html,body{height:100%}
 body{margin:0;font-variant-numeric:lining-nums tabular-nums;background:var(--bg);color:var(--ink);font:15px/1.45 'Source Sans 3','Helvetica Neue',Arial,sans-serif;display:flex;flex-direction:column;overflow:hidden}
 h1,h2,h3{font-family:'Source Sans 3',Arial,sans-serif;font-weight:600;margin:0;line-height:1.1}
+/* Every heading wears marigold, indigo's complement (deep marigold on light, marigold on dark; panels forced light get the deep one). The navy top bar keeps its own cream. */
+h2,h3,h4,h5,figcaption,.askG>summary,.askU,.fold>summary .ft,.fl2,.fbc legend{color:var(--sec)}header :is(h1,h2,h3,h4,h5){color:inherit}
 header{background:var(--navy);color:#F8F6F1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px 14px;flex:none}
 header h1{font-size:24px}#home{display:flex;align-items:center;gap:8px;color:inherit;text-decoration:none;border-radius:6px}#home:hover span{text-decoration:underline;text-underline-offset:4px}.brand{display:flex;align-items:center;gap:8px;letter-spacing:-.01em}.brand svg{flex:none}.brand small{font-size:13px;font-weight:400;opacity:.8;letter-spacing:0;margin-left:4px}@media(max-width:760px){.brand small{display:none}}
 #crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px;flex:1 1 340px}
@@ -303,7 +305,7 @@ details.dd .ddp select{width:auto;padding:4px 6px;font-size:14px}
 .xf{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
 .find{margin-top:12px}
 .find .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:6px 22px;margin-top:6px}
-.find h4{font-size:15px;color:var(--ink);margin:4px 0;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
+.find h4{font-size:15px;margin:4px 0;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
 .find ul{margin:0;padding-left:18px}.find li{margin:0 0 7px;font-size:14.5px}
 .find .ideas li::marker{content:'→  ';color:var(--accent)}
 .find .bm{color:var(--muted);font-size:13px}
@@ -322,7 +324,7 @@ ol.steps,.plan ol.steps{list-style:none;padding:0;margin:8px 0 0;display:grid;gr
 ol.steps li,.plan ol.steps li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:light-dark(#FBFAF7,#1E2C47);margin:0}ol.steps b{display:block;font-size:15px;margin:4px 0 2px}ol.steps p{margin:0;font-size:13.5px;line-height:1.45}
 .sn{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#0e3d7e;color:#fff;font-weight:700;font-size:14px}
 .xf[hidden]{display:none}
-.plan h4{font-size:16px;color:var(--ink);margin:18px 0 6px;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
+.plan h4{font-size:16px;margin:18px 0 6px;font-family:'Source Sans 3',Arial,sans-serif;font-weight:700}
 .plan ul,.plan ol{margin:6px 0 0;padding-left:18px}.plan li{margin:0 0 6px;font-size:14px}
 .plan table.xt{font-size:13px}.plan table.xt td{vertical-align:top}
 #xPlanC .cav{font-size:12.5px;color:var(--muted);margin:6px 0 0}
