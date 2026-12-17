@@ -119,7 +119,7 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
 - **Map layers** (sidebar section): every layer the map can show as one list of tick boxes: state capitals, major cities, district headquarters, other towns, Gvt schools, grounds and stadiums, football talent colouring, names, and district borders. These are the same switches as the row above the map.
 - **Ready-made groups** (sidebar section): one click makes a new group.
   - Regions of India, following the zonal councils (North, Central, East, West, South, Northeast; Islands for Andaman and Nicobar and Lakshadweep).
-  - Football, from the reports: talent districts, rising districts, districts next to a talent district.
+  - Football, from the reports: talent districts, rising districts, districts next to a talent district. The reports name districts as they were then, so one report district can be several on today's map: Delhi is 13 districts today, Mumbai 2 (Mumbai City and Mumbai Suburban) and Burdwan 2 (Purba and Paschim Bardhaman). The reports' 35 talent districts are therefore 48 districts on the map, and their 11 rising districts are 12; the message when the group is made says so.
   - By size, Census 2011: the 10 largest states and the 25 largest districts.
   - Where Pitchmap has more data: states with Gvt school data, and states with grounds data.
   - From the selected group: copy it, split it into one group per state, or make a group of the districts that border it.
