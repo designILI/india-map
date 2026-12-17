@@ -110,7 +110,7 @@ Every map carries the credit **"Boundaries: LGD / NIC Bharatmaps via bharatlas"*
   - **Night indigo** `#1F2657`: the top bar. **Ink** `#1A1F3D`: text.
   - **Indigo** `#3446A6`: everything you can click or that is switched on (buttons, chips, the open view). White on indigo is 8.2 to 1.
   - **Marigold** `#F2A922`: a sparing, festive highlight on dark backgrounds (the guide button, the open project, the guide's spotlight ring, the football reports when open, celebrations). Never used for text on a light background.
-  - **Sidebar section titles and icons, and the selected place's name** (India, a state or a district) wear marigold, indigo's complement, so each section's heading stands apart from its content: deep marigold `#8A5300` on light (6.3:1 on white; the one marigold that may be text on light, being dark enough to read) and marigold `#F2B544` on dark (9.1:1), each icon on a soft marigold circle.
+  - **Sidebar section titles and icons, the selected place's name** (India, a state or a district) **and the card titles in Explore data** wear marigold, indigo's complement, so each section's heading stands apart from its content: deep marigold `#8A5300` on light (6.3:1 on white; the one marigold that may be text on light, being dark enough to read) and marigold `#F2B544` on dark (9.1:1), each icon on a soft marigold circle.
   - **Cotton** `#F8F6F1` and white: the page and the panels, calm and easy on the eyes.
   - Green and red are kept for right and wrong only, and always come with a tick, a cross or words, never colour alone.
   - Every text colour meets WCAG AA contrast (the lowest pair is 5.4 to 1). Dark mode uses the same names with lightened steps, chosen and checked separately, not an automatic flip.
