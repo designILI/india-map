@@ -70,7 +70,7 @@ const goBtn = c => askKey(c) ? `<button class="sm" data-askgo="${askKey(c)}">Sho
 const placeBtn = c => askKey(c) ? `<button class="lk" data-askgo="${askKey(c)}">${esc(askName(c))}</button>` : esc(askName(c));
 const SRC_PCA = 'Census of India 2011 (Primary Census Abstract; ages from table C-13); 2026: Technical Group on Population Projections (2020), district figures estimated by Pitchmap.';
 
-function ansMeasure(k, c, c2) {
+function ansMeasure(k, c, c2) { askLast = askLast || 'chart';
   const m = MM.get(k), l = lab(m);
   if (c2) { // two places side by side
     const a = m.f(askUnit(c)), b = m.f(askUnit(c2));
@@ -91,7 +91,7 @@ function ansMeasure(k, c, c2) {
   return {q: `${l} in ${askName(c)}`, html: `<p class="big2">${fmtM(m, v)}</p>${cmp.length ? `<p>${cmp.join(' · ')}</p>` : ''}${rank ? `<p>${rank}</p>` : ''}${askEst(m, c) ? '<p class="note">An estimate, not an official figure: district figures for 2026 are the 2011 count times the state\'s projected change.</p>' : ''}`, acts: goBtn(c), src: SRC_PCA};
 }
 // which places score highest (or lowest) inside a place: states of India, districts of a state or of your groups
-function ansRank(k, c, t) {
+function ansRank(k, c, t) { askLast = askLast || 'trophy';
   const low = has(t, LOW_RE), byD = c.kind !== 'india' || has(t, /\bdistricts?\b/);
   const n = Math.min(50, +((t.match(/\b(\d{1,2})\b/) || [])[1]) || (has(t, /\bten\b/) ? 10 : 5));
   let rows, lbl, fmt, src;
@@ -108,40 +108,40 @@ function ansRank(k, c, t) {
   return {q: `${low ? 'Lowest' : 'Highest'}: ${lbl}, ${where}`, html: `<ol class="askol">${top.map(r => `<li>${r.c.kind === 'x' ? esc(r.c.name) : placeBtn(r.c)} <b>${fmt(r.v)}</b></li>`).join('')}</ol><p class="note">${rows.length > n ? `Showing ${n} of ${rows.length}. Ask for "top 10" to see more.` : `All ${rows.length} shown.`}</p>`,
     acts: ks.length > 1 ? `<button class="sm" data-askgrp="${ks.join(',')}" data-name="${esc((low ? 'Lowest ' : 'Top ') + ks.length + ': ' + lbl.replace(/,? 20\d\d.*$/, '').replace(/ \(.*\)$/, ''))}">Make a group of these</button>` : '', src};
 }
-function ansSchools(c) {
+function ansSchools(c) { askLast = askLast || 'school';
   const ids = askDists(c).filter(id => SCHD.d[id]);
   if (!ids.length) return {q: `Gvt schools in ${askName(c)}`, html: `<p>Pitchmap has Gvt school data for ${andList([...SCH_ST].map(s => esc(ST.get(s).name)))} so far, not for ${esc(askName(c))}.</p>`, src: 'UDISE+ (Ministry of Education).'};
   const stg = [0, 1, 2, 3].map(i => d3.sum(ids, id => SCHD.d[id][i] || 0)), L = ['Primary', 'Upper primary', 'Secondary', 'Higher secondary'];
   return {q: `Gvt schools in ${askName(c)}`, html: `<p class="big2">${fmtN(schN(ids))}</p><dl class="kv">${L.map((l, i) => `<dt>${l}</dt><dd>${fmtN(stg[i])}</dd>`).join('')}</dl>${askDists(c).some(id => !SCH_ST.has(D.get(id).st)) ? `<p class="note"><b>Only ${andList([...SCH_ST].map(s => esc(ST.get(s).name)))} so far</b>: Pitchmap has no Gvt school data for other states yet.</p>` : ''}<p class="note">Each school is counted at its highest stage. Turn on <b>Schools</b> above the map to see them.</p>`, acts: goBtn(c), src: 'UDISE+ (Ministry of Education), located by NCOG (BISAG-N).'};
 }
-function ansGrounds(c) {
+function ansGrounds(c) { askLast = askLast || 'pin';
   const ids = new Set(askDists(c)), gs = GNDP.filter(g => ids.has(g.d));
   if (![...ids].some(id => GND_ST.has(D.get(id).st))) return {q: `Grounds and stadiums in ${askName(c)}`, html: `<p>Pitchmap has grounds data for the eight north-eastern states so far, not for ${esc(askName(c))}.</p>`, src: GND.credit};
   const by = d3.rollup(gs, v => v.length, g => g.k), named = gs.filter(g => g.k === 'stadium' && g.n).slice(0, 8);
   return {q: `Grounds and stadiums in ${askName(c)}`, html: `<p class="big2">${fmtN(gs.length)}</p>${[...ids].some(id => !GND_ST.has(D.get(id).st)) ? `<p class="note"><b>Only the eight north-eastern states so far</b>: Pitchmap has no grounds data for other states yet.</p>` : ''}<dl class="kv">${Object.entries(GND.kinds).filter(([k]) => by.get(k)).map(([k, l]) => `<dt>${esc(l)}</dt><dd>${fmtN(by.get(k))}</dd>`).join('')}</dl>${named.length ? `<p>Stadiums: ${named.map(g => esc(g.n)).join(', ')}${gs.filter(g => g.k === 'stadium' && g.n).length > 8 ? '…' : ''}.</p>` : ''}<p class="note">Turn on <b>Grounds</b> above the map to see them.</p>`, acts: goBtn(c), src: GND.credit};
 }
-function ansFootball(c) {
+function ansFootball(c) { askLast = askLast || 'ball';
   if (c.kind === 'd') { const e = FB_BY_D.get(c.id), r = fbRole(c.id);
     return {q: `Football in ${askName(c)}`, html: `<p><b>${esc(ROLE[r][0])}.</b> ${esc(ROLE[r][1])}</p>${e && e.pro != null ? `<p>${e.ds.length > 1 ? `In the reports, ${esc(e.n)} (which includes ${esc(c.name)}) ` : 'It '}gave <b>${pc2(e.pro)}</b> of the ISL and I-League minutes played by Indians, 2014-15 to 2024-25: ${ordn(FB_ORD.get(e))} in India.</p>` : ''}${e && e.rfdl != null ? `<p>In the RF Development League it is ${ordn(FB_ORD_R.get(e))} (${pc2(e.rfdl)}).</p>` : ''}<p class="note">More under Football in the place panel, and in Reports.</p>`, acts: goBtn(c), src: 'The two football reports (see Sources).'}; }
   const ids = askDists(c), cnt = r => ids.filter(id => fbRole(id) === r).length;
   const es = FB.d.filter(e => e.pro != null && e.ds.some(id => ids.includes(id)));
   return {q: `Football talent in ${askName(c)}`, html: `<dl class="kv"><dt>Talent districts</dt><dd>${cnt('core')}</dd><dt>Rising districts</dt><dd>${cnt('rising')}</dd><dt>Next to a talent district</dt><dd>${cnt('next')}</dd></dl>${es.length ? `<p>Of the reports' 35 talent districts: ${es.slice(0, 8).map(e => esc(e.n)).join(', ')}${es.length > 8 ? '…' : ''}.</p>` : ''}<p class="note">Counted on today's map: Delhi is 13 districts and Mumbai 2, though the reports count each as one.</p>`, acts: goBtn(c), src: 'The two football reports (see Sources).'};
 }
-function ansNeighbours(c) {
+function ansNeighbours(c) { askLast = askLast || 'map';
   if (c.kind === 's') { const n = NEIGH.get(c.id) || []; return {q: `Neighbours of ${c.name}`, html: n.length ? `<p>${n.map(id => placeBtn({kind: 's', id, name: ST.get(id).name})).join(', ')}</p>` : '<p>No state shares a land border with it.</p>'}; }
   if (c.kind === 'd') { const n = DNEIGH.get(c.id) || []; return {q: `Districts next to ${askName(c)}`, html: n.length ? `<p>${n.map(id => placeBtn({kind: 'd', id, name: D.get(id).name})).join(', ')}</p>` : '<p>No district shares a border with it.</p>'}; }
   return null;
 }
-function ansCapital(c) {
+function ansCapital(c) { askLast = askLast || 'pin';
   if (c.kind === 's') { const cp = CAP.get(c.id); return {q: `Capital of ${c.name}`, html: `<p class="big2">${cp ? cp.map(t => esc(t.name)).join(' and ') : '–'}</p>`, src: 'Wikipedia.'}; }
   if (c.kind === 'd') { const h = HQ.get(c.id); return {q: `Headquarters of ${askName(c)}`, html: `<p class="big2">${h ? esc(h.name) : '–'}</p>`, src: 'Wikipedia.'}; }
   return null;
 }
-function ansTowns(c) {
+function ansTowns(c) { askLast = askLast || 'pin';
   const ts = askDists(c).flatMap(id => PL_BY_D.get(id) || []).filter(t => t.pop).sort((a, b) => b.pop - a.pop).slice(0, 8);
   return {q: `Largest towns in ${askName(c)}`, html: ts.length ? `<ol class="askol">${ts.map(t => `<li>${esc(t.name)} <b>${fmtN(t.pop)}</b></li>`).join('')}</ol>` : '<p>No town of 10,000 or more.</p>', src: 'Census of India 2011.'};
 }
-function ansGroup(c) {
+function ansGroup(c) { askLast = askLast || 'groups';
   const g = c.kind === 'g' ? S.groups.find(x => x.id === c.id) : null;
   if (!g) return null;
   return {q: `What is in ${g.name}`, html: `<p>${groupLine(g, true).join('<br>')}</p><p>${groupSum(g)}</p><p class="note">${g.items.map(itemName).map(esc).join(', ')}</p>`, src: SRC_PCA};
@@ -202,7 +202,7 @@ function faqMatch(t) {
 const faqAns = f => ({q: f.q, html: f.a(), faq: true});
 
 /* ---------- the engine: a question in, an answer out ---------- */
-function askAnswer(raw) {
+function askAnswer0(raw) {
   const q = norm(raw); if (!q) return null;
   const ex = [...FAQ, ...FAQ_DATA].find(f => norm(f[1]) === q); // a help question from the library
   if (ex) return {q: ex[1], html: typeof ex[3] === 'function' ? ex[3]() : ex[3], faq: true};
@@ -231,6 +231,14 @@ function askAnswer(raw) {
   if (places.length && !t.split(' ').filter(w => w && !ASK_STOP.has(w)).length) return ansMeasure('pop', c, c2);
   if (faq.length) return faqAns(faq[0].f);
   return null;
+}
+// every answer carries a section icon for its kind, shown marigold beside the question in the answer card
+const ASK_IC = {ansMeasure: 'chart', ansRank: 'trophy', ansSchools: 'school', ansGrounds: 'pin', ansFootball: 'ball', ansNeighbours: 'map', ansCapital: 'pin', ansTowns: 'pin', ansGroup: 'groups'};
+let askLast = null;
+function askAnswer(raw) {
+  askLast = null; const a = askAnswer0(raw); if (!a) return a;
+  if (!a.ic) a.ic = a.faq ? (FAQ_DATA.some(f => f[1] === a.q) ? 'book' : 'info') : (askLast || 'chart');
+  return a;
 }
 
 /* ---------- the question library, filled in for what you are looking at ---------- */
@@ -264,9 +272,9 @@ function askRemember(q) { const r = [q, ...askRecent().filter(x => x !== q)].sli
 function askCard(a, raw) {
   if (!a) {
     const sug = faqMatch(norm(raw)).slice(0, 3).map(x => x.f.q);
-    return `<div class="askA"><p><b>Pitchmap can't answer that yet.</b> It answers from its own data: population, children, literacy and the other census measures, Gvt schools, grounds, football talent, neighbours, capitals and towns, for a state, a district, your groups or India, and questions about using Pitchmap.</p>${sug.length ? `<p>Did you mean:</p><ul class="askq">${sug.map(s => `<li><button class="lk" data-askq="${esc(s)}">${esc(s)}</button></li>`).join('')}</ul>` : ''}<p class="note">Try "literacy in Mizoram", "which districts of Assam have the most children" or "how do I share my map".</p></div>`;
+    return `<div class="askA"><p><b class="askU">${ico('bulb', 'hic')}Pitchmap can't answer that yet.</b> It answers from its own data: population, children, literacy and the other census measures, Gvt schools, grounds, football talent, neighbours, capitals and towns, for a state, a district, your groups or India, and questions about using Pitchmap.</p>${sug.length ? `<p>Did you mean:</p><ul class="askq">${sug.map(s => `<li><button class="lk" data-askq="${esc(s)}">${esc(s)}</button></li>`).join('')}</ul>` : ''}<p class="note">Try "literacy in Mizoram", "which districts of Assam have the most children" or "how do I share my map".</p></div>`;
   }
-  return `<div class="askA" aria-live="polite"><p class="askU">${esc(a.q)}</p>${a.html}${a.acts ? `<div class="row">${a.acts}</div>` : ''}${a.src ? `<p class="note asksrc">Source: ${esc(a.src)}</p>` : ''}</div>`;
+  return `<div class="askA" aria-live="polite"><p class="askU">${ico(a.ic || 'chart', 'hic')}${esc(a.q)}</p>${a.html}${a.acts ? `<div class="row">${a.acts}</div>` : ''}${a.src ? `<p class="note asksrc">Source: ${esc(a.src)}</p>` : ''}</div>`;
 }
 function askBody(compact) {
   const c = askCtx(), lib = askLibrary(), rec = askRecent();
